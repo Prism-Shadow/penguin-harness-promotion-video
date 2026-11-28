@@ -1,0 +1,19 @@
+#!/bin/bash
+# usage: tools/jitter.sh <zh|en> [frames]
+# For each passage where something should be at rest (tools/jitter-<lang>.txt: name t0 x y w h), renders consecutive
+# exact frames as lossless PNGs straight from the composition and hashes the crop holding the resting elements:
+# 1 distinct hash = pixel-identical. The deliberate star twinkle is switched off for the check (window.NO_TWINKLE).
+set -e
+cd "$(dirname "$0")/.."
+. tools/env.sh
+lang=$1; n=${2:-30}; F=film-$lang-still
+rm -rf $F && cp -a film-$lang $F && rm -rf $F/out $F/.om && echo "window.LANG = '$lang'; window.NO_TWINKLE = true; window.FREEZE_BG = true;" > $F/lang.js
+rm -rf review/jitter-$lang && mkdir -p review/jitter-$lang
+while read -r name t0 x y w h; do
+  [ -z "$name" ] && continue
+  times=$(python3 -c "print(','.join(f'{(round($t0*30)+i)/30:.4f}' for i in range($n)))")
+  $OM still $F --at "$times" >/dev/null
+  for f in $(ls $F/index-*s.png | sort -t- -k2 -g); do ffmpeg -v error -i "$f" -vf "crop=$w:$h:$x:$y" -f md5 - 2>/dev/null >> review/jitter-$lang/$name.md5; rm "$f"; done
+  echo "$name  t=$t0..+$n frames  crop ${w}x${h}+${x}+${y}  distinct=$(sort -u review/jitter-$lang/$name.md5 | wc -l)/$(wc -l < review/jitter-$lang/$name.md5)"
+done < tools/jitter-$lang.txt
+rm -rf $F

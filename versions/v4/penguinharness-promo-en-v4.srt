@@ -1,0 +1,176 @@
+1
+00:00:00,400 --> 00:00:03,917
+It's almost 2027. Are we really still asking AI
+
+2
+00:00:03,917 --> 00:00:06,855
+to draw a pelican riding a bicycle?
+
+3
+00:00:06,955 --> 00:00:10,320
+First-generation Harnesses built you a code repository
+
+4
+00:00:10,420 --> 00:00:12,747
+The second, led by DeepSeek Harness
+
+5
+00:00:12,747 --> 00:00:14,864
+let anyone build their own
+
+6
+00:00:14,964 --> 00:00:18,156
+Today we're open-sourcing gen three, a Super Harness
+
+7
+00:00:18,156 --> 00:00:19,285
+PenguinHarness
+
+8
+00:00:19,285 --> 00:00:21,772
+A self-evolving Harness OS
+
+9
+00:00:22,122 --> 00:00:24,727
+So why does it have to be an operating system?
+
+10
+00:00:24,827 --> 00:00:28,616
+Standalone Harnesses fight over compute and burn through your tokens
+
+11
+00:00:28,716 --> 00:00:32,038
+In PenguinHarness, every app is a full Harness
+
+12
+00:00:32,038 --> 00:00:34,224
+built on one core SDK
+
+13
+00:00:34,324 --> 00:00:37,775
+The OS schedules system resources and model tokens
+
+14
+00:00:37,775 --> 00:00:39,010
+all within budget
+
+15
+00:00:39,110 --> 00:00:42,474
+And apps wire together into automated workflows
+
+16
+00:00:42,574 --> 00:00:44,571
+Apps share memory and Traces
+
+17
+00:00:44,571 --> 00:00:47,717
+so costs drop and self-evolution works better
+
+18
+00:00:48,067 --> 00:00:51,082
+Traditional software is frozen the day it ships
+
+19
+00:00:51,082 --> 00:00:53,972
+Good AI systems have to be alive
+
+20
+00:00:54,072 --> 00:00:55,143
+With Super Harness
+
+21
+00:00:55,143 --> 00:00:58,217
+anyone can become the Tim Cook of their own OS
+
+22
+00:00:58,217 --> 00:01:01,515
+Vibe Coding turns any idea into an app
+
+23
+00:01:01,615 --> 00:01:03,707
+Your Harness OS is yours alone
+
+24
+00:01:03,707 --> 00:01:05,419
+it handles complex work
+
+25
+00:01:05,419 --> 00:01:09,360
+sparks creativity, and lets imagination run wild
+
+26
+00:01:09,460 --> 00:01:12,360
+Then Vibe Finetuning: one sentence
+
+27
+00:01:12,360 --> 00:01:14,322
+and your apps start evolving
+
+28
+00:01:14,422 --> 00:01:17,837
+One interface links N apps to N RSI algorithms
+
+29
+00:01:17,837 --> 00:01:20,055
+so your Harnesses evolve together
+
+30
+00:01:20,405 --> 00:01:22,666
+Under the hood, it's radically simple
+
+31
+00:01:22,666 --> 00:01:24,551
+classic OS design
+
+32
+00:01:24,651 --> 00:01:27,294
+everything is a file with Git history
+
+33
+00:01:27,394 --> 00:01:29,589
+the CLI is the one system call
+
+34
+00:01:29,589 --> 00:01:32,013
+with Skills plugging into anything
+
+35
+00:01:32,113 --> 00:01:36,261
+and a teacher agent tunes the rest, RSI-style
+
+36
+00:01:36,611 --> 00:01:39,480
+Publish to the official app market in one click
+
+37
+00:01:39,580 --> 00:01:41,363
+From a tool that does one job
+
+38
+00:01:41,363 --> 00:01:45,111
+to an OS of your own that turns imagination into reality
+
+39
+00:01:45,211 --> 00:01:46,093
+Starting today
+
+40
+00:01:46,093 --> 00:01:49,003
+this Super Harness is open source on GitHub
+
+41
+00:01:49,103 --> 00:01:53,016
+It's the first open-source, self-evolving Harness OS
+
+42
+00:01:53,016 --> 00:01:55,787
+already past 3,000 stars
+
+43
+00:01:55,887 --> 00:01:59,889
+Get it at penguin.ooo
+
+44
+00:01:59,989 --> 00:02:02,095
+Start building your own Super Harness
+

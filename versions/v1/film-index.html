@@ -1,0 +1,1022 @@
+<!doctype html>
+<html lang="zh-CN" data-om-signature="off" data-composition-variables='[
+  {"id":"githubUrl","type":"string","label":"GitHub 地址","default":"github.com/Prism-Shadow/penguin-harness","group":"片尾"},
+  {"id":"siteUrl","type":"string","label":"下载地址","default":"penguin.ooo","group":"片尾"},
+  {"id":"siteNote","type":"string","label":"下载地址下方一行","default":"首页底部加群领 50 元 Token","group":"片尾"},
+  {"id":"formula","type":"string","label":"片尾公式（用 = 和 + 分隔）","default":"Super Harness = OS + Agent + 自进化","group":"片尾"}
+]'>
+<head>
+<meta charset="utf-8">
+<title>PenguinHarness · Harness OS</title>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/om.js"></script>
+<script src="timeline.js"></script>
+<script src="glyphs.js"></script>
+<link rel="stylesheet" href="assets/fonts/misans/misans.css">
+<style id="om-fonts">
+@font-face { font-family: "Inter"; src: url("assets/fonts/Inter-var.woff") format("woff"); font-weight: 100 900; font-style: normal; }
+</style>
+<style>
+  /* Frost, the product's default theme: canvas, ink and type; the brand blues from the logo and the site. */
+  :root {
+    --canvas: #fafafa; --surface: #ffffff; --panel: #f3f4f5; --ink: #232527; --muted: #686c71; --subtle: #979b9f; --line: #e4e5e7;
+    --blue: #1a73e8; --blue-deep: #0b57d0; --blue-logo: #015dfc; --blue-500: #4285f4; --blue-300: #8ab4f8; --blue-wash: #e8f0fe; --blue-100: #d2e3fc;
+    --red: #d93838; --red-wash: #fdecec; --green: #188038; --green-wash: #e6f4ea;
+    --t-violet: #8b5cf6; --t-blue: #4285f4; --t-pink: #ec4899; --t-red: #ef4444; --t-amber: #f59e0b; --t-orange: #f97316; --t-teal: #14b8a6; --t-green: #22c55e; --t-slate: #64748b;
+  }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--canvas); }
+  #film { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--canvas); color: var(--ink);
+    font-family: "PH MiSans", "Noto Sans SC", sans-serif; font-weight: 500; -webkit-font-smoothing: antialiased; }
+  #film * { box-sizing: border-box; }
+  .dots { position: absolute; inset: -40px; background-image: radial-gradient(circle, rgba(35,37,39,.11) 1.3px, transparent 1.7px); background-size: 36px 36px; }
+  .glow { position: absolute; inset: 0; background: radial-gradient(1100px 700px at 50% 42%, rgba(255,255,255,.9), rgba(255,255,255,0) 70%); }
+  .scene { position: absolute; inset: 0; opacity: 0; }
+  .abs { position: absolute; }
+  .eyebrow { position: absolute; left: 120px; top: 84px; display: flex; align-items: center; gap: 14px; font-size: 24px; letter-spacing: .16em; color: var(--blue); white-space: nowrap; }
+  .eyebrow i { width: 11px; height: 11px; border-radius: 3px; background: currentColor; display: inline-block; }
+  .eyebrow.red { color: var(--red); }
+  .headline { position: absolute; left: 116px; top: 124px; font-size: 60px; line-height: 1.2; letter-spacing: -.005em; white-space: nowrap; }
+  b, .blue { color: var(--blue); font-weight: 500; }
+  .card { position: absolute; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 18px 50px -18px rgba(20,30,50,.22), 0 2px 6px rgba(20,30,50,.04); }
+  .pill { display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 24px; white-space: nowrap; }
+  .pill.ink { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .pill.blue { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .pill.wash { background: var(--blue-wash); border-color: var(--blue-100); color: var(--blue-deep); }
+  .glyph { display: inline-block; flex: none; }
+  .mono { font-family: "PH MiSans", monospace; letter-spacing: .01em; }
+
+  /* App tiles: the App Center's icon-and-name tile */
+  .tile { position: absolute; width: 176px; height: 150px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .icon { position: relative; width: 84px; height: 84px; border-radius: 18px; display: grid; place-items: center; color: #fff; overflow: hidden;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(0,0,0,.12), 0 6px 14px -8px rgba(20,30,50,.35); }
+  .icon svg.g { width: 64%; height: 64%; }
+  .icon img { width: 100%; height: 100%; display: block; }
+  .tile .label { font-size: 22px; color: var(--ink); white-space: nowrap; }
+  .ring { position: absolute; inset: -9px; width: calc(100% + 18px); height: calc(100% + 18px); }
+  .ring circle { fill: none; stroke: var(--blue); stroke-width: 3; }
+
+  /* Scene A: the pelican */
+  #year { position: absolute; left: 0; right: 0; top: 120px; text-align: center; font-family: "Inter"; font-weight: 800; font-size: 520px; line-height: 1; letter-spacing: -.04em; color: #e9f0fd; }
+  #pelicanCard { left: 560px; top: 150px; width: 800px; height: 660px; }
+  #pelicanCard .ask { position: absolute; right: 36px; top: 34px; padding: 14px 24px; border-radius: 18px 18px 6px 18px; background: var(--panel); font-size: 28px; color: var(--ink); }
+  #pelicanCard .who { position: absolute; left: 36px; top: 120px; display: flex; align-items: center; gap: 12px; font-size: 22px; color: var(--muted); }
+  #pelicanCard .who span.dot { width: 30px; height: 30px; border-radius: 9px; background: var(--panel); display: grid; place-items: center; color: var(--muted); }
+  #pelican { position: absolute; left: 50px; top: 170px; width: 700px; height: 440px; }
+  .pel path, .pel circle, .pel ellipse, .pel line { fill: none; stroke: var(--ink); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Scene B: three generations */
+  #tlLine { left: 140px; top: 468px; width: 1640px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #d5d8dc, var(--blue-300) 70%, var(--blue)); transform-origin: 0 50%; }
+  .node { position: absolute; top: 456px; width: 28px; height: 28px; margin-left: -14px; border-radius: 50%; background: var(--surface); border: 4px solid #c9cdd2; }
+  .node.on { border-color: var(--blue); box-shadow: 0 0 0 10px rgba(26,115,232,.12); }
+  .gen { position: absolute; top: 380px; width: 400px; margin-left: -200px; text-align: center; font-family: "Inter"; font-weight: 700; font-size: 40px; color: var(--subtle); letter-spacing: .02em; }
+  .gen.on { color: var(--blue); }
+  .genCard { width: 400px; top: 528px; height: 340px; padding: 28px 30px; }
+  .genCard h3 { margin: 0; font-size: 32px; font-weight: 500; white-space: nowrap; }
+  .genCard .sub { margin-top: 6px; font-size: 22px; color: var(--muted); white-space: nowrap; }
+  .tree { margin-top: 20px; font-size: 24px; line-height: 1.55; color: var(--muted); white-space: pre; }
+  .tree .f { color: var(--ink); }
+  #pelThumb { left: 150px; top: 362px; width: 260px; height: 214px; transform-origin: 0 0; }
+
+  /* Hero */
+  #heroLogo { left: 860px; top: 196px; width: 200px; height: 200px; border-radius: 48px; box-shadow: 0 24px 60px -20px rgba(1,93,252,.45); }
+  #heroWord { left: 0; right: 0; top: 440px; text-align: center; font-family: "Inter"; font-weight: 750; font-size: 140px; letter-spacing: -.035em; line-height: 1; }
+  #heroTag { left: 0; right: 0; top: 628px; text-align: center; font-size: 52px; color: var(--ink); }
+  #heroChips { left: 0; right: 0; top: 730px; display: flex; justify-content: center; gap: 18px; }
+
+  /* Scene C */
+  #whyOS { left: 0; right: 0; top: 380px; text-align: center; font-size: 128px; letter-spacing: -.01em; }
+  #whyOS span { display: inline-block; }
+
+  /* Scene D: chaos */
+  .term { position: absolute; width: 420px; height: 262px; border-radius: 14px; background: #1d1f23; color: #c9ced6; overflow: hidden;
+    box-shadow: 0 18px 40px -16px rgba(0,0,0,.45); border: 1px solid #2c2f35; }
+  .term .bar { height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #272a30; font-size: 17px; color: #9aa3ad; }
+  .term .bar i { width: 11px; height: 11px; border-radius: 50%; background: #4a4f57; display: inline-block; }
+  .term .log { padding: 12px 16px; font-size: 17px; line-height: 1.6; white-space: pre; font-family: "PH MiSans", monospace; }
+  .term .log .w { color: #f2b45a; } .term .log .e { color: #ff7a7a; } .term .log .k { color: #7fb4ff; }
+  .alert { position: absolute; left: 1400px; width: 440px; padding: 18px 22px 18px 26px; border-radius: 16px; background: #fff; border: 1px solid #f3c7c7;
+    box-shadow: 0 16px 40px -16px rgba(217,56,56,.45); display: flex; gap: 16px; align-items: flex-start; }
+  .alert::before { content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 6px; border-radius: 0 4px 4px 0; background: var(--red); }
+  .alert .t { font-size: 28px; color: var(--red); white-space: nowrap; }
+  .alert .d { font-size: 20px; color: var(--muted); margin-top: 4px; white-space: nowrap; }
+  .alert svg { color: var(--red); margin-top: 4px; }
+  .meter { height: 14px; border-radius: 7px; background: #f0f1f3; overflow: hidden; margin-top: 10px; width: 300px; }
+  .meter > div { height: 100%; width: 100%; background: var(--red); transform-origin: 0 50%; }
+
+  /* Scene E: App Center */
+  #center { left: 210px; top: 140px; width: 1500px; height: 760px; overflow: hidden; }
+  #center .head { position: absolute; left: 40px; right: 40px; top: 28px; height: 60px; display: flex; align-items: center; justify-content: space-between; }
+  #center .head .t { font-size: 36px; display: flex; align-items: baseline; gap: 14px; }
+  #center .head .t small { font-size: 26px; color: var(--muted); }
+  #center .head .acts { display: flex; gap: 14px; }
+  #center .grid { position: absolute; left: 46px; top: 116px; width: 1408px; height: 480px; }
+  #sdk { left: 46px; top: 626px; width: 1408px; height: 96px; border-radius: 18px; background: var(--blue-wash); border: 1px solid var(--blue-100); display: flex; align-items: center; gap: 20px; padding: 0 30px; color: var(--blue-deep); }
+  #sdk .n { font-size: 34px; } #sdk .p { font-size: 24px; color: var(--blue); margin-left: auto; }
+  #sdkLinks { left: 46px; top: 560px; width: 1408px; height: 66px; }
+  #sdkLinks line { stroke: var(--blue-300); stroke-width: 2.5; stroke-dasharray: 6 7; }
+  #harnessCard { left: 1010px; top: 150px; width: 760px; height: 740px; padding: 40px 44px; }
+  #harnessCard .top { display: flex; align-items: center; gap: 26px; }
+  #harnessCard .top .icon { width: 110px; height: 110px; border-radius: 24px; }
+  #harnessCard .name { font-size: 46px; } #harnessCard .kind { margin-top: 8px; }
+  .parts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 34px; }
+  .part { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-radius: 16px; background: var(--panel); font-size: 26px; }
+  .part svg { color: var(--blue); }
+  #growth { position: absolute; left: 44px; right: 44px; bottom: 36px; height: 300px; }
+  .bld { position: absolute; bottom: 44px; }
+  .bld svg { display: block; }
+  .ver { position: absolute; bottom: 0; width: 120px; margin-left: -60px; text-align: center; font-size: 22px; color: var(--muted); font-family: "Inter"; font-weight: 600; }
+
+  /* Scene F: the scheduler */
+  #appRow { left: 0; right: 0; top: 150px; height: 170px; }
+  #kernel { left: 160px; top: 350px; width: 1600px; height: 540px; padding: 34px 44px; }
+  #kernel .kt { display: flex; align-items: center; gap: 16px; font-size: 34px; }
+  #kernel .kt small { font-size: 22px; color: var(--muted); margin-left: 8px; }
+  .cmpRow { position: absolute; left: 44px; right: 44px; height: 110px; border-radius: 18px; display: flex; align-items: center; gap: 22px; padding: 0 30px; font-size: 30px; }
+  .cmpRow .lab { width: 300px; }
+  .chip { display: inline-flex; align-items: center; gap: 10px; padding: 10px 22px; border-radius: 14px; background: var(--panel); font-size: 28px; white-space: nowrap; }
+  .chip.blue { background: var(--blue); color: #fff; }
+  .queue { position: absolute; left: 44px; top: 110px; width: 520px; }
+  .qh { font-size: 22px; color: var(--muted); margin-bottom: 12px; letter-spacing: .06em; }
+  .qi { position: absolute; left: 0; width: 520px; height: 62px; border-radius: 14px; background: var(--panel); display: flex; align-items: center; gap: 14px; padding: 0 14px; font-size: 24px; }
+  .qi .icon { width: 40px; height: 40px; border-radius: 10px; box-shadow: none; }
+  .qi .pr { margin-left: auto; font-family: "Inter"; font-weight: 600; font-size: 18px; padding: 4px 10px; border-radius: 8px; background: #fff; color: var(--muted); }
+  .qi .st { font-size: 20px; color: var(--muted); width: 92px; text-align: right; }
+  .budget { position: absolute; left: 640px; right: 44px; }
+  .budget .bh { display: flex; align-items: baseline; justify-content: space-between; font-size: 26px; }
+  .budget .bh small { font-size: 22px; color: var(--muted); }
+  .bar { position: relative; height: 40px; border-radius: 12px; background: var(--panel); margin-top: 14px; overflow: visible; }
+  .bar .seg { position: absolute; top: 0; bottom: 0; transform-origin: 0 50%; }
+  .bar .cap { position: absolute; top: -10px; bottom: -10px; width: 3px; background: var(--ink); border-radius: 2px; }
+  .bar .capl { position: absolute; top: 50px; font-size: 19px; color: var(--muted); white-space: nowrap; transform: translateX(-100%); }
+  .ok { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 12px; background: var(--green-wash); color: var(--green); font-size: 24px; white-space: nowrap; }
+  #flow { left: 0; right: 0; top: 140px; height: 200px; }
+  .flowNode { position: absolute; top: 20px; width: 220px; display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 24px; }
+  .flowNode .icon { width: 96px; height: 96px; border-radius: 22px; }
+  #flowLine { position: absolute; left: 0; top: 0; }
+  #flowLine path { fill: none; stroke: var(--blue-300); stroke-width: 4; stroke-linecap: round; }
+
+  /* Act 3 */
+  #editor { left: 110px; top: 170px; width: 800px; height: 700px; border-radius: 18px; background: #1d1f23; overflow: hidden; box-shadow: 0 20px 50px -18px rgba(0,0,0,.4); }
+  #editor .tabs { height: 54px; background: #272a30; display: flex; align-items: flex-end; gap: 4px; padding: 0 14px; }
+  #editor .tab { padding: 10px 20px; border-radius: 10px 10px 0 0; font-size: 20px; color: #8b939d; }
+  #editor .tab.on { background: #1d1f23; color: #e6e9ee; }
+  #editor .code { padding: 22px 0; font-size: 22px; line-height: 1.75; color: #c9ced6; white-space: pre; font-family: "PH MiSans", monospace; }
+  #editor .ln { display: flex; } #editor .ln .n { width: 64px; text-align: right; padding-right: 22px; color: #555b64; }
+  #editor .ln.del { background: rgba(255,92,92,.13); } #editor .ln.add { background: rgba(80,200,120,.13); }
+  #editor .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 52px; background: #272a30; display: flex; align-items: center; gap: 16px; padding: 0 22px; font-size: 19px; color: #8b939d; }
+  #wish { left: 1000px; top: 170px; width: 810px; height: 700px; overflow: hidden; }
+  #wish .tbar { position: absolute; left: 30px; right: 30px; top: 26px; display: flex; align-items: center; gap: 14px; font-size: 28px; }
+  #composer { position: absolute; left: 30px; right: 30px; bottom: 28px; height: 190px; border-radius: 18px; border: 1px solid var(--line); background: #fff; padding: 20px 22px; box-shadow: 0 8px 24px -12px rgba(20,30,50,.18); }
+  #composer .txt { font-size: 25px; line-height: 1.5; height: 76px; color: var(--ink); }
+  #composer .txt.ph { color: var(--subtle); }
+  #composer .row { position: absolute; left: 22px; right: 22px; bottom: 18px; display: flex; align-items: center; gap: 12px; }
+  #composer .status { font-size: 21px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  #composer .send { margin-left: auto; width: 46px; height: 46px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; }
+  .sc { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 12px; border: 1px solid var(--line); font-size: 21px; color: var(--muted); background: #fff; }
+  .sc.on { border-color: var(--blue); color: var(--blue); background: var(--blue-wash); }
+  #shortcuts { position: absolute; left: 30px; bottom: 236px; display: flex; gap: 12px; }
+  #miniGrid { position: absolute; left: 30px; top: 100px; width: 750px; height: 300px; }
+  #miniGrid .tile { width: 150px; transform: scale(.9); transform-origin: 50% 0; }
+  #evo { position: absolute; left: 30px; right: 30px; top: 86px; height: 360px; }
+  .roles { display: flex; align-items: center; gap: 14px; }
+  .rnode { padding: 12px 18px; border-radius: 14px; border: 1px solid var(--line); background: #fff; font-size: 24px; }
+  .rnode code { display: block; font-size: 17px; color: var(--muted); font-family: "PH MiSans", monospace; }
+  .rnode.acc { border-color: var(--blue); background: var(--blue-wash); }
+  .xch { display: flex; flex-direction: column; gap: 4px; font-size: 18px; color: var(--muted); align-items: center; }
+  .loops { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
+  .loop { border: 1px solid var(--line); border-radius: 14px; padding: 12px; background: #fff; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .loop .nm { font-size: 19px; white-space: nowrap; }
+  .loop .stg { font-size: 18px; color: var(--blue); }
+  .loop svg circle { fill: none; stroke-width: 5; }
+  #trend { position: absolute; left: 30px; right: 30px; top: 372px; height: 300px; }
+  #trend .lab { position: absolute; left: 0; top: 0; font-size: 22px; color: var(--muted); }
+  #trend .val { position: absolute; right: 0; top: -8px; font-family: "Inter"; font-weight: 700; font-size: 40px; color: var(--blue); }
+  #trend svg { position: absolute; left: 0; top: 34px; }
+  .titlePill { position: absolute; top: 190px; left: auto !important; right: 140px; padding: 10px 24px; border-radius: 999px; font-size: 30px; background: var(--blue); color: #fff; white-space: nowrap; }
+
+  /* Act 4 */
+  .col { position: absolute; top: 262px; width: 536px; height: 640px; padding: 30px 34px; border-radius: 24px; background: #fff; border: 1.5px solid var(--line); box-shadow: 0 18px 50px -24px rgba(20,30,50,.2); }
+  .col.lit { border-color: var(--blue); box-shadow: 0 24px 60px -22px rgba(26,115,232,.38); }
+  .col .k { font-size: 21px; letter-spacing: .1em; color: var(--subtle); }
+  .col .c { margin-top: 8px; font-size: 38px; white-space: nowrap; }
+  .col .arrow { margin: 14px 0 6px; color: var(--blue); }
+  .col .k2 { font-size: 21px; letter-spacing: .1em; color: var(--blue); }
+  .col .impl { margin-top: 8px; font-size: 38px; color: var(--blue-deep); white-space: nowrap; }
+  .col .ill { position: absolute; left: 34px; right: 34px; top: 330px; height: 290px; }
+  .ftree { font-size: 23px; line-height: 1.6; white-space: pre; color: var(--muted); }
+  .ftree .f { color: var(--ink); }
+  .commits { position: absolute; right: 0; top: 4px; width: 220px; }
+  .commit { position: relative; height: 54px; padding-left: 30px; font-size: 18px; color: var(--muted); white-space: nowrap; }
+  .commit::before { content: ''; position: absolute; left: 4px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--blue); }
+  .commit::after { content: ''; position: absolute; left: 11px; top: 23px; width: 3px; height: 37px; background: var(--blue-100); }
+  .commit:last-child::after { display: none; }
+  .commit code { color: var(--blue-deep); font-family: "Inter"; font-weight: 600; font-size: 17px; margin-right: 8px; }
+  .schema { font-size: 19px; line-height: 1.5; white-space: pre; color: var(--subtle); font-family: "PH MiSans", monospace; padding: 14px 16px; border-radius: 12px; background: var(--panel); }
+  #strike { position: absolute; left: -6px; top: 60px; }
+  .shell { margin-top: 14px; padding: 14px 18px; border-radius: 12px; background: #1d1f23; color: #e6e9ee; font-size: 21px; white-space: nowrap; font-family: "PH MiSans", monospace; }
+  .shell span { color: #7fb4ff; }
+  .tnode { position: absolute; display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 14px; font-size: 22px; background: #fff; border: 1px solid var(--line); white-space: nowrap; }
+  .tnode.teacher { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .tnode .sc2 { font-family: "Inter"; font-weight: 700; color: var(--blue); font-size: 20px; }
+
+  /* Act 5 */
+  #market { left: 160px; top: 140px; width: 1600px; height: 770px; overflow: hidden; }
+  #market .head { position: absolute; left: 40px; right: 40px; top: 28px; display: flex; align-items: center; gap: 24px; }
+  #market .head .t { font-size: 36px; }
+  #market .search { margin-left: auto; width: 360px; height: 52px; border-radius: 14px; background: var(--panel); display: flex; align-items: center; gap: 10px; padding: 0 18px; font-size: 22px; color: var(--subtle); }
+  .mcard { position: absolute; width: 360px; height: 300px; border-radius: 18px; border: 1px solid var(--line); background: #fff; overflow: hidden; }
+  .mcard .cov { position: absolute; left: 0; top: 0; width: 360px; height: 202px; overflow: hidden; }
+  .mcard .cov img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .mcard .nm { position: absolute; left: 20px; top: 222px; font-size: 26px; white-space: nowrap; }
+  .mcard .by { position: absolute; left: 20px; top: 260px; font-size: 18px; color: var(--subtle); }
+  .mcard .btn { position: absolute; right: 18px; top: 230px; padding: 8px 20px; border-radius: 999px; font-size: 21px; border: 1px solid var(--line); background: #fff; white-space: nowrap; }
+  .mcard .btn.go { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .mcard .btn.done { background: var(--green-wash); border-color: var(--green-wash); color: var(--green); }
+  .prog { position: absolute; left: 20px; right: 20px; top: 262px; height: 26px; }
+  .prog .pt { font-size: 17px; color: var(--muted); white-space: nowrap; }
+  .prog .pb { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; border-radius: 3px; background: var(--panel); overflow: hidden; }
+  .prog .pb div { height: 100%; width: 100%; background: var(--blue); transform-origin: 0 50%; }
+  #endLogoRow { left: 0; right: 0; top: 150px; display: flex; justify-content: center; align-items: center; gap: 36px; }
+  #endLogoRow img { width: 132px; height: 132px; border-radius: 32px; box-shadow: 0 20px 50px -18px rgba(1,93,252,.45); }
+  #endLogoRow .w { font-family: "Inter"; font-weight: 750; font-size: 112px; letter-spacing: -.035em; }
+  #formula { left: 0; right: 0; top: 352px; display: flex; justify-content: center; align-items: center; gap: 22px; font-size: 64px; white-space: nowrap; }
+  #formula .op { color: var(--subtle); }
+  #formula .fterm { color: var(--ink); }
+  #formula .fterm.hl { color: var(--blue); }
+  .urlPill { position: absolute; left: 50%; display: flex; align-items: center; gap: 18px; padding: 16px 34px; border-radius: 22px; background: #fff; border: 1.5px solid var(--line); box-shadow: 0 14px 36px -18px rgba(20,30,50,.28); white-space: nowrap; }
+  .urlPill .k { font-size: 24px; color: var(--muted); }
+  .urlPill .u { font-family: "Inter"; font-weight: 600; font-size: 42px; letter-spacing: -.01em; }
+  #siteP .u { color: var(--blue); font-size: 50px; }
+  #siteP { border-color: var(--blue); }
+  #osRow { left: 0; right: 0; top: 622px; display: flex; justify-content: center; gap: 14px; }
+  #note { left: 0; right: 0; top: 790px; display: flex; justify-content: center; }
+
+  /* Subtitles: sentence-level, synced to the voice */
+  #sub { position: absolute; left: 50%; top: 958px; transform: translateX(-50%); padding: 10px 30px 12px; border-radius: 16px; background: rgba(255,255,255,.94);
+    box-shadow: 0 6px 22px -8px rgba(20,30,50,.22), 0 0 0 1px rgba(35,37,39,.07); font-size: 42px; line-height: 1.3; color: var(--ink); white-space: nowrap; opacity: 0; }
+  #warm { position: absolute; left: -9999px; top: 0; opacity: 0; white-space: pre; }
+</style>
+</head>
+<body>
+<div id="film" data-composition-id="penguin" data-start="0" data-width="1920" data-height="1080" data-fps="30">
+  <div class="dots" id="dots"></div>
+  <div class="glow"></div>
+
+  <!-- Act 1 · the pelican -->
+  <section class="scene" id="scA" data-om-id="pelican">
+    <div id="year">2027</div>
+    <div class="card" id="pelicanCard">
+      <div class="ask">画一只骑自行车的鹈鹕</div>
+      <div class="who"><span class="dot" id="whoDot"></span>AI</div>
+      <svg id="pelican" class="pel" viewBox="0 0 700 440">
+        <line x1="40" y1="404" x2="660" y2="404" style="stroke:#d5d8dc" pathLength="1"/>
+        <circle cx="200" cy="330" r="72" pathLength="1"/>
+        <circle cx="510" cy="330" r="72" pathLength="1"/>
+        <path d="M200 330 L330 330 L452 236 L292 236 Z" pathLength="1"/>
+        <path d="M292 236 L282 202 M252 200 H312 M452 236 L478 182 L520 176 M478 182 L510 330" pathLength="1"/>
+        <circle cx="330" cy="330" r="15" pathLength="1"/>
+        <path d="M200 330 L200 262 M200 330 L262 364 M510 330 L560 280" style="stroke-width:2.5;stroke:#9aa0a6" pathLength="1"/>
+        <path id="pBody" d="M206 168 C214 112 306 98 368 128 C392 140 396 172 372 192 C330 222 236 222 206 168 Z" pathLength="1" style="fill:#fff;fill-opacity:0"/>
+        <path d="M246 150 Q300 118 352 156 Q300 178 246 150" pathLength="1"/>
+        <path d="M368 134 Q402 96 386 56" pathLength="1"/>
+        <circle cx="392" cy="46" r="24" pathLength="1" style="fill:#fff;fill-opacity:0"/>
+        <path id="pBeak" d="M410 38 L548 64 L412 58 Q470 112 548 64" pathLength="1" style="fill:#f6b24a;fill-opacity:0"/>
+        <circle id="pEye" cx="398" cy="40" r="3.5" style="fill:#232527;stroke-width:2;opacity:0"/>
+        <path d="M206 166 L176 150 L190 182" pathLength="1"/>
+        <path d="M286 210 L318 290 L330 330 M318 212 L352 292 L338 340" pathLength="1"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Act 1 · three generations -->
+  <section class="scene" id="scB" data-om-id="generations">
+    <div class="eyebrow"><i></i>HARNESS 的三代演进</div>
+    <div class="abs" id="tlLine"></div>
+    <div class="card" id="pelThumb"></div>
+    <div class="node" id="n1" style="left:600px"></div><div class="gen" id="g1" style="left:600px">Gen 1</div>
+    <div class="node" id="n2" style="left:1080px"></div><div class="gen" id="g2" style="left:1080px">Gen 2</div>
+    <div class="node" id="n3" style="left:1560px"></div><div class="gen" id="g3" style="left:1560px">Gen 3</div>
+    <div class="card genCard" id="c1" style="left:400px">
+      <h3>生成一个代码工程</h3><div class="sub">一次生成，之后不再变化</div>
+      <div class="tree"><span class="f">my-app/</span>
+├─ <span class="f">src/</span>
+│  └─ index.ts
+├─ package.json
+└─ README.md</div>
+    </div>
+    <div class="card genCard" id="c2" style="left:880px">
+      <h3>定制专属 Harness</h3><div class="sub">如 DeepSeek Harness</div>
+      <div id="g2win" style="margin-top:22px;border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--canvas)"></div>
+    </div>
+    <div class="card genCard" id="c3" style="left:1360px;border-color:var(--blue)">
+      <h3>Harness OS</h3><div class="sub blue">PenguinHarness</div>
+      <div id="g3desk" style="position:relative;margin-top:18px;height:186px;border-radius:16px;background:var(--canvas);border:1px solid var(--line)"></div>
+    </div>
+    <div class="abs" id="swarm" style="left:0;top:0;width:1920px;height:1080px"></div>
+  </section>
+
+  <section class="scene" id="scHero" data-om-id="hero">
+    <img class="abs" id="heroLogo" src="assets/brand/penguin-logo.svg" alt="">
+    <div class="abs" id="heroWord">PenguinHarness</div>
+    <div class="abs" id="heroTag">持续自进化的 <b>Harness OS</b> 底座</div>
+    <div class="abs" id="heroChips"><span class="pill wash">Super Harness</span><span class="pill">开源</span></div>
+  </section>
+
+  <!-- Act 2 -->
+  <section class="scene" id="scC" data-om-id="why-os">
+    <div class="abs" id="whyOS"></div>
+  </section>
+
+  <section class="scene" id="scD" data-om-id="chaos">
+    <div class="eyebrow red"><i></i>传统方式</div>
+    <div class="abs" id="terms" style="left:0;top:0;width:1920px;height:1080px"></div>
+    <div class="alert" id="al1" style="top:170px"><span id="al1i"></span><div><div class="t">429 Too Many Requests</div><div class="d">Rate limit reached · 请稍后重试</div></div></div>
+    <div class="alert" id="al2" style="top:316px"><span id="al2i"></span><div><div class="t">Token 额度已耗尽</div><div class="d">本月模型 Token 余额 0</div></div></div>
+    <div class="alert" id="al3" style="top:462px"><span id="al3i"></span><div><div class="t">CPU 100%</div><div class="meter"><div></div></div></div></div>
+    <div class="alert" id="al4" style="top:620px"><span id="al4i"></span><div><div class="t">环境冲突</div><div class="d">端口 3000 已被占用 · 依赖版本不一致</div></div></div>
+  </section>
+
+  <section class="scene" id="scE" data-om-id="app-center">
+    <div class="eyebrow"><i></i>PENGUINHARNESS</div>
+    <div class="card" id="center">
+      <div class="head">
+        <div class="t">应用中心<small id="appCount">24</small></div>
+        <div class="acts"><span class="pill" id="btnFolder"></span><span class="pill ink" id="btnAi"></span></div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <svg class="abs" id="sdkLinks" viewBox="0 0 1408 66"></svg>
+      <div class="abs" id="sdk"><span id="sdkG"></span><span class="n">Penguin SDK</span><span class="mono" style="font-size:24px;color:var(--blue-deep)">@prismshadow/penguin-core</span><span class="p">每个应用都是一个 Harness</span></div>
+    </div>
+    <div class="card" id="harnessCard">
+      <div class="top"><div class="icon" id="hcIcon"></div><div><div class="name">竞品监测</div><div class="kind"><span class="pill wash">独立的 Harness</span></div></div></div>
+      <div class="parts" id="hcParts"></div>
+      <div id="growth"></div>
+    </div>
+  </section>
+
+  <section class="scene" id="scF" data-om-id="scheduler">
+    <div class="eyebrow"><i></i>HARNESS OS 内核</div>
+    <div class="abs" id="appRow"></div>
+    <div class="abs" id="flow"><svg id="flowLine" width="1920" height="200"></svg></div>
+    <div class="card" id="kernel">
+      <div class="kt"><span id="kG"></span>调度器<small>统一分配本机算力与模型 Token</small></div>
+      <div id="cmp">
+        <div class="cmpRow" id="cmp1" style="top:120px;background:var(--panel)"><span class="lab" style="color:var(--muted)">传统 OS 调度</span><span class="chip" style="background:#fff">CPU</span><span class="chip" style="background:#fff">内存</span></div>
+        <div class="cmpRow" id="cmp2" style="top:250px;background:var(--blue-wash)"><span class="lab blue">Harness OS 调度</span><span class="chip" style="background:#fff">CPU</span><span class="chip" style="background:#fff">内存</span><span class="chip" style="background:#fff">系统资源</span><span class="chip blue" id="tokChip">+ 模型 Token</span></div>
+      </div>
+      <div id="sched">
+        <div class="queue"><div class="qh">任务队列 · 按优先级</div><div id="qlist" style="position:relative;height:380px"></div></div>
+        <div class="budget" style="top:128px">
+          <div class="bh"><span>模型 Token</span><small id="tokNum">0 / 2,000,000</small></div>
+          <div class="bar" id="tokBar"><div class="cap" style="left:100%;margin-left:-2px"></div></div>
+        </div>
+        <div class="budget" style="top:266px">
+          <div class="bh"><span>本机算力</span><small id="cpuNum">CPU 0% · 内存 0%</small></div>
+          <div class="bar" id="cpuBar"><div class="cap" style="left:85%"></div></div>
+        </div>
+        <div class="budget" style="top:400px;display:flex;gap:14px"><span class="ok" id="ok1"></span><span class="ok" id="ok2"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Act 3 -->
+  <section class="scene" id="scG" data-om-id="wish">
+    <div class="eyebrow" style="color:var(--muted)" id="ebOld"><i></i>传统开发</div>
+    <div class="eyebrow" style="left:1000px" id="ebNew"><i></i>PENGUINHARNESS</div>
+    <div class="abs" id="editor">
+      <div class="tabs"><span class="tab on">prompt.md</span><span class="tab">agent.ts</span><span class="tab">config.json</span></div>
+      <div class="code" id="code"></div>
+      <div class="foot"><span>v1.0</span><span>·</span><span>已发布</span></div>
+    </div>
+    <div class="card" id="wish">
+      <div class="tbar" id="wishBar"></div>
+      <div id="miniGrid"></div>
+      <div id="evo">
+        <div class="roles"><div class="rnode acc">Optimizer<code>agent-optimization</code></div>
+          <div class="xch"><span>并行派发 →</span><span>← 分数与 Trace</span></div>
+          <div class="rnode">Evaluator × N<code>agent-evaluation</code></div></div>
+        <div class="loops" id="loops"></div>
+      </div>
+      <div id="trend"><span class="lab">准确率 · 每轮复测</span><span class="val" id="accVal">46.0</span><svg id="trendSvg" width="750" height="250"></svg></div>
+      <div id="shortcuts"><span class="sc" id="sc1"></span><span class="sc" id="sc2"></span><span class="sc" id="sc3"></span></div>
+      <div id="composer"><div class="txt ph" id="ctext">描述你想要的应用…</div>
+        <div class="row"><span class="sc" style="border:none;background:var(--panel)" id="chipBuild"></span><span class="status" id="cstatus"></span><span class="send" id="csend"></span></div></div>
+    </div>
+    <div class="titlePill" id="tp1" style="left:1000px;top:96px;opacity:0">许愿式编程</div>
+    <div class="titlePill" id="tp2" style="left:1000px;top:96px;opacity:0">许愿式调优</div>
+  </section>
+
+  <!-- Act 4 -->
+  <section class="scene" id="scH" data-om-id="architecture">
+    <div class="eyebrow"><i></i>架构</div>
+    <div class="headline" id="archHead">极简架构，处处延续<b>经典 OS 哲学</b></div>
+    <div class="abs" id="cols" style="left:0;top:0;width:1920px;height:1080px">
+    <div class="col" id="col1" style="left:116px">
+      <div class="k">经典概念</div><div class="c">Unix：一切皆文件</div>
+      <div class="arrow" id="ar1"></div>
+      <div class="k2 lit2">SUPER HARNESS</div><div class="impl">File + Git 历史</div>
+      <div class="ill" id="ill1">
+        <div class="ftree"><span class="f">合同台账/</span>
+├─ AGENTS.md
+├─ skills/
+├─ workbench/
+└─ context/</div>
+        <div class="commits"><div class="commit"><code>c45d0e</code>新增到期提醒</div><div class="commit"><code>7be210</code>改进提示词</div><div class="commit"><code>a1f3c9</code>初始版本</div></div>
+        <div style="position:absolute;left:0;bottom:0"><span class="pill wash">存算分离</span></div>
+      </div>
+    </div>
+    <div class="col" id="col2" style="left:692px">
+      <div class="k">经典概念</div><div class="c">系统调用 / Shell</div>
+      <div class="arrow" id="ar2"></div>
+      <div class="k2">SUPER HARNESS</div><div class="impl">Skill + CLI 唯一接口</div>
+      <div class="ill" id="ill2">
+        <div class="schema" id="schema">"tools": [
+  { "name": "search_web",
+    "parameters": { "type": "object", … } },
+  { "name": "read_file", … }, …
+]</div>
+        <svg id="strike" width="480" height="60"><path d="M6 40 L470 14" stroke="#d93838" stroke-width="6" stroke-linecap="round" fill="none" pathLength="1"/></svg>
+        <div class="shell" id="shell">$ <span>penguin</span> run --message "…"</div>
+        <div style="margin-top:12px;display:flex;gap:10px" id="skillChips"><span class="pill wash">SKILL.md</span><span class="pill">任意内外部系统</span></div>
+      </div>
+    </div>
+    <div class="col" id="col3" style="left:1268px">
+      <div class="k">经典概念</div><div class="c">手工调参</div>
+      <div class="arrow" id="ar3"></div>
+      <div class="k2">SUPER HARNESS</div><div class="impl">类 RSI 统一进化框架</div>
+      <div class="ill" id="ill3">
+        <svg class="abs" id="tlinks" width="468" height="290" style="left:0;top:0"></svg>
+        <div class="tnode teacher" id="teacher" style="left:124px;top:0">Teacher Agent</div>
+        <div class="tnode" id="st1" style="left:0;top:140px">Agent A <span class="sc2" id="sv1">v1</span></div>
+        <div class="tnode" id="st2" style="left:162px;top:140px">Agent B <span class="sc2" id="sv2">v1</span></div>
+        <div class="tnode" id="st3" style="left:324px;top:140px">Agent C <span class="sc2" id="sv3">v1</span></div>
+        <div style="position:absolute;left:0;bottom:0;display:flex;gap:10px"><span class="pill wash">Benchmark</span><span class="pill">类 LlamaFactory 思路</span></div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- Act 5 -->
+  <section class="scene" id="scI" data-om-id="market">
+    <div class="eyebrow"><i></i>官方应用市场</div>
+    <div class="card" id="market">
+      <div class="head"><span class="t">应用市场</span><span class="search" id="mSearch"></span></div>
+      <div id="mgrid" style="position:absolute;left:40px;top:118px;width:1520px;height:630px"></div>
+    </div>
+  </section>
+
+  <section class="scene" id="scJ" data-om-id="end-card">
+    <div class="abs" id="endLogoRow"><img src="assets/brand/penguin-logo.svg" alt=""><span class="w">PenguinHarness</span></div>
+    <div class="abs" id="formula" data-om-var="formula"></div>
+    <div class="urlPill" id="ghP" style="top:498px"><span id="ghI"></span><span class="u" data-var-text="githubUrl">github.com/Prism-Shadow/penguin-harness</span></div>
+    <div class="abs" id="osRow"><span class="pill">macOS</span><span class="pill">Windows</span><span class="pill">Linux</span></div>
+    <div class="urlPill" id="siteP" style="top:640px"><span id="dlI" style="color:var(--blue)"></span><span class="k">下载</span><span class="u" data-var-text="siteUrl">penguin.ooo</span></div>
+    <div class="abs" id="note"><span class="pill wash" style="font-size:30px;padding:12px 26px" id="noteP"><span id="coinI"></span><span data-var-text="siteNote">首页底部加群领 50 元 Token</span></span></div>
+  </section>
+
+  <div id="sub"></div>
+  <div id="warm"></div>
+</div>
+
+<script>
+(() => {
+  const V = Object.assign({ githubUrl: 'github.com/Prism-Shadow/penguin-harness', siteUrl: 'penguin.ooo', siteNote: '首页底部加群领 50 元 Token', formula: 'Super Harness = OS + Agent + 自进化' }, OM.vars());
+  const N = window.NARRATION;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const seg = (id) => N.segments.find((s) => s.id === id);
+  const S = (id) => seg(id).start, E = (id) => seg(id).end;
+  // the moment a phrase is spoken: the start of the subtitle cue holding it
+  const C = (text) => { const c = N.cues.find((q) => q.text.includes(text)); if (!c) throw new Error('no cue ' + text); return c.start; };
+  const G = (name, size = 24, sw = 2) => `<svg class="glyph g" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><path d="${GLYPHS[name]}"/></svg>`;
+  const rnd = OM.random(7);
+
+  // ---------- app tiles, drawn the way the App Center draws them ----------
+  const mix = (a, p, b) => `color-mix(in oklab, ${a} ${p}%, ${b})`;
+  const sys = (from, to) => `linear-gradient(155deg, ${mix(`var(--t-${from})`, 85, 'var(--blue-500)')}, ${mix(`var(--t-${to})`, 64, 'var(--blue-500)')})`;
+  const APPS = {
+    models: ['模型库', 'chip', sys('violet', 'blue')], plugins: ['插件市场', 'puzzle', sys('pink', 'red')], evolution: ['自进化工作台', 'img:benchmark'],
+    docs: ['文档问答', 'bookOpen', '#475569'], investment: ['投资分析', 'barChart', '#0f766e'], legal: ['法务助手', 'file', 'var(--blue)'],
+    slides: ['AI PPT', 'img:slides'], images: ['图像工作室', 'img:images'], support: ['客服工作台', 'img:support'],
+    expenses: ['报销登记', 'coin', sys('amber', 'orange')], terminal: ['命令行终端', 'terminalPrompt', '#262b33'], browser: ['浏览器', 'globe', '#e3edfd', 'var(--blue)'],
+    machines: ['机器管理', 'server', sys('teal', 'blue')], usage: ['成本中心', 'barChart', sys('green', 'teal')], meetings: ['会议纪要', 'microphone', sys('blue', 'violet')],
+    data: ['数据分析', 'database', sys('teal', 'green')], board: ['项目看板', 'kanban', sys('violet', 'pink')], review: ['代码审查', 'angleBrackets', sys('slate', 'blue')],
+    mail: ['邮件助手', 'paperPlane', sys('blue', 'teal')], sales: ['销售看板', 'dashboard', sys('orange', 'red')], hiring: ['简历筛选', 'users', sys('pink', 'violet')],
+    translate: ['文档翻译', 'globe', sys('teal', 'blue')], planner: ['日程规划', 'calendar', sys('red', 'orange')], competitor: ['竞品监测', 'eye', sys('violet', 'blue')],
+    inventory: ['库存管理', 'archive', sys('amber', 'orange')], weekly: ['周报生成', 'penLine', sys('green', 'teal')], monitor: ['舆情监控', 'pulse', sys('red', 'pink')],
+    quotes: ['报价单', 'percent', sys('green', 'blue')], audit: ['安全巡检', 'shieldCheck', sys('blue', 'slate')], alerts: ['运维告警', 'bell', sys('orange', 'amber')],
+    tutor: ['错题本', 'lightbulb', sys('amber', 'red')], contracts: ['合同台账', 'rectangleCheck', sys('slate', 'violet')],
+  };
+  const iconHTML = (key, extra = '') => {
+    const [, art, bg, fg] = APPS[key];
+    if (art.startsWith('img:')) return `<div class="icon" ${extra}><img src="assets/icons/${art.slice(4)}.svg" alt=""></div>`;
+    return `<div class="icon" ${extra} style="background:${bg};color:${fg || '#fff'}">${G(art, 54, 1.7)}</div>`;
+  };
+  const tileHTML = (key, x, y, id = '') => `<div class="tile" ${id ? `id="${id}"` : ''} style="left:${x}px;top:${y}px">${iconHTML(key)}<div class="label">${APPS[key][0]}</div></div>`;
+
+  // ---------- static construction ----------
+  $$('.scene').forEach((sc) => {
+    const cam = document.createElement('div');
+    cam.className = 'cam'; cam.id = sc.id + '-cam';
+    cam.style.cssText = 'position:absolute;inset:0;transform-origin:50% 46%';
+    while (sc.firstChild) cam.appendChild(sc.firstChild);
+    sc.appendChild(cam);
+  });
+  $('#whoDot').innerHTML = G('sparkle', 18, 2);
+  $('#btnFolder').innerHTML = G('folderPlus', 22) + '新建分组';
+  $('#btnAi').innerHTML = G('sparkles', 22) + '用 AI 创建';
+  $('#sdkG').innerHTML = G('anvil', 40, 1.8);
+  $('#kG').innerHTML = `<span style="color:var(--blue)">${G('gauge', 40, 1.8)}</span>`;
+  ['al1i', 'al2i', 'al3i', 'al4i'].forEach((id, i) => { $('#' + id).innerHTML = G(['triangleAlert', 'coin', 'chip', 'alertCircle'][i], 32, 2); });
+  $('#mSearch').innerHTML = G('search', 22) + '搜索应用…';
+  $('#ghI').innerHTML = `<svg width="44" height="44" viewBox="0 0 24 24"><path fill="#232527" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56C20.21 21.38 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>`;
+  $('#dlI').innerHTML = G('download', 40, 2.2);
+  $('#coinI').innerHTML = `<span style="color:var(--blue)">${G('coin', 30, 2)}</span>`;
+  $('#ar1').innerHTML = $('#ar2').innerHTML = $('#ar3').innerHTML = G('arrowDown', 34, 2.2);
+  $('#ok1').innerHTML = G('checkCircle', 24) + '不抢资源';
+  $('#ok2').innerHTML = G('checkCircle', 24) + '不爆额度';
+  $('#chipBuild').innerHTML = G('robot', 20) + 'A2APP 一句话生成';
+  $('#csend').innerHTML = G('arrowUp', 24, 2.4);
+  $('#sc1').innerHTML = G('plus', 20) + '构建新应用';
+  $('#sc2').innerHTML = G('sparkles', 20) + '优化已有应用';
+  $('#sc3').innerHTML = G('boxArrowOut', 20) + '发布应用';
+  $('#wishBar').innerHTML = `<img src="assets/brand/penguin-logo.svg" style="width:40px;height:40px;border-radius:10px" alt="">PenguinHarness`;
+
+  // generation 2: one personal Harness
+  $('#g2win').innerHTML = `<div style="display:flex;align-items:center;gap:12px;font-size:22px"><span style="width:38px;height:38px;border-radius:11px;background:var(--blue-wash);color:var(--blue);display:grid;place-items:center">${G('robot', 24)}</span>我的 Harness</div>
+    <div style="margin-top:14px;height:12px;width:88%;border-radius:6px;background:#e7e9ec"></div><div style="margin-top:10px;height:12px;width:64%;border-radius:6px;background:#e7e9ec"></div><div style="margin-top:10px;height:12px;width:76%;border-radius:6px;background:#e7e9ec"></div>`;
+  // generation 3: a small desktop that the swarm fills
+  const deskKeys = ['models', 'plugins', 'evolution', 'docs', 'slides', 'images', 'support', 'data', 'mail', 'competitor', 'weekly', 'board'];
+  $('#g3desk').innerHTML = deskKeys.map((k, i) => `<div class="dk" style="position:absolute;left:${22 + (i % 6) * 55}px;top:${22 + Math.floor(i / 6) * 76}px;transform:scale(.5);transform-origin:0 0">${iconHTML(k)}</div>`).join('');
+  // the swarm: many small Harness nodes gathering into the desktop
+  const swarm = $('#swarm');
+  const SW = 46;
+  for (let i = 0; i < SW; i++) {
+    const shade = ['#015dfc', '#1a73e8', '#4285f4', '#8ab4f8', '#0b57d0'][i % 5];
+    swarm.insertAdjacentHTML('beforeend', `<div class="sw" style="position:absolute;left:0;top:0;width:18px;height:18px;border-radius:5px;background:${shade}"></div>`);
+  }
+  const swarmFrom = [...Array(SW)].map(() => [1960 + rnd() * 500, 80 + rnd() * 900]);
+  const swarmTo = [...Array(SW)].map((_, i) => [1360 + 52 + (i % 12) * 28 + rnd() * 8, 528 + 120 + Math.floor(i / 12) * 40 + rnd() * 8]);
+
+  // App Center grid
+  const GRID = ['models', 'plugins', 'evolution', 'docs', 'investment', 'legal', 'slides', 'images', 'support', 'expenses', 'terminal', 'browser', 'machines', 'usage', 'meetings', 'data', 'board', 'review', 'mail', 'sales', 'hiring', 'translate', 'planner', 'competitor'];
+  $('#grid').innerHTML = GRID.map((k, i) => tileHTML(k, (i % 8) * 176, Math.floor(i / 8) * 160, 'gt-' + k)).join('');
+  $('#sdkLinks').innerHTML = [...Array(8)].map((_, c) => `<line x1="${88 + c * 176}" y1="0" x2="${88 + c * 176}" y2="66" pathLength="1"/>`).join('');
+  $('#hcIcon').outerHTML = iconHTML('competitor', 'id="hcIcon"');
+  $('#hcParts').innerHTML = [['robot', 'Agent'], ['puzzle', 'Skill'], ['appWindow', 'Workbench'], ['history', 'Trace']].map(([g, t]) => `<div class="part">${G(g, 30)}${t}</div>`).join('');
+  // a hut that grows into a tower: four versions in the brand blues
+  const B = [
+    { x: 40, w: 150, svg: `<svg width="150" height="110" viewBox="0 0 150 110"><path d="M10 52 L75 6 L140 52 Z" fill="#8ab4f8"/><rect x="26" y="50" width="98" height="58" rx="4" fill="#d2e3fc"/><rect x="62" y="70" width="26" height="38" rx="3" fill="#4285f4"/></svg>` },
+    { x: 235, w: 140, svg: `<svg width="140" height="150" viewBox="0 0 140 150"><path d="M6 46 L70 4 L134 46 Z" fill="#4285f4"/><rect x="16" y="44" width="108" height="104" rx="5" fill="#aecbfa"/>${[0, 1].map((r) => [0, 1, 2].map((c) => `<rect x="${30 + c * 30}" y="${58 + r * 38}" width="20" height="24" rx="3" fill="#fff"/>`).join('')).join('')}</svg>` },
+    { x: 425, w: 120, svg: `<svg width="120" height="200" viewBox="0 0 120 200"><rect x="6" y="6" width="108" height="192" rx="6" fill="#669df6"/>${[...Array(6)].map((_, r) => [0, 1, 2].map((c) => `<rect x="${20 + c * 30}" y="${20 + r * 29}" width="20" height="18" rx="2" fill="#e8f0fe"/>`).join('')).join('')}</svg>` },
+    { x: 590, w: 100, svg: `<svg width="100" height="262" viewBox="0 0 100 262"><rect x="44" y="0" width="6" height="26" fill="#0b57d0"/><path d="M14 40 L50 22 L86 40 V260 H14 Z" fill="#1a73e8"/>${[...Array(10)].map((_, r) => [0, 1, 2].map((c) => `<rect x="${24 + c * 20}" y="${50 + r * 20}" width="12" height="12" rx="2" fill="#d2e3fc"/>`).join('')).join('')}</svg>` },
+  ];
+  $('#growth').innerHTML = B.map((b, i) => `<div class="bld" id="bd${i}" style="left:${b.x}px">${b.svg}</div><div class="ver" id="bv${i}" style="left:${b.x + b.w / 2}px">v${i + 1}</div>`).join('')
+    + `<div style="position:absolute;left:0;right:0;bottom:36px;height:3px;background:var(--line)"></div>`;
+
+  // scheduler
+  const ROW = ['competitor', 'monitor', 'data', 'weekly', 'mail', 'sales', 'support', 'slides'];
+  $('#appRow').innerHTML = ROW.map((k, i) => tileHTML(k, 960 - 4 * 190 + i * 190 + 7, 0, 'ar-' + k)).join('');
+  const QUEUE = [['competitor', 'P0'], ['monitor', 'P0'], ['data', 'P1'], ['weekly', 'P1'], ['mail', 'P2']];
+  $('#qlist').innerHTML = QUEUE.map(([k, p], i) => `<div class="qi" id="q${i}" style="top:${i * 72}px">${iconHTML(k)}<span>${APPS[k][0]}</span><span class="pr">${p}</span><span class="st" id="qs${i}">排队中</span></div>`).join('');
+  const TOK = [['competitor', 0.24, 'var(--t-violet)'], ['monitor', 0.18, 'var(--t-pink)'], ['data', 0.2, 'var(--t-teal)'], ['weekly', 0.12, 'var(--t-green)'], ['mail', 0.08, 'var(--t-blue)']];
+  let acc = 0;
+  $('#tokBar').insertAdjacentHTML('afterbegin', TOK.map(([k, w, c], i) => { const h = `<div class="seg" id="tk${i}" style="left:${acc * 100}%;width:${w * 100}%;background:${c};${i === 0 ? 'border-radius:12px 0 0 12px;' : ''}"></div>`; acc += w; return h; }).join(''));
+  $('#tokBar').insertAdjacentHTML('beforeend', `<div class="capl" style="left:100%">每日限额</div>`);
+  $('#cpuBar').insertAdjacentHTML('afterbegin', `<div class="seg" id="cpuSeg" style="left:0;width:62%;background:linear-gradient(90deg,#4285f4,#1a73e8);border-radius:12px 0 0 12px"></div>`);
+  $('#cpuBar').insertAdjacentHTML('beforeend', `<div class="capl" style="left:85%">上限 85%</div>`);
+  const FLOW = ['competitor', 'data', 'weekly', 'mail'];
+  $('#flow').insertAdjacentHTML('beforeend', FLOW.map((k, i) => `<div class="flowNode" id="fl${i}" style="left:${960 - 2 * 330 + i * 330 + 55}px">${iconHTML(k)}<span>${APPS[k][0]}</span></div>`).join('')
+    + `<div class="flowNode" style="left:0;top:0;width:auto" ></div><span class="pill wash" id="flowTag" style="position:absolute;left:50%;top:-30px;transform:translateX(-50%)">${G('network', 22)}自动化工作流</span>`);
+  $('#flowLine').innerHTML = `<path id="flowPath" d="M${960 - 660 + 165 + 60} 68 H${960 + 330 + 165 - 60}" pathLength="1"/><circle id="flowDot" r="9" cy="68" cx="0" fill="var(--blue)"/>`;
+
+  // Act 3: the editor that is changed by hand, one line at a time
+  const CODE = ['# 合同台账 · 系统提示词', '', '你是一名合同管理助手。', '登记合同时，记录金额与到期日。', '到期前 30 天提醒续签。', '', '## 规则', '- 金额统一为人民币元', '- 日期格式 YYYY-MM-DD', '- 不确定时先问用户'];
+  $('#code').innerHTML = CODE.map((l, i) => `<div class="ln" id="cl${i}"><span class="n">${i + 1}</span><span class="tx">${l || ' '}</span></div>`).join('');
+  const MINI = ['docs', 'legal', 'slides', 'support', 'data', 'mail', 'board', 'review'];
+  $('#miniGrid').innerHTML = MINI.map((k, i) => `<div class="tile" style="left:${(i % 5) * 150}px;top:${Math.floor(i / 5) * 150}px">${iconHTML(k)}<div class="label">${APPS[k][0]}</div></div>`).join('')
+    + `<div class="tile" id="newApp" style="left:${3 * 150}px;top:150px;width:150px;transform:scale(.9);transform-origin:50% 0">${iconHTML('contracts', 'id="newIcon"')}<div class="label">合同台账</div><svg class="ring" id="newRing" viewBox="0 0 102 102" style="left:24px;top:-9px;width:102px;height:102px"><circle cx="51" cy="51" r="48" style="opacity:.18"/><circle cx="51" cy="51" r="48" pathLength="1" stroke-dasharray=".28 1" id="ringArc"/></svg></div>`;
+  const LOOPS = ['医保审核', '服务工单处理', '财务管控', '法院书记员业务'];
+  $('#loops').innerHTML = LOOPS.map((n, i) => `<div class="loop"><svg width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="35" r="28" stroke="#e7e9ec"/><circle id="la${i}" cx="35" cy="35" r="28" stroke="var(--blue)" pathLength="1" stroke-dasharray=".25 1" stroke-linecap="round" transform="rotate(-90 35 35)"/></svg><span class="nm">${n}</span><span class="stg" id="ls${i}">评估中</span></div>`).join('');
+
+  // Act 4: teacher → students
+  $('#tlinks').innerHTML = [70, 232, 394].map((x, i) => `<path id="tl${i}" d="M234 52 C234 96 ${x} 96 ${x} 138" fill="none" stroke="var(--blue-300)" stroke-width="3" pathLength="1"/>`).join('');
+
+  // Act 5: the market
+  const MARKET = [['use-bento-slides', 'AI PPT'], ['data-analysis', '数据分析'], ['penguin-support', '客服工作台'], ['agent-evaluation', 'Agent 评测'],
+    ['browser-automation', '浏览器自动化'], ['agent-company', 'Agent 公司'], ['continual-learning', '持续学习'], ['goal', '目标模式']];
+  $('#mgrid').innerHTML = MARKET.map(([id, nm], i) => `<div class="mcard" id="mc${i}" style="left:${(i % 4) * 386}px;top:${Math.floor(i / 4) * 322}px">
+      <div class="cov"><img src="assets/market/${id}.webp" alt=""></div><div class="nm">${nm}</div><div class="by">Prism-Shadow</div>
+      <span class="btn" id="mb${i}">安装</span></div>`).join('')
+    + `<div class="mcard" id="mcNew" style="left:0;top:0;border-color:var(--blue);box-shadow:0 18px 40px -18px rgba(26,115,232,.5)">
+      <div class="cov" style="background:${sys('slate', 'violet')};display:grid;place-items:center;color:#fff">${G('rectangleCheck', 110, 1.5)}</div>
+      <div class="nm">合同台账</div><div class="by">我的应用</div><span class="btn go" id="pubBtn">发布应用</span><span class="btn done" id="pubDone" style="opacity:0">${'已上架'}</span></div>`;
+  // the install sheet's staged progress on one card
+  $('#mc1').insertAdjacentHTML('beforeend', `<div class="prog" id="prog" style="opacity:0"><span class="pt" id="progT">正在查找这款插件…</span><div class="pb"><div id="progB"></div></div></div>`);
+
+  // end card formula: terms and operators from the variable
+  const parts = String(V.formula).split(/\s*([=+])\s*/).filter(Boolean);
+  $('#formula').innerHTML = parts.map((p, i) => /^[=+]$/.test(p) ? `<span class="op fx">${p}</span>` : `<span class="fterm fx ${i > 0 ? 'hl' : ''}">${p}</span>`).join('');
+
+  // every string drawn later, laid out once now so its font slices load before the first frame
+  $('#warm').textContent = N.cues.map((c) => c.text).join('') + '排队中运行中已完成做一个合同台账应用：登记每份合同的金额与到期日，到期前提醒续签优化「合同台账」：让到期提醒更准，回答更稳生成应用中…已装入 Harness OS评估中改进中复测中下一轮正在下载并安装…正在启动插件…可以用了正在查找这款插件…0123456789,%·/$';
+
+  {
+    const mini = $('#pelican').cloneNode(true); mini.removeAttribute('id');
+    mini.setAttribute('style', 'position:absolute;left:10px;top:30px;width:240px;height:154px');
+    $$('[style*="fill-opacity"]', mini).forEach((el) => { el.style.fillOpacity = 1; });
+    $$('circle:not([pathLength])', mini).forEach((el) => { el.style.opacity = 1; });
+    $('#pelThumb').appendChild(mini);
+  }
+  // ---------- the timeline ----------
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out', immediateRender: false } });
+  {
+    const seen = new Set(), fromTo = tl.fromTo.bind(tl);
+    const SKIP = new Set(['duration', 'ease', 'stagger', 'yoyo', 'repeat', 'immediateRender']);
+    tl.fromTo = (targets, from, to, at) => {
+      const fresh = gsap.utils.toArray(targets).filter((el) => !seen.has(el));
+      fresh.forEach((el) => seen.add(el));
+      if (fresh.length) tl.set(fresh, { ...Object.fromEntries(Object.entries(from).filter(([k]) => !SKIP.has(k))), immediateRender: true }, 0);
+      return fromTo(targets, from, to, at);
+    };
+  }
+  const T = N.duration;
+  const fade = (el, at, d = 0.5, from = {}, to = {}) => tl.fromTo(el, { opacity: 0, ...from }, { opacity: 1, duration: d, ...to }, at);
+  const out = (el, at, d = 0.4, to = {}) => tl.fromTo(el, { opacity: 1 }, { opacity: 0, duration: d, ease: 'power2.in', ...to }, at);
+  const scene = (el, a, b, inD = 0.5, outD = 0.45) => { fade(el, a, inD); if (b != null) out(el, b, outD); };
+  const pop = (el, at, d = 0.55, s = 0.85) => tl.fromTo(el, { opacity: 0, scale: s }, { opacity: 1, scale: 1, duration: d, ease: 'back.out(1.6)' }, at);
+  const rise = (el, at, d = 0.6, y = 30) => tl.fromTo(el, { opacity: 0, y }, { opacity: 1, y: 0, duration: d }, at);
+  const frame = (t) => (Math.floor(t * 30) + 0.5) / 30;
+
+  // the dot grid drifts the whole film: one ground, one slow camera
+  tl.fromTo('#dots', { x: 0, y: 0 }, { x: -72, y: -36, duration: T, ease: 'none' }, 0);
+
+  // ===== Act 1 =====
+  const a1 = S('s01'), b1 = S('s02');
+  tl.addLabel('scene:pelican', 0);
+  tl.set('#scA', { opacity: 1, immediateRender: true }, 0);
+  tl.fromTo('#year', { opacity: 1, y: 0, scale: 1 }, { opacity: 0, y: -60, scale: 1.08, duration: 1.4, ease: 'power2.in' }, a1 + 1.2);
+  tl.fromTo('#pelicanCard', { scale: 1.18, y: 40 }, { scale: 1, y: 0, duration: 1.6, ease: 'expo.out' }, 0);
+  tl.fromTo('#year', { x: 160 }, { x: -60, duration: 2.6, ease: 'power2.out' }, 0);
+  const pel = $$('#pelican [pathLength]');
+  pel.forEach((p, i) => {
+    p.style.strokeDasharray = '1';
+    const early = i < 7;                  // the bicycle is already drawn in the poster frame
+    tl.fromTo(p, { strokeDashoffset: early ? 0.0001 : 1 }, { strokeDashoffset: 0, duration: early ? 0.01 : 0.55, ease: 'power1.inOut' }, early ? 0 : 0.15 + (i - 7) * 0.32);
+    if (!early) tl.fromTo(p, { opacity: 0 }, { opacity: 1, duration: 0.05 }, 0.15 + (i - 7) * 0.32);   // round caps would show as dots before the stroke starts
+  });
+  tl.fromTo('#pelican [style*="fill-opacity"]', { fillOpacity: 0 }, { fillOpacity: 1, duration: 0.5 }, 2.4);
+  tl.fromTo('#pEye', { opacity: 0 }, { opacity: 1, duration: 0.2 }, 1.4);
+  tl.fromTo('#pelican', { rotation: 0 }, { rotation: -2.5, duration: 0.25, yoyo: true, repeat: 5, ease: 'sine.inOut', transformOrigin: '50% 90%' }, 2.9);
+  // pull back: the drawing becomes the first point of a timeline
+  tl.fromTo('#pelicanCard', { x: 0, y: 0, scale: 1, opacity: 1 }, { x: -470, y: -10, scale: 0.3, opacity: 0, duration: 0.9, ease: 'power3.inOut' }, b1 - 0.35);
+  out('#scA', b1 + 0.5, 0.2);
+
+  tl.addLabel('scene:generations', b1 - 0.3);
+  fade('#scB', b1 - 0.3, 0.3);
+  tl.fromTo('#pelThumb', { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.6 }, b1 + 0.2);
+  tl.fromTo('#tlLine', { scaleX: 0 }, { scaleX: 1, duration: 1.6, ease: 'power2.inOut' }, b1);
+  const g1 = C('回看'), g1b = C('帮我们生成'), g2 = S('s03'), g3 = S('s04');
+  rise('#scB .eyebrow', b1 + 0.2);
+  [['#n1', '#g1', '#c1', g1 + 0.9], ['#n2', '#g2', '#c2', g2 + 0.2], ['#n3', '#g3', '#c3', C('我们正式开源第三代')]].forEach(([n, g, c, at], i) => {
+    tl.fromTo(n, { opacity: 0, scale: 0.4, borderColor: '#c9cdd2', boxShadow: '0 0 0 0px rgba(26,115,232,0)' }, { opacity: 1, scale: 1, borderColor: '#1a73e8', boxShadow: '0 0 0 10px rgba(26,115,232,0.14)', duration: 0.5, ease: 'back.out(2)' }, at);
+    tl.fromTo(g, { opacity: 0.0, y: 16, color: '#979b9f' }, { opacity: 1, y: 0, color: '#1a73e8', duration: 0.5 }, at);
+    rise(c, at + 0.15, 0.7, 40);
+  });
+  // the swarm gathers into the third generation's desktop
+  const swEls = $$('.sw');
+  const sw0 = C('我们正式开源第三代');
+  swEls.forEach((el, i) => {
+    tl.fromTo(el, { x: swarmFrom[i][0], y: swarmFrom[i][1], opacity: 0, scale: 1 }, { x: swarmTo[i][0], y: swarmTo[i][1], opacity: 1, duration: 1.5, ease: 'power3.inOut' }, sw0 + 0.4 + (i % 12) * 0.05);
+    tl.fromTo(el, { opacity: 1 }, { opacity: 0, scale: 0.3, duration: 0.35 }, sw0 + 2.0 + (i % 12) * 0.03);
+  });
+  $$('#g3desk .dk').forEach((el, i) => tl.fromTo(el, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 0.5, duration: 0.4, ease: 'back.out(2)' }, sw0 + 1.7 + i * 0.06));
+  // the name lands: push into Gen 3 and resolve into the hero
+  const hero = C('PenguinHarness') - 0.25;
+  tl.fromTo('#scB', { scale: 1, opacity: 1, transformOrigin: '1560px 640px' }, { scale: 2.2, opacity: 0, duration: 0.8, ease: 'power3.in' }, hero - 0.35);
+  tl.addLabel('scene:hero', hero);
+  fade('#scHero', hero, 0.3);
+  tl.fromTo('#heroLogo', { scale: 0.4, rotation: -12, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 0.9, ease: 'back.out(1.7)' }, hero);
+  tl.fromTo('#heroWord', { opacity: 0, y: 40, letterSpacing: '0.02em' }, { opacity: 1, y: 0, letterSpacing: '-0.035em', duration: 0.9, ease: 'expo.out' }, hero + 0.15);
+  rise('#heroTag', C('一个持续自进化') + 0.05, 0.7);
+  rise('#heroChips', C('一个持续自进化') + 0.5, 0.6, 20);
+  tl.fromTo('#scHero', { scale: 1 }, { scale: 1.04, duration: S('s05') - hero, ease: 'none' }, hero);
+
+  // ===== Act 2 =====
+  const a2 = S('s05');
+  out('#scHero', a2 - 0.45, 0.4, { y: -30 });
+  tl.addLabel('scene:why-os', a2 - 0.2);
+  fade('#scC', a2 - 0.2, 0.2);
+  $('#whyOS').innerHTML = [...'为什么是'].map((c) => `<span>${c}</span>`).join('') + [...'操作系统'].map((c) => `<span class="blue">${c}</span>`).join('') + '<span>？</span>';
+  tl.fromTo('#whyOS span', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.06, ease: 'expo.out' }, a2 - 0.1);
+  tl.fromTo('#whyOS', { scale: 1 }, { scale: 1.06, duration: 3, ease: 'none' }, a2);
+  out('#scC', S('s06') - 0.15, 0.3, { scale: 0.96 });
+
+  const a2b = S('s06');
+  tl.addLabel('scene:chaos', a2b);
+  fade('#scD', a2b - 0.1, 0.3);
+  rise('#scD .eyebrow', a2b);
+  const TERM_POS = [[110, 180, -3], [560, 150, 2], [1000, 196, -2], [240, 420, 3], [700, 398, -4], [1120, 460, 2.5], [90, 650, 2], [520, 640, -2.5], [930, 690, 3.5], [330, 270, 5], [800, 270, -5], [600, 520, 1.5]];
+  const terms = $('#terms');
+  TERM_POS.forEach(([x, y, r], i) => terms.insertAdjacentHTML('beforeend', `<div class="term" id="tm${i}" style="left:${x}px;top:${y}px;transform:rotate(${r}deg)"><div class="tin" id="ti${i}"><div class="bar"><i></i><i></i><i></i>harness-${String(i + 1).padStart(2, '0')} · agent</div><div class="log" id="tlg${i}"></div></div></div>`));
+  const tStart = C('当你同时跑');
+  TERM_POS.forEach((p, i) => tl.fromTo('#tm' + i, { opacity: 0, scale: 0.7, rotation: p[2] }, { opacity: 1, scale: 1, rotation: p[2], duration: 0.4, ease: 'back.out(1.8)' }, tStart - 0.9 + i * 0.27));
+  const alT = [C('它们各自为战') + 0.9, C('还会互相抢占') + 0.3, C('还会互相抢占') + 1.5, C('还会互相抢占') + 2.5];
+  // the order on screen follows the voice: environment first, then compute, then tokens
+  [['#al4', alT[0]], ['#al3', alT[1]], ['#al1', alT[2]], ['#al2', alT[3]]].forEach(([el, at]) => tl.fromTo(el, { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.45, ease: 'back.out(1.5)' }, at));
+  tl.fromTo('#al3 .meter div', { scaleX: 0.3 }, { scaleX: 1, duration: 0.8, ease: 'power2.in' }, alT[1] + 0.2);
+
+  // clean switch: the pile is swept away and the App Center opens
+  const e0 = S('s07');
+  tl.addLabel('scene:app-center', e0);
+  tl.fromTo('#terms', { scale: 1, opacity: 1, transformOrigin: '700px 520px' }, { scale: 0.2, opacity: 0, duration: 0.55, ease: 'power3.in' }, e0 - 0.35);
+  out('#scD', e0 - 0.1, 0.3);
+  fade('#scE', e0 - 0.15, 0.3);
+  rise('#scE .eyebrow', e0);
+  tl.fromTo('#center', { opacity: 0, scale: 0.92, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.8, ease: 'expo.out' }, e0 - 0.1);
+  GRID.forEach((k, i) => tl.fromTo('#gt-' + k, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(1.8)' }, e0 + 0.2 + ((i % 8) + Math.floor(i / 8)) * 0.07));
+  const sdkT = C('浓缩成了基础 SDK') + 0.5;
+  tl.fromTo('#sdkLinks line', { strokeDashoffset: 1, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: 0.6, stagger: 0.05 }, sdkT);
+  tl.fromTo('#sdk', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6 }, sdkT - 0.1);
+  // one app opened up: it is a whole Harness
+  const hcT = C('每一个应用本身');
+  tl.fromTo('#center', { x: 0, scale: 1, transformOrigin: '0px 380px' }, { x: -110, scale: 0.6, duration: 0.8, ease: 'power3.inOut' }, hcT - 0.2);
+  tl.fromTo('#center .grid .tile:not(#gt-competitor), #sdk, #sdkLinks', { opacity: 1 }, { opacity: 0.25, duration: 0.5 }, hcT);
+  tl.fromTo('#gt-competitor', { scale: 1 }, { scale: 1.25, duration: 0.5, ease: 'back.out(2)' }, hcT);
+  tl.fromTo('#harnessCard', { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.7, ease: 'expo.out' }, hcT + 0.1);
+  tl.fromTo('#hcParts .part', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.12 }, hcT + 0.5);
+  const grT = C('能从茅草小屋');
+  B.forEach((_, i) => {
+    tl.fromTo('#bd' + i, { opacity: 0, scaleY: 0.2, transformOrigin: '50% 100%' }, { opacity: 1, scaleY: 1, duration: 0.55, ease: 'back.out(1.4)' }, grT + 0.1 + i * 0.62);
+    tl.fromTo('#bv' + i, { opacity: 0 }, { opacity: 1, duration: 0.3 }, grT + 0.3 + i * 0.62);
+  });
+
+  // the kernel underneath
+  const f0 = S('s08');
+  tl.addLabel('scene:scheduler', f0);
+  out('#scE', f0 - 0.1, 0.4, { y: -120 });
+  fade('#scF', f0 - 0.1, 0.3);
+  rise('#scF .eyebrow', f0);
+  ROW.forEach((k, i) => tl.fromTo('#ar-' + k, { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.5 }, f0 + i * 0.04));
+  tl.fromTo('#kernel', { opacity: 0, y: 160 }, { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out' }, f0 + 0.15);
+  const cmpT = S('s09');
+  rise('#cmp1', cmpT + 0.1, 0.5);
+  rise('#cmp2', C('而 Harness OS 调度的是') + 0.1, 0.5);
+  tl.fromTo('#tokChip', { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: 'back.out(2.2)' }, C('而 Harness OS 调度的是') + 2.0);
+  const schT = S('s10');
+  out('#cmp', schT - 0.2, 0.3);
+  fade('#sched', schT - 0.05, 0.4);
+  tl.set('#sched', { opacity: 0, immediateRender: true }, 0);
+  tl.fromTo('#q0, #q1, #q2, #q3, #q4', { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.08 }, schT);
+  TOK.forEach((_, i) => tl.fromTo('#tk' + i, { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: 'power2.out' }, schT + 0.6 + i * 0.75));
+  tl.fromTo('#cpuSeg', { scaleX: 0 }, { scaleX: 1, duration: 3.2, ease: 'power1.inOut' }, schT + 0.6);
+  tl.fromTo('#ok1', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4 }, C('不抢资源') + 3.5);
+  tl.fromTo('#ok2', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4 }, C('不爆额度'));
+  // apps combine into a workflow
+  const wfT = C('不爆额度') + 1.0;
+  tl.fromTo('#appRow', { opacity: 1, y: 0 }, { opacity: 0, y: -30, duration: 0.4 }, wfT - 0.3);
+  tl.set('#flow', { opacity: 0, immediateRender: true }, 0);
+  tl.fromTo('#flow', { opacity: 0 }, { opacity: 1, duration: 0.3 }, wfT);
+  FLOW.forEach((_, i) => tl.fromTo('#fl' + i, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(2)' }, wfT + i * 0.18));
+  tl.fromTo('#flowPath', { strokeDashoffset: 1, strokeDasharray: 1 }, { strokeDashoffset: 0, duration: 1.0, ease: 'power2.inOut' }, wfT + 0.3);
+  tl.fromTo('#flowTag', { opacity: 0 }, { opacity: 1, duration: 0.4 }, wfT + 0.6);
+  tl.fromTo('#kernel', { opacity: 1 }, { opacity: 0.55, duration: 0.5 }, wfT);
+
+  // ===== Act 3 =====
+  const a3 = S('s11');
+  out('#scF', a3 - 0.45, 0.4);
+  tl.addLabel('scene:wish', a3 - 0.1);
+  fade('#scG', a3 - 0.1, 0.3);
+  rise('#ebOld', a3);
+  tl.fromTo('#editor', { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.7, ease: 'expo.out' }, a3);
+  const liveT = C('而好的智能系统');
+  rise('#ebNew', liveT);
+  tl.fromTo('#wish', { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.7, ease: 'expo.out' }, liveT);
+  tl.fromTo('#miniGrid .tile:not(#newApp)', { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 0.9, duration: 0.4, stagger: 0.05, ease: 'back.out(2)' }, liveT + 0.3);
+  tl.fromTo('#shortcuts .sc', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.08 }, liveT + 0.5);
+  const w1 = S('s12');
+  tl.fromTo('#tp1', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45 }, C('许愿式编程'));
+  const typeA = [w1 + 0.1, w1 + 2.6];
+  const buildT = typeA[1] + 0.35;
+  tl.fromTo('#newApp', { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 0.9, duration: 0.5, ease: 'back.out(2)' }, buildT);
+  tl.fromTo('#newIcon, #newApp .label', { opacity: 0.45 }, { opacity: 1, duration: 0.3 }, buildT + 1.6);
+  tl.fromTo('#newRing', { opacity: 1 }, { opacity: 0, duration: 0.3 }, buildT + 1.6);
+  const w2 = S('s13');
+  out('#tp1', w2 - 0.1, 0.3);
+  tl.fromTo('#tp2', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45 }, w2 + 0.1);
+  const typeB = [w2 + 0.3, w2 + 2.4];
+  const evoT = C('只需一句话') + 1.4;
+  tl.fromTo('#miniGrid', { opacity: 1 }, { opacity: 0, duration: 0.35 }, evoT - 0.3);
+  tl.fromTo('#shortcuts, #composer', { opacity: 1, y: 0 }, { opacity: 0, y: 30, duration: 0.4, ease: 'power2.in' }, evoT - 0.35);
+  tl.set('#evo, #trend', { opacity: 0, immediateRender: true }, 0);
+  tl.fromTo('#evo', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5 }, evoT);
+  tl.fromTo('#trend', { opacity: 0 }, { opacity: 1, duration: 0.4 }, evoT + 0.4);
+  tl.fromTo('#editor', { opacity: 1, filter: 'grayscale(0)' }, { opacity: 0.45, filter: 'grayscale(1)', duration: 0.8 }, evoT);
+  tl.fromTo('#ebOld', { opacity: 1 }, { opacity: 0.45, duration: 0.8 }, evoT);
+
+  // ===== Act 4 =====
+  const a4 = S('s14');
+  out('#scG', a4 - 0.45, 0.4);
+  tl.addLabel('scene:architecture', a4 - 0.1);
+  fade('#scH', a4 - 0.1, 0.3);
+  rise('#scH .eyebrow', a4);
+  tl.fromTo('#archHead', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: 'expo.out' }, a4 + 0.1);
+  ['#col1', '#col2', '#col3'].forEach((c, i) => tl.fromTo(c, { opacity: 0, y: 60 }, { opacity: 0.42, y: 0, duration: 0.6 }, C('处处延续着') + i * 0.15));
+  $$('.col').forEach((c) => $$('.k2, .impl, .ill, .arrow', c).forEach((el) => { el.style.opacity = 0; }));
+  const lightCol = (i, at) => {
+    const c = '#col' + (i + 1);
+    tl.fromTo(c, { opacity: 0.42, y: 0 }, { opacity: 1, y: -10, duration: 0.5 }, at);
+    tl.fromTo(c, { borderColor: '#e4e5e7', boxShadow: '0 18px 50px -24px rgba(20,30,50,0.2)' }, { borderColor: '#1a73e8', boxShadow: '0 24px 60px -22px rgba(26,115,232,0.38)', duration: 0.5 }, at);
+    tl.fromTo(`${c} .arrow`, { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.4 }, at + 0.3);
+    tl.fromTo(`${c} .k2, ${c} .impl`, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5 }, at + 0.5);
+    tl.fromTo(`${c} .ill`, { opacity: 0 }, { opacity: 1, duration: 0.5 }, at + 0.9);
+  };
+  lightCol(0, S('s15'));
+  tl.fromTo('#ill1 .commit', { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.25 }, C('全是有 Git 历史') - 0.2);
+  lightCol(1, S('s16'));
+  tl.set('#shell, #skillChips', { opacity: 0, immediateRender: true }, 0);
+  const strikeT = C('用 Skill 加 CLI') + 2.3;
+  tl.fromTo('#strike path', { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.45, ease: 'power2.in' }, strikeT);
+  tl.fromTo('#schema', { opacity: 1 }, { opacity: 0.55, duration: 0.3 }, strikeT + 0.4);
+  tl.fromTo('#shell', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, C('用 Skill 加 CLI') + 0.4);
+  tl.fromTo('#skillChips', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, C('干净利落'));
+  lightCol(2, S('s17'));
+  tl.fromTo('#teacher', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2)' }, S('s17') + 1.0);
+  tl.fromTo('#st1, #st2, #st3', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.12 }, S('s17') + 1.3);
+  tl.fromTo('#tlinks path', { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, stagger: 0.1 }, C('由 Teacher Agent'));
+  // a camera over the three columns: push into each as it lights, then pull back to all three
+  {
+    const K = 1.22, focus = (cx) => ({ x: 960 - K * cx, y: 150 - K * 262, scale: K });
+    const wide = { x: 0, y: 0, scale: 1 };
+    const poses = [[wide, S('s15') - 0.1], [focus(384), S('s16') - 0.1], [focus(960), S('s17') - 0.1], [focus(1536), C('由 Teacher Agent') + 1.1], [wide, null]];
+    tl.set('#cols', { transformOrigin: '0 0', immediateRender: true }, 0);
+    for (let i = 0; i < poses.length - 1; i++) {
+      tl.fromTo('#cols', { ...poses[i][0] }, { ...poses[i + 1][0], duration: 1.0, ease: 'power3.inOut' }, poses[i][1]);
+    }
+    tl.fromTo('#archHead', { opacity: 1 }, { opacity: 0, duration: 0.4 }, S('s15') - 0.1);
+    tl.fromTo('#archHead', { opacity: 0 }, { opacity: 1, duration: 0.5 }, C('由 Teacher Agent') + 1.5);
+  }
+
+  // ===== Act 5 =====
+  const a5 = S('s18');
+  out('#scH', a5 - 0.45, 0.4);
+  tl.addLabel('scene:market', a5 - 0.1);
+  fade('#scI', a5 - 0.1, 0.3);
+  rise('#scI .eyebrow', a5);
+  tl.fromTo('#market', { opacity: 0, scale: 0.94, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.8, ease: 'expo.out' }, a5);
+  [...Array(8)].forEach((_, i) => tl.fromTo('#mc' + i, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45 }, a5 + 0.25 + i * 0.07));
+  const pubT = C('做好的应用可以一键上架');
+  tl.fromTo('#mc0, #mc1, #mc2, #mc3', { x: 0 }, { x: 386, duration: 0.6, ease: 'power3.inOut' }, pubT - 0.9);
+  tl.fromTo('#mc3', { opacity: 1 }, { opacity: 0, duration: 0.4 }, pubT - 0.8);
+  tl.fromTo('#mcNew', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.8)' }, pubT - 0.4);
+  tl.fromTo('#pubBtn', { scale: 1 }, { scale: 0.9, duration: 0.12, yoyo: true, repeat: 1 }, pubT + 0.3);
+  tl.fromTo('#pubBtn', { opacity: 1 }, { opacity: 0, duration: 0.2 }, pubT + 0.6);
+  tl.fromTo('#pubDone', { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'back.out(2)' }, pubT + 0.6);
+  const instT = pubT + 1.0;
+  tl.fromTo('#mb1', { scale: 1 }, { scale: 0.9, duration: 0.12, yoyo: true, repeat: 1 }, instT);
+  tl.fromTo('#mb1', { opacity: 1 }, { opacity: 0, duration: 0.2 }, instT + 0.25);
+  tl.fromTo('#mc1 .by', { opacity: 1 }, { opacity: 0, duration: 0.2 }, instT + 0.25);
+  tl.fromTo('#prog', { opacity: 0 }, { opacity: 1, duration: 0.2 }, instT + 0.25);
+
+  // end card
+  const j0 = S('s19');
+  out('#scI', j0 - 0.25, 0.4, { scale: 0.96 });
+  tl.addLabel('scene:end-card', j0 - 0.1);
+  fade('#scJ', j0 - 0.1, 0.3);
+  tl.fromTo('#endLogoRow', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out' }, j0);
+  $$('#formula .fx').forEach((el, i) => tl.fromTo(el, { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.8)' }, j0 + 0.5 + i * 0.32));
+  tl.fromTo('#ghP', { opacity: 0, y: 24, xPercent: -50 }, { opacity: 1, y: 0, xPercent: -50, duration: 0.6 }, C('的完整方案开源到了 GitHub') + 0.4);
+  tl.fromTo('#osRow .pill', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.12 }, C('任何电脑都能') + 0.3);
+  tl.fromTo('#osRow', { opacity: 1 }, { opacity: 0, duration: 0.3 }, S('s20') - 0.35);
+  tl.fromTo('#siteP', { opacity: 0, y: 24, xPercent: -50, scale: 0.9 }, { opacity: 1, y: 0, xPercent: -50, scale: 1, duration: 0.6, ease: 'back.out(1.6)' }, S('s20'));
+  tl.fromTo('#note', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5 }, C('首页底部加群'));
+  tl.fromTo('#noteP', { scale: 1 }, { scale: 1.06, duration: 0.3, yoyo: true, repeat: 1, ease: 'sine.inOut' }, C('首页底部加群') + 1.4);
+  tl.fromTo('#endLogoRow img', { rotation: 0 }, { rotation: -6, duration: 0.3, yoyo: true, repeat: 1, ease: 'sine.inOut' }, S('s21'));
+  // slow pushes: every scene keeps moving a little while it holds, as one camera would
+  [['#scA', 0, b1 + 0.5, 1.0, 1.06], ['#scB', b1 - 0.3, hero, 1.0, 1.05], ['#scC', a2 - 0.2, a2b, 1.0, 1.04], ['#scD', a2b - 0.1, e0, 1.0, 1.07],
+   ['#scE', e0 - 0.15, f0, 1.0, 1.04], ['#scF', f0 - 0.1, a3, 1.0, 1.05], ['#scG', a3 - 0.1, a4, 1.0, 1.04], ['#scH', a4 - 0.1, a5, 1.0, 1.03],
+   ['#scI', a5 - 0.1, j0, 1.0, 1.05], ['#scJ', j0 - 0.1, T, 1.0, 1.06]].forEach(([sc, a, b, s0, s1]) => {
+    tl.fromTo(sc + '-cam', { scale: s0 }, { scale: s1, duration: b - a, ease: 'none' }, a);
+  });
+  tl.to({}, { duration: Math.max(0, T - tl.duration()) });
+
+  // ---------- everything drawn from time alone: text that types, logs, numbers, subtitles ----------
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const typeTo = (el, text, t, t0, t1, caret = true) => {
+    const n = Math.round(clamp((t - t0) / (t1 - t0)) * [...text].length);
+    const s = [...text].slice(0, n).join('');
+    el.textContent = s + (caret && t >= t0 && t < t1 + 0.6 && Math.floor(t * 2.4) % 2 === 0 ? '▍' : '');
+  };
+  const LOG = ['> calling model gpt-…', '> tool: run_shell', '  npm install …', '<w>! retry 3/5', '> tool: read_file', '<e>✗ 429 rate limited', '> calling model …', '<w>! port 3000 in use', '> tool: write_file', '<e>✗ quota exceeded', '<k>… thinking', '> tool: search_web'];
+  const logLine = (l) => l.startsWith('<w>') ? `<span class="w">${l.slice(3)}</span>` : l.startsWith('<e>') ? `<span class="e">${l.slice(3)}</span>` : l.startsWith('<k>') ? `<span class="k">${l.slice(3)}</span>` : l;
+  const sub = $('#sub');
+  const subWarm = { last: null };
+  const tokTotal = 1642300;
+
+  OM.clock(tl, (t) => {
+    // subtitles
+    const c = N.cues.find((q) => t >= q.start && t < q.end);
+    if (c) {
+      if (subWarm.last !== c) { sub.textContent = c.text; subWarm.last = c; }
+      const i = N.cues.indexOf(c), prev = N.cues[i - 1], next = N.cues[i + 1];
+      const fin = prev && c.start - prev.end < 0.06 ? 1 : clamp((t - c.start) / 0.08);
+      const fout = next && next.start - c.end < 0.06 ? 1 : clamp((c.end - t) / 0.08);
+      sub.style.opacity = String(fin * fout);
+    } else { sub.style.opacity = '0'; subWarm.last = null; }
+
+    // chaos: twelve logs scrolling, windows shaking harder as things break
+    if (t > a2b - 1 && t < e0 + 1) {
+      const shake = clamp((t - C('它们各自为战')) / 2) * 1;
+      for (let i = 0; i < TERM_POS.length; i++) {
+        const k = Math.floor(t * (5 + (i % 4))) + i * 3;
+        $('#tlg' + i).innerHTML = [0, 1, 2, 3, 4].map((j) => logLine(LOG[(k + j) % LOG.length])).join('\n');
+        const jx = Math.sin(t * 37 + i * 1.7) * 5 * shake, jy = Math.cos(t * 41 + i * 2.3) * 4 * shake;
+        $('#ti' + i).style.transform = `translate(${jx}px, ${jy}px)`;
+      }
+    }
+
+    // scheduler: the queue moves in priority order, two at a time; the budget counts up under its cap
+    if (t > schT - 1 && t < a3) {
+      const phase = (t - schT - 0.6) / 0.75;
+      QUEUE.forEach((_, i) => {
+        const st = phase >= i + 2.2 ? '已完成' : phase >= i ? '运行中' : '排队中';
+        const el = $('#qs' + i); if (el.textContent !== st) el.textContent = st;
+        el.style.color = st === '运行中' ? 'var(--blue)' : st === '已完成' ? 'var(--green)' : 'var(--muted)';
+      });
+      const used = Math.round(tokTotal * clamp((t - schT - 0.6) / (TOK.length * 0.75 + 0.2)));
+      $('#tokNum').textContent = `${used.toLocaleString('en-US')} / 2,000,000`;
+      const cpu = Math.round(62 * clamp((t - schT - 0.6) / 3.2)), mem = Math.round(48 * clamp((t - schT - 0.6) / 3.2));
+      $('#cpuNum').textContent = `CPU ${cpu}% · 内存 ${mem}%`;
+      // the workflow: a token of work travels along the chain
+      const p = clamp((t - wfT - 1.2) / 2.2);
+      const x0 = 960 - 660 + 165 + 60, x1 = 960 + 330 + 165 - 60;
+      $('#flowDot').setAttribute('cx', String(x0 + (x1 - x0) * (p - Math.floor(p))));
+      $('#flowDot').style.opacity = t > wfT + 1.2 ? '1' : '0';
+    }
+
+    // act 3: the hand-edited prompt; the wish typed into the composer; the evolution loop
+    if (t > a3 - 1 && t < a4) {
+      const k = Math.floor(clamp((t - a3) / 1.1, 0, 7));
+      const line = [3, 4, 7, 8, 9, 2, 3][k % 7];
+      $$('#code .ln').forEach((el, i) => { el.className = 'ln' + (i === line && t > a3 + 0.3 ? (Math.floor(t * 1.8) % 2 ? ' add' : ' del') : ''); });
+      const ct = $('#ctext');
+      if (t < typeA[0]) { ct.textContent = '描述你想要的应用…'; ct.className = 'txt ph'; }
+      else if (t < w2) { ct.className = 'txt'; typeTo(ct, '做一个合同台账应用：登记每份合同的金额与到期日，到期前提醒续签', t, typeA[0], typeA[1]); }
+      else { ct.className = 'txt'; typeTo(ct, '优化「合同台账」：让到期提醒更准，回答更稳', t, typeB[0], typeB[1]); }
+      $('#sc1').className = 'sc' + (t >= typeA[0] - 0.4 && t < w2 ? ' on' : '');
+      $('#sc2').className = 'sc' + (t >= w2 ? ' on' : '');
+      const stEl = $('#cstatus');
+      const building = (t >= buildT && t < buildT + 1.6) || (t >= typeB[1] + 0.2 && t < evoT);
+      const done = t >= buildT + 1.6 && t < w2;
+      stEl.innerHTML = building ? `<span style="color:var(--blue)">${G('rotateCw', 18)}</span>${t < w2 ? '生成应用中…' : '自进化启动中…'}` : done ? `<span style="color:var(--green)">${G('check', 18)}</span>已装入 Harness OS` : t >= evoT ? `<span style="color:var(--blue)">${G('rotateCw', 18)}</span>自进化运行中` : '';
+      $('#ringArc').style.transform = `rotate(${t * 400}deg)`; $('#ringArc').style.transformOrigin = '51px 51px';
+      // the loop: four agents circling evaluate → improve → retest → next round
+      const STG = ['评估中', '改进中', '复测中', '下一轮'];
+      for (let i = 0; i < 4; i++) {
+        const q = Math.max(0, (t - evoT) / 0.55 + i * 0.7);
+        $('#ls' + i).textContent = STG[Math.floor(q) % 4];
+        $('#la' + i).setAttribute('transform', `rotate(${-90 + (q % 4) * 90} 35 35)`);
+      }
+      // the score climbs version by version
+      const pts = [46, 53, 59, 65, 70, 75, 79];
+      const prog = clamp((t - evoT - 0.4) / (a4 - 0.6 - evoT - 0.4));
+      const W = 750, H = 240, n = 1 + prog * (pts.length - 1);
+      const xy = (i, v) => [10 + i * (W - 20) / (pts.length - 1), H - 8 - (v - 40) / 45 * (H - 16)];
+      let d = '', last = pts[0];
+      for (let i = 0; i < Math.ceil(n); i++) {
+        const f = Math.min(1, n - i);
+        const v = i === 0 ? pts[0] : pts[i - 1] + (pts[i] - pts[i - 1]) * f;
+        const [x, y] = xy(i - 1 + (i === 0 ? 1 : f), v);
+        d += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1);
+        last = v;
+      }
+      const dots = pts.slice(0, Math.floor(n)).map((v, i) => { const [x, y] = xy(i, v); return `<circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="var(--blue)" stroke-width="3"/>`; }).join('');
+      $('#trendSvg').innerHTML = `<path d="M10 ${H - 8} H${W - 10}" stroke="#e7e9ec" stroke-width="2"/><path d="${d}" fill="none" stroke="var(--blue)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>${dots}`;
+      $('#accVal').textContent = last.toFixed(1);
+    }
+
+    // act 4: the students improve under the teacher
+    if (t > a4 && t < a5) {
+      const st = C('由 Teacher Agent');
+      ['sv1', 'sv2', 'sv3'].forEach((id, i) => { $('#' + id).textContent = 'v' + (1 + Math.floor(clamp((t - st - 0.6 - i * 0.2) / 0.7, 0, 3))); });
+    }
+
+    // act 5: the install's stages and its bar
+    if (t > a5 && t < j0 + 1) {
+      const p = clamp((t - instT - 0.3) / 1.3);
+      $('#progB').style.transform = `scaleX(${p})`;
+      const stage = p < 0.15 ? '正在查找这款插件…' : p < 0.75 ? '正在下载并安装…' : p < 1 ? '正在启动插件…' : '数据分析 可以用了';
+      if ($('#progT').textContent !== stage) $('#progT').textContent = stage;
+      $('#progT').style.color = p >= 1 ? 'var(--green)' : 'var(--muted)';
+    }
+  }, T);
+
+  OM.music({ style: 'pulse', bpm: 108, drop: 'hero', ending: 'ring', brand: 'PenguinHarness' });
+  OM.sfx('chime', hero + 0.1, { gain: 0.5 });
+  OM.sfx('whoosh', e0 - 0.2, { gain: 0.35 });
+  OM.sfx('chime', j0 + 0.5, { gain: 0.5 });
+  window.__timelines['penguin'] = tl;
+})();
+</script>
+</body>
+</html>
