@@ -31,3 +31,7 @@ English: Animated pelican-on-a-bicycle opener, audible pauses between sentences,
 | `penguinharness-promo-zh-v2.srt` | 同 Release 中的字幕 / the subtitles, as released |
 
 未保留 / Not preserved: v2 的配音片段（第三轮起重新录制）和当时的工具脚本。成片里的混音是 v2 声音的唯一留存。The voice clips (re-recorded from round 3 on) and the tools of the time; the mix inside the released film is the only copy of v2's sound.
+
+---
+
+制作 Credits: 场景用 [huashu-motion](https://github.com/alchaincyf/huashu-motion) 渲染，配乐与音效由它合成；字体 MiSans（小米）与 Inter；配音 DeepSeek TTS。Rendered with huashu-motion, which also synthesized the score and effects; set in MiSans (Xiaomi) and Inter; voices by DeepSeek TTS.

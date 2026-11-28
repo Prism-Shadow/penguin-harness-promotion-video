@@ -26,3 +26,7 @@ English: First cut from the owner's five-act, two-minute script, built on the pr
 | `film-index.html` | v1 的场景源文件 `film/index.html`，开始第二轮修改时备份 / the composition, backed up when round 2 began |
 
 未保留 / Not preserved: v1 的配音片段、`timeline.js`（由配音生成）与当时的工具脚本。没有 timeline，`film-index.html` 无法单独重新渲染。The voice clips, the generated `timeline.js` and the tools of the time; without the timeline the composition cannot be re-rendered on its own.
+
+---
+
+制作 Credits: 场景用 [huashu-motion](https://github.com/alchaincyf/huashu-motion) 渲染，配乐与音效由它合成；字体 MiSans（小米）与 Inter；配音 DeepSeek TTS。Rendered with huashu-motion, which also synthesized the score and effects; set in MiSans (Xiaomi) and Inter; voices by DeepSeek TTS.

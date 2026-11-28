@@ -30,3 +30,7 @@ Everything. The v4 films were rendered before this repository existed; the sourc
 | Release `v4`: `penguinharness-promo-{zh,en}-v4.mp4`, `-v4-720p.mp4`, `-v4.srt` | 交付的成片与字幕 / the delivered films and subtitles |
 | `narration-zh.json`, `narration-en.json` | 与根目录的旁白相同 / the same as the narration at the root |
 | `penguinharness-promo-{zh,en}-v4.srt` | 同 Release 中的字幕 / the subtitles, as released |
+
+---
+
+制作 Credits: 场景用 [huashu-motion](https://github.com/alchaincyf/huashu-motion) 渲染，配乐与音效由它合成；字体 MiSans（小米）与 Inter；配音 DeepSeek TTS。Rendered with huashu-motion, which also synthesized the score and effects; set in MiSans (Xiaomi) and Inter; voices by DeepSeek TTS.

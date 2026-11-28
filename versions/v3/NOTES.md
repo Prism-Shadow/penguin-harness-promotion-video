@@ -29,3 +29,7 @@ English: Everything aligned on one grid; a story thread on each user's personali
 | `penguinharness-promo-{zh,en}-v3.srt` | 同 Release 中的字幕 / the subtitles, as released |
 
 未保留 / Not preserved: v3 当时的工具脚本（`tools/build_audio.py` 在第四轮改过）。The tools of the time (`tools/build_audio.py` changed in round 4).
+
+---
+
+制作 Credits: 场景用 [huashu-motion](https://github.com/alchaincyf/huashu-motion) 渲染，配乐与音效由它合成；字体 MiSans（小米）与 Inter；配音 DeepSeek TTS。Rendered with huashu-motion, which also synthesized the score and effects; set in MiSans (Xiaomi) and Inter; voices by DeepSeek TTS.
