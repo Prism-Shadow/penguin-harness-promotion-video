@@ -94,6 +94,9 @@ python3 tools/asr.py audio/en/clips/s05.wav       # hear it back as text
 ```
 
 Commit the kept clip in `audio/<lang>/clips/`; the other takes land in `audio/<lang>/takes/`, which is not committed.
+A line's `"from"` in the narration names the takes folder its clip was taken from (`null` = recorded for this
+version). When a round reuses recordings from several earlier takes folders, `python3 tools/assemble.py <lang>`
+rebuilds `clips/` from them and lists the lines still to record; it leaves `clips/` alone if a named take is missing.
 
 ## Checks
 
@@ -104,7 +107,11 @@ FILM=film-zh tools/guides.sh zh-guides 2.5,18.5,42   # stills with the layout gr
 FILM=film-en tools/stills.sh en-check 12,30.5   # stills straight from a language folder (default film-zh)
 tools/sheet.sh out/penguinharness-promo-zh.mp4 review/sheet-zh 2.5 6 320   # contact sheets of a render
 tools/review-shots.sh r5 zh "41.5 88" 60       # frames of changed shots from the render
-tools/sync.sh out/penguinharness-promo-zh.mp4 12.4 18.0   # voice onset against subtitle cue starts
+tools/sync.sh audio/zh/voice.wav 49.9 122.8    # voice onset against subtitle cue starts
+python3 tools/offset.py out/penguinharness-promo-zh.mp4 audio/zh/voice.wav 49.9   # final mix vs voice track, in ms
+tools/strip.sh out/penguinharness-promo-zh.mp4 88 2 10 review/strip.png   # a strip of frames from 88 s, 2 s at 10 fps
+tools/final-checks.sh                          # delivery checks on both cuts: en-check, wording, loudness, peaks, onsets, lag
+ONLY=market-grid tools/jitter.sh en 30         # re-check named passages only
 ```
 
 Everything these write goes to `review/`, which is not committed.

@@ -8,9 +8,12 @@ cd "$(dirname "$0")/.."
 . tools/env.sh
 lang=$1; n=${2:-30}; F=film-$lang-still
 rm -rf $F && cp -a film-$lang $F && rm -rf $F/out $F/.om && echo "window.LANG = '$lang'; window.NO_TWINKLE = true; window.FREEZE_BG = true;" > $F/lang.js
-rm -rf review/jitter-$lang && mkdir -p review/jitter-$lang
+# ONLY=name1,name2 re-checks just those passages and keeps the other results
+[ -z "$ONLY" ] && rm -rf review/jitter-$lang; mkdir -p review/jitter-$lang
 while read -r name t0 x y w h; do
   [ -z "$name" ] && continue
+  [ -n "$ONLY" ] && [[ ",$ONLY," != *",$name,"* ]] && continue
+  rm -f review/jitter-$lang/$name.md5
   times=$(python3 -c "print(','.join(f'{(round($t0*30)+i)/30:.4f}' for i in range($n)))")
   $OM still $F --at "$times" >/dev/null
   for f in $(ls $F/index-*s.png | sort -t- -k2 -g); do ffmpeg -v error -i "$f" -vf "crop=$w:$h:$x:$y" -f md5 - 2>/dev/null >> review/jitter-$lang/$name.md5; rm "$f"; done

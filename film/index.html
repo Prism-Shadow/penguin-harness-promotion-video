@@ -360,7 +360,8 @@
 
   /* nothing smaller than 20 px where it carries meaning; tiny decoration goes */
   .commit { font-size: 20px; } .commit code { font-size: 19px; }
-  .schema { font-size: 20px; }
+  .schema { font-size: 20px; line-height: 1.38; padding: 10px 16px; }   /* compact, so the chips under it stay inside the card */
+  .shell { margin-top: 10px; }
   .term .log { font-size: 18px; }
   .qi .pr { font-size: 20px; }
   .bar .capl { font-size: 20px; }
@@ -377,6 +378,8 @@
   #sub { color: #f4f7ff; text-shadow: 0 0 2px rgba(0,0,0,.6), 0 2px 14px rgba(0,0,0,.55); }
 
   /* English: longer names wrap to two centred lines under an app icon */
+  /* English: market names are longer; one size down keeps them clear of the Install / Published button */
+  #film.en .mcard .nm { font-size: 22px; }
   #film.en .tile .label { font-size: 19px; white-space: normal; text-align: center; line-height: 1.2; width: 170px; height: 46px; overflow: hidden; }
   #film.en .kapp span { text-align: center; width: 176px; }
 
@@ -645,7 +648,7 @@
     <div class="row glowtext" id="claim" style="top:252px"><span id="claimBox" style="position:relative;display:inline-block">首个开源<span class="blue">自进化 Harness OS</span><span id="claimLine" style="position:absolute;left:0;right:0;bottom:-8px;height:7px;border-radius:4px;background:var(--blue);transform-origin:0 50%"></span></span></div>
     <div class="row" id="formula" data-om-var="formula" style="top:400px"></div>
     <div class="row" id="ghRow" style="top:496px"><div class="urlPill" id="ghP"><span id="ghI"></span><span class="u" data-var-text="githubUrl">github.com/Prism-Shadow/penguin-harness</span></div><div class="star" id="star"><span id="starI"></span><span class="num" id="starN" style="width:128px;text-align:left">3000+</span><span style="font-size:26px;font-weight:600">Stars</span></div></div>
-    <div class="row" id="osRow" style="top:624px;display:none"><span class="pill">macOS</span><span class="pill">Windows</span><span class="pill">Linux</span></div>
+    <div class="row" id="osRow" style="top:624px"><span class="pill">macOS</span><span class="pill">Windows</span><span class="pill">Linux</span></div>
     <div class="row" id="siteRow" style="top:616px"><div class="urlPill" id="siteP"><span id="dlI" style="color:var(--blue)"></span><span class="k">下载</span><span class="u" data-var-text="siteUrl">penguin.ooo</span></div></div>
     <div class="row" id="note" style="top:744px"><span class="pill wash" style="font-size:30px;padding:12px 26px" id="noteP"><span id="coinI"></span><span data-var-text="siteNote">首页底部加群领 50 元 Token</span></span></div>
   </section>
@@ -969,7 +972,7 @@
   $('#starI').innerHTML = `<svg width="40" height="40" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>`;
 
   // English: every text node everything constructed above wrote in Chinese gets its English string
-  const DICT = {"画一只骑自行车的鹈鹕": "Draw a pelican riding a bicycle", "HARNESS 的三代演进": "THREE GENERATIONS OF HARNESS", "生成代码仓库": "A code repository", "一次生成，之后不再变化": "Generated once, then frozen", "定制专属 Harness": "A Harness of your own", "如 DeepSeek Harness": "e.g. DeepSeek Harness", "我的 Harness": "My Harness", "开源": "Open source", "传统方式": "THE OLD WAY", "Rate limit reached · 请稍后重试": "Rate limit reached · retry later", "Token 额度已耗尽": "Token quota exhausted", "本月模型 Token 余额 0": "Model tokens left this month: 0", "环境冲突": "Environment conflict", "端口 3000 已被占用 · 依赖版本不一致": "Port 3000 in use · dependency clash", "应用中心": "App Center", "新建分组": "New folder", "用 AI 创建": "Create with AI", "每个应用都是一个 Harness": "Every app is a Harness", "独立的 Harness": "A Harness of its own", "HARNESS OS 内核": "HARNESS OS KERNEL", "调度器": "Scheduler", "统一分配本机算力与模型 Token": "One budget for local compute and model tokens", "传统 OS 调度": "Classic OS schedules", "Harness OS 调度": "Harness OS schedules", "内存": "Memory", "系统资源": "System resources", "+ 模型 Token": "+ Model tokens", "任务队列 · 按优先级": "Task queue · by priority", "模型 Token": "Model tokens", "本机算力": "Local compute", "不抢资源": "No resource fights", "不爆额度": "Within budget", "每日限额": "Daily cap", "上限 85%": "Cap 85%", "自动化工作流": "Automated workflow", "共享记忆与 TRACE": "SHARED MEMORY & TRACES", "共享记忆 · Trace": "Shared memory · Traces", "单次运行成本": "Cost per run", "自进化得分": "Self-evolution score", "记忆": "Memory", "竞品官网每周二更新定价页": "Rivals update pricing on Tuesdays", "竞品监测 · 第 128 次运行": "Competitor Watch · run #128", "客户最关心交付周期": "Customers care most about lead time", "周报生成 · 第 64 次运行": "Weekly Report · run #64", "负面舆情先查售后工单": "Check support tickets on bad press", "传统开发": "TRADITIONAL DEVELOPMENT", "已发布": "Released", "并行派发 →": "dispatch in parallel →", "← 分数与 Trace": "← scores & Traces", "准确率 · 每轮复测": "Accuracy · each retest", "许愿式编程": "Vibe Coding", "许愿式调优": "Vibe Finetuning", "我的个人 OS": "My personal OS", "A2APP 一句话生成": "A2APP Builder", "构建新应用": "Build New App", "优化已有应用": "Optimize App", "发布应用": "Publish App", "RSI 算法 × 应用": "RSI ALGORITHMS × APPS", "N 个应用 × N 种算法": "N apps × N algorithms", "统一 RSI 接口": "One RSI interface", "架构": "ARCHITECTURE", "经典概念": "CLASSIC OS", "Unix：一切皆文件": "Unix: everything is a file", "File + Git 历史": "Files + Git history", "合同台账/": "contract-ledger/", "新增到期提醒": "add renewal alerts", "改进提示词": "sharpen the prompt", "初始版本": "first version", "存算分离": "Storage and compute, decoupled", "系统调用 / Shell": "System calls / shell", "Skill + CLI 唯一接口": "Skills + CLI, one interface", "任意内外部系统": "Plugs into anything", "手工调参": "Hand tuning", "类 RSI 统一进化框架": "One RSI-style framework", "类 LlamaFactory 思路": "LlamaFactory-style", "官方应用市场": "OFFICIAL APP MARKET", "应用市场": "App Market", "搜索应用…": "Search apps…", "安装": "Install", "已上架": "Published", "我的应用": "My app", "下载": "Download", "Agent 评测": "Agent Evaluation", "浏览器自动化": "Browser Automation", "Agent 公司": "Agent Company", "持续学习": "Continual Learning", "目标模式": "Goal Mode", "个人 HARNESS OS": "PERSONAL HARNESS OS", "持续自进化的": "The self-evolving", "底座": "", "极简架构，处处延续": "Radically simple, built on ", "经典 OS 哲学": "classic OS design", "群体": "Collective", "自进化": "self-evolution", "首个开源": "The first open-source ", "自进化 Harness OS": "self-evolving Harness OS", "正在查找这款插件…": "Looking up the plugin…", "模型库": "Models", "插件市场": "Plugins", "自进化工作台": "Self-Evolution Workbench", "文档问答": "Document Q&A", "投资分析": "Investment Analyst", "法务助手": "Legal Assistant", "AI PPT": "AI Slides", "图像工作室": "Image Studio", "客服工作台": "Support", "报销登记": "Expense log", "命令行终端": "Terminal", "浏览器": "Browser", "机器管理": "Machines", "成本中心": "Cost Center", "会议纪要": "Meeting Notes", "数据分析": "Data Analyst", "项目看板": "Project Board", "代码审查": "Code Review", "邮件助手": "Mail Assistant", "销售看板": "Sales Dashboard", "简历筛选": "Resume Screening", "文档翻译": "Translator", "日程规划": "Planner", "竞品监测": "Competitor Watch", "库存管理": "Inventory", "周报生成": "Weekly Report", "舆情监控": "Brand Monitor", "报价单": "Quote Builder", "安全巡检": "Security Audit", "运维告警": "Ops Alerts", "错题本": "Study Coach", "合同台账": "Contract Ledger", "阅读工作台": "Reading Desk", "迷你游戏厅": "Pocket Arcade", "医保审核": "Coverage Review", "服务工单处理": "Service Tickets", "财务管控": "Financial Control", "法院书记员业务": "Court Clerk", "排队中": "Queued", "描述你想要的应用…": "Describe the app you want…", "· 内存": "· Memory", "RSI 工具包": "RSI toolkit", "运行中": "Running", "已完成": "Done", "评估中": "Evaluating"};
+  const DICT = {"画一只骑自行车的鹈鹕": "Draw a pelican riding a bicycle", "HARNESS 的三代演进": "THREE GENERATIONS OF HARNESS", "生成代码仓库": "A code repository", "一次生成，之后不再变化": "Generated once, then frozen", "定制专属 Harness": "A Harness of your own", "如 DeepSeek Harness": "e.g. DeepSeek Harness", "我的 Harness": "My Harness", "开源": "Open source", "传统方式": "THE OLD WAY", "Rate limit reached · 请稍后重试": "Rate limit reached · retry later", "Token 额度已耗尽": "Token quota exhausted", "本月模型 Token 余额 0": "Model tokens left this month: 0", "环境冲突": "Environment conflict", "端口 3000 已被占用 · 依赖版本不一致": "Port 3000 in use · dependency clash", "应用中心": "App Center", "新建分组": "New folder", "用 AI 创建": "Create with AI", "每个应用都是一个 Harness": "Every app is a Harness", "独立的 Harness": "A Harness of its own", "HARNESS OS 内核": "HARNESS OS KERNEL", "调度器": "Scheduler", "统一分配本机算力与模型 Token": "One budget for local compute and model tokens", "传统 OS 调度": "Classic OS schedules", "Harness OS 调度": "Harness OS schedules", "内存": "Memory", "系统资源": "System resources", "+ 模型 Token": "+ Model tokens", "任务队列 · 按优先级": "Task queue · by priority", "模型 Token": "Model tokens", "本机算力": "Local compute", "不抢资源": "No resource fights", "不爆额度": "Within budget", "每日限额": "Daily cap", "上限 85%": "Cap 85%", "自动化工作流": "Automated workflow", "共享记忆与 TRACE": "SHARED MEMORY & TRACES", "共享记忆 · Trace": "Shared memory · Traces", "单次运行成本": "Cost per run", "自进化得分": "Self-evolution score", "记忆": "Memory", "竞品官网每周二更新定价页": "Rivals update pricing on Tuesdays", "竞品监测 · 第 128 次运行": "Competitor Watch · run #128", "客户最关心交付周期": "Customers care most about lead time", "周报生成 · 第 64 次运行": "Weekly Report · run #64", "负面舆情先查售后工单": "Check support tickets on bad press", "传统开发": "TRADITIONAL DEVELOPMENT", "已发布": "Released", "并行派发 →": "dispatch in parallel →", "← 分数与 Trace": "← scores & Traces", "准确率 · 每轮复测": "Accuracy · each retest", "许愿式编程": "Vibe Coding", "许愿式调优": "Vibe Finetuning", "我的个人 OS": "My personal OS", "A2APP 一句话生成": "A2APP Builder", "构建新应用": "Build New App", "优化已有应用": "Optimize App", "发布应用": "Publish App", "RSI 算法 × 应用": "RSI ALGORITHMS × APPS", "N 个应用 × N 种算法": "N apps × N algorithms", "统一 RSI 接口": "One RSI interface", "架构": "ARCHITECTURE", "经典概念": "CLASSIC OS", "Unix：一切皆文件": "Unix: everything is a file", "File + Git 历史": "Files + Git history", "合同台账/": "contract-ledger/", "新增到期提醒": "add reminders", "改进提示词": "tune prompt", "初始版本": "first version", "存算分离": "Storage and compute, decoupled", "系统调用 / Shell": "System calls / shell", "Skill + CLI 唯一接口": "Skills + CLI, one interface", "任意内外部系统": "Plugs into anything", "手工调参": "Hand tuning", "类 RSI 统一进化框架": "One RSI-style framework", "类 LlamaFactory 思路": "LlamaFactory-style", "官方应用市场": "OFFICIAL APP MARKET", "应用市场": "App Market", "搜索应用…": "Search apps…", "安装": "Install", "已上架": "Published", "我的应用": "My app", "下载": "Download", "Agent 评测": "Agent Evaluation", "浏览器自动化": "Browser Automation", "Agent 公司": "Agent Company", "持续学习": "Continual Learning", "目标模式": "Goal Mode", "个人 HARNESS OS": "PERSONAL HARNESS OS", "持续自进化的": "The self-evolving", "底座": "", "极简架构，处处延续": "Radically simple, built on ", "经典 OS 哲学": "classic OS design", "群体": "Collective", "自进化": "self-evolution", "首个开源": "The first open-source ", "自进化 Harness OS": "self-evolving Harness OS", "正在查找这款插件…": "Looking up the plugin…", "模型库": "Models", "插件市场": "Plugins", "自进化工作台": "Self-Evolution Workbench", "文档问答": "Document Q&A", "投资分析": "Investment Analyst", "法务助手": "Legal Assistant", "AI PPT": "AI Slides", "图像工作室": "Image Studio", "客服工作台": "Support", "报销登记": "Expense log", "命令行终端": "Terminal", "浏览器": "Browser", "机器管理": "Machines", "成本中心": "Cost Center", "会议纪要": "Meeting Notes", "数据分析": "Data Analyst", "项目看板": "Project Board", "代码审查": "Code Review", "邮件助手": "Mail Assistant", "销售看板": "Sales Dashboard", "简历筛选": "Resume Screening", "文档翻译": "Translator", "日程规划": "Planner", "竞品监测": "Competitor Watch", "库存管理": "Inventory", "周报生成": "Weekly Report", "舆情监控": "Brand Monitor", "报价单": "Quote Builder", "安全巡检": "Security Audit", "运维告警": "Ops Alerts", "错题本": "Study Coach", "合同台账": "Contract Ledger", "阅读工作台": "Reading Desk", "迷你游戏厅": "Pocket Arcade", "医保审核": "Coverage Review", "服务工单处理": "Service Tickets", "财务管控": "Financial Control", "法院书记员业务": "Court Clerk", "排队中": "Queued", "描述你想要的应用…": "Describe the app you want…", "· 内存": "· Memory", "RSI 工具包": "RSI toolkit", "运行中": "Running", "已完成": "Done", "评估中": "Evaluating"};
   if (EN) {
     const walk = document.createTreeWalker($('#film'), NodeFilter.SHOW_TEXT), nodes = [];
     while (walk.nextNode()) nodes.push(walk.currentNode);
@@ -1025,7 +1028,7 @@
   tl.fromTo('#pelThumb', { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.6 }, b1 + 0.2);
   tl.fromTo('#n0', { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'power3.out' }, b1 + 0.3);
   tl.fromTo('#tlLine', { scaleX: 0 }, { scaleX: 1, duration: 1.6, ease: 'power2.inOut' }, b1);
-  const g1 = S('s02') - 0.6, g2 = S('s03'), g3 = S('s04');
+  const g1 = F('s02', 0.4), g2 = S('s03'), g3 = S('s04');
   rise('#scB .eyebrow', b1 + 0.2);
   [['#n1', '#g1', '#c1', g1 + 0.9], ['#n2', '#g2', '#c2', g2 + 0.2], ['#n3', '#g3', '#c3', S('s04')]].forEach(([n, g, c, at], i) => {
     tl.fromTo(n, { opacity: 0, scale: 0.4, borderColor: '#c9cdd2', boxShadow: '0 0 0 0px rgba(26,115,232,0)' }, { opacity: 1, scale: 1, borderColor: '#1a73e8', boxShadow: '0 0 0 10px rgba(26,115,232,0.14)', duration: 0.5, ease: 'power3.out' }, at);
@@ -1085,21 +1088,25 @@
   rise('#scE .eyebrow', e0);
   tl.fromTo('#center', { opacity: 0, scale: 0.92, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.8, ease: 'expo.out' }, e0 - 0.1);
   GRID.forEach((k, i) => tl.fromTo('#gt-' + k, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'power3.out' }, e0 + 0.2 + ((i % 8) + Math.floor(i / 8)) * 0.07));
-  const sdkT = F('s07', 0.4);
+  const sdkT = F('s07', 0.28);
   tl.fromTo('#sdkLinks line', { strokeDashoffset: 1, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: 0.6, stagger: 0.05 }, sdkT);
   tl.fromTo('#sdk', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6 }, sdkT - 0.1);
   // one app opened up: it is a whole Harness
-  const hcT = F('s07', 0.72);
+  const hcT = F('s07', 0.5);
   tl.fromTo('#center', { x: 0, scale: 1, transformOrigin: '0px 380px' }, { x: -90, scale: 0.6, duration: 0.8, ease: 'power3.inOut' }, hcT - 0.2);
   tl.fromTo('#center .grid .tile:not(#gt-competitor), #sdk, #sdkLinks', { opacity: 1 }, { opacity: 0.25, duration: 0.5 }, hcT);
   tl.fromTo('#gt-competitor', { scale: 1 }, { scale: 1.25, duration: 0.5, ease: 'power3.out' }, hcT);
   tl.fromTo('#harnessCard', { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.7, ease: 'expo.out' }, hcT + 0.1);
   tl.fromTo('#hcParts .part', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.12 }, hcT + 0.5);
   // the hut-to-tower aside left the script: its buildings stay hidden (no tweens, so the timeline ends with the film)
-  $('#growth').style.display = 'none';
+  const grT = F('s07', 0.72);   // from a thatched hut to a skyscraper, one version at a time
+  B.forEach((_, i) => {
+    tl.fromTo('#bd' + i, { opacity: 0, scaleY: 0.2, transformOrigin: '50% 100%' }, { opacity: 1, scaleY: 1, duration: 0.5, ease: 'power3.out' }, grT + i * 0.45);
+    tl.fromTo('#bv' + i, { opacity: 0 }, { opacity: 1, duration: 0.3 }, grT + 0.2 + i * 0.45);
+  });
 
   // the kernel underneath
-  const f0 = S('s09');
+  const f0 = S('s08');
   tl.addLabel('scene:scheduler', f0);
   out('#scE', f0 - 0.1, 0.4, { y: -120 });
   fade('#scF', f0 - 0.1, 0.3);
@@ -1107,19 +1114,19 @@
   ROW.forEach((k, i) => tl.fromTo('#ar-' + k, { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.5 }, f0 + i * 0.04));
   tl.fromTo('#kernel', { opacity: 0, y: 160 }, { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out' }, f0 + 0.15);
   rise('#cmp1', f0 + 0.5, 0.5);
-  rise('#cmp2', F('s09', 0.2), 0.5);
-  tl.fromTo('#tokChip', { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: 'power3.out' }, F('s09', 0.33));
-  const schT = F('s09', 0.45);
+  rise('#cmp2', F('s09', 0.45), 0.5);
+  tl.fromTo('#tokChip', { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: 'power3.out' }, F('s09', 0.82));
+  const schT = S('s10') - 0.1;
   out('#cmp', schT - 0.2, 0.3);
   fade('#sched', schT - 0.05, 0.4);
   tl.set('#sched', { opacity: 0, immediateRender: true }, 0);
   tl.fromTo('#q0, #q1, #q2, #q3, #q4', { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.08 }, schT);
   TOK.forEach((_, i) => tl.fromTo('#tk' + i, { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: 'power2.out' }, schT + 0.4 + i * 0.35));
   tl.fromTo('#cpuSeg', { scaleX: 0 }, { scaleX: 1, duration: 1.8, ease: 'power1.inOut' }, schT + 0.4);
-  tl.fromTo('#ok1', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4 }, F('s09', 0.82));
-  tl.fromTo('#ok2', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4 }, F('s09', 0.9));
+  tl.fromTo('#ok1', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4 }, F('s10', 0.4));
+  tl.fromTo('#ok2', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4 }, F('s10', 0.5));
   // apps combine into a workflow
-  const wfT = S('s10') - 0.25;
+  const wfT = F('s10', 0.6);
   tl.fromTo('#appRow', { opacity: 1, y: 0 }, { opacity: 0, y: -30, duration: 0.4 }, wfT - 0.3);
   tl.set('#flow', { opacity: 0, immediateRender: true }, 0);
   tl.fromTo('#flow', { opacity: 0 }, { opacity: 1, duration: 0.3 }, wfT);
@@ -1139,7 +1146,7 @@
     tl.fromTo('#ka-' + k, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45 }, k0 + 0.4 + i * 0.1);
     tl.fromTo('#kl-' + k, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: 'power2.inOut' }, k0 + 0.7 + i * 0.1);
   });
-  const kW = F('s10b', 0.25), kS = F('s10b', 0.55);
+  const kW = F('s10b', 0.3), kS = F('s10b', 0.62);
   [0, 1].forEach((i) => tl.fromTo('#pr' + i, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.35 }, kW + 0.1 + i * 0.22));
   [2, 3, 4].forEach((i) => tl.fromTo('#pr' + i, { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.35 }, kW + 0.6 + (i - 2) * 0.22));
   tl.fromTo('#mCost', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5 }, kS - 0.3);
@@ -1234,29 +1241,30 @@
     tl.fromTo(`${c} .ill`, { opacity: 0 }, { opacity: 1, duration: 0.5 }, at + 0.9);
   };
   lightCol(0, S('s15'));
-  tl.fromTo('#ill1 .commit', { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.35, stagger: 0.12 }, F('s15', 0.2));
+  tl.fromTo('#ill1 .commit', { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.35, stagger: 0.15 }, F('s15', 0.55));
   lightCol(1, S('s16'));
   tl.set('#shell, #skillChips', { opacity: 0, immediateRender: true }, 0);
-  const strikeT = F('s16', 0.55);
+  const strikeT = F('s16', 0.72);
   tl.fromTo('#strike path', { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.45, ease: 'power2.in' }, strikeT);
   tl.fromTo('#schema', { opacity: 1 }, { opacity: 0.55, duration: 0.3 }, strikeT + 0.4);
   tl.fromTo('#shell', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, F('s16', 0.3));
-  tl.fromTo('#skillChips', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, F('s16', 0.72));
+  tl.fromTo('#skillChips', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, F('s16', 0.88));
   lightCol(2, S('s17'));
   tl.fromTo('#teacher', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'power3.out' }, S('s17') + 1.0);
   tl.fromTo('#st1, #st2, #st3', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.12 }, S('s17') + 1.3);
-  tl.fromTo('#tlinks path', { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, stagger: 0.1 }, F('s17', 0.55));
+  tl.fromTo('#tlinks path', { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, stagger: 0.1 }, F('s17', 0.75));
   // a camera over the three columns: push into each as it lights, then pull back to all three
   {
     const K = 1.22, focus = (cx) => ({ x: Math.round(960 - K * cx), y: Math.round(150 - K * 262), scale: K });
     const wide = { x: 0, y: 0, scale: 1 };
-    const poses = [[wide, S('s15') - 0.1], [focus(384), S('s16') - 0.1], [focus(960), S('s17') - 0.1], [focus(1536), E('s17') - 0.1], [wide, null]];
+    // the pull-back lands about a second before the cut, so all three columns rest together before the market
+    const poses = [[wide, S('s15') - 0.1], [focus(384), S('s16') - 0.1], [focus(960), S('s17') - 0.1], [focus(1536), E('s17') - 1.5], [wide, null]];
     tl.set('#cols', { transformOrigin: '0 0', immediateRender: true }, 0);
     for (let i = 0; i < poses.length - 1; i++) {
       tl.fromTo('#cols', { ...poses[i][0] }, { ...poses[i + 1][0], duration: 1.0, ease: 'power3.inOut' }, poses[i][1]);
     }
     tl.fromTo('#archHead', { opacity: 1 }, { opacity: 0, duration: 0.4 }, S('s15') - 0.1);
-    tl.fromTo('#archHead', { opacity: 0 }, { opacity: 1, duration: 0.5 }, E('s17') + 0.4);
+    tl.fromTo('#archHead', { opacity: 0 }, { opacity: 1, duration: 0.5 }, E('s17') - 1.0);
   }
 
   // ===== Act 5 =====
@@ -1267,7 +1275,7 @@
   rise('#scI .eyebrow', a5);
   tl.fromTo('#market', { opacity: 0, scale: 0.94, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.8, ease: 'expo.out' }, a5);
   [...Array(8)].forEach((_, i) => tl.fromTo('#mc' + i, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45 }, a5 + 0.25 + i * 0.07));
-  const pubT = F('s18', 0.45);
+  const pubT = F('s18', 0.68);
   tl.fromTo('#mc0, #mc1, #mc2, #mc3', { x: 0 }, { x: 386, duration: 0.6, ease: 'power3.inOut' }, pubT - 0.9);
   tl.fromTo('#mc3', { opacity: 1 }, { opacity: 0, duration: 0.4 }, pubT - 0.8);
   tl.fromTo('#mcNew', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'power3.out' }, pubT - 0.4);
@@ -1298,11 +1306,12 @@
   tl.fromTo('#space .field', { opacity: 1 }, { opacity: 0, duration: 0.8 }, j0 - 0.3);
   tl.fromTo('#claim', { opacity: 0, scale: 1.14 }, { opacity: 1, scale: 1, duration: 1.1, ease: 'expo.out' }, j0 + 0.3);
   $$('#formula .fx').forEach((el, i) => tl.fromTo(el, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, j0 + 0.8 + i * 0.3));
-  tl.fromTo('#ghP', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6 }, F('s19', 0.55));
+  tl.fromTo('#ghP', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6 }, F('s19', 0.35));
   tl.set('#star', { display: 'none', immediateRender: true }, 0);
   tl.set('#star', { display: 'flex' }, F('s19b', 0.55) - 0.05);
   tl.fromTo('#star', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.5 }, F('s19b', 0.55));
   tl.fromTo('#claimLine', { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: 'power2.inOut' }, S('s19b') + 0.2);
+  tl.fromTo('#osRow .pill', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.12 }, F('s19', 0.62));
   tl.fromTo('#osRow', { opacity: 1 }, { opacity: 0, duration: 0.3 }, S('s20') - 0.35);
   tl.fromTo('#siteRow', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6 }, S('s20'));
   tl.fromTo('#note', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5 }, F('s20', 0.4));
@@ -1471,7 +1480,7 @@
 
     // act 4: the students improve under the teacher
     if (t > a4 && t < a5) {
-      const st = F('s17', 0.55);
+      const st = F('s17', 0.75);
       ['sv1', 'sv2', 'sv3'].forEach((id, i) => { $('#' + id).textContent = 'v' + (1 + Math.floor(clamp((t - st - 0.6 - i * 0.2) / 0.7, 0, 3))); });
     }
 
