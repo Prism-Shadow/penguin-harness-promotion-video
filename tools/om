@@ -1,0 +1,9 @@
+#!/bin/sh
+# The huashu-motion CLI from the pinned submodule (third_party/huashu-motion); it has no npm dependencies.
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+CLI="$ROOT/third_party/huashu-motion/cli/om.js"
+if [ ! -f "$CLI" ]; then
+  echo "third_party/huashu-motion is empty: run git submodule update --init" >&2
+  exit 1
+fi
+exec node "$CLI" "$@"
