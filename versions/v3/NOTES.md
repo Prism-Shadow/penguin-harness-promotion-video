@@ -28,7 +28,9 @@ English: Everything aligned on one grid; a story thread on each user's personali
 | `audio/{zh,en}/clips/*.wav` | v3 用到的配音片段，开始第四轮修改时存档 / the voice clips v3 used, set aside when round 4 began |
 | `penguinharness-promo-{zh,en}-v3.srt` | 同 Release 中的字幕 / the subtitles, as released |
 
-未保留 / Not preserved: v3 当时的工具脚本（`tools/build_audio.py` 在第四轮改过）。The tools of the time (`tools/build_audio.py` changed in round 4).
+未保留 / Not preserved: v3 当时的工具脚本。之后只有 `tools/build_audio.py` 里的停顿常量变过；v3 用的是 `LEAD, GAP_SOFT, GAP, GAP_ACT, TAIL = 0.5, 0.38, 0.45, 1.0, 4.5`（由 v3 字幕反推，把这组常量填回去后，生成的中英字幕与 v3 逐字节一致）。The tools of the time. Since then only the pause constants in `tools/build_audio.py` have changed; v3 used `LEAD, GAP_SOFT, GAP, GAP_ACT, TAIL = 0.5, 0.38, 0.45, 1.0, 4.5` (read back from the v3 subtitles: with these values the tool writes both v3 subtitle files byte for byte).
+
+重新渲染 v3 / To re-render v3: 在导入提交上，把本目录的 `film-index.html` 拷到 `film/index.html`，两份旁白拷到仓库根目录，`audio/{zh,en}/clips/` 换成本目录的片段，把上面的常量填进 `tools/build_audio.py`，然后运行 `tools/render.sh`。这样渲染出的画面与 v3 成片一致（逐帧抽查 PSNR 43–46 dB，与 H.264 编码损失同一量级）。At the import commit, copy `film-index.html` to `film/index.html`, the two narration files to the root and the clips into `audio/{zh,en}/clips/`, put the constants above into `tools/build_audio.py`, and run `tools/render.sh`; stills rendered that way match the v3 films (PSNR 43–46 dB, the level of H.264 coding loss).
 
 ---
 

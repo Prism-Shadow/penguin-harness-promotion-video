@@ -21,9 +21,9 @@ English: Wording fixes (no "limited by imagination", Gen 1 generates a code repo
 
 仓库里的文件在 tag 下的 `versions/v4/` 中 / repository files are under `versions/v4/` at the tag.
 
-全部保留。v4 的成片是在建仓库之前渲染的；仓库根目录的源文件（场景、旁白、配音片段、工具）与渲染 v4 时一致，从全新克隆重新渲染的结果与交付成片一致（见导入 PR 的 Verification 一节）。
+全部保留。v4 的成片是在建仓库之前渲染的；导入提交里仓库根目录的源文件（场景、旁白、配音片段、工具）就是渲染 v4 的那一份。从全新克隆重新渲染，结果与交付成片一致：时长相同，字幕和配音轨逐字节相同，画面差异在 H.264 编码噪声以内（比对的每一帧 PSNR ≥ 44 dB）。
 
-Everything. The v4 films were rendered before this repository existed; the source at the repository root (composition, narration, voice clips, tools) is the source they were rendered from, and a re-render from a fresh clone matches the delivered films (see the Verification section of the import PR).
+Everything. The v4 films were rendered before this repository existed; the source at the root of the import commit (composition, narration, voice clips, tools) is the source they were rendered from. A re-render from a fresh clone matches the delivered films: the same length, byte-identical subtitles and voice track, and a picture within H.264 coding noise (PSNR ≥ 44 dB on every frame compared).
 
 | 文件 / File | 说明 / Notes |
 |---|---|

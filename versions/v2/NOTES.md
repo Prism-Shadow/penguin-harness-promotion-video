@@ -32,6 +32,8 @@ English: Animated pelican-on-a-bicycle opener, audible pauses between sentences,
 
 未保留 / Not preserved: v2 的配音片段（第三轮起重新录制）和当时的工具脚本。成片里的混音是 v2 声音的唯一留存。The voice clips (re-recorded from round 3 on) and the tools of the time; the mix inside the released film is the only copy of v2's sound.
 
+`film-index.html` 与 `timeline-zh.js` 放在一起（加上仓库的 `film/glyphs.js`、`film/assets/` 和 `tools/setup.sh` 恢复的文件）可以渲染出 v2 的画面：抽查的帧与 v2 成片一致（PSNR 47–52 dB）。`film-index.html` and `timeline-zh.js` together, with the repository's `film/glyphs.js`, `film/assets/` and the files `tools/setup.sh` restores, render v2's picture: the sampled frames match the v2 film (PSNR 47–52 dB).
+
 ---
 
 制作 Credits: 场景用 [huashu-motion](https://github.com/alchaincyf/huashu-motion) 渲染，配乐与音效由它合成；字体 MiSans（小米）与 Inter；配音 DeepSeek TTS。Rendered with huashu-motion, which also synthesized the score and effects; set in MiSans (Xiaomi) and Inter; voices by DeepSeek TTS.
