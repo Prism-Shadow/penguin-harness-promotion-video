@@ -19,7 +19,7 @@ TEMPO = float(args[args.index("--tempo") + 1]) if "--tempo" in args else 1.0
 LANG = args[args.index("--lang") + 1] if "--lang" in args else "zh"
 A = os.path.join(ROOT, "audio", LANG)
 MARKS = "，、：；,;:"
-LEAD, GAP_SOFT, GAP, GAP_ACT, TAIL = 0.4, 0.35, 0.4, 0.65, 3.0
+LEAD, GAP_SOFT, GAP, GAP_ACT, TAIL = 0.4, 0.35, 0.4, 0.9, 3.5
 BEAT = 0.2          # the shortest pause left at a comma inside a line; shorter ones are lengthened to this
 SR = 48000
 
