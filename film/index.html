@@ -194,7 +194,7 @@
   #trend .lab { position: absolute; left: 0; top: 0; font-size: 22px; color: var(--muted); }
   #trend .val { position: absolute; right: 0; top: -8px; font-family: "Inter"; font-weight: 700; font-size: 40px; color: var(--blue); }
   #trend svg { position: absolute; left: 0; top: 34px; }
-  .titlePill { position: absolute; top: 190px; left: auto !important; right: 140px; padding: 10px 24px; border-radius: 999px; font-size: 30px; background: var(--blue); color: #fff; white-space: nowrap; }
+  .titlePill { position: absolute; top: 190px; left: auto !important; right: 140px; padding: 8px 22px; border-radius: 999px; font-size: 26px; background: var(--blue); color: #fff; white-space: nowrap; }
 
   /* Act 4 */
   .col { position: absolute; top: 262px; width: 536px; height: 640px; padding: 30px 34px; border-radius: 24px; background: #fff; border: 1.5px solid var(--line); box-shadow: 0 18px 50px -24px rgba(20,30,50,.2); }
@@ -301,6 +301,7 @@
   #aur1 { left: 160px; top: -260px; width: 1600px; height: 900px; background: radial-gradient(closest-side, rgba(60,120,255,.30), rgba(60,120,255,0)); }
   #aur2 { left: 900px; top: 380px; width: 1300px; height: 800px; background: radial-gradient(closest-side, rgba(130,90,255,.20), rgba(130,90,255,0)); }
   #aur3 { left: -300px; top: 420px; width: 1400px; height: 700px; background: radial-gradient(closest-side, rgba(40,200,230,.12), rgba(40,200,230,0)); }
+  #aur4 { left: -200px; top: -640px; width: 2320px; height: 1280px; background: radial-gradient(closest-side, rgba(96,150,255,.30), rgba(120,90,255,.10) 60%, rgba(96,150,255,0)); opacity: 0; }
   #space .field { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 200px, #000 300px, #000 820px, transparent 900px); mask-image: linear-gradient(to bottom, transparent 0, transparent 200px, #000 300px, #000 820px, transparent 900px); }
   #space .field svg { position: absolute; left: 0; top: 0; }
   #space .aur, #space .field svg, .bgl .glow2 { will-change: transform; }
@@ -334,7 +335,7 @@
   #heroWord { top: 372px; font-size: 176px; }
   #heroTag { top: 592px; font-size: 64px; }
   #heroChips { top: 712px; }
-  #whyOS { top: 360px; font-size: 156px; }
+  #whyOS { top: 404px; font-size: 140px; }
   .headline { left: 120px; }
   #groupHead { font-size: 84px; top: 112px; }
   #claim { font-size: 96px; }
@@ -412,8 +413,41 @@
   #galaxyTitle { position: absolute; left: 0; right: 0; top: 452px; text-align: center; font-size: 96px; letter-spacing: -.01em; }
   #galaxyCore { position: absolute; left: 900px; top: 300px; width: 120px; height: 120px; border-radius: 30px; box-shadow: 0 0 0 1px rgba(150,190,255,.3), 0 0 120px 10px rgba(70,140,255,.6); }
 
+  /* the spine of the film: the OS evolves while you watch. Its version climbs in a glass badge in the top-right corner
+     from the moment it is introduced, faster and faster, and every app's version climbs with it. */
+  #osBadge { position: absolute; left: 1560px; top: 50px; width: 240px; height: 54px; border-radius: 16px; display: flex; align-items: center; gap: 10px; padding: 0 18px 0 8px;
+    background: rgba(8,18,44,.88); border: 1px solid rgba(127,176,255,.40); box-shadow: 0 10px 30px -12px rgba(40,110,255,.6); color: #eef3ff; opacity: 0; white-space: nowrap; }
+  #osBadge .bring { position: relative; width: 40px; height: 40px; flex: none; }
+  #osBadge .bring img { position: absolute; left: 8px; top: 8px; width: 24px; height: 24px; border-radius: 6px; }
+  #osBadge .bring svg { position: absolute; left: 0; top: 0; }
+  #osBadge .nm { font-family: "Inter"; font-weight: 600; font-size: 20px; color: #cfe0ff; }
+  #osBadge .v { margin-left: auto; font-family: "Inter"; font-weight: 700; font-size: 24px; color: #a8c7fa; text-align: right; }
+  #heroRing { left: 830px; top: 110px; width: 260px; height: 260px; }
+  #heroApps { left: 0; top: 700px; width: 1920px; height: 180px; }
+  .happ { position: absolute; top: 0; width: 150px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .happ .icon { width: 76px; height: 76px; border-radius: 18px; }
+  .vp { display: inline-block; font-family: "Inter"; font-weight: 700; font-size: 22px; line-height: 1; color: #cfe0ff; padding: 6px 12px; border-radius: 999px; background: rgba(26,115,232,.22); border: 1px solid rgba(127,176,255,.45); white-space: nowrap; }
+  #whyPre { left: 0; right: 0; top: 312px; text-align: center; font-size: 60px; color: var(--blue); letter-spacing: .02em; }
+
+  /* the OS evolves itself: Traces flow in, new Skills come out, the version jumps */
+  .otr { position: absolute; left: 120px; width: 470px; height: 84px; border-radius: 16px; background: #fff; color: #232527; display: flex; align-items: center; gap: 14px; padding: 0 18px; font-size: 22px; white-space: nowrap;
+    box-shadow: 0 0 0 1px rgba(150,190,255,.22), 0 24px 60px -24px rgba(40,110,255,.6); }
+  .otr .icon { width: 48px; height: 48px; border-radius: 12px; box-shadow: none; flex: none; }
+  .otr .tg { margin-left: auto; font-size: 18px; padding: 3px 10px; border-radius: 8px; background: #f3f4f5; color: #686c71; }
+  .osk { position: absolute; left: 1330px; width: 470px; height: 84px; border-radius: 16px; background: #fff; color: #232527; display: flex; align-items: center; gap: 14px; padding: 0 18px; font-size: 24px; white-space: nowrap;
+    box-shadow: 0 0 0 1px rgba(150,190,255,.3), 0 24px 60px -20px rgba(60,140,255,.75); }
+  .osk .md { font-family: "Inter"; font-weight: 600; font-size: 18px; padding: 4px 10px; border-radius: 8px; background: #e8f0fe; color: #0b57d0; }
+  .osk .nw { margin-left: auto; font-size: 18px; padding: 3px 10px; border-radius: 8px; background: #e6f4ea; color: #188038; }
+  #oCore { left: 800px; top: 240px; width: 320px; height: 320px; }
+  #oCore img { position: absolute; left: 90px; top: 90px; width: 140px; height: 140px; border-radius: 34px; box-shadow: 0 0 0 1px rgba(150,190,255,.3), 0 0 110px 0 rgba(70,140,255,.7); }
+  #oCore svg { position: absolute; left: 0; top: 0; }
+  #oVer { left: 0; right: 0; top: 600px; display: flex; justify-content: center; align-items: baseline; gap: 20px; white-space: nowrap; }
+  #oVer .a { font-family: "Inter"; font-weight: 600; font-size: 40px; color: #cfe0ff; }
+  #oVer .b { font-family: "Inter"; font-weight: 800; font-size: 76px; color: #fff; text-align: left; }
+  #oLines path { fill: none; stroke: rgba(127,176,255,.38); stroke-width: 2.5; }
+
   /* layers redrawn every frame get their own compositing layer, so their changes never re-raster the resting content under them */
-  #kDots, #lDots, #flowLine, #sub, #pelican, .term .log, #loops svg, #trendSvg, #costS, #scoreS, .bgx svg { will-change: transform; }
+  #kDots, #lDots, #oDots, #flowLine, #sub, #pelican, .term .log, #loops svg, #trendSvg, #costS, #scoreS, .bgx svg, #osBadge .v, #oVer .b, #hrG, #oRingG { will-change: transform; }
 </style>
 </head>
 <body>
@@ -462,10 +496,13 @@
     <div class="abs glowtext" id="heroWord">PenguinHarness</div>
     <div class="abs" id="heroTag">持续自进化的 <b>Harness OS</b> 底座</div>
     <div class="abs" id="heroChips"><span class="pill wash">Super Harness</span><span class="pill">开源</span></div>
+    <svg class="abs" id="heroRing" viewBox="0 0 260 260"></svg>
+    <div class="abs" id="heroApps"></div>
   </section>
 
   <!-- Act 2 -->
   <section class="scene dark" id="scC" data-om-id="why-os">
+    <div class="abs glowtext" id="whyPre"></div>
     <div class="abs glowtext" id="whyOS"></div>
   </section>
 
@@ -473,13 +510,14 @@
     <div class="eyebrow red"><i></i>传统方式</div>
     <div class="abs" id="terms" style="left:0;top:0;width:1920px;height:1080px"></div>
     <div class="alert" id="al1" style="top:170px"><span id="al1i"></span><div><div class="t">429 Too Many Requests</div><div class="d">Rate limit reached · 请稍后重试</div></div></div>
-    <div class="alert" id="al2" style="top:316px"><span id="al2i"></span><div><div class="t">Token 额度已耗尽</div><div class="d">本月模型 Token 余额 0</div></div></div>
-    <div class="alert" id="al3" style="top:462px"><span id="al3i"></span><div><div class="t">CPU 100%</div><div class="meter"><div></div></div></div></div>
-    <div class="alert" id="al4" style="top:620px"><span id="al4i"></span><div><div class="t">环境冲突</div><div class="d">端口 3000 已被占用 · 依赖版本不一致</div></div></div>
+    <div class="alert" id="al2" style="top:314px"><span id="al2i"></span><div><div class="t">Token 额度已耗尽</div><div class="d">本月模型 Token 余额 0</div></div></div>
+    <div class="alert" id="al3" style="top:458px"><span id="al3i"></span><div><div class="t">CPU 100%</div><div class="meter"><div></div></div></div></div>
+    <div class="alert" id="al4" style="top:600px"><span id="al4i"></span><div><div class="t">环境冲突</div><div class="d">端口 3000 已被占用 · 依赖版本不一致</div></div></div>
+    <div class="alert" id="al5" style="top:740px"><span id="al5i"></span><div><div class="t">经验无法共享</div><div class="d">每个 Harness 都从零学起</div></div></div>
   </section>
 
   <section class="scene" id="scE" data-om-id="app-center">
-    <div class="eyebrow"><i></i>PENGUINHARNESS</div>
+    <div class="eyebrow"><i></i>每个应用都在进化</div>
     <div class="card" id="center">
       <div class="head">
         <div class="t">应用中心<small id="appCount">24</small></div>
@@ -554,8 +592,8 @@
       <div id="composer"><div class="txt ph" id="ctext">描述你想要的应用…</div>
         <div class="row"><span class="sc" style="border:none;background:var(--panel)" id="chipBuild"></span><span class="status" id="cstatus"></span><span class="send" id="csend"></span></div></div>
     </div>
-    <div class="titlePill" id="tp1" style="left:1000px;top:96px;opacity:0">许愿式编程</div>
-    <div class="titlePill" id="tp2" style="left:1000px;top:96px;opacity:0">许愿式调优</div>
+    <div class="titlePill" id="tp1" style="left:1000px;top:193px;opacity:0">许愿式编程</div>
+    <div class="titlePill" id="tp2" style="left:1000px;top:193px;opacity:0">许愿式调优</div>
   </section>
 
   <section class="scene dark" id="scL" data-om-id="rsi-matrix">
@@ -567,6 +605,16 @@
     <div class="card" id="iface"><div class="it">统一 RSI 接口</div><div class="is"><img src="assets/brand/penguin-logo.svg" style="width:30px;height:30px;border-radius:8px" alt="">Harness OS</div></div>
     <div id="lAlgos"></div>
     <svg class="abs" id="lDots" width="1920" height="1080" style="left:0;top:0"></svg>
+  </section>
+
+  <section class="scene dark" id="scO" data-om-id="os-evolves">
+    <div class="eyebrow"><i></i>OS 自进化</div>
+    <svg class="abs" id="oLines" width="1920" height="1080" style="left:0;top:0"></svg>
+    <div id="oTraces"></div>
+    <div class="abs" id="oCore"><svg width="320" height="320" viewBox="0 0 320 320" id="oRing"></svg><img src="assets/brand/penguin-logo.svg" alt=""></div>
+    <div class="abs" id="oVer"><span class="a">Harness OS</span><span class="b num" id="oVerN" style="width:190px">v2.0</span></div>
+    <div id="oSkills"></div>
+    <svg class="abs" id="oDots" width="1920" height="1080" style="left:0;top:0"></svg>
   </section>
 
   <section class="scene dark" id="scP" data-om-id="personal-os">
@@ -592,7 +640,7 @@
 ├─ skills/
 ├─ workbench/
 └─ context/</div>
-        <div class="commits"><div class="commit"><code>c45d0e</code>新增到期提醒</div><div class="commit"><code>7be210</code>改进提示词</div><div class="commit"><code>a1f3c9</code>初始版本</div></div>
+        <div class="commits"><div class="commit"><code>c45d0e</code>第 3 轮进化</div><div class="commit"><code>7be210</code>第 2 轮进化</div><div class="commit"><code>a1f3c9</code>初始版本</div></div>
         <div style="position:absolute;left:0;bottom:0"><span class="pill wash">存算分离</span></div>
       </div>
     </div>
@@ -608,7 +656,7 @@
 ]</div>
         <svg id="strike" width="480" height="60"><path d="M6 40 L470 14" stroke="#d93838" stroke-width="6" stroke-linecap="round" fill="none" pathLength="1"/></svg>
         <div class="shell" id="shell">$ <span>penguin</span> run --message "…"</div>
-        <div style="margin-top:12px;display:flex;gap:10px" id="skillChips"><span class="pill wash">SKILL.md</span><span class="pill">任意内外部系统</span></div>
+        <div style="margin-top:12px;display:flex;gap:10px" id="skillChips"><span class="pill wash">SKILL.md</span><span class="pill">新能力随写随用</span></div>
       </div>
     </div>
     <div class="col" id="col3" style="left:1268px">
@@ -653,6 +701,7 @@
     <div class="row" id="note" style="top:744px"><span class="pill wash" style="font-size:30px;padding:12px 26px" id="noteP"><span id="coinI"></span><span data-var-text="siteNote">首页底部加群领 50 元 Token</span></span></div>
   </section>
 
+  <div id="osBadge"><span class="bring"><svg width="40" height="40" viewBox="0 0 40 40" id="obRing"></svg><img src="assets/brand/penguin-logo.svg" alt=""></span><span class="nm">Harness OS</span><span class="v num" id="obV" style="width:64px">v1.0</span></div>
   <div id="subBand"></div>
   <div id="sub"></div>
   <div id="warm"></div>
@@ -779,7 +828,7 @@
   $('#btnAi').innerHTML = G('sparkles', 22) + '用 AI 创建';
   $('#sdkG').innerHTML = G('anvil', 40, 1.8);
   $('#kG').innerHTML = `<span style="color:var(--blue)">${G('gauge', 40, 1.8)}</span>`;
-  ['al1i', 'al2i', 'al3i', 'al4i'].forEach((id, i) => { $('#' + id).innerHTML = G(['triangleAlert', 'coin', 'chip', 'alertCircle'][i], 32, 2); });
+  ['al1i', 'al2i', 'al3i', 'al4i', 'al5i'].forEach((id, i) => { $('#' + id).innerHTML = G(['triangleAlert', 'coin', 'chip', 'alertCircle', 'brain'][i], 32, 2); });
   $('#mSearch').innerHTML = G('search', 22) + '搜索应用…';
   $('#ghI').innerHTML = `<svg width="44" height="44" viewBox="0 0 24 24"><path fill="#232527" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56C20.21 21.38 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>`;
   $('#dlI').innerHTML = G('download', 40, 2.2);
@@ -829,9 +878,9 @@
   // scheduler
   const ROW = ['competitor', 'monitor', 'data', 'weekly', 'mail', 'sales', 'support', 'slides'];
   $('#appRow').innerHTML = ROW.map((k, i) => tileHTML(k, 960 - 4 * 190 + i * 190 + 7, 0, 'ar-' + k)).join('');
-  const QUEUE = [['competitor', 'P0'], ['monitor', 'P0'], ['data', 'P1'], ['weekly', 'P1'], ['mail', 'P2']];
+  const QUEUE = [['competitor', 'P0'], ['monitor', 'P0'], ['data', 'P1'], ['evolution', 'P1'], ['weekly', 'P2']];
   $('#qlist').innerHTML = QUEUE.map(([k, p], i) => `<div class="qi" id="q${i}" style="top:${i * 72}px">${iconHTML(k)}<span>${APPS[k][0]}</span><span class="pr">${p}</span><span class="st" id="qs${i}">排队中</span></div>`).join('');
-  const TOK = [['competitor', 0.24, 'var(--t-violet)'], ['monitor', 0.18, 'var(--t-pink)'], ['data', 0.2, 'var(--t-teal)'], ['weekly', 0.12, 'var(--t-green)'], ['mail', 0.08, 'var(--t-blue)']];
+  const TOK = [['competitor', 0.22, 'var(--t-violet)'], ['monitor', 0.16, 'var(--t-pink)'], ['data', 0.18, 'var(--t-teal)'], ['evolution', 0.16, 'var(--t-blue)'], ['weekly', 0.1, 'var(--t-green)']];
   let acc = 0;
   $('#tokBar').insertAdjacentHTML('afterbegin', TOK.map(([k, w, c], i) => { const h = `<div class="seg" id="tk${i}" style="left:${acc * 100}%;width:${w * 100}%;background:${c};${i === 0 ? 'border-radius:12px 0 0 12px;' : ''}"></div>`; acc += w; return h; }).join(''));
   $('#tokBar').insertAdjacentHTML('beforeend', `<div class="capl" style="left:100%">每日限额</div>`);
@@ -870,7 +919,7 @@
       <span class="btn" id="mb${i}">安装</span></div>`).join('')
     + `<div class="mcard" id="mcNew" style="left:0;top:0;border-color:var(--blue);box-shadow:0 18px 40px -18px rgba(26,115,232,.5)">
       <div class="cov" style="background:${sys('slate', 'violet')};display:grid;place-items:center;color:#fff">${G('rectangleCheck', 110, 1.5)}</div>
-      <div class="nm">合同台账</div><div class="by">我的应用</div><span class="btn go" id="pubBtn">发布应用</span><span class="btn done" id="pubDone" style="opacity:0">${'已上架'}</span></div>`;
+      <div class="nm">合同台账 <span class="vp" style="color:#0b57d0;background:#e8f0fe;border-color:#d2e3fc;font-size:18px;padding:4px 10px;vertical-align:3px">v7</span></div><div class="by">我的应用</div><span class="btn go" id="pubBtn">发布应用</span><span class="btn done" id="pubDone" style="opacity:0">${'已上架'}</span></div>`;
   // the install sheet's staged progress on one card
   $('#mc1').insertAdjacentHTML('beforeend', `<div class="prog" id="prog" style="opacity:0"><span class="pt" id="progT">正在查找这款插件…</span><div class="pb"><div id="progB"></div></div></div>`);
 
@@ -905,6 +954,31 @@
   $('#pHead').innerHTML = L('你的 Harness OS，<b>由你定义</b>', 'Your Harness OS, <b>your rules</b>');
   if (EN) $('#groupHead').innerHTML = 'Harnesses that <b>evolve together</b>';
 
+  // ---------- the evolution loop: a ring with an arrowhead, drawn the same way around the hero mark, the badge and the core ----------
+  const loopRing = (r, cx, sw, arc, col, id) => {
+    const a = arc * 2 * Math.PI, ex = cx + r * Math.cos(a), ey = cx + r * Math.sin(a), tx = -Math.sin(a), ty = Math.cos(a), nx = Math.cos(a), ny = Math.sin(a), h = sw * 1.5;
+    const P = (x, y) => `${x.toFixed(1)} ${y.toFixed(1)}`;
+    return `<circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="rgba(127,176,255,.18)" stroke-width="${sw}"/>`
+      + `<g id="${id}" style="transform-origin:${cx}px ${cx}px"><circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" pathLength="1" stroke-dasharray="${arc} 1"/>`
+      + `<path d="M${P(ex + nx * h, ey + ny * h)} L${P(ex + tx * h * 1.6, ey + ty * h * 1.6)} L${P(ex - nx * h, ey - ny * h)} Z" fill="${col}"/></g>`;
+  };
+  $('#heroRing').innerHTML = loopRing(116, 130, 5, 0.8, '#8ab4f8', 'hrG');
+  $('#obRing').innerHTML = loopRing(17, 20, 2.6, 0.74, '#8ab4f8', 'obG');
+  $('#oRing').innerHTML = loopRing(148, 160, 6, 0.8, '#8ab4f8', 'oRingG');
+  const HERO_APPS = ['competitor', 'data', 'slides', 'support', 'contracts', 'weekly', 'monitor', 'mail'];
+  const HERO_TOP = [5, 4, 6, 3, 7, 4, 5, 6];   // how far each app's version climbs while the line is spoken
+  $('#heroApps').innerHTML = HERO_APPS.map((k, i) => `<div class="happ" id="ha${i}" style="left:${255 + i * 180}px">${iconHTML(k)}<span class="vp num" id="hv${i}">v1</span></div>`).join('');
+  // the OS evolving itself: Traces of past runs in, new Skills out
+  const OTR = [['competitor', L('竞品监测 · 第 128 次运行', 'Competitor Watch · run #128')], ['weekly', L('周报生成 · 第 64 次运行', 'Weekly Report · run #64')],
+    ['contracts', L('合同台账 · 第 31 次运行', 'Contract Ledger · run #31')], ['monitor', L('舆情监控 · 第 212 次运行', 'Brand Monitor · run #212')]];
+  const OSK = L(['竞品定价追踪', '周报格式规范', '合同到期提醒', '舆情分级处理'], ['Pricing watch', 'Weekly report style', 'Renewal reminders', 'Bad-press triage']);
+  const oy = (i) => 202 + i * 104, OCY = 400;
+  $('#oTraces').innerHTML = OTR.map(([k, txt], i) => `<div class="otr" id="ot${i}" style="top:${oy(i)}px">${iconHTML(k)}<span>${txt}</span><span class="tg">Trace</span></div>`).join('');
+  $('#oSkills').innerHTML = OSK.map((nm, i) => `<div class="osk" id="os${i}" style="top:${oy(i)}px"><span class="md">SKILL.md</span><span>${nm}</span><span class="nw">${L('新', 'New')}</span></div>`).join('');
+  const oIn = (i) => [[590, oy(i) + 42], [700, oy(i) + 42], [700, OCY], [812, OCY]];
+  const oOut = (i) => [[1108, OCY], [1220, OCY], [1220, oy(i) + 42], [1330, oy(i) + 42]];
+  $('#oLines').innerHTML = OTR.map((_, i) => `<path class="oin" d="${pathOf(oIn(i))}" pathLength="1"/>`).join('') + OSK.map((_, i) => `<path class="oout" d="${pathOf(oOut(i))}" pathLength="1"/>`).join('');
+
   // ---------- imagination: personal desktops as far as the eye can see ----------
   const GAL = [];
   [[600, 250, 10, 0.2], [840, 384, 14, 0.05], [1080, 520, 18, 0.13]].forEach(([rx, ry, n, o], ring) => {
@@ -917,7 +991,7 @@
   const tints = ['var(--t-violet)', 'var(--t-blue)', 'var(--t-teal)', 'var(--t-orange)', 'var(--t-pink)', 'var(--t-green)', 'var(--t-amber)'];
   $('#galaxy').innerHTML = GAL.map((g, i) => `<div class="gd" id="gd${i}" style="left:${g.x}px;top:${g.y}px;background:${g.d.bg};border-radius:${Math.round(g.d.r / 2)}px"><div class="gb" style="background:${g.d.bar}"></div>${[0, 1, 2, 3, 4, 5].map((j) => `<span class="gi" style="left:${16 + (j % 3) * 44}px;top:${30 + Math.floor(j / 3) * 36}px;background:${tints[(i + j) % tints.length]}"></span>`).join('')}</div>`).join('');
   $('#galaxyLines').innerHTML = GAL.filter((g) => g.y + 52 < 430).map((g) => `<path d="M960 360 L${g.x + 75} ${g.y + 52}" stroke="rgba(127,176,255,${g.ring === 0 ? 0.35 : 0.18})" stroke-width="1.5" fill="none"/>`).join('');
-  $('#galaxyTitle').innerHTML = L('想象力有多远，<b>它就能走多远</b>', 'Imagination, <b>unleashed</b>');
+  $('#galaxyTitle').innerHTML = L('能力越来越强，<b>想象尽情释放</b>', 'Ever stronger. <b>Imagination, unleashed.</b>');
 
   // ---------- grounds: deep space for the ideas, the product's own light canvas for the product ----------
   // one living space behind every dark scene; the light scenes keep the product's canvas, with a slow glow
@@ -930,7 +1004,7 @@
       }
       return h;
     };
-    $('#film').insertAdjacentHTML('afterbegin', `<div id="space"><div class="sky"></div><div class="aur" id="aur1"></div><div class="aur" id="aur2"></div><div class="aur" id="aur3"></div>
+    $('#film').insertAdjacentHTML('afterbegin', `<div id="space"><div class="sky"></div><div class="aur" id="aur1"></div><div class="aur" id="aur2"></div><div class="aur" id="aur3"></div><div class="aur" id="aur4"></div>
       <div class="field"><svg id="stF" width="3840" height="1080">${stars(140, 0.5, 1.0, 0.18, 0.45, '#a9c4ff')}</svg><svg id="stM" width="3840" height="1080">${stars(70, 0.9, 1.5, 0.3, 0.65, '#cfe0ff')}</svg><svg id="stN" width="3840" height="1080">${stars(26, 1.5, 2.3, 0.45, 0.85, '#ffffff')}</svg><svg id="pfx" width="1920" height="1080"></svg></div></div>`);
   }
   $$('.scene').forEach((sc) => { if (!sc.classList.contains('dark')) sc.insertAdjacentHTML('afterbegin', '<div class="bgl"><div class="dots"></div><div class="glow"></div><div class="glow2"></div></div>'); });
@@ -972,7 +1046,7 @@
   $('#starI').innerHTML = `<svg width="40" height="40" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>`;
 
   // English: every text node everything constructed above wrote in Chinese gets its English string
-  const DICT = {"画一只骑自行车的鹈鹕": "Draw a pelican riding a bicycle", "HARNESS 的三代演进": "THREE GENERATIONS OF HARNESS", "生成代码仓库": "A code repository", "一次生成，之后不再变化": "Generated once, then frozen", "定制专属 Harness": "A Harness of your own", "如 DeepSeek Harness": "e.g. DeepSeek Harness", "我的 Harness": "My Harness", "开源": "Open source", "传统方式": "THE OLD WAY", "Rate limit reached · 请稍后重试": "Rate limit reached · retry later", "Token 额度已耗尽": "Token quota exhausted", "本月模型 Token 余额 0": "Model tokens left this month: 0", "环境冲突": "Environment conflict", "端口 3000 已被占用 · 依赖版本不一致": "Port 3000 in use · dependency clash", "应用中心": "App Center", "新建分组": "New folder", "用 AI 创建": "Create with AI", "每个应用都是一个 Harness": "Every app is a Harness", "独立的 Harness": "A Harness of its own", "HARNESS OS 内核": "HARNESS OS KERNEL", "调度器": "Scheduler", "统一分配本机算力与模型 Token": "One budget for local compute and model tokens", "传统 OS 调度": "Classic OS schedules", "Harness OS 调度": "Harness OS schedules", "内存": "Memory", "系统资源": "System resources", "+ 模型 Token": "+ Model tokens", "任务队列 · 按优先级": "Task queue · by priority", "模型 Token": "Model tokens", "本机算力": "Local compute", "不抢资源": "No resource fights", "不爆额度": "Within budget", "每日限额": "Daily cap", "上限 85%": "Cap 85%", "自动化工作流": "Automated workflow", "共享记忆与 TRACE": "SHARED MEMORY & TRACES", "共享记忆 · Trace": "Shared memory · Traces", "单次运行成本": "Cost per run", "自进化得分": "Self-evolution score", "记忆": "Memory", "竞品官网每周二更新定价页": "Rivals update pricing on Tuesdays", "竞品监测 · 第 128 次运行": "Competitor Watch · run #128", "客户最关心交付周期": "Customers care most about lead time", "周报生成 · 第 64 次运行": "Weekly Report · run #64", "负面舆情先查售后工单": "Check support tickets on bad press", "传统开发": "TRADITIONAL DEVELOPMENT", "已发布": "Released", "并行派发 →": "dispatch in parallel →", "← 分数与 Trace": "← scores & Traces", "准确率 · 每轮复测": "Accuracy · each retest", "许愿式编程": "Vibe Coding", "许愿式调优": "Vibe Finetuning", "我的个人 OS": "My personal OS", "A2APP 一句话生成": "A2APP Builder", "构建新应用": "Build New App", "优化已有应用": "Optimize App", "发布应用": "Publish App", "RSI 算法 × 应用": "RSI ALGORITHMS × APPS", "N 个应用 × N 种算法": "N apps × N algorithms", "统一 RSI 接口": "One RSI interface", "架构": "ARCHITECTURE", "经典概念": "CLASSIC OS", "Unix：一切皆文件": "Unix: everything is a file", "File + Git 历史": "Files + Git history", "合同台账/": "contract-ledger/", "新增到期提醒": "add reminders", "改进提示词": "tune prompt", "初始版本": "first version", "存算分离": "Storage and compute, decoupled", "系统调用 / Shell": "System calls / shell", "Skill + CLI 唯一接口": "Skills + CLI, one interface", "任意内外部系统": "Plugs into anything", "手工调参": "Hand tuning", "类 RSI 统一进化框架": "One RSI-style framework", "类 LlamaFactory 思路": "LlamaFactory-style", "官方应用市场": "OFFICIAL APP MARKET", "应用市场": "App Market", "搜索应用…": "Search apps…", "安装": "Install", "已上架": "Published", "我的应用": "My app", "下载": "Download", "Agent 评测": "Agent Evaluation", "浏览器自动化": "Browser Automation", "Agent 公司": "Agent Company", "持续学习": "Continual Learning", "目标模式": "Goal Mode", "个人 HARNESS OS": "PERSONAL HARNESS OS", "持续自进化的": "The self-evolving", "底座": "", "极简架构，处处延续": "Radically simple, built on ", "经典 OS 哲学": "classic OS design", "群体": "Collective", "自进化": "self-evolution", "首个开源": "The first open-source ", "自进化 Harness OS": "self-evolving Harness OS", "正在查找这款插件…": "Looking up the plugin…", "模型库": "Models", "插件市场": "Plugins", "自进化工作台": "Self-Evolution Workbench", "文档问答": "Document Q&A", "投资分析": "Investment Analyst", "法务助手": "Legal Assistant", "AI PPT": "AI Slides", "图像工作室": "Image Studio", "客服工作台": "Support", "报销登记": "Expense log", "命令行终端": "Terminal", "浏览器": "Browser", "机器管理": "Machines", "成本中心": "Cost Center", "会议纪要": "Meeting Notes", "数据分析": "Data Analyst", "项目看板": "Project Board", "代码审查": "Code Review", "邮件助手": "Mail Assistant", "销售看板": "Sales Dashboard", "简历筛选": "Resume Screening", "文档翻译": "Translator", "日程规划": "Planner", "竞品监测": "Competitor Watch", "库存管理": "Inventory", "周报生成": "Weekly Report", "舆情监控": "Brand Monitor", "报价单": "Quote Builder", "安全巡检": "Security Audit", "运维告警": "Ops Alerts", "错题本": "Study Coach", "合同台账": "Contract Ledger", "阅读工作台": "Reading Desk", "迷你游戏厅": "Pocket Arcade", "医保审核": "Coverage Review", "服务工单处理": "Service Tickets", "财务管控": "Financial Control", "法院书记员业务": "Court Clerk", "排队中": "Queued", "描述你想要的应用…": "Describe the app you want…", "· 内存": "· Memory", "RSI 工具包": "RSI toolkit", "运行中": "Running", "已完成": "Done", "评估中": "Evaluating"};
+  const DICT = {"画一只骑自行车的鹈鹕": "Draw a pelican riding a bicycle", "HARNESS 的三代演进": "THREE GENERATIONS OF HARNESS", "生成代码仓库": "A code repository", "一次生成，之后不再变化": "Generated once, then frozen", "定制专属 Harness": "A Harness of your own", "如 DeepSeek Harness": "e.g. DeepSeek Harness", "我的 Harness": "My Harness", "开源": "Open source", "传统方式": "THE OLD WAY", "Rate limit reached · 请稍后重试": "Rate limit reached · retry later", "Token 额度已耗尽": "Token quota exhausted", "本月模型 Token 余额 0": "Model tokens left this month: 0", "环境冲突": "Environment conflict", "端口 3000 已被占用 · 依赖版本不一致": "Port 3000 in use · dependency clash", "应用中心": "App Center", "新建分组": "New folder", "用 AI 创建": "Create with AI", "每个应用都是一个 Harness": "Every app is a Harness", "独立的 Harness": "A Harness of its own", "HARNESS OS 内核": "HARNESS OS KERNEL", "调度器": "Scheduler", "统一分配本机算力与模型 Token": "One budget for local compute and model tokens", "传统 OS 调度": "Classic OS schedules", "Harness OS 调度": "Harness OS schedules", "内存": "Memory", "系统资源": "System resources", "+ 模型 Token": "+ Model tokens", "任务队列 · 按优先级": "Task queue · by priority", "模型 Token": "Model tokens", "本机算力": "Local compute", "不抢资源": "No resource fights", "不爆额度": "Within budget", "每日限额": "Daily cap", "上限 85%": "Cap 85%", "自动化工作流": "Automated workflow", "共享记忆与 TRACE": "SHARED MEMORY & TRACES", "共享记忆 · Trace": "Shared memory · Traces", "单次运行成本": "Cost per run", "自进化得分": "Self-evolution score", "记忆": "Memory", "竞品官网每周二更新定价页": "Rivals update pricing on Tuesdays", "竞品监测 · 第 128 次运行": "Competitor Watch · run #128", "客户最关心交付周期": "Customers care most about lead time", "周报生成 · 第 64 次运行": "Weekly Report · run #64", "负面舆情先查售后工单": "Check support tickets on bad press", "传统开发": "TRADITIONAL DEVELOPMENT", "已发布": "Released", "并行派发 →": "dispatch in parallel →", "← 分数与 Trace": "← scores & Traces", "准确率 · 每轮复测": "Accuracy · each retest", "许愿式编程": "Vibe Coding", "许愿式调优": "Vibe Finetuning", "我的个人 OS": "My personal OS", "A2APP 一句话生成": "A2APP Builder", "构建新应用": "Build New App", "优化已有应用": "Optimize App", "发布应用": "Publish App", "RSI 算法 × 应用": "RSI ALGORITHMS × APPS", "N 个应用 × N 种算法": "N apps × N algorithms", "统一 RSI 接口": "One RSI interface", "架构": "ARCHITECTURE", "经典概念": "CLASSIC OS", "Unix：一切皆文件": "Unix: everything is a file", "File + Git 历史": "Files + Git history", "合同台账/": "contract-ledger/", "新增到期提醒": "add reminders", "改进提示词": "tune prompt", "初始版本": "first version", "存算分离": "Storage and compute, decoupled", "系统调用 / Shell": "System calls / shell", "Skill + CLI 唯一接口": "Skills + CLI, one interface", "任意内外部系统": "Plugs into anything", "手工调参": "Hand tuning", "类 RSI 统一进化框架": "One RSI-style framework", "类 LlamaFactory 思路": "LlamaFactory-style", "官方应用市场": "OFFICIAL APP MARKET", "应用市场": "App Market", "搜索应用…": "Search apps…", "安装": "Install", "已上架": "Published", "我的应用": "My app", "下载": "Download", "Agent 评测": "Agent Evaluation", "浏览器自动化": "Browser Automation", "Agent 公司": "Agent Company", "持续学习": "Continual Learning", "目标模式": "Goal Mode", "每个应用都在进化": "EVERY APP EVOLVES", "经验无法共享": "Nothing learned is shared", "每个 Harness 都从零学起": "Every Harness starts from zero", "OS 自进化": "THE OS EVOLVES", "第 3 轮进化": "round 3", "第 2 轮进化": "round 2", "新能力随写随用": "New skills work at once", "个人 HARNESS OS": "PERSONAL HARNESS OS", "持续自进化的": "The self-evolving", "底座": "", "极简架构，处处延续": "Radically simple, built on ", "经典 OS 哲学": "classic OS design", "群体": "Collective", "自进化": "self-evolution", "首个开源": "The first open-source ", "自进化 Harness OS": "self-evolving Harness OS", "正在查找这款插件…": "Looking up the plugin…", "模型库": "Models", "插件市场": "Plugins", "自进化工作台": "Self-Evolution Workbench", "文档问答": "Document Q&A", "投资分析": "Investment Analyst", "法务助手": "Legal Assistant", "AI PPT": "AI Slides", "图像工作室": "Image Studio", "客服工作台": "Support", "报销登记": "Expense log", "命令行终端": "Terminal", "浏览器": "Browser", "机器管理": "Machines", "成本中心": "Cost Center", "会议纪要": "Meeting Notes", "数据分析": "Data Analyst", "项目看板": "Project Board", "代码审查": "Code Review", "邮件助手": "Mail Assistant", "销售看板": "Sales Dashboard", "简历筛选": "Resume Screening", "文档翻译": "Translator", "日程规划": "Planner", "竞品监测": "Competitor Watch", "库存管理": "Inventory", "周报生成": "Weekly Report", "舆情监控": "Brand Monitor", "报价单": "Quote Builder", "安全巡检": "Security Audit", "运维告警": "Ops Alerts", "错题本": "Study Coach", "合同台账": "Contract Ledger", "阅读工作台": "Reading Desk", "迷你游戏厅": "Pocket Arcade", "医保审核": "Coverage Review", "服务工单处理": "Service Tickets", "财务管控": "Financial Control", "法院书记员业务": "Court Clerk", "排队中": "Queued", "描述你想要的应用…": "Describe the app you want…", "· 内存": "· Memory", "RSI 工具包": "RSI toolkit", "运行中": "Running", "已完成": "Done", "评估中": "Evaluating"};
   if (EN) {
     const walk = document.createTreeWalker($('#film'), NodeFilter.SHOW_TEXT), nodes = [];
     while (walk.nextNode()) nodes.push(walk.currentNode);
@@ -1054,15 +1128,26 @@
   tl.fromTo('#heroWord', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out' }, hero + 0.15);
   rise('#heroTag', hero + 1.0, 0.7);
   rise('#heroChips', hero + 1.4, 0.6, 20);
+  // s04b: every app on it, and the OS itself, keeps getting stronger
+  const hb = S('s04b'), haT = F('s04b', 0.08), hrT = F('s04b', 0.42);
+  tl.fromTo('#heroChips', { opacity: 1, y: 0 }, { opacity: 0, y: 16, duration: 0.35, ease: 'power2.in' }, hb - 0.3);
+  HERO_APPS.forEach((_, i) => tl.fromTo('#ha' + i, { opacity: 0, y: 50, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'expo.out' }, haT + i * 0.07));
+  tl.fromTo('#heroRing', { opacity: 0, scale: 0.7, rotation: -60, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, rotation: 0, duration: 0.9, ease: 'expo.out' }, hrT);
+  tl.fromTo('#heroLogo', { scale: 1 }, { scale: 0.92, duration: 0.5, ease: 'power2.out' }, hrT);
+  // the OS's version badge flies out of the mark into the corner, where it stays for the film
+  const obT = S('s05') - 0.75;
+  tl.fromTo('#osBadge', { opacity: 0, x: -600, y: 140, scale: 1.5 }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 1.0, ease: 'power3.inOut' }, obT);
 
   // ===== Act 2 =====
   const a2 = S('s05');
   out('#scHero', a2 - 0.45, 0.4, { y: -30 });
   tl.addLabel('scene:why-os', a2 - 0.2);
   fade('#scC', a2 - 0.2, 0.2);
+  $('#whyPre').textContent = L('持续自进化', 'Self-evolution');
   $('#whyOS').innerHTML = EN ? ['Why', '&nbsp;an&nbsp;'].map((w) => `<span>${w}</span>`).join('') + ['operating', '&nbsp;system'].map((w) => `<span class="blue">${w}</span>`).join('') + '<span>?</span>'
-    : [...'为什么是'].map((c) => `<span>${c}</span>`).join('') + [...'操作系统'].map((c) => `<span class="blue">${c}</span>`).join('') + '<span>？</span>';
-  tl.fromTo('#whyOS span', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.06, ease: 'expo.out' }, a2 - 0.1);
+    : [...'为什么得是'].map((c) => `<span>${c}</span>`).join('') + [...'操作系统'].map((c) => `<span class="blue">${c}</span>`).join('') + '<span>？</span>';
+  tl.fromTo('#whyPre', { opacity: 0, y: 30, letterSpacing: '0.3em' }, { opacity: 1, y: 0, letterSpacing: '0.02em', duration: 0.8, ease: 'expo.out' }, a2 - 0.15);
+  tl.fromTo('#whyOS span', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.06, ease: 'expo.out' }, F('s05', 0.35));
   out('#scC', S('s06') - 0.15, 0.3, { scale: 0.96 });
 
   const a2b = S('s06');
@@ -1074,10 +1159,10 @@
   TERM_POS.forEach(([x, y, r], i) => terms.insertAdjacentHTML('beforeend', `<div class="term" id="tm${i}" style="left:${x}px;top:${y}px;transform:rotate(${r}deg)"><div class="tin" id="ti${i}"><div class="bar"><i></i><i></i><i></i>harness-${String(i + 1).padStart(2, '0')} · agent</div><div class="log" id="tlg${i}"></div></div></div>`));
   const tStart = S('s06') + 0.4;
   TERM_POS.forEach((p, i) => tl.fromTo('#tm' + i, { opacity: 0, scale: 0.7, rotation: p[2] }, { opacity: 1, scale: 1, rotation: p[2], duration: 0.35, ease: 'power3.out' }, tStart - 0.6 + i * 0.12));
-  const alT = [F('s06', 0.3), F('s06', 0.45), F('s06', 0.6), F('s06', 0.75)];
-  // the order on screen follows the voice: environment first, then compute, then tokens
-  [['#al4', alT[0]], ['#al3', alT[1]], ['#al1', alT[2]], ['#al2', alT[3]]].forEach(([el, at]) => tl.fromTo(el, { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.45, ease: 'power3.out' }, at));
-  tl.fromTo('#al3 .meter div', { scaleX: 0.3 }, { scaleX: 1, duration: 0.8, ease: 'power2.in' }, alT[1] + 0.2);
+  const alT = [F('s06', 0.3), F('s06', 0.38), F('s06', 0.5), F('s06', 0.58), F('s06', 0.74)];
+  // the order on screen follows the voice: compute, then tokens, then experience that is never shared
+  [['#al3', alT[0]], ['#al4', alT[1]], ['#al1', alT[2]], ['#al2', alT[3]], ['#al5', alT[4]]].forEach(([el, at]) => tl.fromTo(el, { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.45, ease: 'power3.out' }, at));
+  tl.fromTo('#al3 .meter div', { scaleX: 0.3 }, { scaleX: 1, duration: 0.8, ease: 'power2.in' }, alT[0] + 0.2);
 
   // clean switch: the pile is swept away and the App Center opens
   const e0 = S('s07');
@@ -1172,8 +1257,9 @@
   tl.fromTo('#newApp', { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 0.9, duration: 0.5, ease: 'power3.out' }, buildT);
   tl.fromTo('#newIcon, #newApp .label', { opacity: 0.45 }, { opacity: 1, duration: 0.3 }, buildT + 1.6);
   tl.fromTo('#newRing', { opacity: 1 }, { opacity: 0, duration: 0.3 }, buildT + 1.6);
-  const p0 = S('s12b');
-  out('#scG', p0 - 0.45, 0.4);
+  // the personal Harness OS, now the first beat of the last act: what all this evolution adds up to for one person
+  const p0 = S('s18a');
+  out('#scH', p0 - 0.45, 0.4);
   tl.addLabel('scene:personal-os', p0 - 0.2);
   fade('#scP', p0 - 0.2, 0.35);
   rise('#scP .eyebrow', p0);
@@ -1182,18 +1268,17 @@
     tl.fromTo('#dk' + i, { opacity: 0, y: 90, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: 'expo.out' }, p0 + 0.3 + i * 0.22);
     tl.fromTo(`#dk${i} .di`, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, stagger: 0.06 }, p0 + 0.8 + i * 0.22);
   });
-  const pT = F('s12b', 0.3), pC = F('s12b', 0.58);
+  const pT = S('s18a') + 0.9, pC = F('s18a', 0.68), TSTEP = 0.32;   // the line is short: the long task runs at a brisk pace
   tl.set('#taskRow', { opacity: 0, immediateRender: true }, 0);
   tl.fromTo('#taskRow', { opacity: 0 }, { opacity: 1, duration: 0.3 }, pT - 0.1);
-  tl.fromTo('#taskLine', { scaleX: 0 }, { scaleX: 1, duration: 2.6, ease: 'power1.inOut' }, pT + 0.2);
+  tl.fromTo('#taskLine', { scaleX: 0 }, { scaleX: 1, duration: 4 * TSTEP + 0.3, ease: 'power1.inOut' }, pT + 0.2);
   TASK.forEach((_, i) => {
-    tl.fromTo('#ts' + i, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45 }, pT + i * 0.62);
-    tl.fromTo('#tc' + i, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3 }, pT + 0.5 + i * 0.62);
+    tl.fromTo('#ts' + i, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4 }, pT + i * TSTEP);
+    tl.fromTo('#tc' + i, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.25 }, pT + 0.35 + i * TSTEP);
   });
   tl.fromTo('#taskRow', { opacity: 1, y: 0 }, { opacity: 0, y: -24, duration: 0.4 }, pC - 0.35);
   [0, 1, 2, 3].forEach((i) => tl.fromTo('#cr' + i, { opacity: 0, y: 140, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 1.0, ease: 'expo.out' }, pC + i * 0.16));
-  out('#scP', S('s13') - 0.45, 0.4);
-  fade('#scG', S('s13') - 0.2, 0.35);
+  out('#scP', S('s18') - 0.45, 0.4);
 
   const w2 = S('s13');
   out('#tp1', w2 - 0.1, 0.3);
@@ -1223,9 +1308,25 @@
   tl.fromTo('#nxn', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45 }, lI + 1.2);
   tl.fromTo('#groupHead', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: 'expo.out' }, lG);
 
+  // the OS itself evolves: Traces of past runs flow into it, new Skills come out, its version jumps
+  const o0 = S('s13c'), oJ = F('s13c', 0.42), oK = F('s13c', 0.62);
+  out('#scL', o0 - 0.45, 0.4);
+  tl.addLabel('scene:os-evolves', o0 - 0.2);
+  fade('#scO', o0 - 0.2, 0.3);
+  rise('#scO .eyebrow', o0);
+  tl.fromTo('#oCore', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.9, ease: 'expo.out' }, o0 - 0.1);
+  tl.fromTo('#oVer', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6 }, o0 + 0.3);
+  OTR.forEach((_, i) => tl.fromTo('#ot' + i, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.5, ease: 'expo.out' }, o0 + 0.15 + i * 0.12));
+  tl.fromTo('#oLines .oin', { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, stagger: 0.08, ease: 'power2.inOut' }, o0 + 0.6);
+  tl.fromTo('#oLines .oout', { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.5, stagger: 0.08, ease: 'power2.inOut' }, oK - 0.4);
+  OSK.forEach((_, i) => tl.fromTo('#os' + i, { opacity: 0, x: -40, scale: 0.9 }, { opacity: 1, x: 0, scale: 1, duration: 0.5, ease: 'back.out(1.6)' }, oK + i * 0.22));
+  tl.fromTo('#oCore img', { scale: 1 }, { scale: 1.08, duration: 0.25, yoyo: true, repeat: 1, ease: 'power2.out' }, oJ + 0.5);
+
+  tl.fromTo('#osBadge', { opacity: 1 }, { opacity: 0, duration: 0.3 }, o0 - 0.4);
+
   // ===== Act 4 =====
   const a4 = S('s14');
-  out('#scL', a4 - 0.45, 0.4);
+  out('#scO', a4 - 0.45, 0.4);
   tl.addLabel('scene:architecture', a4 - 0.1);
   fade('#scH', a4 - 0.1, 0.3);
   rise('#scH .eyebrow', a4);
@@ -1269,13 +1370,13 @@
 
   // ===== Act 5 =====
   const a5 = S('s18');
-  out('#scH', a5 - 0.45, 0.4);
   tl.addLabel('scene:market', a5 - 0.1);
+  tl.fromTo('#osBadge', { opacity: 0 }, { opacity: 1, duration: 0.4 }, a4 - 0.1);
   fade('#scI', a5 - 0.1, 0.3);
   rise('#scI .eyebrow', a5);
   tl.fromTo('#market', { opacity: 0, scale: 0.94, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.8, ease: 'expo.out' }, a5);
   [...Array(8)].forEach((_, i) => tl.fromTo('#mc' + i, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45 }, a5 + 0.25 + i * 0.07));
-  const pubT = F('s18', 0.68);
+  const pubT = F('s18', 0.66);
   tl.fromTo('#mc0, #mc1, #mc2, #mc3', { x: 0 }, { x: 386, duration: 0.6, ease: 'power3.inOut' }, pubT - 0.9);
   tl.fromTo('#mc3', { opacity: 1 }, { opacity: 0, duration: 0.4 }, pubT - 0.8);
   tl.fromTo('#mcNew', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'power3.out' }, pubT - 0.4);
@@ -1293,8 +1394,12 @@
   const q0 = S('s18b');
   out('#scI', q0 - 0.4, 0.4, { scale: 0.96 });
   tl.addLabel('scene:imagination', q0 - 0.2);
+  tl.fromTo('#osBadge', { opacity: 1 }, { opacity: 0, duration: 0.4 }, q0 - 0.4);
   fade('#scQ', q0 - 0.2, 0.35);
-  tl.fromTo('#galaxy, #galaxyLines', { scale: 1.35, transformOrigin: '960px 470px' }, { scale: 1, duration: 3.4, ease: 'expo.out' }, q0 - 0.2);
+  // the widest shot of the film: it pulls back fast, then the field keeps spreading outward until the end card
+  // (outward, so no desktop drifts in over the title)
+  tl.fromTo('#galaxy, #galaxyLines', { scale: 1.6, transformOrigin: '960px 470px' }, { scale: 1, duration: 3.0, ease: 'expo.out' }, q0 - 0.2);
+  tl.fromTo('#galaxy, #galaxyLines', { scale: 1 }, { scale: 1.08, duration: Math.max(0.5, S('s19') - q0 - 3.1), ease: 'none' }, q0 + 2.8);
   GAL.forEach((g, i) => tl.fromTo('#gd' + i, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'power3.out' }, q0 + g.ring * 0.25 + (i % 7) * 0.05));
   tl.fromTo('#galaxyLines', { opacity: 0 }, { opacity: 1, duration: 1.0 }, q0 + 0.3);
   tl.fromTo('#galaxyCore', { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.8, ease: 'expo.out' }, q0);
@@ -1332,18 +1437,28 @@
   const subWarm = { last: null };
   const tokTotal = 1642300;
 
-  const BEATS = [[hero, 960, 240, true], [S('s05') - 0.1, 960, 440], [pC, 960, 600], [q0, 960, 360]];
+  // the OS's version: one minor step per round of evolution, coming faster as the film goes on, and a burst of
+  // rounds while the OS evolves itself
+  const vB0 = obT + 1.0, vEnd = q0;
+  const rounds = (x) => (x < vB0 ? 0 : Math.floor(26 * Math.pow(clamp((x - vB0) / (vEnd - vB0)), 1.5)) + Math.round(8 * clamp((x - oJ) / (E('s13c') - oJ))));
+  const ver = (n) => `v${1 + Math.floor(n / 10)}.${n % 10}`;
+  const BEATS = [[hero, 960, 240, true], [S('s05') - 0.1, 960, 440], [hrT, 960, 240], [oJ, 960, OCY], [pC, 960, 600], [q0, 960, 360]];
   const GLOW2 = $$('.bgl .glow2');
   OM.clock(tl, (t) => {
     {
       const tb = window.FREEZE_BG ? 0 : t, m = (v) => ((v % 1920) + 1920) % 1920;
-      $('#stF').style.transform = `translate3d(${-m(tb * 4)}px,0,0)`;
-      $('#stM').style.transform = `translate3d(${-m(tb * 9)}px,0,0)`;
-      $('#stN').style.transform = `translate3d(${-m(tb * 18)}px,0,0)`;
-      $('#aur1').style.transform = `translate3d(${(160 * Math.sin(tb * 0.11)).toFixed(1)}px,${(40 * Math.sin(tb * 0.07)).toFixed(1)}px,0)`;
-      $('#aur2').style.transform = `translate3d(${(-220 * Math.sin(tb * 0.08 + 1)).toFixed(1)}px,${(-60 * Math.sin(tb * 0.13)).toFixed(1)}px,0)`;
+      // the film rises: the stars drift faster (2.2× by the end) and the light widens and brightens
+      const gr = clamp(tb / T), go = (v) => v * (tb + 0.6 * tb * tb / T);
+      $('#stF').style.transform = `translate3d(${-m(go(4)).toFixed(1)}px,0,0)`;
+      $('#stM').style.transform = `translate3d(${-m(go(9)).toFixed(1)}px,0,0)`;
+      $('#stN').style.transform = `translate3d(${-m(go(18)).toFixed(1)}px,0,0)`;
+      $('#aur1').style.transform = `translate3d(${(160 * Math.sin(tb * 0.11)).toFixed(1)}px,${(40 * Math.sin(tb * 0.07)).toFixed(1)}px,0) scale(${(1 + 0.3 * gr).toFixed(4)})`;
+      $('#aur2').style.transform = `translate3d(${(-220 * Math.sin(tb * 0.08 + 1)).toFixed(1)}px,${(-60 * Math.sin(tb * 0.13)).toFixed(1)}px,0) scale(${(1 + 0.25 * gr).toFixed(4)})`;
       $('#aur3').style.transform = `translate3d(${(260 * Math.sin(tb * 0.06 + 2)).toFixed(1)}px,0,0)`;
-      $('#aur1').style.opacity = (0.75 + 0.25 * Math.sin(tb * 0.21)).toFixed(3);
+      $('#aur1').style.opacity = ((0.75 + 0.25 * Math.sin(tb * 0.21)) * (0.7 + 0.3 * gr)).toFixed(3);
+      $('#aur2').style.opacity = (0.55 + 0.45 * gr).toFixed(3);
+      $('#aur3').style.opacity = (0.5 + 0.5 * gr).toFixed(3);
+      $('#aur4').style.opacity = (gr * gr * (3 - 2 * gr)).toFixed(3);
       for (const g of GLOW2) g.style.transform = `translate3d(${(140 * Math.sin(tb * 0.15)).toFixed(1)}px,${(30 * Math.sin(tb * 0.2)).toFixed(1)}px,0)`;
       let h = '';
       if (!window.FREEZE_BG) {
@@ -1360,6 +1475,38 @@
         }
       }
       $('#pfx').innerHTML = h;
+    }
+    // the OS's version in the corner badge: it climbs from the moment the OS is named
+    if (t > obT - 0.5 && t < q0 + 0.5) {
+      const n = rounds(t), fresh = n !== rounds(t - 0.35), el = $('#obV'), tx = ver(n);
+      if (el.textContent !== tx) el.textContent = tx;
+      el.style.color = fresh ? '#ffffff' : '#a8c7fa';
+      el.style.textShadow = fresh ? '0 0 14px rgba(140,190,255,.95)' : 'none';
+      $('#obG').style.transform = `rotate(${((t * 90) % 360).toFixed(1)}deg)`;
+    }
+    // the hero: each app's version climbs while the line is spoken; the loop turns around the mark
+    if (t > hb - 0.5 && t < a2 + 0.5) {
+      const st = (i, x) => Math.min(HERO_TOP[i], Math.floor(Math.max(0, x - haT - 0.6 - i * 0.07) / 0.4));
+      HERO_APPS.forEach((_, i) => {
+        const v = st(i, t), el = $('#hv' + i), tx = 'v' + (1 + v);
+        if (el.textContent !== tx) el.textContent = tx;
+        const fresh = v !== st(i, t - 0.2);
+        el.style.background = fresh ? 'rgba(66,133,244,.75)' : 'rgba(26,115,232,.22)';
+        el.style.color = fresh ? '#ffffff' : '#cfe0ff';
+      });
+      $('#hrG').style.transform = `rotate(${((t * 60) % 360).toFixed(1)}deg)`;
+    }
+    // the OS evolving itself: Traces flow in, Skills flow out, the version runs
+    if (t > o0 - 0.5 && t < a4 + 0.2) {
+      const dots = [];
+      if (t > o0 + 1.0) OTR.forEach((_, i) => { const u = ((t - o0 - 1.0) / 1.1 + i * 0.27) % 1; dots.push(bz(...oIn(i), u)); });
+      if (t > oK - 0.2) OSK.forEach((_, i) => { const u = ((t - oK + 0.2) / 1.0 + i * 0.23) % 1; dots.push(bz(...oOut(i), u)); });
+      $('#oDots').innerHTML = dots.map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="#8ab4f8"/>`).join('');
+      const n = rounds(t), fresh = n !== rounds(t - 0.3), el = $('#oVerN'), tx = ver(n);
+      if (el.textContent !== tx) el.textContent = tx;
+      el.style.color = fresh ? '#cfe0ff' : '#ffffff';
+      el.style.textShadow = fresh ? '0 0 30px rgba(120,180,255,.95)' : '0 0 18px rgba(90,150,255,.5)';
+      $('#oRingG').style.transform = `rotate(${((t * 140) % 360).toFixed(1)}deg)`;
     }
     if (!window.NO_TWINKLE) for (const c of TW) c.setAttribute('opacity', (0.3 + 0.6 * Math.abs(Math.sin(t * 1.3 + +c.dataset.ph))).toFixed(2));   // the stillness check switches the twinkle off
     if (t < S('s02') + 1.2) drawPelican($('#pelican'), t);
@@ -1434,7 +1581,7 @@
         d += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1);
         last = v;
       }
-      const dots = pts.slice(0, Math.floor(n)).map((v, i) => { const [x, y] = xy(i, v); return `<circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="var(--blue)" stroke-width="3"/>`; }).join('');
+      const dots = pts.slice(0, Math.floor(n)).map((v, i) => { const [x, y] = xy(i, v); return `<circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="var(--blue)" stroke-width="3"/><text x="${x}" y="${y + 32}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="19" fill="#686c71">v${i + 1}</text>`; }).join('');
       $('#trendSvg').innerHTML = `<path d="M10 ${H - 8} H${W - 10}" stroke="#e7e9ec" stroke-width="2"/><path d="${d}" fill="none" stroke="var(--blue)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>${dots}`;
       $('#accVal').textContent = last.toFixed(1);
     }
@@ -1494,14 +1641,19 @@
     }
   }, T);
 
-  OM.music({ style: 'cinematic', bpm: 96, drop: 'hero', ending: 'ring', brand: 'PenguinHarness', energy: { generations: 0.75, market: 0.9, imagination: 1.0, 'end-card': 0.95 } });
+  // the score climbs with the film: every section a step above the last (the question and the old way dip), and the
+  // drop is held back for the galaxy of personal OSes, where capability has grown and imagination opens up
+  OM.music({ style: 'cinematic', bpm: 96, drop: 'imagination', ending: 'ring', brand: 'PenguinHarness', energy: {
+    pelican: 0.3, generations: 0.42, hero: 0.6, 'why-os': 0.4, chaos: 0.46, 'app-center': 0.52, scheduler: 0.55, 'shared-memory': 0.6, wish: 0.64,
+    'rsi-matrix': 0.7, 'os-evolves': 0.76, architecture: 0.72, 'personal-os': 0.8, market: 0.84, imagination: 1.0, 'end-card': 0.9 } });
   OM.sfx('riser', hero, { dur: 1.8, gain: 0.45 });
   OM.sfx('impact', hero, { gain: 0.6 });
   OM.sfx('subdrop', S('s05') - 0.2, { dur: 1.2, gain: 0.45 });
   OM.sfx('whoosh', e0 - 0.2, { gain: 0.35 });
+  OM.sfx('sparkle', oK, { gain: 0.35 });
   OM.sfx('whoosh', p0 - 0.2, { gain: 0.35 });
   OM.sfx('sparkle', pC, { gain: 0.35 });
-  OM.sfx('whoosh', q0 - 0.2, { gain: 0.35 });
+  OM.sfx('riser', q0 - 1.6, { dur: 1.6, gain: 0.4 });
   OM.sfx('impact', j0 + 0.3, { gain: 0.55 });
   OM.sfx('chime', F('s19b', 0.55), { gain: 0.4 });
   window.__timelines['penguin'] = tl;
