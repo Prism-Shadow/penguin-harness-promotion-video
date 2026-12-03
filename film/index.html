@@ -1100,6 +1100,8 @@
     const SKIP = new Set(['duration', 'ease', 'stagger', 'yoyo', 'repeat', 'immediateRender']);
     tl.fromTo = (targets, from, to, at) => {
       if (('x' in to || 'y' in to) && !('snap' in to)) to = { ...to, snap: 'x,y' };
+      // GSAP rounds px values to integers; a path of pathLength 1 would pop in whole instead of drawing itself
+      if ('strokeDashoffset' in to) to = { ...to, autoRound: false };
       const fresh = gsap.utils.toArray(targets).filter((el) => !seen.has(el));
       fresh.forEach((el) => seen.add(el));
       if (fresh.length) tl.set(fresh, { ...Object.fromEntries(Object.entries(from).filter(([k]) => !SKIP.has(k))), immediateRender: true }, 0);

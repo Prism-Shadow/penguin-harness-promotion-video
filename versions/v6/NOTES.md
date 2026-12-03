@@ -23,6 +23,7 @@
 - 「模型Token」连读：朗读文本里两词之间没有空格，字幕用不换行空格；识别出的词间隔为 0 毫秒，与词内间隔相同。
 - 共享记忆一幕的单次运行成本改用百分比，全片只出现一个价格。
 - 背景与配乐随影片推进逐渐打开，星群的结尾不再有桌面挡在字幕后面。
+- 全片的连线改为逐笔画出，此前会整条突然出现。
 - 混音一步每次运行结果一致（`tools/finalize.sh`）。
 
 「不到 2 美元」的依据：公开的 [GDPEVO Essential 实验](https://github.com/Prism-Shadow/penguin-harness/blob/main/packages/landing/content/blog/gdpevo-self-evolution.zh.md)里，一个 Agent 在一组任务上完成一次自进化训练，平均花费 0.65 到 0.93 美元。
