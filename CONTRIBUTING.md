@@ -61,18 +61,23 @@ narration's timing changes, and once in every fresh clone.
   `lang.js` that sets `window.LANG`. Inside `index.html`, `L(zh, en)` picks a string, `DICT` turns every Chinese text
   node into its English string in the English cut, and `CMAP` maps each Chinese timing anchor to the English phrase
   that lands at the same moment. The English cut hides the 50-yuan Token line (`#note`).
-- Every scene is a `<section class="scene">`, one per beat: `#scA` pelican, `#scB` three generations, `#scHero`,
-  `#scC` why an OS, `#scD` scattered Harnesses, `#scE` App Center + SDK + one app as a Harness, `#scF` scheduler +
-  workflow, `#scK` shared memory and Trace, `#scG` wish-style programming and tuning, `#scP` personal Harness OS
-  desktops, `#scL` one RSI interface for n apps × n algorithms, `#scH` the three columns, `#scQ` the galaxy of
-  personal desktops, `#scI` app market, `#scJ` end card. Timeline labels `scene:<id>` name them in the studio
+- Every scene is a `<section class="scene">`, one per beat, in film order: `#scA` pelican, `#scB` three generations,
+  `#scHero` (the apps whose versions climb, the loop around the mark), `#scC` why self-evolution needs an OS, `#scD`
+  scattered Harnesses, `#scE` App Center + SDK + one app as a Harness, `#scF` scheduler + workflow, `#scK` shared
+  memory and Trace, `#scG` wish-style programming and tuning, `#scL` one RSI interface for n apps × n algorithms,
+  `#scO` the OS evolving itself, `#scH` the three columns, `#scP` personal Harness OS desktops, `#scI` app market,
+  `#scQ` the galaxy of personal desktops, `#scJ` end card. Timeline labels `scene:<id>` name them in the studio
   (`tools/om studio film-zh`); the studio edits `film-zh/index.html`, so carry its changes back to `film/index.html`
   before `tools/make-lang.sh` copies over them.
+- The film's spine is the OS evolving while you watch: `#osBadge`, above every scene, flies out of the hero mark and
+  shows the OS's version from then until the galaxy. `rounds(t)` in the clock section counts its steps from time
+  alone (faster as the film goes on, with a burst while `#scO` plays), and `#scO` shows the same count large.
 - Timing is anchored to the voice: `S('s07')` is when line s07 starts, `F('s09', 0.45)` a share of the way through
   it, `C('浓缩成了基础 SDK')` when the subtitle cue holding that phrase starts. A re-recorded line moves its picture
   with it in both languages.
 - `#space` is the moving background behind every dark scene (aurora, three depths of stars, particles), drawn from
-  time in `OM.clock(...)` at the end of the file, like typing text, logs, counters and the subtitles.
+  time in `OM.clock(...)` at the end of the file, like typing text, logs, counters and the subtitles. It rises with the
+  film: the stars drift faster and the light widens and brightens from the first frame to the last.
   `window.FREEZE_BG` and `window.NO_TWINKLE` (set by `tools/jitter.sh`) freeze it so the stillness check sees content only.
 - Layout sits on one grid: 120 px outer margins, 12 columns of 118 px with 24 px gutters, headline lines at 84 and
   124, the content floor at 880 and the subtitle line at 966 (`tools/guides.sh` draws it over stills).
@@ -91,6 +96,7 @@ export TOKENDANCE_API_KEY=…                       # in your shell only
 python3 tools/tts.py narration-zh.json audio/zh/clips --voice tide --only s05 --force
 python3 tools/takes.py narration-en.json audio/en/clips s05 --takes 3 --voice stella   # keeps the clearest take
 python3 tools/asr.py audio/en/clips/s05.wav       # hear it back as text
+python3 tools/joins.py audio/zh/clips/s09.wav 模型 Token   # is there a pause between two words? (needs faster-whisper)
 ```
 
 Commit the kept clip in `audio/<lang>/clips/`; the other takes land in `audio/<lang>/takes/`, which is not committed.
