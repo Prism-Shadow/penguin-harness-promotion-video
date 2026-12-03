@@ -63,10 +63,11 @@ narration's timing changes, and once in every fresh clone.
   that lands at the same moment. The English cut hides the 50-yuan Token line (`#note`).
 - Every scene is a `<section class="scene">`, one per beat, in film order: `#scA` pelican, `#scB` three generations,
   `#scHero` (the apps whose versions climb, the loop around the mark), `#scC` why self-evolution needs an OS, `#scD`
-  scattered Harnesses, `#scE` App Center + SDK + one app as a Harness, `#scF` scheduler + workflow, `#scK` shared
-  memory and Trace, `#scG` wish-style programming and tuning, `#scL` one RSI interface for n apps × n algorithms,
-  `#scO` the OS evolving itself, `#scH` the three columns, `#scP` personal Harness OS desktops, `#scI` app market,
-  `#scQ` the galaxy of personal desktops, `#scJ` end card. Timeline labels `scene:<id>` name them in the studio
+  scattered Harnesses, `#scE` App Center + SDK + one app as a Harness, `#scF` scheduler + the token bill, `#scK`
+  shared memory and Trace, `#scG` wish-style programming and tuning, `#scL` one RSI interface for n apps × n
+  algorithms, `#scW` the swarm at work, `#scM` what one evolution costs, `#scO` the OS evolving itself, `#scH` the
+  three columns, `#scP` personal Harness OS desktops, `#scI` app market, `#scQ` the galaxy of personal desktops,
+  `#scJ` end card. Timeline labels `scene:<id>` name them in the studio
   (`tools/om studio film-zh`); the studio edits `film-zh/index.html`, so carry its changes back to `film/index.html`
   before `tools/make-lang.sh` copies over them.
 - The film's spine is the OS evolving while you watch: `#osBadge`, above every scene, flies out of the hero mark and
@@ -84,6 +85,7 @@ narration's timing changes, and once in every fresh clone.
 - End-card values are composition variables: `tools/om vars film`, `tools/om set siteNote="…" film`.
 - The "Made with huashu-motion" signature stays off (`data-om-signature="off"` on `<html>`).
 - Pauses between lines are constants at the top of `tools/build_audio.py` (`LEAD`, `GAP`, `GAP_SOFT`, `GAP_ACT`, `TAIL`).
+  A line's `"hold"` in the narration adds that many seconds after it, for a picture that needs to land.
 
 ## Changing the narration
 
