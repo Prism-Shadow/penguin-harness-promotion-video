@@ -102,6 +102,9 @@ A line's `"from"` in the narration names the takes folder its clip was taken fro
 version). When a round reuses recordings from several earlier takes folders, `python3 tools/assemble.py <lang>`
 rebuilds `clips/` from them and lists the lines still to record; it leaves `clips/` alone if a named take is missing.
 
+Subtitle breaks inside a line are estimated from the text and snapped to the pauses in the clip. Where that misses, a
+line's `"cuts"` gives the second at which each later cue begins; drop or re-measure it when the line is re-recorded.
+
 ## Checks
 
 ```sh

@@ -7,8 +7,8 @@ token-bill 60.6 120 120 700 120
 memory-pool 66.3 680 320 560 380
 wish-card 72.2 1000 170 810 240
 rsi-algorithms 89.6 1400 214 340 606 24
-workflow-node 92.1 548 306 72 88
-swarm-headline 90.4 116 110 1150 100
+workflow-node 93.0 548 306 72 88
+swarm-headline 91.3 116 110 1150 100
 evolution-cost 98.3 740 270 440 390
 arch-cards 105.5 110 430 1710 190 28
 arch-column-push 112.9 560 140 800 740 26
