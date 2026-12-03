@@ -13,7 +13,7 @@ lines = json.load(open(os.path.join(root, f"src/narration-{lang}.json"), encodin
 take = lambda x: os.path.join(clips, "takes", x["from"], x["id"] + ".wav")
 missing = [take(x) for x in lines if x.get("from") and not os.path.exists(take(x))]
 if missing:
-    sys.exit(f"{lang}: {len(missing)} takes are not here (first: {os.path.relpath(missing[0], root)}); clips/ left as it is")
+    sys.exit(f"{lang}: {len(missing)} takes are not here (first: {os.path.relpath(missing[0], root)}); the clips are left as they are")
 for f in os.listdir(clips):
     if f.endswith(".wav"): os.remove(os.path.join(clips, f))
 need = []
