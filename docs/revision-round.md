@@ -1,0 +1,66 @@
+# A revision round in detail
+
+The steps of a round are in [CONTRIBUTING.md](../CONTRIBUTING.md). This page has the commands behind three of them.
+
+## Re-record a line
+
+The voice is DeepSeek TTS through the TokenDance gateway: `tide` for Chinese, `stella` for English. The key is read
+from the environment variable `TOKENDANCE_API_KEY` and nothing writes it anywhere; never put it in a file in this
+repository, in a commit message or in a PR.
+
+```sh
+export TOKENDANCE_API_KEY=…                       # in your shell only
+python3 scripts/tts.py src/narration-zh.json assets/voice/zh --voice tide --only s05 --force
+python3 scripts/takes.py src/narration-en.json assets/voice/en s05 --takes 3 --voice stella   # keeps the clearest take
+python3 tests/asr.py assets/voice/en/s05.wav       # hear it back as text
+python3 tests/joins.py assets/voice/zh/s09.wav 模型 Token   # is there a pause between two words? (needs faster-whisper)
+```
+
+Commit the kept clip in `assets/voice/<lang>/`; the other takes land in its `takes/` folder, which is not committed.
+A line's `"from"` in the narration names the takes folder its clip was taken from (`null` = recorded for this
+version). When a round reuses recordings from several earlier takes folders, `python3 scripts/assemble.py <lang>`
+rebuilds the clips from them and lists the lines still to record; it changes nothing if a named take is missing.
+
+## Check the films
+
+`make test` runs the stillness checks and the delivery checks on the films in `dist/`. They print measurements to read:
+a resting passage must say `distinct=1/30`, and the English cut must report no Chinese. The same checks one by one, and
+the tools for looking at a render:
+
+```sh
+tests/jitter.sh zh 30; tests/jitter.sh en 30   # resting passages (tests/jitter-<lang>.txt) must say distinct=1/30
+ONLY=market-grid tests/jitter.sh en 30         # re-check named passages only
+tests/final-checks.sh                          # delivery checks on both cuts: en-check, wording, loudness, peaks, onsets, lag
+tests/en-check.sh                              # no Chinese and no Token-bonus line in the English cut
+tests/sync.sh build/audio/zh/voice.wav 49.9 122.8   # voice onset against subtitle cue starts
+python3 tests/offset.py dist/penguinharness-promo-zh.mp4 build/audio/zh/voice.wav 49.9   # final mix vs voice track, in ms
+
+FILM=build/zh scripts/guides.sh zh-guides 2.5,18.5,42   # stills with the layout grid drawn over them
+FILM=build/en scripts/stills.sh en-check 12,30.5   # stills straight from a language folder (default build/zh)
+scripts/sheet.sh dist/penguinharness-promo-zh.mp4 build/review/sheet-zh 2.5 6 320   # contact sheets of a render
+scripts/review-shots.sh r5 zh "41.5 88" 60     # frames of changed shots from the render
+scripts/strip.sh dist/penguinharness-promo-zh.mp4 88 2 10 build/review/strip.png   # a strip of frames from 88 s, 2 s at 10 fps
+```
+
+Everything these write goes to `build/review/`, which is not committed.
+
+## Publish
+
+1. Before merging, make sure the branch is up to date with `main` and that the renders you will publish came from its
+   head commit; re-render if anything changed after them.
+2. Squash-merge. Check that the merge commit has the same tree as the commit you rendered: `git diff <rendered commit>
+   <merge commit>` prints nothing.
+3. Tag the merge commit and publish the release. `make release` gives the films in `dist/` their release names and
+   prints the `gh release create` command, which uploads them with `docs/releases/vN.md` as the release notes; run it with
+   a short title filled in.
+
+```sh
+git switch main && git pull
+git tag vN && git push origin vN
+make release VERSION=vN
+```
+
+Release assets are named `penguinharness-promo-<lang>-vN.mp4`, `penguinharness-promo-<lang>-vN-720p.mp4` and
+`penguinharness-promo-<lang>-vN.srt`. A contact sheet of the cut may be added as `contact-sheet-<lang>-vN.png`.
+Every `vN` tag points at the commit that renders that version; tags are never moved. `archive-v1` to `archive-v3`
+are the exception, described in [archive/README.md](../archive/README.md).
