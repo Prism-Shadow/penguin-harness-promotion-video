@@ -8,8 +8,8 @@ Reads src/narration-<lang>.json and assets/voice/<lang>/<id>.wav; writes
   build/<lang>/timeline.js          window.NARRATION = {segments, acts, cues, duration} for the film's timing
   dist/penguinharness-promo-<lang>.srt
 Gaps: LEAD before the first line, GAP_SOFT after a line ending in ；, GAP after other lines,
-GAP_ACT between acts, TAIL after the last line (the end card's hold). Inside a line, the pause at each
-comma, colon or semicolon is lengthened to at least BEAT where the voice ran the clauses together.
+GAP_ACT between acts, TAIL after the last line (the end card's hold). A line's own "hold" adds that many seconds
+after it, for a picture that needs to land. Inside a line, the pause at each comma, colon or semicolon is lengthened to at least BEAT where the voice ran the clauses together.
 """
 import json, os, re, subprocess, sys
 
@@ -93,7 +93,7 @@ for i, s in enumerate(segs):
     elif nxt["act"] != s["act"]:
         t = s["end"] + GAP_ACT
     else:
-        t = s["end"] + (GAP_SOFT if s["sub"].rstrip().endswith("；") else GAP)
+        t = s["end"] + (GAP_SOFT if s["sub"].rstrip().endswith("；") else GAP) + s.get("hold", 0)
 total = round(t, 3)
 
 # 3. one voice track: clips and silences through the concat demuxer (sample-exact for PCM)
