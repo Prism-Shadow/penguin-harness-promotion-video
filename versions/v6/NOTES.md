@@ -1,7 +1,7 @@
 # v6 — 持续自进化的 Harness OS / the self-evolving Harness OS
 
-- 日期 Date: 2026-12-02
-- 时长 Length: 3:13.8（zh），3:16.8（en）
+- 日期 Date: 2026-12-03
+- 时长 Length: 3:13.4（zh），3:16.8（en）
 - 语言 Languages: 中文、English
 - 配音 Voices: DeepSeek TTS `tide`（中文，男声 / male），`stella`（English，女声 / female）
 - 音乐 Music: huashu-motion 合成配乐 `cinematic`，96 BPM / synthesized score
