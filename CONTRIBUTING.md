@@ -62,30 +62,26 @@ narration's timing changes, and once in every fresh clone.
   node into its English string in the English cut, and `CMAP` maps each Chinese timing anchor to the English phrase
   that lands at the same moment. The English cut hides the 50-yuan Token line (`#note`).
 - Every scene is a `<section class="scene">`, one per beat, in film order: `#scA` pelican, `#scB` three generations,
-  `#scHero` (the apps whose versions climb, the loop around the mark), `#scC` why self-evolution needs an OS, `#scD`
-  scattered Harnesses, `#scE` App Center + SDK + one app as a Harness, `#scF` scheduler + the token bill, `#scK`
-  shared memory and Trace, `#scG` wish-style programming and tuning, `#scL` one RSI interface for n apps × n
-  algorithms, `#scW` the swarm at work, `#scM` what one evolution costs, `#scO` the OS evolving itself, `#scH` the
-  three columns, `#scP` personal Harness OS desktops, `#scI` app market, `#scQ` the galaxy of personal desktops,
+  `#scHero` the reveal, `#scC` why an OS for Harnesses, `#scD` scattered Harnesses, `#scE` App Center + SDK + one app
+  as a Harness, `#scF` scheduler + the token bill, `#scK` shared memory and Trace, `#scG` wish-style programming and
+  tuning, `#scL` swarm self-evolution (one RSI interface for n apps × n algorithms, then the swarm at work), `#scM`
+  what one evolution costs, `#scH` the three columns, `#scI` app market, `#scQ` the galaxy of personal desktops,
   `#scJ` end card. Timeline labels `scene:<id>` name them in the studio
   (`tools/om studio film-zh`); the studio edits `film-zh/index.html`, so carry its changes back to `film/index.html`
   before `tools/make-lang.sh` copies over them.
-- The film's spine is the OS evolving while you watch: `#osBadge`, above every scene, flies out of the hero mark and
-  shows the OS's version from then until the galaxy. `rounds(t)` in the clock section counts its steps from time
-  alone (faster as the film goes on, with a burst while `#scO` plays), and `#scO` shows the same count large.
+- What evolves on screen is the apps, each a Harness with its own version number. The OS is where they run, share and
+  get scheduled; it has no version of its own.
 - Timing is anchored to the voice: `S('s07')` is when line s07 starts, `F('s09', 0.45)` a share of the way through
   it, `C('浓缩成了基础 SDK')` when the subtitle cue holding that phrase starts. A re-recorded line moves its picture
   with it in both languages.
 - `#space` is the moving background behind every dark scene (aurora, three depths of stars, particles), drawn from
-  time in `OM.clock(...)` at the end of the file, like typing text, logs, counters and the subtitles. It rises with the
-  film: the stars drift faster and the light widens and brightens from the first frame to the last.
+  time in `OM.clock(...)` at the end of the file, like typing text, logs, counters and the subtitles.
   `window.FREEZE_BG` and `window.NO_TWINKLE` (set by `tools/jitter.sh`) freeze it so the stillness check sees content only.
 - Layout sits on one grid: 120 px outer margins, 12 columns of 118 px with 24 px gutters, headline lines at 84 and
   124, the content floor at 880 and the subtitle line at 966 (`tools/guides.sh` draws it over stills).
 - End-card values are composition variables: `tools/om vars film`, `tools/om set siteNote="…" film`.
 - The "Made with huashu-motion" signature stays off (`data-om-signature="off"` on `<html>`).
 - Pauses between lines are constants at the top of `tools/build_audio.py` (`LEAD`, `GAP`, `GAP_SOFT`, `GAP_ACT`, `TAIL`).
-  A line's `"hold"` in the narration adds that many seconds after it, for a picture that needs to land.
 
 ## Changing the narration
 

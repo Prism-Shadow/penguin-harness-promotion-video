@@ -10,7 +10,7 @@ Every cut is a GitHub Release; this folder records what changed in each one and 
 | [v3](v3/NOTES.md) | 2026-11-27 | 3:26 zh, 3:44 en | zh, en | `archive-v3` | 可重建（见说明）/ re-renderable (see its notes) |
 | [v4](v4/NOTES.md) | 2026-11-28 | 2:07 zh, 2:05 en | zh, en | `v4` | 完整 / complete |
 | [v5](v5/NOTES.md) | 2026-11-28 | 3:09 zh, 3:04 en | zh, en | `v5` | 完整 / complete |
-| [v6](v6/NOTES.md) | 2026-12-03 | 3:13 zh, 3:17 en | zh, en | `v6` | 完整 / complete |
+| [v6](v6/NOTES.md) | 2026-12-03 | 2:36 zh, 2:38 en | zh, en | `v6` | 完整 / complete |
 
 v1–v4 都是在建仓库之前做的。v4 的完整工程留了下来，就是导入提交里仓库根目录的源文件。v1–v3 只留下了成片、旁白快照、开始下一轮修改前备份的场景文件，v3 还留下了配音片段；这些文件原样放在 `versions/vN/` 中，没有补造任何提交历史。
 
