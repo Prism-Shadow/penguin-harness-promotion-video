@@ -6,7 +6,7 @@ kernel-title 57.9 180 372 1560 56
 token-bill 71.2 120 120 700 120
 memory-pool 75.3 680 300 560 330
 wish-card 85.1 1000 170 810 240
-rsi-algorithms 103.5 1400 214 340 606
+rsi-algorithms 103.7 1400 214 340 606 20
 workflow-node 106.0 548 306 72 88
 evolution-cost 113.0 740 270 440 390
 os-traces 116.0 120 202 455 396
