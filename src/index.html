@@ -355,7 +355,8 @@
   #harnessCard { left: 1040px; top: 136px; width: 760px; height: 744px; }
   #kernel { left: 160px; top: 344px; width: 1600px; height: 536px; }
   .col { top: 256px; height: 624px; }
-  .col .ill { top: 322px; }
+  .col .ill { top: 304px; }
+  .scene.dark .tnode.teacher { color: #fff; }
   #market { top: 128px; height: 752px; }
   #mgrid { top: 112px !important; }
 
@@ -451,9 +452,9 @@
   #doneRow { position: absolute; left: 0; top: 846px; width: 1920px; height: 36px; }
   .dn { position: absolute; top: 0; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgba(52,199,120,.18); border: 1px solid rgba(90,220,150,.6); color: #7be0a6; opacity: 0; }
   #cRing { left: 610px; top: 110px; width: 700px; height: 700px; }
-  #cPre, #cPre2 { left: 0; right: 0; top: 238px; text-align: center; font-size: 44px; color: var(--blue); white-space: nowrap; }
-  #cPre2 { top: 300px; font-size: 68px; color: #eef3ff; }
-  #cNum { left: 0; right: 0; top: 372px; text-align: center; font-family: "Inter"; font-weight: 800; font-size: 300px; line-height: 1; letter-spacing: -.03em; color: #fff; text-shadow: 0 0 70px rgba(90,150,255,.75), 0 0 6px rgba(255,255,255,.5); }
+  #cPre, #cPre2 { left: 0; right: 0; top: 212px; text-align: center; font-size: 44px; color: var(--blue); white-space: nowrap; }
+  #cPre2 { top: 270px; font-size: 68px; color: #eef3ff; }
+  #cNum { left: 0; right: 0; top: 378px; text-align: center; font-family: "Inter"; font-weight: 800; font-size: 290px; line-height: 1; letter-spacing: -.03em; color: #fff; text-shadow: 0 0 70px rgba(90,150,255,.75), 0 0 6px rgba(255,255,255,.5); }
   .capp { position: absolute; width: 150px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
   .capp .icon { width: 96px; height: 96px; border-radius: 22px; }
   #cLines path { fill: none; stroke: rgba(127,176,255,.34); stroke-width: 2.5; }
@@ -1009,7 +1010,7 @@
   $('#cRing').innerHTML = loopRing(320, 350, 9, 0.86, '#8ab4f8', 'cRingG');
   $('#cPre').textContent = L('一次进化', 'One evolution');
   $('#cPre2').textContent = L('仅需不到', 'for under');
-  const CA = [['competitor', 400, 214], ['data', 270, 452], ['slides', 400, 690], ['support', 1520, 214], ['contracts', 1650, 452], ['weekly', 1520, 690]];
+  const CA = [['competitor', 400, 214], ['data', 270, 460], ['slides', 400, 690], ['support', 1520, 214], ['contracts', 1650, 460], ['weekly', 1520, 690]];
   $('#cApps').innerHTML = CA.map(([k, x, y], i) => `<div class="capp" id="ca${i}" style="left:${x - 75}px;top:${y - 48}px">${iconHTML(k)}<span class="vp num" id="cv${i}">v1</span></div>`).join('');
   const cEnd = ([, x, y]) => { const d = Math.hypot(x - 960, y - 460), f = 334 / d; return [[x + (960 - x) * 74 / d, y + (460 - y) * 74 / d], [960 + (x - 960) * f, 460 + (y - 460) * f]]; };
   $('#cLines').innerHTML = CA.map((c) => { const [a, b] = cEnd(c); return `<path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)} L${b[0].toFixed(1)} ${b[1].toFixed(1)}" pathLength="1"/>`; }).join('') + '<g id="cDots"></g>';
@@ -1268,7 +1269,7 @@
   tl.fromTo('#blRedT', { opacity: 0 }, { opacity: 1, duration: 0.3 }, blT + 0.6);
   tl.fromTo('#blBlue', { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut' }, blT + 0.5);
   tl.fromTo('#blArea, #blBlueT', { opacity: 0 }, { opacity: 1, duration: 0.5 }, blT + 1.3);
-  tl.fromTo('#blRed, #blRedT', { opacity: 1 }, { opacity: 0.45, duration: 0.5 }, blT + 1.4);
+  tl.fromTo('#blRed, #blRedT', { opacity: 1 }, { opacity: 0.62, duration: 0.5 }, blT + 1.4);
   tl.fromTo('#billHead', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: 'expo.out' }, C('账单再也不会爆炸') - 0.1);
 
   // shared memory and Trace: one app's experience, every app's to use
