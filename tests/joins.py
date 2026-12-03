@@ -2,7 +2,7 @@
 """Measure how a clip joins two words: is there a pause between them, or are they read as one phrase?
 
 usage: joins.py <clip.wav> <left> <right> [--model large-v3]
-e.g.   joins.py audio/zh/clips/s09.wav 模型 Token
+e.g.   joins.py assets/voice/zh/s09.wav 模型 Token
 
 Needs faster-whisper (pip install faster-whisper; not needed for anything else here). It transcribes the clip with
 word timings and prints, for the join between <left> and <right> (matched case-insensitively in the transcript):

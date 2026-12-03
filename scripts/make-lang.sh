@@ -1,22 +1,24 @@
 #!/bin/bash
-# usage: tools/make-lang.sh [zh] [en]
-# film/ is the one source (index.html, glyphs.js, assets/, vendor/). Each language gets a project folder
-# film-<lang>/ that om renders: a copy of index.html, lang.js, its own timeline.js (tools/build_audio.py)
-# and its own assets/sound.wav (om sound); everything else is linked back to film/.
+# usage: scripts/make-lang.sh [zh] [en]
+# src/ and assets/ are the one source. Each language gets a project folder
+# build/<lang>/ that om renders: a copy of index.html, lang.js, its own timeline.js (scripts/build_audio.py)
+# and its own assets/sound.wav (om sound); everything else is linked back to the source and to
+# the files scripts/setup.sh restored (build/vendor/, build/fonts/).
 set -e
 cd "$(dirname "$0")/.."
-for f in film/vendor/gsap.min.js film/vendor/om.js film/assets/fonts/Inter-var.woff film/assets/fonts/misans/misans.css; do
-  [ -f "$f" ] || { echo "make-lang: $f is missing — run tools/setup.sh first (see README)" >&2; exit 1; }
+for f in build/vendor/gsap.min.js build/vendor/om.js build/fonts/Inter-var.woff build/fonts/misans/misans.css; do
+  [ -f "$f" ] || { echo "make-lang: $f is missing — run scripts/setup.sh first (see README)" >&2; exit 1; }
 done
 for lang in "${@:-zh en}"; do
   for l in $lang; do
-    d=film-$l
+    d=build/$l
     mkdir -p $d/assets
-    cp film/index.html $d/index.html
+    cp src/index.html $d/index.html
     echo "window.LANG = '$l';" > $d/lang.js
-    ln -sfn ../film/glyphs.js $d/glyphs.js
-    ln -sfn ../film/vendor $d/vendor
-    for a in brand fonts market icons; do ln -sfn ../../film/assets/$a $d/assets/$a; done
+    ln -sfn ../../src/glyphs.js $d/glyphs.js
+    ln -sfn ../vendor $d/vendor
+    ln -sfn ../../fonts $d/assets/fonts
+    for a in brand market icons; do ln -sfn ../../../assets/$a $d/assets/$a; done
     echo "$d ready"
   done
 done

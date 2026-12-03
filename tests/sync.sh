@@ -1,5 +1,5 @@
 #!/bin/bash
-# usage: tools/sync.sh <video> <cue-start>...  : voice onset near each subtitle cue start (from the audio alone)
+# usage: tests/sync.sh <video> <cue-start>...  : voice onset near each subtitle cue start (from the audio alone)
 v=$1; shift
 for c in "$@"; do
   a=$(python3 -c "print(round($c-1.0,3))")

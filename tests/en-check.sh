@@ -1,13 +1,13 @@
 #!/bin/bash
-# usage: tools/en-check.sh — the English cut must carry no Chinese and no token-bonus line.
+# usage: tests/en-check.sh — the English cut must carry no Chinese and no token-bonus line.
 # Checks the English subtitles, the English narration, and the English page as the browser builds it
 # (DOM after the scripts ran, minus scripts/styles and the hidden bonus line), plus text drawn at several times.
 cd "$(dirname "$0")/.."
-. tools/env.sh
+. scripts/env.sh
 CH=${OM_CHROME:?no Chrome or Chromium found: set OM_CHROME}
-echo "srt:        CJK lines $(grep -cP '[\x{3400}-\x{9fff}\x{3000}-\x{303f}\x{ff00}-\x{ffef}]' out/penguinharness-promo-en.srt)  bonus mentions $(grep -vE '^[0-9]+$|-->' out/penguinharness-promo-en.srt | grep -ciE '\b50\b|yuan|元|bonus|红包|token bonus')"
-echo "narration:  CJK $(python3 -c "import json,re;d=json.load(open('narration-en.json'));print(sum(bool(re.search(r'[㐀-鿿]',x['sub']+x['tts'])) for x in d))")  bonus $(grep -ciE '50 ?yuan|bonus|50元|元' narration-en.json)"
-"$CH" --headless=new --disable-gpu --allow-file-access-from-files --virtual-time-budget=8000 --dump-dom "file://$PWD/film-en/index.html" 2>/dev/null > /tmp/ph-dom-en.html
+echo "srt:        CJK lines $(grep -cP '[\x{3400}-\x{9fff}\x{3000}-\x{303f}\x{ff00}-\x{ffef}]' dist/penguinharness-promo-en.srt)  bonus mentions $(grep -vE '^[0-9]+$|-->' dist/penguinharness-promo-en.srt | grep -ciE '\b50\b|yuan|元|bonus|红包|token bonus')"
+echo "narration:  CJK $(python3 -c "import json,re;d=json.load(open('src/narration-en.json'));print(sum(bool(re.search(r'[㐀-鿿]',x['sub']+x['tts'])) for x in d))")  bonus $(grep -ciE '50 ?yuan|bonus|50元|元' src/narration-en.json)"
+"$CH" --headless=new --disable-gpu --allow-file-access-from-files --virtual-time-budget=8000 --dump-dom "file://$PWD/build/en/index.html" 2>/dev/null > /tmp/ph-dom-en.html
 python3 - <<'PY'
 import re, html
 s = open('/tmp/ph-dom-en.html', encoding='utf-8').read()

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""usage: tools/offset.py <video> <voice.wav> <t>...
+"""usage: tests/offset.py <video> <voice.wav> <t>...
 For each time t, cross-correlates the 10 ms loudness envelope of the final mix against the
 voice track over [t-1, t+5] and prints the lag of best fit (positive = mix audio is late)."""
 import array, subprocess, sys

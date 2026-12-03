@@ -2,7 +2,7 @@
 # environment wins, so OM, OM_CHROME and OM_SAMPLES can be pointed elsewhere for one command.
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 HM="$ROOT/third_party/huashu-motion"
-export OM=${OM:-$ROOT/tools/om}
+export OM=${OM:-$ROOT/scripts/om}
 # The score is synthesized by huashu-motion from the timeline. An installed sample pack (om samples build) would
 # play some instruments from recordings and change it; every cut so far was made without one.
 export OM_SAMPLES=${OM_SAMPLES:-off}
