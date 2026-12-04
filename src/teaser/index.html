@@ -97,10 +97,15 @@ V:HAT inst=drums kit=pop gain=0.6
   // the sound follows the picture
   OM.music({ bpm: 96 });
   film.hits.forEach((h, k) => OM.sfx('thud', h.t, { gain: 0.24 + 0.014 * k, pan: (h.x - 960) / 1600 }));   // an app runs into another
-  film.ROW.forEach((t, k) => OM.sfx('pop', t, { gain: 0.4, note: 2 * k }));                                 // a department is in its row
-  OM.sfx('whoosh', film.COST + 0.2, { gain: 0.25, pan: 0.3 });                                              // the column comes in, then sinks
-  OM.sfx('slide', film.SINK + 0.05, { gain: 0.22, pan: 0.3, dur: 0.42 });
-  film.BETTER.forEach((t, k) => { OM.sfx('ding', t + 0.07, { gain: 0.35, note: 2 + 2 * k }); [0.47, 0.51, 0.57].forEach((d, j) => OM.sfx('pop', t + d, { gain: 0.26, note: 2 * k + j + 1, pan: 0.2 * (j - 1) })); });
+  film.lands.forEach((t, k) => OM.sfx('tick', t, { gain: 0.16, pan: 0.3 * ((k / 4 | 0) - 1) }));           // an app drops into its folder
+  film.FULL.forEach((t, k) => OM.sfx('pop', t, { gain: 0.4, note: 2 * k, pan: 0.3 * (k - 1) }));            // the last one
+  OM.sfx('whoosh', film.PARK + 0.2, { gain: 0.3 });                                                         // the folders go down
+  OM.sfx('whoosh', film.RISE + 0.12, { gain: 0.22, pan: -0.4 });                                            // the coin comes up
+  OM.sfx('slide', film.ROLL, { gain: 0.2, dur: film.DOWN - film.ROLL });                                    // it rolls down, and stops
+  OM.sfx('thud', film.DOWN - 0.03, { gain: 0.35, pan: 0.4 });
+  OM.sfx('whoosh', film.GONE + 0.18, { gain: 0.22 });
+  OM.sfx('pop', film.GO + 0.04, { gain: 0.35 });                                                            // the app leaves its folder, climbs
+  [...film.BETTER, film.TOP].forEach((t, k) => OM.sfx('ding', t, { gain: 0.3, note: 2 * k, pan: 0.25 * k })); // better, better, up
   OM.sfx('whoosh', film.IN + 0.18, { gain: 0.35 });
   OM.sfx('impact', land, { gain: 0.4 });
   window.__timelines = window.__timelines || {};

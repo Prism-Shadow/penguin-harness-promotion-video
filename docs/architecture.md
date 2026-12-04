@@ -53,11 +53,11 @@ assets/voice/teaser/      its recordings
 ```
 
 There is no text before the end card. Three departments, one colour each, send in their Agent apps, and every new one
-knocks others out of place. A desktop opens and the apps sort themselves by colour, one row per department. A gold column,
-what it all costs, sinks to a third; the apps get better twice, one first and the others after it; then they slide into
-the penguin tile in the dock, which grows into the logo. How the apps run into each other is worked out once, when the page
-loads, from the entry points in `ENTER`. For stills, `scripts/teaser.sh --build zh`, then
-`FILM=build/teaser-zh scripts/stills.sh <tag> 0,2.5,5`.
+knocks others out of place. The apps shrink into one folder per department, and the folders go down to the taskbar, beside
+the penguin tile. A coin rolls down and leaves a falling gold curve, what it all costs. One app leaves its folder, climbs
+and gets better twice, and leaves a rising blue curve. Then everything gathers into the penguin tile, which becomes the logo.
+How the apps run into each other is worked out once, when the page loads, from the entry points in `ENTER`. For stills,
+`scripts/teaser.sh --build zh`, then `FILM=build/teaser-zh scripts/stills.sh <tag> 0,2.5,5`.
 
 ## Editing the scenes
 

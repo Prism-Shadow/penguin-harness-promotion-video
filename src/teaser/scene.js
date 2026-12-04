@@ -1,7 +1,8 @@
 // The teaser's picture, drawn on a canvas as a pure function of time, so any frame can be rendered on its own.
-// Three departments, one colour each, send in their apps until these knock each other into a heap. One desktop opens and
-// they sort themselves by colour. What it costs sinks; the apps get better, twice; then they go into the penguin tile in
-// the dock, which becomes the logo. Flat shapes, and after the heap one thing moves at a time.
+// Three departments, one colour each, send in their apps until these knock each other into a heap. The apps are put away
+// into three folders, and the folders onto the taskbar. Then the middle belongs to one picture at a time: a coin rolls down
+// and leaves the falling curve of what it costs; an app climbs, better each time, and leaves the rising one. Everything
+// goes into the penguin tile, which becomes the logo.
 window.TeaserScene = function (canvas, logo, B, EN) {
   const W = 1920, H = 1080;
   const clamp = (v) => Math.max(0, Math.min(1, v));
@@ -12,21 +13,21 @@ window.TeaserScene = function (canvas, logo, B, EN) {
   const c = canvas.getContext('2d');
   c.lineCap = c.lineJoin = 'round';
 
-  const WHITE = [242, 246, 255], GOLD = [255, 200, 92], NIGHT = '#050b1d', PANE = '#11265a';
-  const rgb = (q) => `rgb(${q.map(Math.round)})`;
+  const WHITE = [242, 246, 255], GOLD = [255, 200, 92], NIGHT = [5, 11, 29], SKY = [92, 154, 255];
+  const rgb = (q) => `rgb(${q.map(Math.round)})`, mix = (a, b, u) => a.map((v, i) => lerp(v, b[i], u));
 
   // ---------- when things happen ----------
-  const OPEN = B(6), ROW = [B(7), B(7.5), B(8)];           // the desktop opens; then one department after the other is in its row
-  const COST = B(9), SINK = 6.47;                          // the column comes into view, then sinks
-  const HOME = 7.37;                                       // the desktop is back in the middle
-  const BETTER = [B(13), B(15)];                           // one icon gets better, the others follow
+  const OPEN = B(6), FULL = [B(7), B(7.5), B(8)];          // the folders open; then one after the other has its last app
+  const PARK = 5.1;                                        // the folders go down to the taskbar
+  const RISE = 5.76, ROLL = 6.14, DOWN = 7, GONE = 7.42;   // the coin comes up, rolls, is down; the money leaves
+  const GO = 7.76, START = 8.1, BETTER = [B(14), B(15)], TOP = B(16);      // the app leaves its folder, climbs, gets better twice, is up
   const IN = 10.62, GROW = IN + 0.3, LAND = B(18);         // into the tile; the tile becomes the logo
 
   // ---------- the apps ----------
-  const DEPT = [                                           // colour; the row it ends up in; the side it comes from; its apps
-    { rgb: [0, 148, 127], row: 0, from: [960, -170], first: [960, 300], apps: ['chart', 'pie', 'page', 'calendar', 'shield'] },
-    { rgb: [1, 93, 252], row: 1, from: [-170, 560], first: [440, 590], apps: ['code', 'gear', 'lens', 'folder', 'layers'] },
-    { rgb: [214, 48, 112], row: 2, from: [2090, 560], first: [1480, 590], apps: ['horn', 'chat', 'bag', 'mail', 'heart'] },
+  const DEPT = [                                           // colour; its folder, from the left; the side it comes from; its apps
+    { rgb: [0, 148, 127], col: 1, from: [960, -170], first: [960, 300], apps: ['chart', 'pie', 'page', 'calendar', 'shield'] },
+    { rgb: [1, 93, 252], col: 0, from: [-170, 560], first: [440, 590], apps: ['code', 'gear', 'lens', 'folder', 'layers'] },
+    { rgb: [214, 48, 112], col: 2, from: [2090, 560], first: [1480, 590], apps: ['horn', 'chat', 'bag', 'mail', 'heart'] },
   ];
   const bar = (x, y, w, h, r) => { const p = new Path2D(); p.roundRect(x, y, w, h, r); return p; };
   const sum = (...ps) => { const p = new Path2D(); ps.forEach((q) => p.addPath(typeof q === 'string' ? new Path2D(q) : q)); return p; };
@@ -87,16 +88,14 @@ window.TeaserScene = function (canvas, logo, B, EN) {
     }));
     for (const b of apps) b.path.push(t >= b.at ? [b.p[0], b.p[1], b.a] : null);
   }
-  DEPT.forEach((d) => apps.filter((b) => b.d === d).sort((a, b) => a.path[a.path.length - 1][0] - b.path[b.path.length - 1][0]).forEach((b, i) => { b.slot = [960 + (i - 2) * 244, 220 + d.row * 242]; b.col = i; }));
   const heap = (b, t) => { const q = (t - T0) * FPS, n = Math.floor(q), e = b.path[Math.min(n, b.path.length - 1)], f = b.path[Math.min(n + 1, b.path.length - 1)]; return e && f.map((v, j) => lerp(e[j], v, q - n)); };
 
   // ---------- an icon; lv: 0, 1 or 2, how often it has got better ----------
-  const SIZE = 156;
   // flat; then bigger and raised on a white edge; then bigger again, a white face on a coloured edge twice as high
   const icon = (name, x, y, size, turn, colour, lv, edge) => {
     const g = GLYPH[name], s = size, r = s * 0.25, step = s * 0.09, white = lv > 1;   // the new face is there at once, the pop carries it
     c.save(); c.translate(x, y - lv * step / 2); c.rotate(turn);
-    if (edge > 0) { c.beginPath(); c.roundRect(-s / 2, -s / 2, s, s, r); c.lineWidth = 14 * edge; c.strokeStyle = NIGHT; c.stroke(); }
+    if (edge > 0) { c.beginPath(); c.roundRect(-s / 2, -s / 2, s, s, r); c.lineWidth = 14 * edge; c.strokeStyle = rgb(NIGHT); c.stroke(); }
     const slab = (h, q) => { c.fillStyle = rgb(q); c.beginPath(); c.roundRect(-s / 2, -s / 2, s, s + h, r); c.fill(); };
     if (lv > 0) slab(lv * step, white ? colour : WHITE);
     slab(0, white ? WHITE : colour);
@@ -106,42 +105,62 @@ window.TeaserScene = function (canvas, logo, B, EN) {
     c.restore();
   };
 
-  // ---------- the desktop, with its dock; the column ----------
-  const WIN = { w: 1320, h: 920, y: 540 }, TILE = { y: 922, size: 118 }, PAN = -170;
-  const desktop = (dx, open, alpha) => {
-    if (open <= 0 || alpha <= 0) return;
-    const k = lerp(0.6, 1, open), w = WIN.w * k, h = WIN.h * k, x = 960 + dx - w / 2, y = WIN.y - h / 2;
-    c.globalAlpha = Math.min(1, open * 2) * alpha;
-    c.beginPath(); c.roundRect(x, y, w, h, 56); c.fillStyle = PANE; c.fill();
-    c.save(); c.clip(); c.fillStyle = '#1b3779'; c.fillRect(x, y + h - 156 * k, w, h); c.restore();
-    c.globalAlpha = 1;
+  // ---------- the folders, the taskbar ----------
+  const BAR = { y: 944, h: 136 }, TILE = { x: 780, y: 1012, size: 100 }, DOCK = [900, 1020, 1140];
+  const SIZE = 420, MINI = 92, SLOT = (i) => [(i < 3 ? i - 1 : i - 3.5) * 122, i < 3 ? -61 : 61];   // three above two
+  const lands = (d, i) => FULL[d.col] - 0.05 * (4 - i);    // one after the other
+  const folder = (d, t, into) => {                         // where it is and how big: in the middle, then on the taskbar, then in the tile
+    const open = move(t, OPEN + 0.05 * d.col, 0.3, out3), park = move(t, PARK + 0.03 * d.col, 0.36), bump = [0, 1, 2, 3, 4].reduce((n, i) => n + (i < 4 ? 0.025 : 0.07) * Math.sin(Math.PI * clamp((t - lands(d, i)) / (i < 4 ? 0.12 : 0.26))), 0);   // it gives a little at every app, more at the last
+    const x = lerp(960 + (d.col - 1) * 530, DOCK[d.col], park), y = lerp(470, TILE.y, park);
+    return { open, x: TILE.x + (x - TILE.x) * into, y, k: lerp(lerp(0.6, 1, open), 92 / SIZE, park) * (1 + bump) * into };
   };
-  const column = (x, top) => {
-    const w = 190, shape = (y, q) => { c.fillStyle = q; c.beginPath(); c.roundRect(x - w / 2, y, w, 1000 - y, [w / 2, w / 2, 28, 28]); c.fill(); };
-    shape(80, PANE); shape(top, rgb(GOLD));                // the dark part is what it used to cost
-    c.save(); c.translate(x, top + w / 2 + 6); c.strokeStyle = '#4d3005'; c.lineWidth = 14;
+
+  // ---------- what it costs ----------
+  const under = (edge, to, drop, colour) => { c.fillStyle = rgb(colour); c.beginPath(); c.moveTo(0, H + drop); for (let x = 0; x < to; x += 8) c.lineTo(x, edge(x) + drop); c.lineTo(to, edge(to) + drop); c.lineTo(to, H + drop); c.fill(); };
+  const fall = (x) => 870 - 705 * Math.max(0, 1 - x / W) ** 1.6, R = 140;
+  const money = (t) => {                                   // the gold is there up to the coin; when the coin stops, it runs on to the edge
+    const up = move(t, RISE, 0.32, out3) - move(t, GONE, 0.32); if (up <= 0) return;
+    const f = (1 - Math.cos(Math.PI * clamp((t - ROLL) / (DOWN - ROLL)))) / 2, at = lerp(210, 1690, f), s = (fall(at + 1) - fall(at - 1)) / 2, n = Math.hypot(1, s), x = at + R * s / n, drop = (1 - up) * 900;
+    under(fall, lerp(x, W, move(t, DOWN - 0.12, 0.24)), drop, GOLD);
+    c.save(); c.translate(x, fall(at) - R / n + drop); c.rotate(4 * Math.PI * f);
+    for (const [k, q] of [[1, '#4d3005'], [0.955, '#ffe0a0'], [0.8, rgb(GOLD)]]) { c.fillStyle = q; c.beginPath(); c.arc(0, 0, R * k, 0, 7); c.fill(); }
+    c.scale(R / 92, R / 92); c.strokeStyle = '#4d3005'; c.lineWidth = 13;
     c.stroke(new Path2D(EN ? 'M26-20c-3-13-13-18-26-18s-26 6-26 18 11 17 26 20 27 7 27 20-13 19-27 19-25-6-27-19M0-56v112' : 'M-32-46L0-4L32-46M0-4V50M-28 8H28M-28 29H28'));
     c.restore();
   };
 
+  // ---------- one app getting better, and the curve it leaves ----------
+  const GROWN = [130, 210, 320], X0 = 90, X1 = 1690, rise = (x) => 850 - 612 * (Math.exp(5 * Math.max(0, x - X0) / (X1 - X0)) - 1) / (Math.exp(5) - 1);
+  const climb = (t) => lerp(X0, X1, clamp((t - START) / (TOP - START)));
+  const area = (t) => { const x = climb(t), up = move(t, START - 0.1, 0.16); if (up > 0) under(rise, lerp(x, W, move(t, TOP, 0.2) - move(t, IN, 0.14)), 120 * (1 - up), SKY); };       // up to the app; when it is up, on to the edge
+  const growth = (t) => {
+    if (t < GO) return;
+    const me = DEPT[1].apps[0], x = climb(t), out = move(t, GO, START - GO), lv = BETTER.filter((at) => t > at).length, put = (px, size, n) => icon(me, px, rise(px), size, 0, DEPT[1].rgb, n, 1);
+    BETTER.slice(0, lv).forEach((at, i) => put(climb(at), GROWN[i], i));                                // the versions it has left behind
+    const from = lv ? BETTER[lv - 1] : START, to = [...BETTER, TOP][lv], size = lerp(GROWN[Math.max(0, lv - 1)], GROWN[lv], clamp((t - from) / (to - from)) ** 0.7) * (1 + (lv && 0.16) * Math.sin(Math.PI * clamp((t - from) / 0.28)));
+    icon(me, lerp(DOCK[0], x, out), lerp(TILE.y, rise(x), out) - 170 * Math.sin(Math.PI * out), lerp(20, size, out ** 0.5), 0, DEPT[1].rgb, lv, out);
+  };
+
   const draw = (t) => {
     c.clearRect(0, 0, W, H);
-    const aside = move(t, COST, 0.4) - move(t, HOME, 0.35), dx = PAN * aside;
-    desktop(dx, move(t, OPEN, 0.3, out3), 1 - move(t, GROW, 0.25));
-    if (aside > 0) column(1695 + 330 * (1 - aside), lerp(80, 693, move(t, SINK, 0.48)));
-    const into = 1 - move(t, IN, 0.36);                     // the whole grid goes into the tile as it stands
-    const set = (b) => move(t, ROW[b.d.row] - 0.42, 0.42);  // a row that is taking its place is in front of what is still a heap
-    if (into > 0) for (const b of [...apps].sort((p, q) => (set(p) > 0 ? 3 - p.d.row : 0) - (set(q) > 0 ? 3 - q.d.row : 0))) {
-      const h = heap(b, t); if (!h) continue;
-      const e = set(b), x = lerp(h[0], b.slot[0], e), y = lerp(h[1], b.slot[1], e);
-      let lv = 0, pop = 0;                                 // the one in the middle goes first, the others follow from it
-      for (const at of BETTER) { const far = Math.hypot(b.col - 2, b.d.row - 1), u = t - at - (far && 0.3 + 0.1 * far); lv += move(u, 0, 0.14, out3); pop += (far ? 0.05 : 0.16) * Math.sin(Math.PI * clamp(u / 0.28)); }
-      icon(b.name, 960 + (x - 960) * into + dx, TILE.y + (y - TILE.y) * into, lerp(b.size, SIZE, e) * into * (1 + 0.1 * lv) * (1 + pop), h[2] * (1 - e), b.d.rgb, lv, 1 - e);
+    const into = 1 - move(t, IN, 0.36), away = 1 - move(t, GROW, 0.25), bar = move(t, OPEN, 0.3, out3);
+    money(t);
+    const gather = (f) => { if (into <= 0) return; c.save(); c.translate(TILE.x, TILE.y); c.scale(into, into); c.translate(-TILE.x, -TILE.y); f(t); c.restore(); };       // the curve and its apps, into the tile at the end
+    gather(area);
+    if (bar > 0 && away > 0) { c.globalAlpha = away; c.fillStyle = '#0d1a3e'; c.fillRect(0, BAR.y + BAR.h * (1 - bar), W, BAR.h); c.globalAlpha = 1; }
+    const F = DEPT.map((d) => folder(d, t, into));
+    if (into > 0) DEPT.forEach((d, i) => { const { open, x, y, k } = F[i]; if (open <= 0) return; c.globalAlpha = Math.min(1, open * 2); c.fillStyle = rgb(mix(d.rgb, NIGHT, 0.5)); c.beginPath(); c.roundRect(x - SIZE * k / 2, y - SIZE * k / 2, SIZE * k, SIZE * k, SIZE * k * 0.24); c.fill(); c.globalAlpha = 1; });
+    const put = (b) => move(t, lands(b.d, b.i) - 0.36, 0.36);       // into its folder, one after the other; in front of what is still a heap
+    if (into > 0) for (const b of [...apps].sort((p, q) => (put(p) > 0) - (put(q) > 0))) {
+      const h = heap(b, t); if (!h || (b.i === 0 && b.d === DEPT[1] && t > GO)) continue;
+      const e = put(b), { x, y, k } = F[DEPT.indexOf(b.d)], [sx, sy] = SLOT(b.i);
+      icon(b.name, lerp(h[0], x + sx * k, e), lerp(h[1], y + sy * k, e), lerp(b.size, MINI * k, e), h[2] * (1 - e), b.d.rgb, 0, 1 - e);
     }
-    // the penguin tile: one picture from the dock to the end card
+    gather(growth);
+    // the penguin tile: one picture from the taskbar to the end card
     const g = move(t, GROW, LAND - GROW), size = lerp(TILE.size, 270, g);
-    logo.style.opacity = move(t, ROW[2], 0.15, out3);
-    logo.style.transform = `translate(${960 + dx * (1 - g) - 225}px, ${lerp(TILE.y, EN ? 292 : 334, g) - 225}px) scale(${size / 450})`;
+    logo.style.opacity = move(t, FULL[2] + 0.02, 0.15, out3);
+    logo.style.transform = `translate(${lerp(TILE.x, 960, g) - 225}px, ${lerp(TILE.y, EN ? 292 : 334, g) - 225}px) scale(${size / 450})`;
   };
-  return { draw, ROW, COST, SINK, BETTER, IN, LAND, hits: hits.filter((h, i) => h.by.i && hits.findIndex((q) => q.by === h.by) === i) };   // the first hit of each newcomer
+  return { draw, FULL, PARK, RISE, ROLL, DOWN, GONE, GO, BETTER, TOP, IN, LAND, lands: FULL.flatMap((_, col) => [0, 1, 2, 3].map((i) => lands({ col }, i))), hits: hits.filter((h, i) => h.by.i && hits.findIndex((q) => q.by === h.by) === i) };   // the first hit of each newcomer
 };
