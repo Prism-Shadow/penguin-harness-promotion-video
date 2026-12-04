@@ -1,7 +1,7 @@
 [
  {"id": "s01", "act": 1, "sub": "It's almost 2027. Are we really still asking AI|to draw a pelican riding a bicycle?", "tts": "It's almost 2027. Are we really still asking AI to draw a pelican riding a bicycle?", "from": "v3"},
  {"id": "s02", "act": 1, "sub": "Look at how far Harnesses have come.|The first generation built you a code repository.", "tts": "Look at how far Harnesses have come. The first generation built you a code repository.", "from": "r4a"},
- {"id": "s03", "act": 1, "sub": "The second, led by DeepSeek Harness,|let anyone build their own Harness.", "tts": "The second, led by DeepSeek Harness, let anyone build their own Harness.", "from": null, "cuts": [2.25]},
+ {"id": "s03", "act": 1, "sub": "The second, led by DeepSeek Harness,|let anyone build their own Harness.", "tts": "The second, led by DeepSeek Harness, let anyone build their own Harness.", "from": null, "cuts": [2.64]},
  {"id": "s04", "act": 1, "sub": "Today, we're open-sourcing the third generation, a Super Harness:|PenguinHarness.|It's a Harness OS that keeps evolving on its own.", "tts": "Today, we're open-sourcing the third generation, a Super Harness: Penguin Harness. It's a Harness OS that keeps evolving on its own.", "from": "r4a"},
  {"id": "s05", "act": 2, "sub": "So why build an operating system for Harnesses?", "tts": "So why build an operating system for Harnesses?", "from": null},
  {"id": "s06", "act": 2, "sub": "The old way, a dozen standalone Harnesses|fight over compute and burn through your model tokens in seconds.", "tts": "The old way, a dozen standalone Harnesses fight over compute and burn through your model tokens in seconds.", "from": null, "cuts": [2.7]},
