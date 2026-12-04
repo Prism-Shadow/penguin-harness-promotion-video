@@ -52,12 +52,13 @@ src/teaser/narration.json the five voice lines per language and when each one st
 assets/voice/teaser/      its recordings
 ```
 
-There is no text before the end card. Three departments, one colour each, send in their Agent apps, and every new one
-knocks others out of place. The apps shrink into one folder per department, and the folders go down to the taskbar, beside
-the penguin tile. A coin rolls down and leaves a falling gold curve, what it all costs. One app leaves its folder, climbs
-and gets better twice, and leaves a rising blue curve. Then everything gathers into the penguin tile, which becomes the logo.
-How the apps run into each other is worked out once, when the page loads, from the entry points in `ENTER`. For stills,
-`scripts/teaser.sh --build zh`, then `FILM=build/teaser-zh scripts/stills.sh <tag> 0,2.5,5`.
+The only text before the end card is the name PenguinHarness. Three departments sit in closed frames, each with a person,
+its data and its own apps, and their messages bounce off the walls while more and more apps pile up. PenguinHarness lands:
+the walls come down, everything is sorted onto one platform by kind, and a message arrives. The platform becomes the taskbar.
+A coin rolls down and leaves a falling gold curve, what it all costs. One app leaves the taskbar, climbs and gets better
+twice, and leaves a rising blue curve. Then everything gathers into the penguin tile, which becomes the logo.
+
+For stills, `scripts/teaser.sh --build zh`, then `FILM=build/teaser-zh scripts/stills.sh <tag> 0,2.5,5`.
 
 ## Editing the scenes
 

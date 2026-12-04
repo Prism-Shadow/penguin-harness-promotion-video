@@ -22,7 +22,7 @@
   #halo { position: absolute; left: 460px; top: 0; width: 1000px; height: 1000px; border-radius: 50%; opacity: 0; background: radial-gradient(closest-side, rgba(70,140,255,.42), rgba(70,140,255,0)); }
   #logo { position: absolute; left: 0; top: 0; width: 450px; height: 450px; display: block; }
   .row { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; }
-  #name { top: 502px; font: 700 136px/1.2 "Inter"; letter-spacing: -.025em; }
+  #name { top: 502px; font: 700 136px/1.2 "Inter"; letter-spacing: -.025em; color: transparent; -webkit-background-clip: text; background-clip: text; }
   #claim { top: 688px; font-size: 72px; line-height: 1.3; }
   #repo { top: 822px; display: flex; justify-content: center; align-items: center; gap: 22px; font: 500 57px/1.3 "Inter"; }
   .en #name { top: 460px; } .en #claim { top: 640px; font-family: "Inter"; font-size: 68px; line-height: 1.24; letter-spacing: -.01em; } .en #repo { top: 856px; }
@@ -41,39 +41,39 @@
 </div>
 <script type="text/vnd.abc" id="om-score">
 X:1
-T:One desktop (a mess that climbs, the hit that ends it, the cost, the apps getting better, the mark)
-M:6/4
+T:One platform (walls and a mess that climbs, the hit that ends them, the cost, the app getting better, the mark)
+M:8/4
 L:1/8
 Q:1/4=96
 K:D
 V:MAR inst=marimba role=melody gain=1.3
-!mf! DFAF _E_G_B_G =EG_Bc | z12 | z12 | z12 |
+[M:8/4] !mf! DFAF DFAF _E_G_B_G =EG_Bc | [M:6/4] z12 | [M:5/4] z10 | z10 |
 V:PIZ inst=pizz gain=1.3
-!mf! D,zA,z _E,z_B,z E,zA,z | z12 | z12 | z12 |
+[M:8/4] !mf! D,zA,z D,zA,z _E,z_B,z E,zA,z | [M:6/4] z12 | [M:5/4] z10 | z10 |
 V:UKE inst=uke gain=0.8
-!mp! z[FA]z[FA] z[_G_B]z[_G_B] z[G_B]z2 | z12 | z12 | z12 |
+[M:8/4] !mp! z[FA]z[FA] z[FA]z[FA] z[_G_B]z[_G_B] z[G_B]z2 | [M:6/4] z12 | [M:5/4] z10 | z10 |
 V:STA inst=stacc gain=0.6
-!mp! z4 _E/_G/_E/_G/ _B/_G/_B/_G/ !f! _B/c/_B/c/ e/c/e/c/ | z12 | !f! G/G/B/B/ d/d/B/B/ A/A/c/c/ e/e/c/c/ d/d/f/f/ e/e/a/a/ | z12 |
+[M:8/4] !mp! z8 _E/_G/_E/_G/ _B/_G/_B/_G/ !f! _B/c/_B/c/ e/c/e/c/ | [M:6/4] z12 | [M:5/4] !f! G/G/B/B/ d/d/B/B/ A/A/c/c/ d/d/f/f/ e/e/a/a/ | z10 |
 V:PLK inst=pluck gain=1
-z12 | !f! D/F/A/d/ f/a/f/d/ A/F/A/d/ !mf! G/B/d/g/ b/g/d/B/ G/B/d/g/ | !mf! G/B/d/g/ b/g/d/B/ A/c/e/a/ c'/a/e/c/ z4 | z12 |
+[M:8/4] z16 | [M:6/4] !f! D/F/A/d/ f/a/f/d/ A/F/A/d/ !mf! G/B/d/g/ b/g/d/B/ G/B/d/g/ | [M:5/4] !mf! G/B/d/g/ b/g/d/B/ A/c/e/a/ z4 | z10 |
 V:PAD inst=warmpad gain=0.9
-!mp! [D,A,D]4 [_E,_B,_E]4 [E,_B,C]4 | !f! [D,A,DF]6 !mf! [G,DGB]6 | [G,DGB]4 [A,EAc]4 [B,DF]2[A,CE]2 | [D,A,DF]12 |
+[M:8/4] !mp! [D,A,D]8 [_E,_B,_E]4 [E,_B,C]4 | [M:6/4] !f! [D,A,DF]6 !mf! [G,DGB]6 | [M:5/4] [G,DGB]4 [A,EAc]2 [B,DF]2[A,CE]2 | [D,A,DF]10 |
 V:STR inst=strings gain=0.8
-z8 !p! !crescendo(! [A,,E,]4 !crescendo)! | !ff! [D,A,DF]6 !mp! [G,B,DG]6 | !mf! !crescendo(! [G,B,DG]4 [A,CEA]4 [B,DFB]2[A,CEA]2 !crescendo)! | !f! [D,A,DF]12 |
+[M:8/4] z12 !p! !crescendo(! [A,,E,]4 !crescendo)! | [M:6/4] !ff! [D,A,DF]6 !mp! [G,B,DG]6 | [M:5/4] !mf! !crescendo(! [G,B,DG]4 [A,CEA]2 [B,DFB]2[A,CEA]2 !crescendo)! | !f! [D,A,DF]10 |
 V:BRS inst=brass gain=0.7
-z12 | !ff! [D,A,DF]4 z8 | z12 | !mf! [D,A,DF]4 z8 |
+[M:8/4] z16 | [M:6/4] !ff! [D,A,DF]4 z8 | [M:5/4] z10 | !mf! [D,A,DF]4 z6 |
 V:BEL inst=glock gain=0.9
-z12 | z4 !f! f/a/d' !mf! g/b/d'/b/ g/b/d'/g'/ z2 | z12 | z12 |
+[M:8/4] z16 | [M:6/4] z4 !f! f/a/d' !mf! g/b/d'/b/ g/b/d'/g'/ z2 | [M:5/4] z10 | z10 |
 V:VLN inst=violins role=melody gain=0.9
-z12 | !ff! [Aa]4[Ff]2 !mp! [Gg]4[Bb]2 | !mf! !crescendo(! [Bb]2[dd']2 [cc']2[ee']2 [dd']2[ee']2 !crescendo)! | !f! [dd']12 |
+[M:8/4] z16 | [M:6/4] !ff! [Aa]4[Ff]2 !mp! [Gg]4[Bb]2 | [M:5/4] !mf! !crescendo(! [Bb]2[dd']2 [cc']2 [dd']2[ee']2 !crescendo)! | !f! [dd']10 |
 V:BAS inst=synbass gain=0.8
-!mp! D,,2zD,, _E,,2z_E,, E,,2A,,2 | !ff! D,,4z2 !mf! G,,2zG,,z2 | !f! G,,zG,,G,, A,,zA,,A,, B,,zA,,z | D,,12 |
+[M:8/4] !mp! D,,2zD,, D,,2zD,, _E,,2z_E,, E,,2A,,2 | [M:6/4] !ff! D,,4z2 !mf! G,,2zG,,z2 | [M:5/4] !f! G,,zG,,G,, A,,z B,,z A,,z | D,,10 |
 V:PNO inst=piano gain=0.9
-z12 | !ff! [D,,D,A,DF]6 !mf! [G,,D,G,B,]6 | !f! [G,,G,]4 [A,,A,]4 [B,,B,]2[A,,A,]2 | !f! [D,,D,A,DF]12 |
+[M:8/4] z16 | [M:6/4] !ff! [D,,D,A,DF]6 !mf! [G,,D,G,B,]6 | [M:5/4] !f! [G,,G,]4 [A,,A,]2 [B,,B,]2[A,,A,]2 | !f! [D,,D,A,DF]10 |
 V:DRM inst=drums kit=cinematic gain=0.9
-z12 | !ff! C,,4z8 | !mf! C,,2zC,, C,,2zC,, C,,C,,C,,C,, | !f! C,,4z8 |
+[M:8/4] z16 | [M:6/4] !ff! C,,4z8 | [M:5/4] !mf! C,,2zC,, C,,2 C,,C,,C,,C,, | !f! C,,4z6 |
 V:HAT inst=drums kit=pop gain=0.6
-!mp! ^F,,^F,,^A^F,, ^F,,^F,,^A^F,, !rise(! z4 !rise)! | !hit! ^C,4z2 !mp! ^F,,z^F,,z^F,,z | !f! [^C,^F,,]^F,,[D,,^F,,]^F,, ^F,,^F,,[D,,^F,,]^F,, [^C,^F,,]^F,,[D,,^F,,][D,,^F,,] | ^C,4z8 |
+[M:8/4] !mp! ^F,,^F,,^A^F,, ^F,,^F,,^A^F,, ^F,,^F,,^A^F,, !rise(! z4 !rise)! | [M:6/4] !hit! ^C,4z2 !mp! ^F,,z^F,,z^F,,z | [M:5/4] !f! [^C,^F,,]^F,,[D,,^F,,]^F,, ^F,,^F,, [^C,^F,,]^F,,[D,,^F,,][D,,^F,,] | ^C,4z6 |
 </script>
 <script>
 (() => {
@@ -83,29 +83,38 @@ V:HAT inst=drums kit=pop gain=0.6
   $('#claim').innerHTML = EN ? 'One open-source framework<br>for all your company’s agent apps' : '一套开源框架，管好公司所有 Agent 应用';
 
   const tl = gsap.timeline({ paused: true });
-  const film = TeaserScene($('#scene'), $('#logo'), B, EN);
+  const film = TeaserScene($('#scene'), $('#logo'), $('#name'), B, EN);
   OM.clock(tl, film.draw, 15);
 
-  // the end card: three lines of type, then nothing moves
+  // the end card: the name comes with the logo, then two lines of type, then nothing moves
   tl.set('#a1', { x: 240 }, 0).set('#a2', { x: -420, y: -40 }, 0).set('#halo', { y: EN ? -208 : -166, scale: 0.6 }, 0);
   const land = film.LAND, up = (s, at) => tl.fromTo(s, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', immediateRender: true }, at);
   tl.fromTo('#halo', { opacity: 0 }, { opacity: 0.6, duration: 0.5, ease: 'power2.out', immediateRender: true }, land - 0.3);
   tl.fromTo('.aur', { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power2.out', immediateRender: true }, land - 0.3);
-  up('#name', land + 0.3); up('#claim', land + 0.5); up('#repo', land + 0.7);
+  up('#claim', land + 0.2); up('#repo', land + 0.4);
   tl.set({}, {}, 15);
 
   // the sound follows the picture
   OM.music({ bpm: 96 });
-  film.hits.forEach((h, k) => OM.sfx('thud', h.t, { gain: 0.24 + 0.014 * k, pan: (h.x - 960) / 1600 }));   // an app runs into another
-  film.lands.forEach((t, k) => OM.sfx('tick', t, { gain: 0.16, pan: 0.3 * ((k / 4 | 0) - 1) }));           // an app drops into its folder
-  film.FULL.forEach((t, k) => OM.sfx('pop', t, { gain: 0.4, note: 2 * k, pan: 0.3 * (k - 1) }));            // the last one
-  OM.sfx('whoosh', film.PARK + 0.2, { gain: 0.3 });                                                         // the folders go down
-  OM.sfx('whoosh', film.RISE + 0.12, { gain: 0.22, pan: -0.4 });                                            // the coin comes up
-  OM.sfx('slide', film.ROLL, { gain: 0.2, dur: film.DOWN - film.ROLL });                                    // it rolls down, and stops
+  const side = (k) => 0.35 * (k - 1);
+  film.APPS.forEach(({ t, i, k }) => OM.sfx('pop', t + 0.08, { gain: i > 2 ? 0.34 : 0.16, note: i + k, pan: side(k) }));      // an app is there; the late ones push
+  film.MAIL.forEach((m, n) => {                                                                                      // a message knocks on a wall, twice
+    OM.sfx('stamp', m.hit, { gain: n ? 0.42 : 0.6, pan: side(m.to) - 0.17 * m.s });
+    OM.sfx('stamp', m.hit + 0.1, { gain: n ? 0.16 : 0.25, pan: side(m.to) - 0.17 * m.s });
+  });
+  OM.sfx('whoosh', film.MAIL[0].at + 0.3, { gain: 0.16, pan: -0.3 });
+  OM.sfx('whoosh', film.HIT + 0.17, { gain: 0.25 });                                                                 // everything goes onto the platform
+  film.GETS.forEach(([from, to, at], n) => {                                                                         // a message sets out, and arrives
+    OM.sfx('pop', at + 0.06, { gain: 0.3, note: 5, pan: side(from) });
+    OM.sfx(n ? 'ding' : 'chime', at + 0.58, { gain: n ? 0.3 : 0.6, note: 8, pan: side(to) });
+  });
+  OM.sfx('whoosh', film.PARK + 0.22, { gain: 0.3 });                                                                 // the platform goes down to the taskbar
+  OM.sfx('whoosh', film.RISE + 0.12, { gain: 0.22, pan: -0.4 });                                                     // the coin comes up
+  OM.sfx('slide', film.ROLL, { gain: 0.2, dur: film.DOWN - film.ROLL });                                             // it rolls down, and stops
   OM.sfx('thud', film.DOWN - 0.03, { gain: 0.35, pan: 0.4 });
-  OM.sfx('whoosh', film.GONE + 0.18, { gain: 0.22 });
-  OM.sfx('pop', film.GO + 0.04, { gain: 0.35 });                                                            // the app leaves its folder, climbs
-  [...film.BETTER, film.TOP].forEach((t, k) => OM.sfx('ding', t, { gain: 0.3, note: 2 * k, pan: 0.25 * k })); // better, better, up
+  OM.sfx('whoosh', film.GONE + 0.16, { gain: 0.22 });
+  OM.sfx('pop', film.GO + 0.04, { gain: 0.35 });                                                                     // the app leaves the taskbar, climbs
+  [...film.BETTER, film.TOP].forEach((t, k) => OM.sfx('ding', t, { gain: 0.3, note: 2 * k, pan: 0.25 * k }));         // better, better, up
   OM.sfx('whoosh', film.IN + 0.18, { gain: 0.35 });
   OM.sfx('impact', land, { gain: 0.4 });
   window.__timelines = window.__timelines || {};
