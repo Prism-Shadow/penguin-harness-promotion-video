@@ -670,7 +670,7 @@
   const F = (id, f) => S(id) + f * (E(id) - S(id));
   // the moment a phrase is spoken: the start of the subtitle cue holding it
   // English anchors for the same moments: [phrase in the English cue, seconds to add]
-  const CMAP = { '处处延续着': ['and it follows classic OS', 0], '每一个应用本身': ['Every app is a full', 0], '账单再也不会爆炸': ['so your token bill', 0], '群体自进化': ['and evolve together', 1.0], '还能一起进化': ['and evolve together', 0],
+  const CMAP = { '处处延续着': ['and it follows classic OS', 0], '每一个应用本身': ['Every app is a full', 0], '账单再也不会爆炸': ['so your token bill', 0], '还能群体自进化': ['and evolve together', 0.15],
     '天然存算分离': ['which keeps storage', 0], '由 Teacher Agent 自动': ['a teacher agent tunes', 0], '延续类似': ['In the spirit of', 0], '我们把无数个': ['into one framework', 0],
     '应用就能从': ['an app evolves from', 0], '都能越用越强': ['and every Harness keeps', 0], '开箱即用': ['ready out of', 0] };
   const C = (text) => { let key = text, d = 0; if (EN && CMAP[text]) [key, d] = CMAP[text]; const c = N.cues.find((q) => q.text.includes(key)); if (!c) throw new Error('no cue ' + key); return c.start + d; };
@@ -1223,24 +1223,23 @@
   });
 
   // the apps of the OS stand side by side, join into a branching workflow, and then evolve together
-  const g0 = S('s13b'), l0 = S('s13c'), joinT = F('s13b', L(0.18, 0.25)), evG = C('还能一起进化'), swT = C('群体自进化');
+  const g0 = S('s13b'), l0 = S('s13c'), evG = C('还能群体自进化'), joinT = evG - 1.6, wfT = joinT + 0.65;   // the workflow is complete just as the evolution begins
   out('#scG', g0 - 0.45, 0.4);
   tl.addLabel('scene:swarm', g0 - 0.2);
   fade('#scW', g0 - 0.2, 0.3);
   rise('#scW .eyebrow', g0);
-  tl.fromTo('#groupHead', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: 'expo.out' }, swT - 0.1);
+  tl.fromTo('#groupHead', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: 'expo.out' }, evG);
   FLOW.forEach((f, i) => {
     const [x, y] = fxy(i), from = { x: 208 + i * 188 - x, y: 532 - y };
     tl.fromTo('#fl' + i, { opacity: 0, scale: 0.6, ...from }, { opacity: 1, scale: 1, ...from, duration: 0.4, ease: 'power3.out' }, g0 + i * 0.05);
     tl.fromTo('#fl' + i, { y: from.y }, { y: 0, duration: 0.45, ease: 'power2.inOut' }, joinT - 0.1);   // up or down first, so no icon crosses a name
     tl.fromTo('#fl' + i, { x: from.x }, { x: 0, duration: 0.5, ease: 'power3.inOut' }, joinT + 0.2);
-    tl.fromTo('#fv' + i, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'power3.out' }, evG - 0.1 + f[1] * 0.05);
+    tl.fromTo('#fv' + i, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'power3.out' }, wfT + 0.1 + f[1] * 0.12);
   });
-  const wfT = joinT + 0.65;
   FEDGE.forEach((e, i) => tl.fromTo('#fe' + i, { strokeDashoffset: 1, strokeDasharray: 1, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: 0.35, ease: 'power2.inOut' }, wfT + FLOW[e[0]][1] * 0.12));
-  const evStep = (l0 - 0.75 - evG - 0.4) / 6;   // every app goes up a version at the same moment, six times
+  const evStep = (l0 - 0.75 - evG) / 6;   // every app goes up a version at the same moment, six times
   // finished jobs line up, each sooner than the one before
-  const ND = 30, dT0 = swT + 0.3, dT1 = l0 - 0.5;
+  const ND = 30, dT0 = evG + 0.2, dT1 = l0 - 0.5;
   $('#doneRow').innerHTML = [...Array(ND)].map((_, i) => `<span class="dn" id="dn${i}" style="left:${126 + i * 56.4}px">${G('check', 20, 3)}</span>`).join('');
   [...Array(ND)].forEach((_, i) => tl.fromTo('#dn' + i, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.25 }, dT0 + (dT1 - dT0) * Math.pow((i + 1) / ND, 0.5)));
 
@@ -1506,13 +1505,13 @@
 
     // the swarm at work: work flows along every branch, stage by stage, and keeps speeding up
     if (t > wfT - 0.5 && t < l0 + 0.5) {
-      const x = Math.max(0, t - wfT - 0.85), q = 0.75 * x + 0.16 * x * x, n = clamp((t - evG - 0.4) / evStep, 0, 6), u2 = n > 0 && n < 6 ? n % 1 : 1;
+      const x = Math.max(0, t - wfT - 0.35), q = 0.75 * x + 0.16 * x * x, n = clamp((t - evG) / evStep, 0, 6), u2 = n > 0 && n < 6 ? n % 1 : 1;
       FLOW.forEach((_, i) => {
         const v = 'v' + (1 + Math.ceil(n)), el = $('#fv' + i), r = $('#fr' + i);
         if (el.textContent !== v) el.textContent = v;
         r.style.opacity = (u2 < 1 ? 0.9 * (1 - u2) : 0).toFixed(3); r.style.transform = `scale(${(1 + 0.28 * u2).toFixed(4)})`;
       });
-      $('#flowDots').innerHTML = x > 0 ? FEDGE.map((e) => { const st = FLOW[e[0]][1], u = (q - st * 0.22 + 8) % 1; const [px, py] = bz(...fcurve(e), u); return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="8" fill="var(--blue)"/>`; }).join('') : '';
+      $('#flowDots').innerHTML = FEDGE.map((e) => { const u = q - FLOW[e[0]][1] * 0.22; if (u <= 0) return ''; const [px, py] = bz(...fcurve(e), u % 1); return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="8" fill="var(--blue)"/>`; }).join('');
     }
     // the star count arrives with the line that says it
     if (t > j0 - 1) {

@@ -1,21 +1,21 @@
 pelican-prompt 2.0 980 176 360 74
-hero-title 24.0 0 360 1920 330
-why-os 28.1 0 300 1920 300
-generation-cards 19.6 552 386 820 430
-app-opened 41.6 1040 225 760 572 20
-kernel-title 43.8 180 372 1560 56
-token-bill 56.6 120 120 700 120
-memory-pool 62.3 680 320 560 380
-personal-os-title 66.6 116 370 800 260
-personal-os-card 72.8 990 170 810 240 26
-skyscraper 88.5 120 170 800 700
-rsi-algorithms 101.7 1352 252 444 600 22
-rsi-hub 101.2 765 425 390 252
-workflow-node 94.8 546 324 56 68
-swarm-headline 95.1 116 110 1150 100
-arch-cards 108.6 110 430 1710 190 28
-arch-column-push 115.9 560 140 800 740 26
-market-grid 131.1 180 150 1560 700 26
-galaxy-title 138.9 300 440 1320 150
-end-card 157.5 0 80 1920 760
-subtitle-line 151.1 0 950 1920 90
+hero-title 23.5 0 360 1920 330
+why-os 27.6 0 300 1920 300
+generation-cards 19.2 552 386 820 430
+app-opened 41.1 1040 225 760 572 20
+kernel-title 43.4 180 372 1560 56
+token-bill 56.2 120 120 700 120
+memory-pool 61.8 680 320 560 380
+personal-os-title 66.1 116 370 800 260
+personal-os-card 72.4 990 170 810 240 26
+skyscraper 88.0 120 170 800 700
+rsi-algorithms 101.2 1352 252 444 600 22
+rsi-hub 100.7 765 425 390 252
+workflow-node 94.4 546 324 56 68
+swarm-headline 94.7 116 110 1150 100
+arch-cards 107.7 110 430 1710 190 28
+arch-column-push 114.9 560 140 800 740 26
+market-grid 130.2 180 150 1560 700 26
+galaxy-title 138.0 300 440 1320 150
+end-card 156.6 0 80 1920 760
+subtitle-line 150.2 0 950 1920 90
