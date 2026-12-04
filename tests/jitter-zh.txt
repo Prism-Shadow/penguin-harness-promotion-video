@@ -6,8 +6,8 @@ app-opened 39.7 1040 225 760 572 20
 kernel-title 42.6 180 372 1560 56
 token-bill 55.5 120 120 700 120
 memory-pool 62.1 680 320 560 380
-personal-os-title 65.6 116 370 800 260
-personal-os-card 71.5 990 170 810 240
+personal-os-title 66.4 116 370 800 260
+personal-os-card 71.9 990 170 810 240 26
 skyscraper 87.0 120 170 800 700
 rsi-algorithms 98.2 1420 252 380 600 22
 workflow-node 91.3 548 306 72 88
