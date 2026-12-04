@@ -1081,7 +1081,7 @@
   fade('#scE', e0 - 0.15, 0.3);
   rise('#scE .eyebrow', e0);
   // scattered first, then one frame opens and they all settle into it
-  const fitT = L(C('我们把无数个') + 1.0, C('我们把无数个') - 0.3);
+  const fitT = L(C('我们把无数个') + 1.0, C('我们把无数个') - 0.9);
   tl.fromTo('#centerBg', { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.7, ease: 'expo.out' }, fitT - 0.15);
   GRID.forEach((k, i) => {
     const [x, y] = CELLS[i], from = { x: x - 210 - 46 - (i % 8) * 176 - 88, y: y - 136 - 116 - Math.floor(i / 8) * 160 - 42 }, d = ((i % 8) + Math.floor(i / 8)) * 0.04;

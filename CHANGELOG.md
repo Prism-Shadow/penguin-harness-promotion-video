@@ -3,6 +3,14 @@
 每一版一条，最新的在前。标题链接到成片下载页，「说明」是这一版的完整记录。
 One entry per version, newest first. The heading links to the films; the notes are the full record of that version.
 
+## [v7](https://github.com/Prism-Shadow/penguin-harness-promotion-video/releases/tag/v7) — 一套框架，装下无数个 Harness 应用 / countless Harness apps, one framework
+
+2026-12-03 · 中文 2:37.5、English 2:38.2 · [说明 / notes](docs/releases/v7.md)
+
+- 三代演进画在一条上升的线上，无数个 Harness 应用装进一套框架；进化一幕从你的个人 OS 讲起，应用从茅草小屋长成摩天大厦，接着是群体自进化和开箱即用的 RSI。
+- The three generations stand on a climbing line and countless Harness apps settle into one framework; the evolution act opens on your own personal OS, an app grows from a shed into a skyscraper, and the swarm and ready-to-use RSI follow.
+<!-- The 15-second teaser gets its line here. -->
+
 ## [v6](https://github.com/Prism-Shadow/penguin-harness-promotion-video/releases/tag/v6) — 持续自进化的 Harness OS / the self-evolving Harness OS
 
 2026-12-03 · 中文 2:35.9、English 2:37.6 · [说明 / notes](docs/releases/v6.md)
