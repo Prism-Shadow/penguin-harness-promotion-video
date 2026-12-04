@@ -49,9 +49,9 @@ The result is `dist/penguinharness-promo-<lang>.mp4` (1080p, H.264 + AAC), `-<la
 - Every scene is a `<section class="scene">`, one per beat, in film order: `#scA` pelican, `#scB` three generations,
   `#scHero` the reveal, `#scC` why an OS for Harnesses, `#scD` scattered Harnesses, `#scE` Harness apps settling into one
   framework, one of them opened up, `#scF` scheduler + the token bill, `#scK` shared memory and Trace, `#scG` the personal
-  OS, wish-style programming and tuning, `#scW` the swarm at work, `#scL` RSI algorithms for every app, `#scH` the three
-  columns, `#scI` app market, `#scQ` the galaxy of personal desktops,
-  `#scJ` end card. Timeline labels `scene:<id>` name them in the studio
+  OS, wish-style programming and tuning, `#scW` apps joining into a workflow and evolving as a swarm, `#scL` apps
+  reaching every RSI algorithm through PenguinHarness, `#scH` the three columns, `#scI` app market, `#scQ` the galaxy of
+  personal desktops, `#scJ` end card. Timeline labels `scene:<id>` name them in the studio
   (`scripts/om studio build/zh`); the studio edits `build/zh/index.html`, so carry its changes back to `src/index.html`
   before `scripts/make-lang.sh` copies over them.
 - What evolves on screen is the apps, each a Harness with its own version number. The OS is where they run, share and
