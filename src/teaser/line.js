@@ -287,7 +287,7 @@ window.TeaserLine = function (canvas, logoSvg, B) {
     const tt = t < 12 ? t : 12 + 0.5 * (1 - (1 - span(t, 12, 1)) ** 2), v = view(Math.min(tt, COLLAPSE)), s = v.z ** 0.12;
     for (const [x, y, r, a, d] of stars) {
       const px = (((x - v.cx * 0.05 * d - tt * 14 * d) % 2300) + 2300) % 2300 - 190;
-      const sx = 960 + (px - 960) * lerp(1, s, d), sy = 540 + (y - 540) * lerp(1, s, d), type = Math.abs(sx - 960) < 620 && sy > 150 && sy < 900;
+      const sx = 960 + (px - 960) * lerp(1, s, d), sy = 540 + (y - 540) * lerp(1, s, d), type = Math.abs(sx - 960) < 740 && sy > 150 && sy < 930;
       main.globalAlpha = a * (type ? 1 - span(t, LAND, 0.4) : 1); main.fillStyle = '#cfe0ff'; main.beginPath();   // none behind the words
       main.arc(sx, sy, r, 0, TAU); main.fill();
     }
