@@ -1,16 +1,17 @@
 #!/bin/bash
 # usage: tools/jitter.sh <zh|en> [frames]
-# For each passage where something should be at rest (tools/jitter-<lang>.txt: name t0 x y w h), renders consecutive
+# For each passage where something should be at rest (tools/jitter-<lang>.txt: name t0 x y w h [frames]), renders consecutive
 # exact frames as lossless PNGs straight from the composition and hashes the crop holding the resting elements:
 # 1 distinct hash = pixel-identical. The deliberate star twinkle is switched off for the check (window.NO_TWINKLE).
 set -e
 cd "$(dirname "$0")/.."
 . tools/env.sh
-lang=$1; n=${2:-30}; F=film-$lang-still
+lang=$1; N=${2:-30}; F=film-$lang-still
 rm -rf $F && cp -a film-$lang $F && rm -rf $F/out $F/.om && echo "window.LANG = '$lang'; window.NO_TWINKLE = true; window.FREEZE_BG = true;" > $F/lang.js
 # ONLY=name1,name2 re-checks just those passages and keeps the other results
 [ -z "$ONLY" ] && rm -rf review/jitter-$lang; mkdir -p review/jitter-$lang
-while read -r name t0 x y w h; do
+while read -r name t0 x y w h k; do
+  n=${k:-$N}   # a passage that rests for less than a second names its own frame count
   [ -z "$name" ] && continue
   [ -n "$ONLY" ] && [[ ",$ONLY," != *",$name,"* ]] && continue
   rm -f review/jitter-$lang/$name.md5

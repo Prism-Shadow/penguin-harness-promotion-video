@@ -61,13 +61,16 @@ narration's timing changes, and once in every fresh clone.
   `lang.js` that sets `window.LANG`. Inside `index.html`, `L(zh, en)` picks a string, `DICT` turns every Chinese text
   node into its English string in the English cut, and `CMAP` maps each Chinese timing anchor to the English phrase
   that lands at the same moment. The English cut hides the 50-yuan Token line (`#note`).
-- Every scene is a `<section class="scene">`, one per beat: `#scA` pelican, `#scB` three generations, `#scHero`,
-  `#scC` why an OS, `#scD` scattered Harnesses, `#scE` App Center + SDK + one app as a Harness, `#scF` scheduler +
-  workflow, `#scK` shared memory and Trace, `#scG` wish-style programming and tuning, `#scP` personal Harness OS
-  desktops, `#scL` one RSI interface for n apps × n algorithms, `#scH` the three columns, `#scQ` the galaxy of
-  personal desktops, `#scI` app market, `#scJ` end card. Timeline labels `scene:<id>` name them in the studio
+- Every scene is a `<section class="scene">`, one per beat, in film order: `#scA` pelican, `#scB` three generations,
+  `#scHero` the reveal, `#scC` why an OS for Harnesses, `#scD` scattered Harnesses, `#scE` App Center + SDK + one app
+  as a Harness, `#scF` scheduler + the token bill, `#scK` shared memory and Trace, `#scG` wish-style programming and
+  tuning, `#scL` swarm self-evolution (one RSI interface for n apps × n algorithms, then the swarm at work), `#scM`
+  what one evolution costs, `#scH` the three columns, `#scI` app market, `#scQ` the galaxy of personal desktops,
+  `#scJ` end card. Timeline labels `scene:<id>` name them in the studio
   (`tools/om studio film-zh`); the studio edits `film-zh/index.html`, so carry its changes back to `film/index.html`
   before `tools/make-lang.sh` copies over them.
+- What evolves on screen is the apps, each a Harness with its own version number. The OS is where they run, share and
+  get scheduled; it has no version of its own.
 - Timing is anchored to the voice: `S('s07')` is when line s07 starts, `F('s09', 0.45)` a share of the way through
   it, `C('浓缩成了基础 SDK')` when the subtitle cue holding that phrase starts. A re-recorded line moves its picture
   with it in both languages.
@@ -91,12 +94,16 @@ export TOKENDANCE_API_KEY=…                       # in your shell only
 python3 tools/tts.py narration-zh.json audio/zh/clips --voice tide --only s05 --force
 python3 tools/takes.py narration-en.json audio/en/clips s05 --takes 3 --voice stella   # keeps the clearest take
 python3 tools/asr.py audio/en/clips/s05.wav       # hear it back as text
+python3 tools/joins.py audio/zh/clips/s09.wav 模型 Token   # is there a pause between two words? (needs faster-whisper)
 ```
 
 Commit the kept clip in `audio/<lang>/clips/`; the other takes land in `audio/<lang>/takes/`, which is not committed.
 A line's `"from"` in the narration names the takes folder its clip was taken from (`null` = recorded for this
 version). When a round reuses recordings from several earlier takes folders, `python3 tools/assemble.py <lang>`
 rebuilds `clips/` from them and lists the lines still to record; it leaves `clips/` alone if a named take is missing.
+
+Subtitle breaks inside a line are estimated from the text and snapped to the pauses in the clip. Where that misses, a
+line's `"cuts"` gives the second at which each later cue begins; drop or re-measure it when the line is re-recorded.
 
 ## Checks
 
