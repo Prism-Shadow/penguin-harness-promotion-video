@@ -287,8 +287,9 @@ window.TeaserLine = function (canvas, logoSvg, B) {
     const tt = t < 12 ? t : 12 + 0.5 * (1 - (1 - span(t, 12, 1)) ** 2), v = view(Math.min(tt, COLLAPSE)), s = v.z ** 0.12;
     for (const [x, y, r, a, d] of stars) {
       const px = (((x - v.cx * 0.05 * d - tt * 14 * d) % 2300) + 2300) % 2300 - 190;
-      main.globalAlpha = a; main.fillStyle = '#cfe0ff'; main.beginPath();
-      main.arc(960 + (px - 960) * lerp(1, s, d), 540 + (y - 540) * lerp(1, s, d), r, 0, TAU); main.fill();
+      const sx = 960 + (px - 960) * lerp(1, s, d), sy = 540 + (y - 540) * lerp(1, s, d), type = Math.abs(sx - 960) < 620 && sy > 150 && sy < 900;
+      main.globalAlpha = a * (type ? 1 - span(t, LAND, 0.4) : 1); main.fillStyle = '#cfe0ff'; main.beginPath();   // none behind the words
+      main.arc(sx, sy, r, 0, TAU); main.fill();
     }
     main.globalAlpha = 1;
   };
@@ -308,6 +309,7 @@ window.TeaserLine = function (canvas, logoSvg, B) {
       const gl = []; for (let x = gx; x <= x1; x += 12 / v.z) gl.push([x, ground(x)]);
       stroke(gl, lw);
       for (const [a, d, strokes, w] of bird.parts) { const q = in2(span(un, a, d)) * 0.4 + 0.6 * span(un, a, d); for (const s of strokes) stroke(cut(s, q, 1), lw * w); }
+      if (un < 1.22) { const q = inOut(span(un, 1, 0.22)); spark(lerp(bird.eye[0], bird.tip[0], q), lerp(bird.eye[1], bird.tip[1], q), 4.4 + 2.4 * span(t, T1 - 0.3, 0.2), [lerp(235, 255, q), lerp(243, 205, q), lerp(255, 130, q)].map(Math.round)); }
     }
 
     if (t > T1 && t < COLLAPSE + 0.9) {
@@ -405,12 +407,11 @@ window.TeaserLine = function (canvas, logoSvg, B) {
         c.setLineDash([2, 70]); c.lineDashOffset = -t * 1500; stroke(th, lw * 1.9, '#ffffff', 1, 'rgba(0,0,0,0)'); c.setLineDash([]);
         if (un >= 1.22) spark(...th[0], 6, WARM);
       }
-      if (bird && un < 1.22) { const q = inOut(span(un, 1, 0.22)); spark(lerp(bird.eye[0], bird.tip[0], q), lerp(bird.eye[1], bird.tip[1], q), 3 + 3.2 * span(t, T1 - 0.3, 0.2), [lerp(235, 255, q), lerp(243, 205, q), lerp(255, 130, q)].map(Math.round)); }
     }
 
     // 5. the board and its lit city draw together into the mark
     if (t > COLLAPSE && t < LAND + 0.2) {
-      const at = (q) => { const k = inOut(span(t, COLLAPSE + 0.16 + q.late, 0.78)), z = world(q.src[0], q.src[1] * (1 - 0.9 * k)); return [lerp(z[0], q.p[0], k), lerp(z[1], q.p[1], k), k]; };
+      const at = (q) => { const k = inOut(span(t, COLLAPSE + 0.16 + q.late, 0.78)), z = world(q.src[0], q.src[1] * (1 - k) ** 2.5); return [lerp(z[0], q.p[0], k), lerp(z[1], q.p[1], k), k]; };
       const ek = inOut(span(t, COLLAPSE + 0.1, 0.92)), B1 = BOARD.map((q) => world(...q));
       const ms = marks.map((m) => m.map(at)), chip = world(...CHIP);
       map = screen;
