@@ -431,11 +431,11 @@
     </div>
     <div class="card genCard" id="c2" style="left:984px">
       <h3>定制专属 Harness</h3><div class="sub">如 DeepSeek Harness</div>
-      <div id="g2win" style="margin-top:18px;height:186px;border:1px solid var(--line);border-radius:16px;padding:20px 18px;background:var(--canvas)"></div>
+      <div id="g2win" style="position:absolute;left:30px;right:30px;bottom:30px;height:186px;border:1px solid var(--line);border-radius:16px;padding:20px 18px;background:var(--canvas)"></div>
     </div>
     <div class="card genCard" id="c3" style="left:1416px;border-color:var(--blue)">
       <h3>Harness OS</h3><div class="sub blue">PenguinHarness</div>
-      <div id="g3desk" style="display:grid;grid-template-columns:repeat(5,42px);gap:14px 18px;place-content:center;margin-top:18px;height:186px;border-radius:16px;background:var(--canvas);border:1px solid var(--line)"></div>
+      <div id="g3desk" style="display:grid;grid-template-columns:repeat(5,42px);gap:14px 18px;place-content:center;position:absolute;left:30px;right:30px;bottom:30px;height:186px;border-radius:16px;background:var(--canvas);border:1px solid var(--line)"></div>
     </div>
     <div class="abs" id="swarm" style="left:0;top:0;width:1920px;height:1080px"></div>
   </section>
@@ -792,13 +792,14 @@
   }
   // the swarm: many small Harness nodes gathering into the desktop
   const swarm = $('#swarm');
-  const SW = 46;
+  const SW = deskKeys.length * 4;
   for (let i = 0; i < SW; i++) {
     const shade = ['#015dfc', '#1a73e8', '#4285f4', '#8ab4f8', '#0b57d0'][i % 5];
     swarm.insertAdjacentHTML('beforeend', `<div class="sw" style="position:absolute;left:0;top:0;width:18px;height:18px;border-radius:5px;background:${shade}"></div>`);
   }
   const swarmFrom = [...Array(SW)].map(() => [1960 + rnd() * 500, 80 + rnd() * 900]);
-  const swarmTo = [...Array(SW)].map((_, i) => [1416 + 40 + (i % 12) * 25 + Math.round(rnd() * 6), 294 + 132 + Math.floor(i / 12) * 38 + Math.round(rnd() * 6)]);
+  // four nodes to an icon: they land as its square (panel centre 1608, 514; icons of 42 px every 60 x 56)
+  const swarmTo = [...Array(SW)].map((_, i) => { const k = Math.floor(i / 4); return [1468 + (k % 5) * 60 + (i % 2) * 22, 438 + Math.floor(k / 5) * 56 + Math.floor(i % 4 / 2) * 22]; });
 
   // App Center grid
   const GRID = ['models', 'plugins', 'evolution', 'docs', 'investment', 'legal', 'slides', 'images', 'support', 'expenses', 'terminal', 'browser', 'machines', 'usage', 'meetings', 'data', 'board', 'review', 'mail', 'sales', 'hiring', 'translate', 'planner', 'competitor'];
@@ -1033,10 +1034,10 @@
   const swEls = $$('.sw');
   const sw0 = S('s04');
   swEls.forEach((el, i) => {
-    tl.fromTo(el, { x: swarmFrom[i][0], y: swarmFrom[i][1], opacity: 0, scale: 1 }, { x: swarmTo[i][0], y: swarmTo[i][1], opacity: 1, duration: 1.5, ease: 'power3.inOut' }, sw0 + 0.4 + (i % 12) * 0.05);
-    tl.fromTo(el, { opacity: 1 }, { opacity: 0, scale: 0.3, duration: 0.35 }, sw0 + 2.0 + (i % 12) * 0.03);
+    tl.fromTo(el, { x: swarmFrom[i][0], y: swarmFrom[i][1], opacity: 0, scale: 1 }, { x: swarmTo[i][0], y: swarmTo[i][1], opacity: 1, duration: 1.2, ease: 'power3.inOut' }, sw0 + 0.35 + Math.floor(i / 4) * 0.04);
+    tl.fromTo(el, { opacity: 1 }, { opacity: 0, duration: 0.25 }, sw0 + 1.65 + Math.floor(i / 4) * 0.04);
   });
-  $$('#g3desk .dk').forEach((el, i) => tl.fromTo(el, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'power3.out' }, sw0 + 1.7 + i * 0.05));
+  $$('#g3desk .dk').forEach((el, i) => tl.fromTo(el, { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'power2.out' }, sw0 + 1.55 + i * 0.04));
   // the name lands: push into Gen 3 and resolve into the hero
   const hero = C('PenguinHarness') - 0.25;
   tl.fromTo('#scB', { scale: 1, opacity: 1, transformOrigin: '1608px 466px' }, { scale: 2.2, opacity: 0, duration: 0.8, ease: 'power3.in' }, hero - 0.35);
