@@ -1,7 +1,8 @@
 // The teaser's one scene, drawn on a canvas as a pure function of time, so any frame can be rendered on its own.
-// A company building, cut open: Agent apps pile up in its five departments, wired to each other any old way, and its
-// money runs out of every room. One base slides under it all: the cables become five clean lines, the apps stand in
-// rows, the money comes back, the apps get better and the building grows, until it draws together into the logo.
+// A company building, cut open: Agent apps pile up in its five departments, wired to each other any old way, and the
+// money in the middle runs out through the roof. One base slides under it all: the cables become five clean lines, the
+// apps stand in rows, the money piles up again, the apps get better and the building grows, until it draws together into
+// the logo.
 //
 // World space: x to the right from the middle of the building, h up from the ground. map(x, h) puts a point on the screen.
 window.TeaserScene = function (canvas, logoSvg, B) {
@@ -84,7 +85,7 @@ window.TeaserScene = function (canvas, logoSvg, B) {
   const HIT = B(6);                                        // the chip wakes
   const LANDS = [0, 1, 2, 3, 4].map((i) => B(6.5) + i * B(0.2));   // and puts one department after another in order
   const MADE = B(8.5);                                     // the app that was made for one of them
-  const SAVE = B(9);                                       // the money turns round
+  const SAVE = B(9);                                       // the money stays
   const BETTER = B(12), COLLAPSE = B(16.5), LAND = B(18);
 
   // ---------- the building: three rooms wide, two floors high; the money is kept in the middle ----------
@@ -103,11 +104,12 @@ window.TeaserScene = function (canvas, logoSvg, B) {
 
   // the apps: where each one lies in the mess, and which place it takes in the row
   const HEAP = [[-150, 0, -8], [-44, 0, 6], [62, 0, -13], [162, 0, 9], [-156, 95, 15], [154, 97, -17], [-60, 92, -5], [48, 94, 13], [-168, 184, -10], [170, 186, 8]];
+  const aside = (x) => Math.sign(x) * (Math.abs(x) < 100 ? 90 : 175);   // the money's shaft goes up through the middle of the last one
   const apps = DEPT.flatMap((d) => HEAP.map(([x, h, deg], j) => ({
-    d, j, x: d.x + x + 14 * (hash(d.i, j) - 0.5), h: d.h + 46 + h, rot: (deg + 14 * (hash(j, d.i + 9) - 0.5)) * (hash(d.i, j + 31) < 0.5 ? -1 : 1) * Math.PI / 180,
+    d, j, x: d.x + (d === NEW ? aside(x) : x + 14 * (hash(d.i, j) - 0.5)), h: d.h + 46 + h, rot: (deg + 14 * (hash(j, d.i + 9) - 0.5)) * (hash(d.i, j + 31) < 0.5 ? -1 : 1) * (d === NEW ? 0.4 : 1) * Math.PI / 180,
     pop: j < 5 ? -9 : 0.1 + (j - 5 + 0.8 * hash(d.i, j + 50)) * 0.55, slot: d === NEW ? [0, 2][j % 2] : j % 3,
-  })).concat(d.f ? [0, 1].map((j) => ({                    // some have to stand on the roof
-    d, j: 10 + j, x: d.x + [-84, 76][j] + 50 * (hash(d.i, j + 3) - 0.5), h: TOP + 46, rot: 0.16 * (hash(d.i, j + 5) - 0.5), pop: 1.2 + 1.6 * hash(d.i, j + 70), slot: d === NEW ? [0, 2][j] : j,
+  })).filter((a) => !(d === NEW && a.j === 8)).concat(d.f ? [0, 1].map((j) => ({                    // some have to stand on the roof
+    d, j: 10 + j, x: d.x + (d === NEW ? [-165, 165] : [-84, 76])[j] + 50 * (hash(d.i, j + 3) - 0.5), h: TOP + 46, rot: 0.16 * (hash(d.i, j + 5) - 0.5), pop: 1.2 + 1.6 * hash(d.i, j + 70), slot: d === NEW ? [0, 2][j] : j,
   })) : []));
   const APP = 46, NEAT = 54;                               // half an app, in the mess and in the row
   const settle = (i, t) => inOut(span(t, LANDS[i] - 0.3, 0.3));
@@ -135,17 +137,14 @@ window.TeaserScene = function (canvas, logoSvg, B) {
     return { pts: resample(spline([p, ...way, q], false, 14), N), rgb: DEPT[a].rgb, glow: DEPT[a].glow, in: k < 8 ? -1 : 0.5 + (k - 8) * 0.7, k };
   });
 
-  // ---------- the money ----------
-  const STACK = [6, 9, 12, 14, 13, 10, 7];                 // coins in each stack when the store is full
-  const out = (p) => spline(p, false, 10);
-  const RUN = [                                            // from the store through each room and out of the building
-    out([[-30, 170], [-240, 250], [-470, 190], [-740, 200], [-900, 90], [-960, -260]]), null, out([[-20, 190], [-200, 360], [-470, 500], [-740, 540], [-930, 420], [-1010, 60], [-1030, -260]]), null,
-    out([[-10, 190], [-30, 420], [-40, 620], [-130, 760], [-330, 860], [-420, 980]]), null,
-  ];
-  [0, 2, 4].forEach((i) => { RUN[i + 1] = flip(RUN[i]); });
-  const FLOW = 0.62, GAP = 0.062;
-  const flow = (t) => FLOW * (Math.min(t, SAVE) + 2) - 1.5 * Math.max(0, t - SAVE) ** 1.6;   // how far the stream has run; then it turns round
-  const full = (t) => (t < SAVE ? lerp(0.95, 0.16, span(t, 0, SAVE - 0.2)) : lerp(0.16, 1, inOut(span(t, SAVE + 0.1, 0.75))));
+  // ---------- the money: one pile; coins leave it one by one, up one shaft and out through the roof, until it is kept ----------
+  const STACK = [4, 6, 8, 6, 4], COIN = 26, SHAFT = 38, THICK = 22;
+  const PILE = STACK.flatMap((n, i) => [...Array(n)].map((_, j) => [i, (j + 0.5) / n + Math.abs(i - 2) / 1000])).sort((a, b) => a[1] - b[1]).map((p) => p[0]);   // which column each coin lies on, from the bottom of the pile
+  const PAID = [...[...Array(25)].map((_, k) => B((k - 8) / 4)), 2.68, 2.88, 3.11, 3.35];   // when each coin leaves: evenly, then fewer, then none
+  const LAST = PAID[PAID.length - 1], rise = (e, t) => 176 - 38 * e + 600 * (t - e);        // how high the coin that left at e is
+  const low = (t) => { const n = PILE.length - PAID.filter((e) => e > 0 && e <= t).length; return STACK.map((_, i) => PILE.slice(0, n).filter((c) => c === i).length); };
+  const BACK = STACK.map((_, i) => SAVE + B(i / 2));       // when each column is full again
+  const DROP = [B(9.5), B(11)];                           // and the little it costs now
 
   // ---------- getting better: [beat, department, place in the row] ----------
   const BEST = [[12, 0, 1], [12.25, 0, 0], [12.5, 0, 2], [13, 1, 1], [13, 2, 1], [13.15, 1, 0], [13.15, 2, 0], [13.3, 1, 2], [13.3, 2, 2], [13.5, 3, 1], [13.5, 4, 1], [13.65, 3, 0], [13.65, 4, 0], [13.8, 3, 2], [13.8, 4, 2]];
@@ -241,10 +240,9 @@ window.TeaserScene = function (canvas, logoSvg, B) {
     else if (kind === 3) poly(q, [[-0.34, 0.48], [-0.17, 0.38], [0, 0.48], [0.17, 0.38], [0.34, 0.48]]);
     else poly(q, [[-0.26, 0.46], [0.26, 0.46]]);
   });
-  const coin = (x, h, r, spin) => sprite(x, h, r, 0.3, (q, light) => {
-    const f = Math.max(0.22, Math.abs(Math.cos(spin)));
-    q.scale(f, 1); q.fillStyle = light ? 'rgba(255,150,40,.75)' : rgba(GOLD, 1); dot(q, 0, 0, light ? 1.25 : 1);
-    if (!light) { q.strokeStyle = '#9a5b12'; q.lineWidth = 0.17; q.beginPath(); q.arc(0, 0, 0.62, 0, TAU); q.stroke(); }
+  const coin = (h) => sprite(0, h, COIN, 0, (q, light) => {
+    q.fillStyle = light ? 'rgba(255,150,40,.75)' : rgba(GOLD, 1); dot(q, 0, 0, 1);
+    if (!light) { q.strokeStyle = '#9a5b12'; q.lineWidth = 0.12; q.beginPath(); q.arc(0, 0, 0.66, 0, TAU); q.stroke(); }
   });
   const rect = (x, h, w, hh) => [[x - w / 2, h], [x + w / 2, h], [x + w / 2, h + hh], [x - w / 2, h + hh], [x - w / 2, h]];
   const fill = (pts, rgb, a, glow = 0) => { const p = trace(pts); c.globalAlpha = g.globalAlpha = dim; c.fillStyle = rgba(rgb, a); c.fill(p); if (glow) { g.fillStyle = rgba(rgb, glow); g.fill(p); } c.globalAlpha = g.globalAlpha = 1; };
@@ -284,8 +282,9 @@ window.TeaserScene = function (canvas, logoSvg, B) {
       }
       y += NF * p;
     });
-    const mast = 60 + 110 * back(span(t, B(15.5), 0.36)), hut = rect(0, h, 190, 46);   // on the roof: the lift's hut and an aerial
-    solid(hut, [0, h - 100], [0, h + 300]); stroke(hut, lw * 0.8); stroke([[0, h + 46], [0, h + 46 + mast]], lw * 0.7); spark(0, h + 46 + mast, 4.5, [255, 232, 190]);
+    const mast = 60 * back(span(t, LAST + 1.1, 0.3)) + 110 * back(span(t, B(15.5), 0.36)), hut = rect(0, h, 190, 46);   // on the roof: the lift's hut and an aerial
+    solid(hut, [0, h - 100], [0, h + 300]); stroke(hut, lw * 0.8);
+    if (mast > 0) { stroke([[0, h + 46], [0, h + 46 + mast]], lw * 0.7); spark(0, h + 46 + mast, 4.5, [255, 232, 190]); }
     stroke(shape, lw);
   };
 
@@ -314,25 +313,8 @@ window.TeaserScene = function (canvas, logoSvg, B) {
         if (sweep < 1) spark(...l[l.length - 1], 9);
       }
 
+      for (const e of DROP) if (t > e) coin(lerp(30, -110, span(t, e, 1)));   // now and then one coin drops to the chip
       building(t, lw);
-
-      // the money in the middle: it runs out through every room, then comes back
-      const lev = full(t), ph = flow(t), top = flow(SAVE);
-      STACK.forEach((n, i) => {
-        const k = n * lev;
-        for (let j = 0; j < k; j++) { const a = clamp(k - j), r = rect((i - 3) * 58, 24 + j * 13.6, 50, 10.5); dim = fade * a; fill(r, mix(GOLD, [214, 140, 58], hash(i, j) * 0.5), 1, 0.25); }
-      });
-      dim = fade;
-
-      // the coins on their way: over the mess, but behind the apps once they stand in order
-      const coins = () => RUN.forEach((l, i) => {
-        for (let n = Math.ceil((Math.max(ph, t < SAVE ? 0 : top) - 1) / GAP); n * GAP < ph; n++) {
-          const s = ph - n * GAP;
-          const q = s * (l.length - 1), a = l[Math.floor(q)], b = l[Math.min(l.length - 1, Math.floor(q) + 1)];
-          coin(lerp(a[0], b[0], q % 1), lerp(a[1], b[1], q % 1), 19, t * 7 + n * 1.3 + i);
-        }
-      });
-      if (t >= LANDS[4]) coins();
 
       // the clean lines, and the rail each department's apps stand on
       const tidy = (i) => inOut(span(t, HIT + 0.02 + 0.05 * i, 0.5));
@@ -360,10 +342,6 @@ window.TeaserScene = function (canvas, logoSvg, B) {
       const slot = [NEW.x, NEW.h + RAIL + NEAT + 3], open = span(t, LANDS[4] - 0.1, 0.2);
       if (open > 0 && t < MADE) { dim = fade * open; sprite(...slot, NEAT, 0, (q, light, s) => { box(q, 0.96, 0.52); q.fillStyle = light ? '#000' : '#1c1440'; q.fill(); if (light) return; q.setLineDash([0.28, 0.22]); q.lineWidth = lw * 0.7 / s; q.strokeStyle = rgba(NEW.rgb, 0.95); q.stroke(); }); dim = fade; }
 
-      if (t < LANDS[4]) coins();
-      // one thin, steady stream is left, down to the chip
-      if (t > SAVE + 0.8) for (let n = 0; n < 3; n++) { const s = (t * 0.7 + n / 3) % 1; coin(0, lerp(16, -84, s), 10 * Math.min(1, 5 * s, 5 * (1 - s)), t * 4 + n); }
-
       // the cables of the mess, which become the lines
       for (const k of CABLE) {
         const i = k.k, e = tidy(i), shoot = out3(span(t, k.in, 0.4)); if (shoot <= 0) continue;
@@ -376,6 +354,25 @@ window.TeaserScene = function (canvas, logoSvg, B) {
         const fly = span(t, LANDS[d.i] - 0.3, 0.3);        // the first pulse from the chip
         if (fly > 0 && fly < 1) { stroke(cut(LINE[i], Math.max(0, fly - 0.4), fly), lw * 1.8, '#ffffff', 1, rgba(d.glow, 1)); spark(...LINE[i][Math.floor(fly * (N - 1))], 7); }
       }
+
+      // the money: the shaft closes behind the last coin
+      const pile = low(t), end = Math.max(290, rise(LAST, t) - 50), lid = TOP + 46;
+      if (end < lid) {
+        const pipe = [[-SHAFT, end], [SHAFT, end], [SHAFT, lid], [-SHAFT, lid]];
+        solid(pipe, [0, 0], [0, 1400]); fill(pipe, GOLD, 0.1); for (const k of [-1, 1]) stroke([[k * SHAFT, end], [k * SHAFT, lid]], lw * 0.6, '#ffdca0', 0.9, 'rgba(255,150,50,.4)');
+      }
+      for (const q of [c, g]) { q.save(); q.beginPath(); q.rect(0, 0, W, world(0, 24 + pile[2] * THICK)[1]); q.clip(); }   // they come up from behind the middle column
+      for (const e of PAID) if (t > e && rise(e, t) < 1000) coin(rise(e, t));
+      for (const q of [c, g]) q.restore();
+      STACK.forEach((n, i) => {                            // column after column, it fills up again
+        for (let j = 0; j < n; j++) {
+          const a = j < pile[i] ? 1 : span(t, BACK[i] + 0.04 * (j - pile[i]), 0.14); if (a <= 0) continue;
+          const x = (i - 2) * 72, y = 33 + j * THICK + 40 * (1 - out3(a)), k = COIN - 9;
+          dim = fade * a; stroke([[x - k, y], [x + k, y]], 18 * v.z, rgba(GOLD, 1), 1, 'rgba(255,140,40,.12)');
+        }
+      });
+      dim = fade;
+
       for (const [b, from, to] of PULSE) {
         const q = span(t, B(b), B(0.5)); if (q <= 0 || q >= 1) continue;
         const l = [...LINE[from].slice().reverse(), ...LINE[to]], e = inOut(q), p = cut(l, Math.max(0, e - 0.3), e);
@@ -389,7 +386,7 @@ window.TeaserScene = function (canvas, logoSvg, B) {
 
       // the departments' signs
       for (const d of DEPT) {
-        const at = [d.x, d.h + 220], beat = t >= LANDS[d.i] ? 0.2 * (1 - span(t, LANDS[d.i], 0.3)) : 0;
+        const at = [d === NEW ? -129 * (1 - settle(4, t)) : d.x, d.h + 220], beat = t >= LANDS[d.i] ? 0.2 * (1 - span(t, LANDS[d.i], 0.3)) : 0;
         sprite(...at, 44 * (1 + beat), 0, (q, light, s) => {
           q.fillStyle = light ? '#000' : NAVY; dot(q, 0, 0, 1);
           q.strokeStyle = light ? rgba(d.glow, 0.9) : rgba(d.rgb, 1); q.lineWidth = lw * 0.8 / s; q.beginPath(); q.arc(0, 0, 1, 0, TAU); q.stroke();
@@ -441,5 +438,5 @@ window.TeaserScene = function (canvas, logoSvg, B) {
     main.filter = 'blur(30px)'; main.globalAlpha = 1; main.drawImage(g.canvas, 0, 0);
     main.filter = 'none'; main.globalAlpha = 1; main.globalCompositeOperation = 'source-over';
   };
-  return { draw, HIT, LANDS, MADE, SAVE, BEST, MORE, COLLAPSE, LAND, pops: apps.map((a) => a.pop).filter((p) => p > 0) };
+  return { draw, HIT, LANDS, MADE, BACK, BEST, MORE, COLLAPSE, LAND, pops: apps.map((a) => a.pop).filter((p) => p > 0) };
 };

@@ -53,9 +53,9 @@ assets/voice/teaser/      its recordings
 ```
 
 There is no text before the end card. A company building is cut open: Agent apps pile up in its five departments, their
-cables tangle and its money runs out of every room. A line sweeps in and becomes one base with a chip; the cables turn
-into one clean line per department, the apps stand in rows, and one department gets an app of its own. The money comes
-back, the apps get better one after another and the building grows, then it closes into the logo. For stills,
+cables tangle and its money runs out through the roof. A line sweeps in and becomes one base with a chip; the cables turn
+into one clean line per department, the apps stand in rows, and one department gets an app of its own. The money
+piles up again, the apps get better one after another and the building grows, then it closes into the logo. For stills,
 `scripts/teaser.sh --build zh`, then `FILM=build/teaser-zh scripts/stills.sh <tag> 0,2.5,5`.
 
 ## Editing the scenes

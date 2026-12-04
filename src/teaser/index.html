@@ -104,8 +104,7 @@ V:HAT inst=drums kit=pop gain=0.6
   OM.sfx('whip', film.HIT - 0.55, { gain: 0.4 });
   film.LANDS.forEach((t, i) => OM.sfx('thud', t, { gain: 0.4, pan: [-0.5, 0.5, -0.5, 0.5, 0][i] }));
   OM.sfx('ding', film.MADE, { gain: 0.4, note: 4 });
-  OM.sfx('reverse', film.SAVE + 0.7, { gain: 0.35, dur: 0.7 });
-  [0, 1, 2, 3, 4, 5].forEach((k) => OM.sfx('ding', film.SAVE + 0.2 + k * 0.1, { gain: 0.14, note: k }));
+  film.BACK.forEach((t, k) => OM.sfx('ding', t + 0.1, { gain: 0.2, note: k }));
   film.BEST.forEach(([b], k) => OM.sfx('pop', B(b), { gain: 0.26, note: k / 2 | 0 }));
   film.MORE.forEach((m, k) => OM.sfx('thud', m.at, { gain: 0.3, note: k }));
   OM.sfx('whoosh', film.COLLAPSE + 0.3, { gain: 0.4 });
