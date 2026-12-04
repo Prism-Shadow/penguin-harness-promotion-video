@@ -6,7 +6,6 @@
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/om.js"></script>
 <script src="lang.js"></script>
-<script src="logo.js"></script>
 <script src="scene.js"></script>
 <link rel="stylesheet" href="assets/fonts/misans/misans.css">
 <style id="om-fonts">
@@ -21,7 +20,7 @@
   #a1 { left: 200px; top: -300px; width: 1500px; height: 900px; background: radial-gradient(closest-side, rgba(60,120,255,.26), rgba(60,120,255,0)); }
   #a2 { left: 700px; top: 300px; width: 1400px; height: 900px; background: radial-gradient(closest-side, rgba(126,92,255,.17), rgba(126,92,255,0)); }
   #halo { position: absolute; left: 460px; top: 0; width: 1000px; height: 1000px; border-radius: 50%; opacity: 0; background: radial-gradient(closest-side, rgba(70,140,255,.42), rgba(70,140,255,0)); }
-  #logo { position: absolute; left: 735px; top: 275px; width: 450px; height: 450px; display: block; }
+  #logo { position: absolute; left: 0; top: 0; width: 450px; height: 450px; display: block; }
   .row { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; }
   #name { top: 502px; font: 700 136px/1.2 "Inter"; letter-spacing: -.025em; }
   #claim { top: 688px; font-size: 72px; line-height: 1.3; }
@@ -42,7 +41,7 @@
 </div>
 <script type="text/vnd.abc" id="om-score">
 X:1
-T:One base (a mess that climbs, the hit that ends it, the money, the building, the mark)
+T:One desktop (a mess that climbs, the hit that ends it, the cost, the apps getting better, the mark)
 M:6/4
 L:1/8
 Q:1/4=96
@@ -84,33 +83,26 @@ V:HAT inst=drums kit=pop gain=0.6
   $('#claim').innerHTML = EN ? 'One open-source framework<br>for all your company’s agent apps' : '一套开源框架，管好公司所有 Agent 应用';
 
   const tl = gsap.timeline({ paused: true });
-  const film = TeaserScene($('#scene'), window.LOGO_SVG, B);
+  const film = TeaserScene($('#scene'), $('#logo'), B, EN);
   OM.clock(tl, film.draw, 15);
 
-  tl.fromTo('#a1', { x: -260 }, { x: 240, duration: 12.4, ease: 'sine.out' }, 0).fromTo('#a2', { x: 260, y: 60 }, { x: -420, y: -40, duration: 12.4, ease: 'sine.out' }, 0);
-
-  // the end card: the mark fills on the beat, then three lines of type, then nothing moves
+  // the end card: three lines of type, then nothing moves
+  tl.set('#a1', { x: 240 }, 0).set('#a2', { x: -420, y: -40 }, 0).set('#halo', { y: EN ? -208 : -166, scale: 0.6 }, 0);
   const land = film.LAND, up = (s, at) => tl.fromTo(s, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', immediateRender: true }, at);
-  tl.fromTo('#logo', { clipPath: 'circle(0% at 50% 50%)' }, { clipPath: 'circle(75% at 50% 50%)', duration: 0.24, ease: 'power2.out', immediateRender: true }, land);
-  tl.fromTo('#halo', { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out', immediateRender: true }, land - 0.04);
-  tl.fromTo('#halo', { opacity: 1 }, { opacity: 0.6, duration: 0.9, ease: 'power2.inOut', immediateRender: false }, land + 0.3);
-  tl.fromTo(['#logo', '#halo'], { y: 0, scale: 1 }, { y: EN ? -208 : -166, scale: 0.6, duration: 0.6, ease: 'power3.inOut', immediateRender: false }, land + 0.2);
-  up('#name', land + 0.62); up('#claim', land + 0.76); up('#repo', land + 0.9);
+  tl.fromTo('#halo', { opacity: 0 }, { opacity: 0.6, duration: 0.5, ease: 'power2.out', immediateRender: true }, land - 0.3);
+  tl.fromTo('.aur', { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power2.out', immediateRender: true }, land - 0.3);
+  up('#name', land + 0.3); up('#claim', land + 0.5); up('#repo', land + 0.7);
   tl.set({}, {}, 15);
 
   // the sound follows the picture
   OM.music({ bpm: 96 });
-  film.pops.forEach((t, k) => OM.sfx('pop', t, { gain: 0.16, note: k % 7, pan: (k % 5 - 2) * 0.3 }));
-  OM.sfx('whip', film.HIT - 0.55, { gain: 0.4 });
-  film.LANDS.forEach((t, i) => OM.sfx('thud', t, { gain: 0.4, pan: [-0.5, 0.5, -0.5, 0.5, 0][i] }));
-  OM.sfx('ding', film.MADE, { gain: 0.4, note: 4 });
-  film.BACK.forEach((t, k) => OM.sfx('ding', t + 0.1, { gain: 0.2, note: k }));
-  film.BEST.forEach(([b], k) => OM.sfx('pop', B(b), { gain: 0.26, note: k / 2 | 0 }));
-  film.MORE.forEach((m, k) => OM.sfx('thud', m.at, { gain: 0.3, note: k }));
-  OM.sfx('whoosh', film.COLLAPSE + 0.3, { gain: 0.4 });
-  OM.sfx('reverse', land, { gain: 0.4, dur: 0.8 });
-  OM.sfx('impact', land, { gain: 0.45 });
-  OM.sfx('chime', land + 0.05, { gain: 0.3 });
+  film.hits.forEach((h, k) => OM.sfx('thud', h.t, { gain: 0.24 + 0.014 * k, pan: (h.x - 960) / 1600 }));   // an app runs into another
+  film.ROW.forEach((t, k) => OM.sfx('pop', t, { gain: 0.4, note: 2 * k }));                                 // a department is in its row
+  OM.sfx('whoosh', film.COST + 0.2, { gain: 0.25, pan: 0.3 });                                              // the column comes in, then sinks
+  OM.sfx('slide', film.SINK + 0.05, { gain: 0.22, pan: 0.3, dur: 0.42 });
+  film.BETTER.forEach((t, k) => { OM.sfx('ding', t + 0.07, { gain: 0.35, note: 2 + 2 * k }); [0.47, 0.51, 0.57].forEach((d, j) => OM.sfx('pop', t + d, { gain: 0.26, note: 2 * k + j + 1, pan: 0.2 * (j - 1) })); });
+  OM.sfx('whoosh', film.IN + 0.18, { gain: 0.35 });
+  OM.sfx('impact', land, { gain: 0.4 });
   window.__timelines = window.__timelines || {};
   window.__timelines['teaser'] = tl;
 })();

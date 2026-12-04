@@ -15,7 +15,6 @@ for lang in ${*:-zh en}; do
   mkdir -p $d/assets $a dist
   cp src/teaser/index.html src/teaser/scene.js $d/
   echo "window.LANG = '$lang';" > $d/lang.js
-  python3 -c 'import json; print("window.LOGO_SVG = " + json.dumps(open("assets/brand/penguin-logo.svg").read()) + ";")' > $d/logo.js
   ln -sfn ../vendor $d/vendor
   ln -sfn ../../fonts $d/assets/fonts
   ln -sfn ../../../assets/brand $d/assets/brand

@@ -52,11 +52,12 @@ src/teaser/narration.json the five voice lines per language and when each one st
 assets/voice/teaser/      its recordings
 ```
 
-There is no text before the end card. A company building is cut open: Agent apps pile up in its five departments, their
-cables tangle and its money runs out through the roof. A line sweeps in and becomes one base with a chip; the cables turn
-into one clean line per department, the apps stand in rows, and one department gets an app of its own. The money
-piles up again, the apps get better one after another and the building grows, then it closes into the logo. For stills,
-`scripts/teaser.sh --build zh`, then `FILM=build/teaser-zh scripts/stills.sh <tag> 0,2.5,5`.
+There is no text before the end card. Three departments, one colour each, send in their Agent apps, and every new one
+knocks others out of place. A desktop opens and the apps sort themselves by colour, one row per department. A gold column,
+what it all costs, sinks to a third; the apps get better twice, one first and the others after it; then they slide into
+the penguin tile in the dock, which grows into the logo. How the apps run into each other is worked out once, when the page
+loads, from the entry points in `ENTER`. For stills, `scripts/teaser.sh --build zh`, then
+`FILM=build/teaser-zh scripts/stills.sh <tag> 0,2.5,5`.
 
 ## Editing the scenes
 
