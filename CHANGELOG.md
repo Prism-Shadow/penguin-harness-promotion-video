@@ -5,7 +5,7 @@ One entry per version, newest first. The heading links to the films; the notes a
 
 ## [v7](https://github.com/Prism-Shadow/penguin-harness-promotion-video/releases/tag/v7) — 一套框架，装下无数个 Harness 应用 / countless Harness apps, one framework
 
-2026-12-04 · 中文 2:40.4、English 2:40.7 · [说明 / notes](docs/releases/v7.md)
+2026-12-04 · 中文 2:38.1、English 2:39.8 · [说明 / notes](docs/releases/v7.md)
 
 - 三代演进画在一条上升的线上，无数个 Harness 应用装进一套框架；进化一幕从你的个人 OS 讲起，应用从茅草小屋长成摩天大厦，再组成工作流、群体自进化，最后通过 PenguinHarness 用上任意一种 RSI 算法。
 - The three generations stand on a climbing line and countless Harness apps settle into one framework; the evolution act opens on your own personal OS, an app grows from a shed into a skyscraper, the apps combine into workflows and evolve as a swarm, and PenguinHarness connects every app to any RSI algorithm.
