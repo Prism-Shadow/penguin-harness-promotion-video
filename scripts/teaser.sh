@@ -1,6 +1,6 @@
 #!/bin/bash
 # usage: scripts/teaser.sh [--build] [zh] [en]   (default: both)
-# The 15-second teaser, from src/teaser/ and the one voice line per language in assets/voice/teaser/:
+# The 15-second teaser, from src/teaser/ and the voice lines in assets/voice/teaser/:
 # builds build/teaser-<lang>/, scores it, renders the picture and mixes dist/penguinharness-teaser-<lang>.mp4.
 # --build stops before the render, for stills (FILM=build/teaser-zh scripts/stills.sh …) or the studio.
 # Needs scripts/setup.sh to have run once.
@@ -13,7 +13,7 @@ build=; [ "${1:-}" = --build ] && { build=1; shift; }
 for lang in ${*:-zh en}; do
   d=build/teaser-$lang a=build/audio/teaser-$lang
   mkdir -p $d/assets $a dist
-  cp src/teaser/index.html src/teaser/line.js $d/
+  cp src/teaser/index.html src/teaser/scene.js $d/
   echo "window.LANG = '$lang';" > $d/lang.js
   python3 -c 'import json; print("window.LOGO_SVG = " + json.dumps(open("assets/brand/penguin-logo.svg").read()) + ";")' > $d/logo.js
   ln -sfn ../vendor $d/vendor
@@ -23,15 +23,20 @@ for lang in ${*:-zh en}; do
   [ -z "$build" ] || continue
   rm -rf $d/out
   "$OM" render $d
-  # the voice line at its place, the music ducked under it, then the mix at -16 LUFS
-  at=$(python3 -c 'import json, sys; print(next(int(s["at"] * 1000) for s in json.load(open("src/teaser/narration.json")) if s["id"] == sys.argv[1]))' $lang)
+  # the voice lines, each at its time, then the music ducked under them (both run on past the end: the compressor drops its last second), then the mix at -16 LUFS
   trim=silenceremove=start_periods=1:start_threshold=-45dB
-  ffmpeg -v error -y -i assets/voice/teaser/$lang.wav -af "$trim:start_silence=0.03,areverse,$trim:start_silence=0.06,areverse" -ar 48000 -c:a pcm_s16le $a/line.wav
-  ffmpeg -v error -y -i $a/line.wav -i $d/assets/sound.wav -filter_complex \
-    "[0:a]volume=$(gain_to -15 $a/line.wav)dB,alimiter=limit=0.8:level=0,adelay=$at:all=1,apad,atrim=0:15,asetnsamples=n=4800:p=1,aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[v][key];\
-     [1:a]asetnsamples=n=4800:p=1,aformat=sample_rates=48000:channel_layouts=stereo[m];\
+  n=0 clips=() graph= pads=
+  while read -r id at; do
+    ffmpeg -nostdin -v error -y -i assets/voice/teaser/$id.wav -af "$trim:start_silence=0.03,areverse,$trim:start_silence=0.06,areverse" -ar 48000 -c:a pcm_s16le $a/$id.wav
+    clips+=(-i $a/$id.wav)
+    graph+="[$n:a]volume=$(gain_to -15 $a/$id.wav)dB,alimiter=limit=0.8:level=0,adelay=$at:all=1[v$n];" pads+="[v$n]" n=$((n + 1))
+  done < <(python3 -c 'import json, sys; [print(s["id"], round(s["at"] * 1000)) for s in json.load(open("src/teaser/narration.json")) if s["id"].startswith(sys.argv[1])]' $lang)
+  ffmpeg -v error -y "${clips[@]}" -filter_complex "$graph${pads}amix=inputs=$n:normalize=0,apad=whole_dur=17[v]" -map "[v]" -c:a pcm_s16le $a/voice.wav
+  ffmpeg -v error -y -i $a/voice.wav -i $d/assets/sound.wav -filter_complex \
+    "[0:a]asetnsamples=n=4800:p=1,aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[v][key];\
+     [1:a]apad=pad_dur=2,asetnsamples=n=4800:p=1,aformat=sample_rates=48000:channel_layouts=stereo[m];\
      [m][key]sidechaincompress=threshold=0.015:ratio=4:attack=20:release=110[md];\
-     [v][md]amix=inputs=2:duration=first:normalize=0,afade=t=out:st=14.4:d=0.6[mix]" -map "[mix]" -c:a pcm_s16le $a/mix-raw.wav
+     [v][md]amix=inputs=2:duration=first:normalize=0,atrim=0:15[mix]" -map "[mix]" -c:a pcm_s16le $a/mix-raw.wav
   ffmpeg -v error -y -i $a/mix-raw.wav -af "volume=$(gain_to -16 $a/mix-raw.wav)dB,alimiter=limit=0.8:level=0" -c:a pcm_s16le $a/mix.wav
   out=dist/penguinharness-teaser-$lang.mp4
   ffmpeg -v error -y -i $d/out/*.mp4 -i $a/mix.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -ar 48000 -t 15 \

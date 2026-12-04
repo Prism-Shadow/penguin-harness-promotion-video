@@ -46,16 +46,17 @@ The result is `dist/penguinharness-promo-<lang>.mp4` (1080p, H.264 + AAC), `-<la
 composition of its own and shares only the logo, the fonts and the tools with the film:
 
 ```
-src/teaser/line.js        the picture: one glowing line on a canvas, every frame a function of time
+src/teaser/scene.js       the picture: one scene on a canvas, every frame a function of time
 src/teaser/index.html     the end card, the score and the sound effects, on a grid of 24 beats at 96 BPM
-src/teaser/narration.json the one voice line per language and where it starts
+src/teaser/narration.json the five voice lines per language and when each one starts
 assets/voice/teaser/      its recordings
 ```
 
-There is no text before the end card. The pelican comes undone into a line; the line draws five sheds that pull at one
-small power source until they go dark; it becomes the board they share, whose chip lights them one after another; they
-grow into a city together; and the board and the city close into the logo. For stills, `scripts/teaser.sh --build zh`,
-then `FILM=build/teaser-zh scripts/stills.sh <tag> 0,2.5,5`.
+There is no text before the end card. A company building is cut open: Agent apps pile up in its five departments, their
+cables tangle and its money runs out of every room. A line sweeps in and becomes one base with a chip; the cables turn
+into one clean line per department, the apps stand in rows, and one department gets an app of its own. The money comes
+back, the apps get better one after another and the building grows, then it closes into the logo. For stills,
+`scripts/teaser.sh --build zh`, then `FILM=build/teaser-zh scripts/stills.sh <tag> 0,2.5,5`.
 
 ## Editing the scenes
 

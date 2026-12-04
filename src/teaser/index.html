@@ -7,7 +7,7 @@
 <script src="vendor/om.js"></script>
 <script src="lang.js"></script>
 <script src="logo.js"></script>
-<script src="line.js"></script>
+<script src="scene.js"></script>
 <link rel="stylesheet" href="assets/fonts/misans/misans.css">
 <style id="om-fonts">
 @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-var.woff") format("woff"); font-weight: 100 900; font-style: normal; }
@@ -16,7 +16,7 @@
   html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #040915; }
   #film { position: relative; width: 1920px; height: 1080px; overflow: hidden; color: #eef3ff; font-family: "PH MiSans", sans-serif; font-weight: 500; -webkit-font-smoothing: antialiased;
     background: radial-gradient(1400px 820px at 50% -8%, rgba(46,110,255,.30), rgba(6,14,36,0) 62%), linear-gradient(#071027, #040915 62%, #03060f); }
-  #line { position: absolute; left: 0; top: 0; }
+  #scene { position: absolute; left: 0; top: 0; }
   .aur { position: absolute; border-radius: 50%; will-change: transform; }
   #a1 { left: 200px; top: -300px; width: 1500px; height: 900px; background: radial-gradient(closest-side, rgba(60,120,255,.26), rgba(60,120,255,0)); }
   #a2 { left: 700px; top: 300px; width: 1400px; height: 900px; background: radial-gradient(closest-side, rgba(126,92,255,.17), rgba(126,92,255,0)); }
@@ -25,8 +25,8 @@
   .row { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; }
   #name { top: 502px; font: 700 136px/1.2 "Inter"; letter-spacing: -.025em; }
   #claim { top: 688px; font-size: 72px; line-height: 1.3; }
-  .en #claim { font-family: "Inter"; font-size: 66px; letter-spacing: -.01em; }
   #repo { top: 822px; display: flex; justify-content: center; align-items: center; gap: 22px; font: 500 57px/1.3 "Inter"; }
+  .en #name { top: 460px; } .en #claim { top: 640px; font-family: "Inter"; font-size: 68px; line-height: 1.24; letter-spacing: -.01em; } .en #repo { top: 856px; }
   #repo svg { width: 65px; height: 65px; display: block; }
 </style>
 </head>
@@ -34,7 +34,7 @@
 <div id="film" data-composition-id="teaser" data-width="1920" data-height="1080" data-fps="30" data-duration="15">
   <div class="aur" id="a1"></div><div class="aur" id="a2"></div>
   <div id="halo"></div>
-  <canvas id="line" width="1920" height="1080"></canvas>
+  <canvas id="scene" width="1920" height="1080"></canvas>
   <img id="logo" src="assets/brand/penguin-logo.svg" alt="">
   <div class="row" id="name">PenguinHarness</div>
   <div class="row" id="claim"></div>
@@ -42,53 +42,49 @@
 </div>
 <script type="text/vnd.abc" id="om-score">
 X:1
-T:One line (a clumsy ride, five sheds and one socket, the board, the city, the mark)
-M:4/4
+T:One base (a mess that climbs, the hit that ends it, the money, the building, the mark)
+M:6/4
 L:1/8
 Q:1/4=96
 K:D
-V:MAR inst=marimba role=melody gain=1.4
-!mf! A2FA d2z2 | z8 | z8 | z8 | z8 | z8 |
+V:MAR inst=marimba role=melody gain=1.3
+!mf! DFAF _E_G_B_G =EG_Bc | z12 | z12 | z12 |
 V:PIZ inst=pizz gain=1.3
-!mf! D,zA,z D,zz2 | z8 | z8 | z8 | z8 | z8 |
+!mf! D,zA,z _E,z_B,z E,zA,z | z12 | z12 | z12 |
 V:UKE inst=uke gain=0.8
-!mp! z[FA]z[FA] z[FA]z2 | z8 | z8 | z8 | z8 | z8 |
-V:HRP inst=harp gain=0.9
-z4 z2 !mf! D/4F/4A/4d/4f/4a/4d'/4f'/4 | a'2z6 | z8 | z8 | z4 !f! D/4F/4A/4d/4f/4a/4d'/4f'/4 a'2 | z8 |
-V:PLK inst=pluck gain=1
-z6 !f! D/4F/4A/4d/4f/4a/4d'/4f'/4 | !f! a'/f'/d'/a/ f/a/d'/f'/ !mf! a'z3 | z8 | z8 | z8 | z8 |
-V:PAD inst=warmpad gain=0.9
-z6 !mf! [D,A,DF]2- | [D,A,DF]3 z5 | z8 | z8 | z8 | z8 |
-V:TRM inst=trem gain=0.8
-z8 | !mf! z2 [D,=F,A,]2 !diminuendo(! [D,=F,_B,]2 [^C,=F,_B,]2 !diminuendo)! | z8 | z8 | z8 | z8 |
+!mp! z[FA]z[FA] z[_G_B]z[_G_B] z[G_B]z2 | z12 | z12 | z12 |
 V:STA inst=stacc gain=0.6
-z8 | !mp! z3 A,/A,/ _B,/A,/A,/_B,/ !diminuendo(! A,/A,/_B,/A,/ !diminuendo)! | z8 | !f! D/D/F/F/ A/A/F/F/ G/G/B/B/ d/d/B/B/ | !mp! A/A/c/c/ e/e/c/c/ z4 | z8 |
+!mp! z4 _E/_G/_E/_G/ _B/_G/_B/_G/ !f! _B/c/_B/c/ e/c/e/c/ | z12 | !f! G/G/B/B/ d/d/B/B/ A/A/c/c/ e/e/c/c/ d/d/f/f/ e/e/a/a/ | z12 |
+V:PLK inst=pluck gain=1
+z12 | !f! D/F/A/d/ f/a/f/d/ A/F/A/d/ !mf! G/B/d/g/ b/g/d/B/ G/B/d/g/ | !mf! G/B/d/g/ b/g/d/B/ A/c/e/a/ c'/a/e/c/ z4 | z12 |
+V:PAD inst=warmpad gain=0.9
+!mp! [D,A,D]4 [_E,_B,_E]4 [E,_B,C]4 | !f! [D,A,DF]6 !mf! [G,DGB]6 | [G,DGB]4 [A,EAc]4 [B,DF]2[A,CE]2 | [D,A,DF]12 |
 V:STR inst=strings gain=0.8
-z8 | z8 | !p! !crescendo(! [A,,E,]4 !crescendo)! !ff! [D,A,DF]4 | !f! [D,A,DF]4 [G,B,DG]4 | !mp! [A,CE]4 !f! [D,A,DF]4- | [D,A,DF]8 |
+z8 !p! !crescendo(! [A,,E,]4 !crescendo)! | !ff! [D,A,DF]6 !mp! [G,B,DG]6 | !mf! !crescendo(! [G,B,DG]4 [A,CEA]4 [B,DFB]2[A,CEA]2 !crescendo)! | !f! [D,A,DF]12 |
 V:BRS inst=brass gain=0.7
-z8 | z8 | z4 !ff! [D,A,DF]4 | z8 | z8 | z8 |
+z12 | !ff! [D,A,DF]4 z8 | z12 | !mf! [D,A,DF]4 z8 |
 V:BEL inst=glock gain=0.9
-z8 | z8 | z5 !f! A/d/f/a/d' | z8 | z8 | z8 |
+z12 | z4 !f! f/a/d' !mf! g/b/d'/b/ g/b/d'/g'/ z2 | z12 | z12 |
 V:VLN inst=violins role=melody gain=0.9
-z8 | z8 | z4 !ff! [Aa]4 | !f! [Aa]3[Ff] [Bb]3[dd'] | !mf! [cc']2[ee']2 !f! [dd']4- | !mp! [dd']8 |
+z12 | !ff! [Aa]4[Ff]2 !mp! [Gg]4[Bb]2 | !mf! !crescendo(! [Bb]2[dd']2 [cc']2[ee']2 [dd']2[ee']2 !crescendo)! | !f! [dd']12 |
 V:BAS inst=synbass gain=0.8
-z8 | !mp! z2 D,,zD,,z ^C,,z | !p! !crescendo(! A,,,4 !crescendo)! !ff! D,,4 | !f! D,,D,,z D,, G,,G,,z G,, | A,,4 D,,4- | D,,8 |
+!mp! D,,2zD,, _E,,2z_E,, E,,2A,,2 | !ff! D,,4z2 !mf! G,,2zG,,z2 | !f! G,,zG,,G,, A,,zA,,A,, B,,zA,,z | D,,12 |
 V:PNO inst=piano gain=0.9
-z8 | z8 | z4 !ff! [D,,D,A,DF]4 | !f! [D,,D,]4 [G,,G,]4 | [A,,A,]2z2 !f! [D,,D,A,DF]4- | [D,,D,A,DF]8 |
+z12 | !ff! [D,,D,A,DF]6 !mf! [G,,D,G,B,]6 | !f! [G,,G,]4 [A,,A,]4 [B,,B,]2[A,,A,]2 | !f! [D,,D,A,DF]12 |
 V:DRM inst=drums kit=cinematic gain=0.9
-z8 | z8 | z4 !ff! C,,4 | !f! C,,2zC,, C,,2C,,C,, | z4 !f! C,,4 | z8 |
+z12 | !ff! C,,4z8 | !mf! C,,2zC,, C,,2zC,, C,,C,,C,,C,, | !f! C,,4z8 |
 V:HAT inst=drums kit=pop gain=0.6
-!mp! ^A^A^A^A ^A^Az2 | z8 | !rise(! z4 !rise)! !hit! ^C,4 | !f! [^C,^F,,]^F,,[D,,^F,,]^F,, ^F,,^F,,[D,,^F,,]^F,, | z4 ^C,4 | z8 |
+!mp! ^F,,^F,,^A^F,, ^F,,^F,,^A^F,, !rise(! z4 !rise)! | !hit! ^C,4z2 !mp! ^F,,z^F,,z^F,,z | !f! [^C,^F,,]^F,,[D,,^F,,]^F,, ^F,,^F,,[D,,^F,,]^F,, [^C,^F,,]^F,,[D,,^F,,][D,,^F,,] | ^C,4z8 |
 </script>
 <script>
 (() => {
   const $ = (s) => document.querySelector(s), B = (n) => n * 0.625;   // beats at 96 BPM; a bar is 2.5 s
   const EN = window.LANG === 'en';
   if (EN) { $('#film').classList.add('en'); document.documentElement.lang = 'en'; }
-  $('#claim').textContent = EN ? 'The first open-source, self-evolving Harness OS' : '首个开源的自进化 Harness OS';
+  $('#claim').innerHTML = EN ? 'One open-source framework<br>for all your company’s agent apps' : '一套开源框架，管好公司所有 Agent 应用';
 
   const tl = gsap.timeline({ paused: true });
-  const film = TeaserLine($('#line'), window.LOGO_SVG, B);
+  const film = TeaserScene($('#scene'), window.LOGO_SVG, B);
   OM.clock(tl, film.draw, 15);
 
   tl.fromTo('#a1', { x: -260 }, { x: 240, duration: 12.4, ease: 'sine.out' }, 0).fromTo('#a2', { x: 260, y: 60 }, { x: -420, y: -40, duration: 12.4, ease: 'sine.out' }, 0);
@@ -98,24 +94,23 @@ V:HAT inst=drums kit=pop gain=0.6
   tl.fromTo('#logo', { clipPath: 'circle(0% at 50% 50%)' }, { clipPath: 'circle(75% at 50% 50%)', duration: 0.24, ease: 'power2.out', immediateRender: true }, land);
   tl.fromTo('#halo', { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out', immediateRender: true }, land - 0.04);
   tl.fromTo('#halo', { opacity: 1 }, { opacity: 0.6, duration: 0.9, ease: 'power2.inOut', immediateRender: false }, land + 0.3);
-  tl.fromTo(['#logo', '#halo'], { y: 0, scale: 1 }, { y: -166, scale: 0.6, duration: 0.6, ease: 'power3.inOut', immediateRender: false }, land + 0.2);
+  tl.fromTo(['#logo', '#halo'], { y: 0, scale: 1 }, { y: EN ? -208 : -166, scale: 0.6, duration: 0.6, ease: 'power3.inOut', immediateRender: false }, land + 0.2);
   up('#name', land + 0.62); up('#claim', land + 0.76); up('#repo', land + 0.9);
   tl.set({}, {}, 15);
 
-  // the sound follows the picture: five lights lost, five sheds set down, one hit as the chip wakes, five lights back for good
+  // the sound follows the picture
   OM.music({ bpm: 96 });
-  OM.sfx('boing', B(1), { gain: 0.35 });
-  OM.sfx('thud', B(1) + 0.58, { gain: 0.3 });
-  OM.sfx('whip', film.T1 + 0.12, { gain: 0.45 });
-  OM.sfx('draw', film.T1 + 0.3, { gain: 0.5, dur: 1.2 });
-  OM.sfx('ding', film.POWER, { gain: 0.35, note: 3 });
-  film.DARK.slice().sort((a, b) => a - b).forEach((t, k) => { OM.sfx('glitch', t - 0.06, { gain: 0.22, pan: [-0.4, 0.6, -0.6, 0.4, 0][k] }); OM.sfx('pop', t, { gain: 0.4, note: 6 - k }); });   // each light lost, a step lower
-  film.LANDS.forEach((t, i) => OM.sfx('thud', t, { gain: 0.4, pan: (i - 2) * 0.3 }));
-  film.FED.forEach((t, i) => OM.sfx('pop', t, { gain: 0.35, note: i + 3, pan: (i - 2) * 0.3 }));
-  [...new Set(film.GROW.map((g) => g[0]))].forEach((b, k) => OM.sfx('pop', B(b), { gain: 0.35, note: k + 1 }));
-  OM.sfx('whoosh', film.COLLAPSE + 0.4, { gain: 0.4 });
-  OM.sfx('reverse', land, { gain: 0.45, dur: 0.9 });
-  OM.sfx('impact', land, { gain: 0.5 });
+  film.pops.forEach((t, k) => OM.sfx('pop', t, { gain: 0.16, note: k % 7, pan: (k % 5 - 2) * 0.3 }));
+  OM.sfx('whip', film.HIT - 0.55, { gain: 0.4 });
+  film.LANDS.forEach((t, i) => OM.sfx('thud', t, { gain: 0.4, pan: [-0.5, 0.5, -0.5, 0.5, 0][i] }));
+  OM.sfx('ding', film.MADE, { gain: 0.4, note: 4 });
+  OM.sfx('reverse', film.SAVE + 0.7, { gain: 0.35, dur: 0.7 });
+  [0, 1, 2, 3, 4, 5].forEach((k) => OM.sfx('ding', film.SAVE + 0.2 + k * 0.1, { gain: 0.14, note: k }));
+  film.BEST.forEach(([b], k) => OM.sfx('pop', B(b), { gain: 0.26, note: k / 2 | 0 }));
+  film.MORE.forEach((m, k) => OM.sfx('thud', m.at, { gain: 0.3, note: k }));
+  OM.sfx('whoosh', film.COLLAPSE + 0.3, { gain: 0.4 });
+  OM.sfx('reverse', land, { gain: 0.4, dur: 0.8 });
+  OM.sfx('impact', land, { gain: 0.45 });
   OM.sfx('chime', land + 0.05, { gain: 0.3 });
   window.__timelines = window.__timelines || {};
   window.__timelines['teaser'] = tl;
