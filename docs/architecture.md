@@ -1,0 +1,69 @@
+# How the film is put together
+
+The film is code. `src/index.html` is one [huashu-motion](https://github.com/alchaincyf/huashu-motion) composition
+(HTML, CSS and GSAP) that headless Chrome renders frame by frame. The voice is one TTS clip per narration line, and
+the picture is timed to the voice, never the other way round. One source makes both language cuts.
+
+## Source files
+
+```
+src/index.html            the composition: every scene, both languages, the timing anchors
+src/glyphs.js             PenguinHarness line icons (path data)
+src/narration-zh.json     the narration lines: "sub" = subtitle text ("|" forces a subtitle break),
+src/narration-en.json     "tts" = what the voice reads, "act" = the act the line belongs to
+assets/brand|icons|market logo, workbench icons, plugin-market covers
+assets/voice/<lang>/      one WAV per narration line, the take the film uses (source material: TTS is not repeatable)
+third_party/huashu-motion the om CLI and runtime, a submodule pinned to v0.6.1
+```
+
+## From source to film
+
+`make setup` restores what the repository does not carry (`scripts/setup.sh`): GSAP and the om runtime into
+`build/vendor/`, Inter and MiSans into `build/fonts/`, every file checked against `scripts/assets.sha256`. It stops with
+a message if anything is missing. Chrome, Chromium, Edge and Playwright's Chromium are found automatically; otherwise
+set `OM_CHROME` to the executable.
+
+`make render` runs these steps for each language; run them one by one when you only need part of it. `make build` stops
+before the picture.
+
+```sh
+python3 scripts/build_audio.py --lang zh   # build/audio/zh/voice.wav, build/zh/timeline.js, dist/penguinharness-promo-zh.srt
+scripts/make-lang.sh zh                    # build/zh/: index.html, lang.js, links back to src/ and assets/
+scripts/om sound build/zh                  # build/zh/assets/sound.wav, the synthesized score
+scripts/om render build/zh                 # build/zh/out/*.mp4, picture and score, no voice
+scripts/finalize.sh zh                     # voice over the ducked score, -16 LUFS, then the two MP4s
+```
+
+A picture-only change needs only the last four steps; `build_audio.py` is needed again when a clip or the
+narration's timing changes, and once in every fresh clone.
+
+The result is `dist/penguinharness-promo-<lang>.mp4` (1080p, H.264 + AAC), `-<lang>-720p.mp4` and `.srt`. Everything in
+`build/` and `dist/` can be deleted; the scripts make it again.
+
+## Editing the scenes
+
+- `src/index.html` is the only place scenes are edited. `scripts/make-lang.sh` copies it into `build/<lang>/` with a
+  `lang.js` that sets `window.LANG`. Inside `index.html`, `L(zh, en)` picks a string, `DICT` turns every Chinese text
+  node into its English string in the English cut, and `CMAP` maps each Chinese timing anchor to the English phrase
+  that lands at the same moment. The English cut hides the 50-yuan Token line (`#note`).
+- Every scene is a `<section class="scene">`, one per beat, in film order: `#scA` pelican, `#scB` three generations,
+  `#scHero` the reveal, `#scC` why an OS for Harnesses, `#scD` scattered Harnesses, `#scE` App Center + SDK + one app
+  as a Harness, `#scF` scheduler + the token bill, `#scK` shared memory and Trace, `#scG` wish-style programming and
+  tuning, `#scL` swarm self-evolution (one RSI interface for n apps × n algorithms, then the swarm at work), `#scM`
+  what one evolution costs, `#scH` the three columns, `#scI` app market, `#scQ` the galaxy of personal desktops,
+  `#scJ` end card. Timeline labels `scene:<id>` name them in the studio
+  (`scripts/om studio build/zh`); the studio edits `build/zh/index.html`, so carry its changes back to `src/index.html`
+  before `scripts/make-lang.sh` copies over them.
+- What evolves on screen is the apps, each a Harness with its own version number. The OS is where they run, share and
+  get scheduled; it has no version of its own.
+- Timing is anchored to the voice: `S('s07')` is when line s07 starts, `F('s09', 0.45)` a share of the way through
+  it, `C('浓缩成了基础 SDK')` when the subtitle cue holding that phrase starts. A re-recorded line moves its picture
+  with it in both languages.
+- `#space` is the moving background behind every dark scene (aurora, three depths of stars, particles), drawn from
+  time in `OM.clock(...)` at the end of the file, like typing text, logs, counters and the subtitles.
+  `window.FREEZE_BG` and `window.NO_TWINKLE` (set by `tests/jitter.sh`) freeze it so the stillness check sees content only.
+- Layout sits on one grid: 120 px outer margins, 12 columns of 118 px with 24 px gutters, headline lines at 84 and
+  124, the content floor at 880 and the subtitle line at 966 (`scripts/guides.sh` draws it over stills).
+- End-card values are composition variables: `scripts/om vars src`, `scripts/om set siteNote="…" src`.
+- The "Made with huashu-motion" signature stays off (`data-om-signature="off"` on `<html>`).
+- Pauses between lines are constants at the top of `scripts/build_audio.py` (`LEAD`, `GAP`, `GAP_SOFT`, `GAP_ACT`, `TAIL`).

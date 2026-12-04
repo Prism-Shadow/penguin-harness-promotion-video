@@ -1,0 +1,30 @@
+# The film's commands, each one a script that can also be run on its own. Both languages unless LANGS names one.
+#
+#   make setup PENGUIN_HARNESS_DIR=<clone>   check the tools, restore the fonts and libraries (once per clone)
+#   make build                               voice, subtitles, timing and score, into build/<lang>/
+#   make render                              build, then the finished films, into dist/
+#   make test                                the film checks on a finished render; read what they print
+#   make release VERSION=vN                  name the finished films for the release and print the publish command
+#
+# e.g. make render LANGS=zh
+LANGS ?= zh en
+
+.PHONY: help setup build render test release
+help:
+	@sed -n 's/^#   //p' Makefile
+
+setup:
+	scripts/setup.sh
+
+build:
+	scripts/build.sh $(LANGS)
+
+render:
+	scripts/render.sh $(LANGS)
+
+test:
+	set -e; for l in $(LANGS); do tests/jitter.sh $$l 30; done
+	tests/final-checks.sh
+
+release:
+	scripts/stage-release.sh $(VERSION) $(if $(VERSION),$(LANGS))
