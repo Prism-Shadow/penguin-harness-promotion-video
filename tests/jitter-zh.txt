@@ -9,12 +9,13 @@ memory-pool 62.1 680 320 560 380
 personal-os-title 66.4 116 370 800 260
 personal-os-card 71.9 990 170 810 240 26
 skyscraper 87.0 120 170 800 700
-rsi-algorithms 98.2 1420 252 380 600 22
-workflow-node 91.3 548 306 72 88
-swarm-headline 91.1 116 110 1150 100
-arch-cards 104.8 110 430 1710 190 28
-arch-column-push 112.2 560 140 800 740 26
-market-grid 127.0 180 150 1560 700 26
-galaxy-title 134.3 300 440 1320 150
-end-card 154.3 0 80 1920 760
-subtitle-line 148.5 0 950 1920 90
+rsi-algorithms 101.1 1352 252 444 600 22
+rsi-hub 100.7 765 425 390 252
+workflow-node 94.9 546 324 56 68
+swarm-headline 94.3 116 110 1150 100
+arch-cards 107.7 110 430 1710 190 28
+arch-column-push 115.2 560 140 800 740 26
+market-grid 129.9 180 150 1560 700 26
+galaxy-title 137.3 300 440 1320 150
+end-card 157.2 0 80 1920 760
+subtitle-line 151.4 0 950 1920 90

@@ -155,6 +155,8 @@
   .flowNode { position: absolute; width: 176px; display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 24px; }
   .flowNode .icon { width: 96px; height: 96px; border-radius: 22px; }
   .flowNode span { text-align: center; line-height: 1.2; }
+  .flowNode .fv { position: absolute; left: 110px; top: -14px; width: 52px; height: 32px; border-radius: 16px; background: #fff; color: #1a73e8; font-family: "Inter"; font-weight: 700; font-size: 20px; line-height: 32px; text-align: center; }
+  .flowNode .fr { position: absolute; left: 40px; top: 0; width: 96px; height: 96px; border-radius: 22px; border: 3px solid #a8c7fa; opacity: 0; }
   #flowLine { position: absolute; left: 0; top: 0; }
   #flowLine path { fill: none; stroke: var(--blue-300); stroke-width: 4; stroke-linecap: round; }
 
@@ -272,17 +274,26 @@
   #kLines path { fill: none; stroke: var(--blue-100); stroke-width: 3; }
 
   /* one interface, n apps × n RSI algorithms */
-  .lapp { position: absolute; left: 120px; width: 620px; height: 88px; padding: 0 20px 0 12px; border-radius: 20px; display: flex; align-items: center; gap: 18px; font-size: 28px; white-space: nowrap; background: rgba(24,44,98,.45); border: 1px solid var(--line); }
+  .lapp { position: absolute; left: 120px; width: 460px; height: 64px; display: flex; align-items: center; gap: 16px; font-size: 26px; white-space: nowrap; }
   .lapp .icon { width: 64px; height: 64px; border-radius: 15px; }
   .lapp .icon svg.g { width: 41px; height: 41px; }
-  .lapp .alg { margin-left: auto; font-family: "Inter"; font-weight: 600; font-size: 24px; color: #a8c7fa; }
-  .lapp .rdy { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgba(52,199,120,.18); border: 1px solid rgba(90,220,150,.6); color: #7be0a6; }
-  .algo { position: absolute; left: 1420px; width: 380px; height: 50px; border-radius: 14px; border: 1px solid var(--line); background: #fff; display: flex; align-items: center; gap: 12px; padding: 0 18px; font-family: "Inter"; font-weight: 600; font-size: 24px; white-space: nowrap; }
+  .lapp .bar2 { margin-left: auto; width: 90px; height: 12px; border-radius: 6px; background: rgba(207,224,255,.22); overflow: hidden; }
+  .lapp .bar2 div { height: 100%; width: 100%; background: var(--blue-300); transform-origin: 0 50%; }
+  .lapp .sv { width: 34px; font-size: 24px; color: #a8c7fa; }
+  #hub { left: 750px; top: 411px; width: 420px; height: 280px; border: 2px solid var(--blue); display: flex; flex-direction: column; align-items: center; justify-content: center; white-space: nowrap; }
+  #hub img { width: 92px; height: 92px; }
+  #hub .hn { margin-top: 10px; font-size: 47px; line-height: 1.25; }
+  #hub .hs { margin-top: 6px; font-size: 28px; line-height: 1.3; color: var(--blue); }
+  .algo { position: absolute; left: 1340px; width: 460px; height: 50px; border-radius: 14px; border: 1px solid var(--line); background: #fff; display: flex; align-items: center; gap: 12px; padding: 0 8px 0 18px; font-family: "Inter"; font-weight: 600; font-size: 24px; white-space: nowrap; }
   .algo i { width: 10px; height: 10px; border-radius: 3px; background: var(--blue); display: inline-block; }
+  .algo .icon { width: 36px; height: 36px; border-radius: 10px; margin-left: auto; box-shadow: 0 0 0 2px #fff; }
+  .algo .icon svg.g { width: 23px; height: 23px; }
   .scene.dark .algo.on { background: #1a73e8; border-color: #1a73e8; color: #fff; }
   .algo.on i { background: #fff; }
-  #nxn { position: absolute; right: 120px; top: 131px; font-size: 28px; padding: 12px 26px; }
-  #lLines path { fill: none; stroke: var(--blue-300); stroke-width: 3; stroke-linecap: round; }
+  #nxn { position: absolute; left: 0; right: 0; top: 322px; display: flex; justify-content: center; }
+  #nxn .pill { font-size: 28px; padding: 12px 26px; }
+  #lLines path { fill: none; stroke: rgba(138,180,248,.5); stroke-width: 3; stroke-linecap: round; }
+  #lLines path.on { stroke: #a8c7fa; stroke-width: 5; }
 
   /* Subtitles: sentence-level, synced to the voice */
   #subBand { position: absolute; left: 0; right: 0; bottom: 0; height: 190px; background: linear-gradient(to bottom, rgba(250,250,250,0), rgba(250,250,250,.88) 55%, rgba(250,250,250,.94)); }
@@ -556,10 +567,11 @@
   <section class="scene dark" id="scL" data-om-id="rsi">
     <div class="eyebrow"><i></i>RSI 算法</div>
     <div class="headline big glowtext" id="rsiHead"></div>
-    <div class="pill wash" id="nxn">N 个应用 × N 种算法</div>
     <svg class="abs" id="lLines" width="1920" height="1080" style="left:0;top:0"></svg>
     <svg class="abs" id="lDots" width="1920" height="1080" style="left:0;top:0"></svg>
     <div id="lApps"></div>
+    <div id="nxn"><span class="pill wash">N 个应用 × N 种算法</span></div>
+    <div class="card" id="hub"><img src="assets/brand/penguin-logo.svg" alt=""><div class="hn">PenguinHarness</div><div class="hs">统一 RSI 接口</div></div>
     <div id="lAlgos"></div>
   </section>
 
@@ -658,7 +670,7 @@
   const F = (id, f) => S(id) + f * (E(id) - S(id));
   // the moment a phrase is spoken: the start of the subtitle cue holding it
   // English anchors for the same moments: [phrase in the English cue, seconds to add]
-  const CMAP = { '处处延续着': ['and it follows classic OS', 0], '每一个应用本身': ['Every app is a full', 0], '账单再也不会爆炸': ['so your token bill', 0], '群体自进化': ['as a swarm', 0],
+  const CMAP = { '处处延续着': ['and it follows classic OS', 0], '每一个应用本身': ['Every app is a full', 0], '账单再也不会爆炸': ['so your token bill', 0], '群体自进化': ['and evolve together', 1.0], '还能一起进化': ['and evolve together', 0],
     '天然存算分离': ['which keeps storage', 0], '由 Teacher Agent 自动': ['a teacher agent tunes', 0], '延续类似': ['In the spirit of', 0], '我们把无数个': ['into one framework', 0],
     '应用就能从': ['an app evolves from', 0], '都能越用越强': ['and every Harness keeps', 0], '开箱即用': ['ready out of', 0] };
   const C = (text) => { let key = text, d = 0; if (EN && CMAP[text]) [key, d] = CMAP[text]; const c = N.cues.find((q) => q.text.includes(key)); if (!c) throw new Error('no cue ' + key); return c.start + d; };
@@ -855,7 +867,7 @@
   const FEDGE = [[0, 1], [0, 2], [0, 3], [1, 4], [2, 4], [3, 4], [4, 5], [4, 6], [4, 7], [5, 8], [6, 8], [7, 8]];
   const fxy = (n) => [FCOL[FLOW[n][1]], FROW[FLOW[n][2]]];
   const fcurve = ([a, b]) => { const [x0, y0] = fxy(a), [x1, y1] = fxy(b), xa = x0 + 48, xb = x1 - 48, m = (xa + xb) / 2; return [[xa, y0], [m, y0], [m, y1], [xb, y1]]; };
-  $('#flow').insertAdjacentHTML('beforeend', FLOW.map(([k], i) => { const [x, y] = fxy(i); return `<div class="flowNode" id="fl${i}" style="left:${x - 88}px;top:${y - 48}px">${iconHTML(k)}<span>${APPS[k][0]}</span></div>`; }).join(''));
+  $('#flow').insertAdjacentHTML('beforeend', FLOW.map(([k], i) => { const [x, y] = fxy(i); return `<div class="flowNode" id="fl${i}" style="left:${x - 88}px;top:${y - 48}px"><i class="fr" id="fr${i}"></i>${iconHTML(k)}<span>${APPS[k][0]}</span><b class="fv" id="fv${i}">v1</b></div>`; }).join(''));
   $('#flowLine').innerHTML = FEDGE.map((e, i) => `<path class="fe" id="fe${i}" d="${pathOf(fcurve(e))}" pathLength="1"/>`).join('') + '<g id="flowDots"></g>';
 
   // Act 3: the editor that is changed by hand, one line at a time
@@ -948,22 +960,23 @@
     ['Trace', 0, '周报生成 · 第 64 次运行', 'weekly'], ['记忆', 1, '负面舆情先查售后工单', 'monitor']];
   $('#poolRows').innerHTML = PROWS.map(([tag, mem, txt, k], i) => `<div class="prow" id="pr${i}" style="top:${84 + i * 64}px"><span class="tag ${mem ? 'mem' : ''}">${tag}</span>${txt}${iconHTML(k)}</div>`).join('');
 
-  // apps on the left, each with the RSI algorithm it has picked; the algorithms to pick from on the right
+  // apps on the left, RSI algorithms on the right, and PenguinHarness in the middle: every line goes through it
   const LA = ['contracts', 'competitor', 'support', 'data', 'weekly', 'legal'];
+  const LSC = [[52, 81], [48, 77], [55, 84], [50, 79], [46, 75], [53, 82]];
   const ALG = ['Default RSI', 'OPRO', 'APE', 'ACE', 'AWM', 'SkillAdam', 'SkillOpt', 'OpenSkill', 'TRACE', 'RRSI'];
-  const PICK = [[3, 0, 6, 1, 8, 5], [7, 4, 2, 9, 5, 0]];
-  const appY = (i) => 252 + i * 102 + 44, algY = (i) => 252 + i * 61 + 25;
-  $('#lApps').innerHTML = LA.map((k, i) => `<div class="lapp" id="la-${k}" style="top:${appY(i) - 44}px">${iconHTML(k)}<span>${APPS[k][0]}</span><span class="alg" id="lp${i}"></span><span class="rdy">${G('check', 22, 3)}</span></div>`).join('');
-  $('#lAlgos').innerHTML = ALG.map((a, i) => `<div class="algo" id="al-${i}" style="top:${algY(i) - 25}px"><i></i>${a}</div>`).join('');
-  const pickC = (i, a) => [[760, appY(i)], [1060, appY(i)], [1080, algY(a)], [1420, algY(a)]];
-  $('#lLines').innerHTML = PICK.map((row, r) => row.map((a, i) => `<path id="pk${r}-${i}" d="${pathOf(pickC(i, a))}" pathLength="1"/>`).join('')).join('');
+  const PICK = [3, 0, 6, 1, 8, 5];   // the algorithm each app picks
+  const appY = (i) => 252 + i * 102 + 44, algY = (i) => 252 + i * 61 + 25, HY = 551;
+  $('#lApps').innerHTML = LA.map((k, i) => `<div class="lapp" id="la-${k}" style="top:${appY(i) - 32}px">${iconHTML(k)}<span>${APPS[k][0]}</span><span class="bar2"><div id="lb${i}"></div></span><span class="sv num" id="lv${i}"></span></div>`).join('');
+  $('#lAlgos').innerHTML = ALG.map((a, i) => `<div class="algo" id="al-${i}" style="top:${algY(i) - 25}px"><i></i>${a}${PICK.includes(i) ? iconHTML(LA[PICK.indexOf(i)]) : ''}</div>`).join('');
+  const inC = (i) => [[596, appY(i)], [673, appY(i)], [673, HY], [750, HY]], outC = (a) => [[1170, HY], [1255, HY], [1255, algY(a)], [1340, algY(a)]];
+  $('#lLines').innerHTML = LA.map((_, i) => `<path id="li${i}" d="${pathOf(inC(i))}" pathLength="1"/>`).join('') + ALG.map((_, i) => `<path id="lo${i}" d="${pathOf(outC(i))}" pathLength="1"/>`).join('');
   $('#rsiHead').innerHTML = L('自由挑选，<b>开箱即用</b>', 'Pick any one, <b>ready to run</b>');
 
   // end card marks
   $('#starI').innerHTML = `<svg width="40" height="40" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>`;
 
   // English: every text node everything constructed above wrote in Chinese gets its English string
-  const DICT = {"同一个 HARNESS OS": "ONE HARNESS OS", "画一只骑自行车的鹈鹕": "Draw a pelican riding a bicycle", "任何电脑都能直接安装": "Installs on any computer", "HARNESS 的三代演进": "THREE GENERATIONS OF HARNESS", "生成代码仓库": "A code repository", "一次生成，之后不再变化": "Generated once, then frozen", "定制专属 Harness": "A Harness of your own", "如 DeepSeek Harness": "e.g. DeepSeek Harness", "我的 Harness": "My Harness", "开源": "Open source", "传统方式": "THE OLD WAY", "Rate limit reached · 请稍后重试": "Rate limit reached · retry later", "Token 额度已耗尽": "Token quota exhausted", "本月模型 Token 余额 0": "Model tokens left this month: 0", "环境冲突": "Environment conflict", "端口 3000 已被占用 · 依赖版本不一致": "Port 3000 in use · dependency clash", "应用中心": "App Center", "新建分组": "New folder", "用 AI 创建": "Create with AI", "每个应用都是一个 Harness": "Every app is a Harness", "独立的 Harness": "A Harness of its own", "HARNESS OS 内核": "HARNESS OS KERNEL", "调度器": "Scheduler", "统一分配本机算力与模型 Token": "One budget for local compute and model tokens", "传统 OS 调度": "Classic OS schedules", "Harness OS 调度": "Harness OS schedules", "内存": "Memory", "系统资源": "System resources", "+ 模型 Token": "+ Model tokens", "任务队列 · 按优先级": "Task queue · by priority", "模型 Token": "Model tokens", "本机算力": "Local compute", "不抢资源": "No resource fights", "不爆额度": "Within budget", "每日限额": "Daily cap", "上限 85%": "Cap 85%", "共享记忆与 TRACE": "SHARED MEMORY & TRACES", "共享记忆 · Trace": "Shared memory · Traces", "记忆": "Memory", "竞品官网每周二更新定价页": "Rivals update pricing on Tuesdays", "竞品监测 · 第 128 次运行": "Competitor Watch · run #128", "客户最关心交付周期": "Customers care most about lead time", "周报生成 · 第 64 次运行": "Weekly Report · run #64", "负面舆情先查售后工单": "Check support tickets on bad press", "传统开发": "TRADITIONAL DEVELOPMENT", "已发布": "Released", "并行派发 →": "dispatch in parallel →", "← 分数与 Trace": "← scores & Traces", "准确率 · 每轮复测": "Accuracy · each retest", "许愿式编程": "Vibe Coding", "许愿式调优": "Vibe Finetuning", "我的个人 OS": "My personal OS", "A2APP 一句话生成": "A2APP Builder", "构建新应用": "Build New App", "优化已有应用": "Optimize App", "发布应用": "Publish App", "架构": "ARCHITECTURE", "经典概念": "CLASSIC OS", "Unix：一切皆文件": "Unix: everything is a file", "File + Git 历史": "Files + Git history", "合同台账/": "contract-ledger/", "初始版本": "first version", "存算分离": "Storage and compute, decoupled", "系统调用 / Shell": "System calls / shell", "Skill + CLI 唯一接口": "Skills + CLI, one interface", "手工调参": "Hand tuning", "类 RSI 统一进化框架": "One RSI-style framework", "类 LlamaFactory 思路": "LlamaFactory-style", "官方应用市场": "OFFICIAL APP MARKET", "应用市场": "App Market", "搜索应用…": "Search apps…", "安装": "Install", "已上架": "Published", "我的应用": "My app", "下载": "Download", "Agent 评测": "Agent Evaluation", "浏览器自动化": "Browser Automation", "Agent 公司": "Agent Company", "持续学习": "Continual Learning", "目标模式": "Goal Mode", "第 3 轮进化": "round 3", "第 2 轮进化": "round 2", "持续自进化的": "The self-evolving", "底座": "", "极简架构，处处延续": "Radically simple, built on ", "经典 OS 哲学": "classic OS design", "群体自进化": "SWARM SELF-EVOLUTION", "群体": "Collective", "自进化": "self-evolution", "首个开源": "The first open-source ", "自进化 Harness OS": "self-evolving Harness OS", "正在查找这款插件…": "Looking up the plugin…", "模型库": "Models", "插件市场": "Plugins", "自进化工作台": "Self-Evolution Workbench", "文档问答": "Document Q&A", "投资分析": "Investment Analyst", "法务助手": "Legal Assistant", "AI PPT": "AI Slides", "图像工作室": "Image Studio", "客服工作台": "Support", "报销登记": "Expense log", "命令行终端": "Terminal", "浏览器": "Browser", "机器管理": "Machines", "成本中心": "Cost Center", "会议纪要": "Meeting Notes", "数据分析": "Data Analyst", "项目看板": "Project Board", "代码审查": "Code Review", "邮件助手": "Mail Assistant", "销售看板": "Sales Dashboard", "简历筛选": "Resume Screening", "文档翻译": "Translator", "日程规划": "Planner", "竞品监测": "Competitor Watch", "库存管理": "Inventory", "周报生成": "Weekly Report", "舆情监控": "Brand Monitor", "报价单": "Quote Builder", "安全巡检": "Security Audit", "运维告警": "Ops Alerts", "错题本": "Study Coach", "合同台账": "Contract Ledger", "阅读工作台": "Reading Desk", "迷你游戏厅": "Pocket Arcade", "医保审核": "Coverage Review", "服务工单处理": "Service Tickets", "财务管控": "Financial Control", "法院书记员业务": "Court Clerk", "排队中": "Queued", "描述你想要的应用…": "Describe the app you want…", "· 内存": "· Memory", "运行中": "Running", "已完成": "Done", "评估中": "Evaluating", "无数个 HARNESS 应用": "COUNTLESS HARNESS APPS", "同一套 Harness 框架": "One Harness framework", "个人 OS": "PERSONAL OS", "应用进化": "APP EVOLUTION", "RSI 算法": "RSI ALGORITHMS", "N 个应用 × N 种算法": "N apps × N algorithms"};
+  const DICT = {"同一个 HARNESS OS": "ONE HARNESS OS", "画一只骑自行车的鹈鹕": "Draw a pelican riding a bicycle", "任何电脑都能直接安装": "Installs on any computer", "HARNESS 的三代演进": "THREE GENERATIONS OF HARNESS", "生成代码仓库": "A code repository", "一次生成，之后不再变化": "Generated once, then frozen", "定制专属 Harness": "A Harness of your own", "如 DeepSeek Harness": "e.g. DeepSeek Harness", "我的 Harness": "My Harness", "开源": "Open source", "传统方式": "THE OLD WAY", "Rate limit reached · 请稍后重试": "Rate limit reached · retry later", "Token 额度已耗尽": "Token quota exhausted", "本月模型 Token 余额 0": "Model tokens left this month: 0", "环境冲突": "Environment conflict", "端口 3000 已被占用 · 依赖版本不一致": "Port 3000 in use · dependency clash", "应用中心": "App Center", "新建分组": "New folder", "用 AI 创建": "Create with AI", "每个应用都是一个 Harness": "Every app is a Harness", "独立的 Harness": "A Harness of its own", "HARNESS OS 内核": "HARNESS OS KERNEL", "调度器": "Scheduler", "统一分配本机算力与模型 Token": "One budget for local compute and model tokens", "传统 OS 调度": "Classic OS schedules", "Harness OS 调度": "Harness OS schedules", "内存": "Memory", "系统资源": "System resources", "+ 模型 Token": "+ Model tokens", "任务队列 · 按优先级": "Task queue · by priority", "模型 Token": "Model tokens", "本机算力": "Local compute", "不抢资源": "No resource fights", "不爆额度": "Within budget", "每日限额": "Daily cap", "上限 85%": "Cap 85%", "共享记忆与 TRACE": "SHARED MEMORY & TRACES", "共享记忆 · Trace": "Shared memory · Traces", "记忆": "Memory", "竞品官网每周二更新定价页": "Rivals update pricing on Tuesdays", "竞品监测 · 第 128 次运行": "Competitor Watch · run #128", "客户最关心交付周期": "Customers care most about lead time", "周报生成 · 第 64 次运行": "Weekly Report · run #64", "负面舆情先查售后工单": "Check support tickets on bad press", "传统开发": "TRADITIONAL DEVELOPMENT", "已发布": "Released", "并行派发 →": "dispatch in parallel →", "← 分数与 Trace": "← scores & Traces", "准确率 · 每轮复测": "Accuracy · each retest", "许愿式编程": "Vibe Coding", "许愿式调优": "Vibe Finetuning", "我的个人 OS": "My personal OS", "A2APP 一句话生成": "A2APP Builder", "构建新应用": "Build New App", "优化已有应用": "Optimize App", "发布应用": "Publish App", "架构": "ARCHITECTURE", "经典概念": "CLASSIC OS", "Unix：一切皆文件": "Unix: everything is a file", "File + Git 历史": "Files + Git history", "合同台账/": "contract-ledger/", "初始版本": "first version", "存算分离": "Storage and compute, decoupled", "系统调用 / Shell": "System calls / shell", "Skill + CLI 唯一接口": "Skills + CLI, one interface", "手工调参": "Hand tuning", "类 RSI 统一进化框架": "One RSI-style framework", "类 LlamaFactory 思路": "LlamaFactory-style", "官方应用市场": "OFFICIAL APP MARKET", "应用市场": "App Market", "搜索应用…": "Search apps…", "安装": "Install", "已上架": "Published", "我的应用": "My app", "下载": "Download", "Agent 评测": "Agent Evaluation", "浏览器自动化": "Browser Automation", "Agent 公司": "Agent Company", "持续学习": "Continual Learning", "目标模式": "Goal Mode", "第 3 轮进化": "round 3", "第 2 轮进化": "round 2", "持续自进化的": "The self-evolving", "底座": "", "极简架构，处处延续": "Radically simple, built on ", "经典 OS 哲学": "classic OS design", "群体自进化": "SWARM SELF-EVOLUTION", "群体": "Collective", "自进化": "self-evolution", "首个开源": "The first open-source ", "自进化 Harness OS": "self-evolving Harness OS", "正在查找这款插件…": "Looking up the plugin…", "模型库": "Models", "插件市场": "Plugins", "自进化工作台": "Self-Evolution Workbench", "文档问答": "Document Q&A", "投资分析": "Investment Analyst", "法务助手": "Legal Assistant", "AI PPT": "AI Slides", "图像工作室": "Image Studio", "客服工作台": "Support", "报销登记": "Expense log", "命令行终端": "Terminal", "浏览器": "Browser", "机器管理": "Machines", "成本中心": "Cost Center", "会议纪要": "Meeting Notes", "数据分析": "Data Analyst", "项目看板": "Project Board", "代码审查": "Code Review", "邮件助手": "Mail Assistant", "销售看板": "Sales Dashboard", "简历筛选": "Resume Screening", "文档翻译": "Translator", "日程规划": "Planner", "竞品监测": "Competitor Watch", "库存管理": "Inventory", "周报生成": "Weekly Report", "舆情监控": "Brand Monitor", "报价单": "Quote Builder", "安全巡检": "Security Audit", "运维告警": "Ops Alerts", "错题本": "Study Coach", "合同台账": "Contract Ledger", "阅读工作台": "Reading Desk", "迷你游戏厅": "Pocket Arcade", "医保审核": "Coverage Review", "服务工单处理": "Service Tickets", "财务管控": "Financial Control", "法院书记员业务": "Court Clerk", "排队中": "Queued", "描述你想要的应用…": "Describe the app you want…", "· 内存": "· Memory", "运行中": "Running", "已完成": "Done", "评估中": "Evaluating", "无数个 HARNESS 应用": "COUNTLESS HARNESS APPS", "同一套 Harness 框架": "One Harness framework", "个人 OS": "PERSONAL OS", "应用进化": "APP EVOLUTION", "RSI 算法": "RSI ALGORITHMS", "统一 RSI 接口": "One RSI interface", "N 个应用 × N 种算法": "N apps × N algorithms"};
   if (EN) {
     const walk = document.createTreeWalker($('#film'), NodeFilter.SHOW_TEXT), nodes = [];
     while (walk.nextNode()) nodes.push(walk.currentNode);
@@ -1209,36 +1222,41 @@
     tl.fromTo('#bv' + i, { opacity: 0 }, { opacity: 1, duration: 0.3 }, evoT + 0.5 + i * grS);
   });
 
-  // they evolve together: the swarm hands work along the branches, faster every round
-  const g0 = S('s13b'), l0 = S('s13c');
+  // the apps of the OS stand side by side, join into a branching workflow, and then evolve together
+  const g0 = S('s13b'), l0 = S('s13c'), joinT = F('s13b', L(0.18, 0.25)), evG = C('还能一起进化'), swT = C('群体自进化');
   out('#scG', g0 - 0.45, 0.4);
   tl.addLabel('scene:swarm', g0 - 0.2);
   fade('#scW', g0 - 0.2, 0.3);
   rise('#scW .eyebrow', g0);
-  tl.fromTo('#groupHead', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: 'expo.out' }, C('群体自进化') - 0.1);
-  const wfT = g0 + 0.1;
-  FLOW.forEach((f, i) => tl.fromTo('#fl' + i, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'power3.out' }, wfT + f[1] * 0.12 + f[2] * 0.05));
-  FEDGE.forEach((e, i) => tl.fromTo('#fe' + i, { strokeDashoffset: 1, strokeDasharray: 1 }, { strokeDashoffset: 0, duration: 0.35, ease: 'power2.inOut' }, wfT + 0.25 + FLOW[e[0]][1] * 0.14));
+  tl.fromTo('#groupHead', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: 'expo.out' }, swT - 0.1);
+  FLOW.forEach((f, i) => {
+    const [x, y] = fxy(i), from = { x: 208 + i * 188 - x, y: 532 - y };
+    tl.fromTo('#fl' + i, { opacity: 0, scale: 0.6, ...from }, { opacity: 1, scale: 1, ...from, duration: 0.4, ease: 'power3.out' }, g0 + i * 0.05);
+    tl.fromTo('#fl' + i, { y: from.y }, { y: 0, duration: 0.45, ease: 'power2.inOut' }, joinT - 0.1);   // up or down first, so no icon crosses a name
+    tl.fromTo('#fl' + i, { x: from.x }, { x: 0, duration: 0.5, ease: 'power3.inOut' }, joinT + 0.2);
+    tl.fromTo('#fv' + i, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'power3.out' }, evG - 0.1 + f[1] * 0.05);
+  });
+  const wfT = joinT + 0.65;
+  FEDGE.forEach((e, i) => tl.fromTo('#fe' + i, { strokeDashoffset: 1, strokeDasharray: 1, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: 0.35, ease: 'power2.inOut' }, wfT + FLOW[e[0]][1] * 0.12));
+  const evStep = (l0 - 0.75 - evG - 0.4) / 6;   // every app goes up a version at the same moment, six times
   // finished jobs line up, each sooner than the one before
-  const ND = 30, dT0 = wfT + 1.0, dT1 = l0 - 0.5;
+  const ND = 30, dT0 = swT + 0.3, dT1 = l0 - 0.5;
   $('#doneRow').innerHTML = [...Array(ND)].map((_, i) => `<span class="dn" id="dn${i}" style="left:${126 + i * 56.4}px">${G('check', 20, 3)}</span>`).join('');
   [...Array(ND)].forEach((_, i) => tl.fromTo('#dn' + i, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.25 }, dT0 + (dT1 - dT0) * Math.pow((i + 1) / ND, 0.5)));
 
-  // every app picks the RSI algorithm it wants, and may pick again; nothing to set up
+  // every app picks the RSI algorithm it wants: a pulse leaves the app, passes through PenguinHarness and arrives there
   out('#scW', l0 - 0.4, 0.35);
   tl.addLabel('scene:rsi', l0 - 0.2);
   fade('#scL', l0 - 0.2, 0.3);
   rise('#scL .eyebrow', l0);
   tl.fromTo('#rsiHead', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: 'expo.out' }, l0 + 0.05);
-  LA.forEach((k, i) => tl.fromTo('#la-' + k, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4 }, l0 + i * 0.06));
-  ALG.forEach((_, i) => tl.fromTo('#al-' + i, { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.4 }, l0 + 0.1 + i * 0.05));
-  tl.fromTo('#nxn', { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.5 }, l0 + 0.3);
-  const boxT = C('开箱即用'), pkT = [l0 + 0.75, l0 + 0.5 * (boxT - l0) + 0.6];   // two rounds of picks
-  PICK.forEach((row, r) => row.forEach((_, i) => {
-    tl.fromTo(`#pk${r}-${i}`, { strokeDasharray: 1, strokeDashoffset: 1, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: 0.5, ease: 'power2.inOut' }, pkT[r] + i * 0.07);
-    if (!r) tl.fromTo(`#pk0-${i}`, { opacity: 1 }, { opacity: 0, duration: 0.25 }, pkT[1] - 0.25 + i * 0.07);
-  }));
-  LA.forEach((k, i) => tl.fromTo('#la-' + k + ' .rdy', { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'power3.out' }, boxT - 0.05 + i * 0.07));
+  tl.fromTo('#hub', { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'expo.out' }, l0 - 0.1);
+  LA.forEach((k, i) => tl.fromTo('#la-' + k, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4 }, l0 + i * 0.05));
+  ALG.forEach((_, i) => tl.fromTo('#al-' + i, { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.4 }, l0 + i * 0.03));
+  tl.fromTo('#lLines path', { strokeDasharray: 1, strokeDashoffset: 1, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: 0.5, stagger: 0.015, ease: 'power2.inOut' }, l0 + 0.4);
+  tl.fromTo('#nxn', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45 }, l0 + 0.6);
+  const boxT = C('开箱即用'), pkT = (i) => l0 + 0.9 + i * 0.22, PK = 0.95;   // when an app's pulse leaves, and how long it travels
+  PICK.forEach((a, i) => tl.fromTo('#al-' + a + ' .icon', { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'power3.out' }, pkT(i) + PK));
 
   // ===== Act 4 =====
   const a4 = S('s14');
@@ -1474,23 +1492,26 @@
       $('#kDots').innerHTML = dots.map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="var(--blue)"/>`).join('');
     }
 
-    // each app's pick: its name in the row, the algorithm lit, work flowing along the line once it is drawn
+    // the pulses: in to PenguinHarness, through it, out to the algorithm; then every app's score climbs
     if (t > l0 - 0.5 && t < a4) {
-      const lit = new Set(), dots = [];
-      LA.forEach((_, i) => {
-        const at = (r) => pkT[r] + i * 0.07, r = t >= at(1) + 0.4 ? 1 : 0, a = PICK[r][i], on = t >= at(0) + 0.4;
-        const tx = on ? ALG[a] : '', el = $('#lp' + i);
-        if (el.textContent !== tx) el.textContent = tx;
-        if (on) lit.add(a);
-        const x = t - at(r) - 0.6; if (x > 0 && !(r === 0 && t > at(1) - 0.3)) dots.push(bz(...pickC(i, a), 1 - (x / 1.1) % 1));
+      const dots = [];
+      PICK.forEach((a, i) => {
+        const x = t - pkT(i), arrived = x >= PK, u = x < 0 ? -1 : (arrived ? (x - PK) % 1.5 : x) / PK;   // then it keeps coming
+        if (u >= 0 && u <= 1) { if (u < 0.45) dots.push(bz(...inC(i), u / 0.45)); else if (u > 0.55) dots.push(bz(...outC(a), (u - 0.55) / 0.45)); }
+        $('#li' + i).classList.toggle('on', x >= 0); $('#lo' + a).classList.toggle('on', x >= PK * 0.55); $('#al-' + a).classList.toggle('on', arrived);
       });
-      ALG.forEach((_, i) => $('#al-' + i).classList.toggle('on', lit.has(i)));
-      $('#lDots').innerHTML = dots.map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="#cfe0ff"/>`).join('');
+      $('#lDots').innerHTML = dots.map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="#eef3ff"/>`).join('');
+      LSC.forEach(([a, b], i) => { const v = a + (b - a) * (1 - Math.pow(1 - clamp((t - boxT - i * 0.05) / 1.0), 3)); $('#lb' + i).style.transform = `scaleX(${(v / 100).toFixed(4)})`; $('#lv' + i).textContent = Math.round(v); });
     }
 
     // the swarm at work: work flows along every branch, stage by stage, and keeps speeding up
     if (t > wfT - 0.5 && t < l0 + 0.5) {
-      const x = Math.max(0, t - wfT - 1.1), q = 0.75 * x + 0.22 * x * x;
+      const x = Math.max(0, t - wfT - 0.85), q = 0.75 * x + 0.16 * x * x, n = clamp((t - evG - 0.4) / evStep, 0, 6), u2 = n > 0 && n < 6 ? n % 1 : 1;
+      FLOW.forEach((_, i) => {
+        const v = 'v' + (1 + Math.ceil(n)), el = $('#fv' + i), r = $('#fr' + i);
+        if (el.textContent !== v) el.textContent = v;
+        r.style.opacity = (u2 < 1 ? 0.9 * (1 - u2) : 0).toFixed(3); r.style.transform = `scale(${(1 + 0.28 * u2).toFixed(4)})`;
+      });
       $('#flowDots').innerHTML = x > 0 ? FEDGE.map((e) => { const st = FLOW[e[0]][1], u = (q - st * 0.22 + 8) % 1; const [px, py] = bz(...fcurve(e), u); return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="8" fill="var(--blue)"/>`; }).join('') : '';
     }
     // the star count arrives with the line that says it
