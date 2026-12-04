@@ -40,6 +40,23 @@ narration's timing changes, and once in every fresh clone.
 The result is `dist/penguinharness-promo-<lang>.mp4` (1080p, H.264 + AAC), `-<lang>-720p.mp4` and `.srt`. Everything in
 `build/` and `dist/` can be deleted; the scripts make it again.
 
+## The teaser
+
+`make teaser` renders the 15-second teaser into `dist/penguinharness-teaser-<lang>.mp4` (`scripts/teaser.sh`). It is a
+composition of its own and shares only the logo, the fonts and the tools with the film:
+
+```
+src/teaser/line.js        the picture: one glowing line on a canvas, every frame a function of time
+src/teaser/index.html     the end card, the score and the sound effects, on a grid of 24 beats at 96 BPM
+src/teaser/narration.json the one voice line per language and where it starts
+assets/voice/teaser/      its recordings
+```
+
+There is no text before the end card. The pelican comes undone into a line; the line draws five sheds that pull at one
+small power source until they go dark; it becomes the board they share, whose chip lights them one after another; they
+grow into a city together; and the board and the city close into the logo. For stills, `scripts/teaser.sh --build zh`,
+then `FILM=build/teaser-zh scripts/stills.sh <tag> 0,2.5,5`.
+
 ## Editing the scenes
 
 - `src/index.html` is the only place scenes are edited. `scripts/make-lang.sh` copies it into `build/<lang>/` with a

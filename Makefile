@@ -3,13 +3,14 @@
 #   make setup PENGUIN_HARNESS_DIR=<clone>   check the tools, restore the fonts and libraries (once per clone)
 #   make build                               voice, subtitles, timing and score, into build/<lang>/
 #   make render                              build, then the finished films, into dist/
+#   make teaser                              the 15-second teaser in src/teaser/, into dist/
 #   make test                                the film checks on a finished render; read what they print
 #   make release VERSION=vN                  name the finished films for the release and print the publish command
 #
 # e.g. make render LANGS=zh
 LANGS ?= zh en
 
-.PHONY: help setup build render test release
+.PHONY: help setup build render teaser test release
 help:
 	@sed -n 's/^#   //p' Makefile
 
@@ -21,6 +22,9 @@ build:
 
 render:
 	scripts/render.sh $(LANGS)
+
+teaser:
+	scripts/teaser.sh $(LANGS)
 
 test:
 	set -e; for l in $(LANGS); do tests/jitter.sh $$l 30; done
