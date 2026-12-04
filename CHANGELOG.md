@@ -3,12 +3,12 @@
 每一版一条，最新的在前。标题链接到成片下载页，「说明」是这一版的完整记录。
 One entry per version, newest first. The heading links to the films; the notes are the full record of that version.
 
-## [v6](https://github.com/Prism-Shadow/penguin-harness-promotion-video/releases/tag/v6) — 聚焦持续自进化的 Harness OS / focused on the self-evolving Harness OS
+## [v6](https://github.com/Prism-Shadow/penguin-harness-promotion-video/releases/tag/v6) — 持续自进化的 Harness OS / the self-evolving Harness OS
 
-未发布 / unreleased · 中文、English · [说明 / notes](docs/releases/v6.md)
+2026-12-03 · 中文 2:35.9、English 2:37.6 · [说明 / notes](docs/releases/v6.md)
 
-- 旁白与画面都围绕一条主线重做：Harness OS 上的每个应用，连同 OS 自己，都在越用越强。
-- Narration and picture follow one line: every app on the Harness OS, and the OS itself, gets stronger with use.
+- 全片围绕持续自进化的 Harness OS，收到两分半：OS 调度让 Token 账单不爆炸，群体自进化让 Agent 办事越来越高效，一次进化仅需不到 2 美元。
+- Two and a half minutes on the self-evolving Harness OS: scheduling keeps the token bill flat, swarm self-evolution makes agents get more done, and one evolution costs under two dollars.
 
 ## [v5](https://github.com/Prism-Shadow/penguin-harness-promotion-video/releases/tag/v5) — 三分钟版 / the three-minute cut
 

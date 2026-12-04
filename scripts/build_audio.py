@@ -8,8 +8,8 @@ Reads src/narration-<lang>.json and assets/voice/<lang>/<id>.wav; writes
   build/<lang>/timeline.js          window.NARRATION = {segments, acts, cues, duration} for the film's timing
   dist/penguinharness-promo-<lang>.srt
 Gaps: LEAD before the first line, GAP_SOFT after a line ending in ；, GAP after other lines,
-GAP_ACT between acts, TAIL after the last line (the end card's hold). A line's own "hold" adds that many seconds
-after it, for a picture that needs to land. Inside a line, the pause at each comma, colon or semicolon is lengthened to at least BEAT where the voice ran the clauses together.
+GAP_ACT between acts, TAIL after the last line (the end card's hold). Inside a line, the pause at each
+comma, colon or semicolon is lengthened to at least BEAT where the voice ran the clauses together.
 """
 import json, os, re, subprocess, sys
 
@@ -93,7 +93,7 @@ for i, s in enumerate(segs):
     elif nxt["act"] != s["act"]:
         t = s["end"] + GAP_ACT
     else:
-        t = s["end"] + (GAP_SOFT if s["sub"].rstrip().endswith("；") else GAP) + s.get("hold", 0)
+        t = s["end"] + (GAP_SOFT if s["sub"].rstrip().endswith("；") else GAP)
 total = round(t, 3)
 
 # 3. one voice track: clips and silences through the concat demuxer (sample-exact for PCM)
@@ -124,7 +124,8 @@ run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af", f"{ln},aresample={SR}", "-
 
 # 4. subtitle cues: split each line at its clause breaks (and at any "|" written into "sub") into cues of
 #    at most ~MAXC characters; a cue boundary sits at the pause in the clip nearest to where the
-#    characters say it should be (the spoken rate is close to even within one clip).
+#    characters say it should be (the spoken rate is close to even within one clip). Where that misses, the
+#    line's "cuts" gives the second, counted from the start of the line, at which each later cue begins.
 MAXC = 22 if LANG == "zh" else 31
 def width(txt):
     return sum(0.55 if re.match(r"[A-Za-z0-9 .=+,'’:;!?-]", c) else 1 for c in txt)
@@ -164,11 +165,13 @@ for s in segs:
     total_w = sum(width(p) for p in pieces)
     gaps = pauses(os.path.join(A, "proc", s["id"] + ".wav"))
     acc, bounds = 0.0, [0.0]
-    for p in pieces[:-1]:
+    for p in pieces[:-1] if "cuts" not in s else []:
         acc += width(p) / total_w * s["len"]
         near = min(gaps, key=lambda g: abs(g - acc), default=None)
         bounds.append(near if near is not None and abs(near - acc) < 0.7 and near > bounds[-1] + 0.4 else acc)
+    bounds += s.get("cuts", [])
     bounds.append(s["len"])
+    assert len(bounds) == len(pieces) + 1, f"{s['id']}: one cut per cue after the first"
     for p, a, b in zip(pieces, bounds, bounds[1:]):
         cues.append({"start": round(s["start"] + a, 3), "end": round(s["start"] + b, 3), "text": clean(p.replace("|", "")), "seg": s["id"]})
 # hold each cue into the gap that follows (up to 0.3 s) so lines don't flicker off between clauses

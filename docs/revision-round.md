@@ -21,14 +21,17 @@ A line's `"from"` in the narration names the takes folder its clip was taken fro
 version). When a round reuses recordings from several earlier takes folders, `python3 scripts/assemble.py <lang>`
 rebuilds the clips from them and lists the lines still to record; it changes nothing if a named take is missing.
 
+Subtitle breaks inside a line are estimated from the text and snapped to the pauses in the clip. Where that misses, a
+line's `"cuts"` gives the second at which each later cue begins; drop or re-measure it when the line is re-recorded.
+
 ## Check the films
 
 `make test` runs the stillness checks and the delivery checks on the films in `dist/`. They print measurements to read:
-a resting passage must say `distinct=1/30`, and the English cut must report no Chinese. The same checks one by one, and
+a resting passage must say `distinct=1/…` (one distinct frame), and the English cut must report no Chinese. The same checks one by one, and
 the tools for looking at a render:
 
 ```sh
-tests/jitter.sh zh 30; tests/jitter.sh en 30   # resting passages (tests/jitter-<lang>.txt) must say distinct=1/30
+tests/jitter.sh zh 30; tests/jitter.sh en 30   # resting passages (tests/jitter-<lang>.txt) must say distinct=1/…
 ONLY=market-grid tests/jitter.sh en 30         # re-check named passages only
 tests/final-checks.sh                          # delivery checks on both cuts: en-check, wording, loudness, peaks, onsets, lag
 tests/en-check.sh                              # no Chinese and no Token-bonus line in the English cut

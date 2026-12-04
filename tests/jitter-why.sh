@@ -3,7 +3,7 @@
 set -e
 cd "$(dirname "$0")/.."
 . scripts/env.sh
-lang=$1; name=$2; read -r _ t0 x y w h < <(grep "^$name " tests/jitter-$lang.txt)
+lang=$1; name=$2; read -r _ t0 x y w h _ < <(grep "^$name " tests/jitter-$lang.txt)
 i=$(awk 'NR>1 && $0!=p {print NR-1; exit} {p=$0}' build/review/jitter-$lang/$name.md5)
 [ -z "$i" ] && { echo "$name: all identical"; exit; }
 F=build/$lang-why; rm -rf $F && cp -a build/$lang $F && rm -rf $F/out $F/.om && echo "window.LANG = '$lang'; window.NO_TWINKLE = true; window.FREEZE_BG = true;" > $F/lang.js
