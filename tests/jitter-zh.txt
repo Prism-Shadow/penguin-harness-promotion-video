@@ -1,18 +1,21 @@
 pelican-prompt 2.0 980 176 360 74
-hero-title 20.3 0 360 1920 330
-why-os 25.0 0 300 1920 300 18
-app-center-header 34.7 230 150 1460 80
-kernel-title 45.8 180 372 1560 56
-token-bill 58.6 120 120 700 120
-memory-pool 65.4 680 320 560 380
-wish-card 70.6 1000 170 810 240
-rsi-algorithms 88.0 1400 214 340 606
-workflow-node 91.7 548 306 72 88
-swarm-headline 90.0 116 110 1150 100
-evolution-cost 96.8 740 270 440 390
-arch-cards 103.2 110 430 1710 190 28
-arch-column-push 110.7 560 140 800 740 26
-market-grid 125.4 180 150 1560 700 26
-galaxy-title 132.8 300 440 1320 150
-end-card 152.7 0 80 1920 760
-subtitle-line 146.9 0 950 1920 90
+hero-title 19.8 0 360 1920 330
+why-os 24.2 0 300 1920 300 18
+generation-cards 16.0 552 386 820 430
+app-opened 39.0 1040 225 760 572 20
+kernel-title 41.9 180 372 1560 56
+token-bill 54.7 120 120 700 120
+memory-pool 61.4 680 320 560 380
+personal-os-title 65.7 116 370 800 260
+personal-os-card 71.2 990 170 810 240 26
+skyscraper 86.4 120 170 800 700
+rsi-algorithms 99.4 1352 252 444 600 22
+rsi-hub 99.0 765 425 390 252
+workflow-node 93.0 546 324 56 68
+swarm-headline 92.4 116 110 1150 100
+arch-cards 106.2 110 430 1710 190 28
+arch-column-push 113.7 560 140 800 740 26
+market-grid 127.9 180 150 1560 700 26
+galaxy-title 135.3 300 440 1320 150
+end-card 154.9 0 80 1920 760
+subtitle-line 149.1 0 950 1920 90

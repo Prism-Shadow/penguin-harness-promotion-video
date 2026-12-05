@@ -67,17 +67,17 @@ For stills, `scripts/teaser.sh --build zh`, then `FILM=build/teaser-zh scripts/s
   node into its English string in the English cut, and `CMAP` maps each Chinese timing anchor to the English phrase
   that lands at the same moment. The English cut hides the 50-yuan Token line (`#note`).
 - Every scene is a `<section class="scene">`, one per beat, in film order: `#scA` pelican, `#scB` three generations,
-  `#scHero` the reveal, `#scC` why an OS for Harnesses, `#scD` scattered Harnesses, `#scE` App Center + SDK + one app
-  as a Harness, `#scF` scheduler + the token bill, `#scK` shared memory and Trace, `#scG` wish-style programming and
-  tuning, `#scL` swarm self-evolution (one RSI interface for n apps × n algorithms, then the swarm at work), `#scM`
-  what one evolution costs, `#scH` the three columns, `#scI` app market, `#scQ` the galaxy of personal desktops,
-  `#scJ` end card. Timeline labels `scene:<id>` name them in the studio
+  `#scHero` the reveal, `#scC` why an OS for Harnesses, `#scD` scattered Harnesses, `#scE` Harness apps settling into one
+  framework, one of them opened up, `#scF` scheduler + the token bill, `#scK` shared memory and Trace, `#scG` the personal
+  OS, wish-style programming and tuning, `#scW` apps joining into a workflow and evolving as a swarm, `#scL` apps
+  reaching every RSI algorithm through PenguinHarness, `#scH` the three columns, `#scI` app market, `#scQ` the galaxy of
+  personal desktops, `#scJ` end card. Timeline labels `scene:<id>` name them in the studio
   (`scripts/om studio build/zh`); the studio edits `build/zh/index.html`, so carry its changes back to `src/index.html`
   before `scripts/make-lang.sh` copies over them.
 - What evolves on screen is the apps, each a Harness with its own version number. The OS is where they run, share and
   get scheduled; it has no version of its own.
 - Timing is anchored to the voice: `S('s07')` is when line s07 starts, `F('s09', 0.45)` a share of the way through
-  it, `C('浓缩成了基础 SDK')` when the subtitle cue holding that phrase starts. A re-recorded line moves its picture
+  it, `C('我们把无数个')` when the subtitle cue holding that phrase starts. A re-recorded line moves its picture
   with it in both languages.
 - `#space` is the moving background behind every dark scene (aurora, three depths of stars, particles), drawn from
   time in `OM.clock(...)` at the end of the file, like typing text, logs, counters and the subtitles.

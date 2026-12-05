@@ -66,12 +66,12 @@
   .pel path, .pel circle, .pel ellipse, .pel line { fill: none; stroke: var(--ink); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
 
   /* Scene B: three generations */
-  #tlLine { left: 140px; top: 468px; width: 1640px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #d5d8dc, var(--blue-300) 70%, var(--blue)); transform-origin: 0 50%; }
-  .node { position: absolute; top: 456px; width: 28px; height: 28px; margin-left: -14px; border-radius: 50%; background: var(--surface); border: 4px solid #c9cdd2; }
+  #tlLine path { fill: none; stroke: url(#tlG); stroke-width: 5; stroke-linecap: round; }
+  .node { position: absolute; width: 28px; height: 28px; margin-left: -14px; border-radius: 50%; background: var(--surface); border: 4px solid #c9cdd2; }
   .node.on { border-color: var(--blue); box-shadow: 0 0 0 10px rgba(26,115,232,.12); }
-  .gen { position: absolute; top: 380px; width: 400px; margin-left: -200px; text-align: center; font-family: "Inter"; font-weight: 700; font-size: 40px; color: var(--subtle); letter-spacing: .02em; }
+  .gen { position: absolute; width: 384px; margin-left: -192px; text-align: center; font-family: "Inter"; font-weight: 700; font-size: 40px; color: var(--subtle); letter-spacing: .02em; }
   .gen.on { color: var(--blue); }
-  .genCard { width: 400px; top: 528px; height: 340px; padding: 28px 30px; }
+  .genCard { width: 384px; height: 344px; padding: 30px; }
   .genCard h3 { margin: 0; font-size: 32px; font-weight: 500; white-space: nowrap; }
   .genCard .sub { margin-top: 6px; font-size: 22px; color: var(--muted); white-space: nowrap; }
   .tree { margin-top: 20px; font-size: 24px; line-height: 1.55; color: var(--muted); white-space: pre; }
@@ -105,7 +105,8 @@
   .meter > div { height: 100%; width: 100%; background: var(--red); transform-origin: 0 50%; }
 
   /* Scene E: App Center */
-  #center { left: 210px; top: 140px; width: 1500px; height: 760px; overflow: hidden; }
+  #center { position: absolute; left: 210px; width: 1500px; }
+  #centerBg { inset: 0; }
   #center .head { position: absolute; left: 40px; right: 40px; top: 28px; height: 60px; display: flex; align-items: center; justify-content: space-between; }
   #center .head .t { font-size: 36px; display: flex; align-items: baseline; gap: 14px; }
   #center .head .t small { font-size: 26px; color: var(--muted); }
@@ -122,7 +123,6 @@
   .parts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 34px; }
   .part { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-radius: 16px; background: var(--panel); font-size: 26px; }
   .part svg { color: var(--blue); }
-  #growth { position: absolute; left: 44px; right: 44px; bottom: 36px; height: 300px; }
   .bld { position: absolute; bottom: 44px; }
   .bld svg { display: block; }
   .ver { position: absolute; bottom: 0; width: 120px; margin-left: -60px; text-align: center; font-size: 22px; color: var(--muted); font-family: "Inter"; font-weight: 600; }
@@ -155,11 +155,13 @@
   .flowNode { position: absolute; width: 176px; display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 24px; }
   .flowNode .icon { width: 96px; height: 96px; border-radius: 22px; }
   .flowNode span { text-align: center; line-height: 1.2; }
+  .flowNode .fv { position: absolute; left: 110px; top: -14px; width: 52px; height: 32px; border-radius: 16px; background: #fff; color: #1a73e8; font-family: "Inter"; font-weight: 700; font-size: 20px; line-height: 32px; text-align: center; }
+  .flowNode .fr { position: absolute; left: 40px; top: 0; width: 96px; height: 96px; border-radius: 22px; border: 3px solid #a8c7fa; opacity: 0; }
   #flowLine { position: absolute; left: 0; top: 0; }
   #flowLine path { fill: none; stroke: var(--blue-300); stroke-width: 4; stroke-linecap: round; }
 
   /* Act 3 */
-  #editor { left: 110px; top: 170px; width: 800px; height: 700px; border-radius: 18px; background: #1d1f23; overflow: hidden; box-shadow: 0 20px 50px -18px rgba(0,0,0,.4); }
+  #editor { left: 120px; top: 170px; width: 800px; height: 700px; border-radius: 18px; background: #1d1f23; overflow: hidden; box-shadow: 0 20px 50px -18px rgba(0,0,0,.4); }
   #editor .tabs { height: 54px; background: #272a30; display: flex; align-items: flex-end; gap: 4px; padding: 0 14px; }
   #editor .tab { padding: 10px 20px; border-radius: 10px 10px 0 0; font-size: 20px; color: #8b939d; }
   #editor .tab.on { background: #1d1f23; color: #e6e9ee; }
@@ -167,7 +169,16 @@
   #editor .ln { display: flex; } #editor .ln .n { width: 64px; text-align: right; padding-right: 22px; color: #555b64; }
   #editor .ln.del { background: rgba(255,92,92,.13); } #editor .ln.add { background: rgba(80,200,120,.13); }
   #editor .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 52px; background: #272a30; display: flex; align-items: center; gap: 16px; padding: 0 22px; font-size: 19px; color: #8b939d; }
-  #wish { left: 1000px; top: 170px; width: 810px; height: 700px; overflow: hidden; }
+  #grow { left: 120px; top: 170px; width: 800px; height: 700px; padding: 40px 44px; }
+  #grow .top { display: flex; align-items: center; gap: 24px; font-size: 40px; }
+  #growth { position: absolute; left: 44px; right: 44px; bottom: 36px; height: 500px; }
+  #osHead { left: 120px; top: 372px; font-size: 76px; line-height: 1.3; color: var(--ink); white-space: nowrap; }
+  #osHead b { display: block; font-weight: 500; font-size: 128px; line-height: 1.2; color: var(--blue); }
+  #film.en #osHead { font-size: 72px; } #film.en #osHead b { font-size: 108px; }
+  #tpRow { position: absolute; right: 150px; top: 193px; display: flex; align-items: center; gap: 12px; }
+  #tpRow .titlePill { position: static; }
+  #costTag { padding: 7px 16px; border-radius: 999px; border: 1.5px solid var(--blue); background: #fff; color: var(--blue); font-size: 22px; white-space: nowrap; }
+  #wish { left: 990px; top: 170px; width: 810px; height: 700px; overflow: hidden; }
   #wish .tbar { position: absolute; left: 30px; right: 30px; top: 26px; display: flex; align-items: center; gap: 14px; font-size: 28px; }
   #composer { position: absolute; left: 30px; right: 30px; bottom: 28px; height: 190px; border-radius: 18px; border: 1px solid var(--line); background: #fff; padding: 20px 22px; box-shadow: 0 8px 24px -12px rgba(20,30,50,.18); }
   #composer .txt { font-size: 25px; line-height: 1.5; height: 76px; color: var(--ink); }
@@ -195,7 +206,7 @@
   #trend .lab { position: absolute; left: 0; top: 0; font-size: 22px; color: var(--muted); }
   #trend .val { position: absolute; right: 0; top: -8px; font-family: "Inter"; font-weight: 700; font-size: 40px; color: var(--blue); }
   #trend svg { position: absolute; left: 0; top: 34px; }
-  .titlePill { position: absolute; top: 190px; left: auto !important; right: 140px; padding: 8px 22px; border-radius: 999px; font-size: 26px; background: var(--blue); color: #fff; white-space: nowrap; }
+  .titlePill { position: absolute; top: 190px; left: auto !important; right: 150px; padding: 8px 22px; border-radius: 999px; font-size: 26px; background: var(--blue); color: #fff; white-space: nowrap; }
 
   /* Act 4 */
   .col { position: absolute; top: 262px; width: 536px; height: 640px; padding: 30px 34px; border-radius: 24px; background: #fff; border: 1.5px solid var(--line); box-shadow: 0 18px 50px -24px rgba(20,30,50,.2); }
@@ -263,19 +274,26 @@
   #kLines path { fill: none; stroke: var(--blue-100); stroke-width: 3; }
 
   /* one interface, n apps × n RSI algorithms */
-  .lapp { position: absolute; left: 140px; width: 470px; white-space: nowrap; height: 72px; display: flex; align-items: center; gap: 16px; font-size: 26px; }
+  .lapp { position: absolute; left: 120px; width: 460px; height: 64px; display: flex; align-items: center; gap: 16px; font-size: 26px; white-space: nowrap; }
   .lapp .icon { width: 64px; height: 64px; border-radius: 15px; }
-  .lapp .bar2 { margin-left: auto; width: 120px; height: 12px; border-radius: 6px; background: var(--panel); overflow: hidden; }
-  .lapp .bar2 div { height: 100%; width: 100%; background: var(--blue); transform-origin: 0 50%; }
-  .lapp .sv { width: 60px; text-align: right; font-size: 22px; color: var(--blue); }
-  #iface { left: 780px; top: 418px; width: 360px; height: 180px; padding: 28px 30px; border-color: var(--blue); display: flex; flex-direction: column; justify-content: center; gap: 10px; }
-  #iface .it { font-size: 36px; }
-  #iface .is { font-size: 22px; color: var(--muted); display: flex; align-items: center; gap: 10px; }
-  .algo { position: absolute; left: 1370px; width: 380px; height: 52px; border-radius: 14px; border: 1px solid var(--line); background: #fff; display: flex; align-items: center; gap: 12px; padding: 0 18px; font-family: "Inter"; font-weight: 600; font-size: 24px; white-space: nowrap; }
+  .lapp .icon svg.g { width: 41px; height: 41px; }
+  .lapp .bar2 { margin-left: auto; width: 90px; height: 12px; border-radius: 6px; background: rgba(207,224,255,.22); overflow: hidden; }
+  .lapp .bar2 div { height: 100%; width: 100%; background: var(--blue-300); transform-origin: 0 50%; }
+  .lapp .sv { width: 34px; font-size: 24px; color: #a8c7fa; }
+  #hub { left: 750px; top: 411px; width: 420px; height: 280px; border: 2px solid var(--blue); display: flex; flex-direction: column; align-items: center; justify-content: center; white-space: nowrap; }
+  #hub img { width: 92px; height: 92px; }
+  #hub .hn { margin-top: 10px; font-size: 47px; line-height: 1.25; }
+  #hub .hs { margin-top: 6px; font-size: 28px; line-height: 1.3; color: var(--blue); }
+  .algo { position: absolute; left: 1340px; width: 460px; height: 50px; border-radius: 14px; border: 1px solid var(--line); background: #fff; display: flex; align-items: center; gap: 12px; padding: 0 8px 0 18px; font-family: "Inter"; font-weight: 600; font-size: 24px; white-space: nowrap; }
   .algo i { width: 10px; height: 10px; border-radius: 3px; background: var(--blue); display: inline-block; }
-  .algo small { margin-left: auto; font-family: "PH MiSans"; font-weight: 500; font-size: 17px; color: var(--subtle); }
-  #lLines path { fill: none; stroke: var(--blue-100); stroke-width: 2.5; }
-  #nxn { left: 0; right: 0; top: 340px; }
+  .algo .icon { width: 36px; height: 36px; border-radius: 10px; margin-left: auto; box-shadow: 0 0 0 2px #fff; }
+  .algo .icon svg.g { width: 23px; height: 23px; }
+  .scene.dark .algo.on { background: #1a73e8; border-color: #1a73e8; color: #fff; }
+  .algo.on i { background: #fff; }
+  #nxn { position: absolute; left: 0; right: 0; top: 322px; display: flex; justify-content: center; }
+  #nxn .pill { font-size: 28px; padding: 12px 26px; }
+  #lLines path { fill: none; stroke: rgba(138,180,248,.5); stroke-width: 3; stroke-linecap: round; }
+  #lLines path.on { stroke: #a8c7fa; stroke-width: 5; }
 
   /* Subtitles: sentence-level, synced to the voice */
   #subBand { position: absolute; left: 0; right: 0; bottom: 0; height: 190px; background: linear-gradient(to bottom, rgba(250,250,250,0), rgba(250,250,250,.88) 55%, rgba(250,250,250,.94)); }
@@ -334,16 +352,16 @@
   /* the layout grid: 120 px margins, everything else on the centre line or the 8 px rhythm */
   #pelicanCard .ask { right: 50px; top: 40px; }
   #pelicanCard .who { left: 50px; top: 120px; }
-  #tlLine { left: 120px; width: 1680px; top: 468px; }
-  .gen { width: 384px; margin-left: -192px; top: 384px; }
-  .genCard { width: 384px; top: 528px; height: 344px; padding: 30px 30px; }
   #pelThumb { left: 120px; top: 528px; width: 384px; height: 344px; padding: 30px; }
   .alert { left: 1360px; }
   #center { top: 136px; height: 744px; }
   #center .head { left: 46px; right: 46px; }
   #sdk { top: 614px; }
   #sdkLinks { top: 548px; }
-  #harnessCard { left: 1040px; top: 136px; width: 760px; height: 744px; }
+  #harnessCard { left: 1040px; top: 225px; width: 760px; height: 572px; }
+  #harnessCard .part { flex-direction: column; align-items: flex-start; justify-content: center; gap: 16px; height: 158px; padding: 0 30px; font-size: 32px; }
+  #stray { position: absolute; left: 0; top: 0; z-index: 1; }
+  #stray .icon { position: absolute; }
   #kernel { left: 160px; top: 344px; width: 1600px; height: 536px; }
   .col { top: 256px; height: 624px; overflow: hidden; }
   .col .ill { top: 304px; }
@@ -362,7 +380,6 @@
   .loop .nm { font-size: 20px; } .loop .stg { font-size: 20px; }
   .mcard .by { font-size: 20px; }
   .prow .tag { font-size: 18px; }
-  .algo small { display: none; }
 
   /* subtitles: one line on a constant dark band, the same on every ground */
   #subBand { height: 210px; background: linear-gradient(to bottom, rgba(3,7,18,0), rgba(3,7,18,.72) 52%, rgba(3,7,18,.86)); }
@@ -385,20 +402,13 @@
   .vp { display: inline-block; font-family: "Inter"; font-weight: 700; font-size: 22px; line-height: 1; color: #cfe0ff; padding: 6px 12px; border-radius: 999px; background: rgba(26,115,232,.22); border: 1px solid rgba(127,176,255,.45); white-space: nowrap; }
 
 
-  /* the token bill under one scheduler; the swarm at work; what one evolution costs */
+  /* the token bill under one scheduler; the swarm at work */
   #bill { position: absolute; inset: 0; }
   #doneRow { position: absolute; left: 0; top: 858px; width: 1920px; height: 36px; }
   .dn { position: absolute; top: 0; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgba(52,199,120,.18); border: 1px solid rgba(90,220,150,.6); color: #7be0a6; opacity: 0; }
-  #cRing { left: 610px; top: 110px; width: 700px; height: 700px; }
-  #cPre, #cPre2 { left: 0; right: 0; top: 212px; text-align: center; font-size: 44px; color: var(--blue); white-space: nowrap; }
-  #cPre2 { top: 270px; font-size: 68px; color: #eef3ff; }
-  #cNum { left: 0; right: 0; top: 378px; text-align: center; font-family: "Inter"; font-weight: 800; font-size: 290px; line-height: 1; letter-spacing: -.03em; color: #fff; text-shadow: 0 0 70px rgba(90,150,255,.75), 0 0 6px rgba(255,255,255,.5); }
-  .capp { position: absolute; width: 150px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-  .capp .icon { width: 96px; height: 96px; border-radius: 22px; }
-  #cLines path { fill: none; stroke: rgba(127,176,255,.34); stroke-width: 2.5; }
 
   /* layers redrawn every frame get their own compositing layer, so their changes never re-raster the resting content under them */
-  #kDots, #lDots, #flowLine, #sub, #pelican, .term .log, #loops svg, #trendSvg, .bgx svg, #cRingG, #cDots { will-change: transform; }
+  #kDots, #lDots, #flowLine, #sub, #pelican, .term .log, #loops svg, #trendSvg, .bgx svg { will-change: transform; }
 </style>
 </head>
 <body>
@@ -417,7 +427,7 @@
   <!-- Act 1 · three generations -->
   <section class="scene dark" id="scB" data-om-id="generations">
     <div class="eyebrow"><i></i>HARNESS 的三代演进</div>
-    <div class="abs" id="tlLine"></div>
+    <svg class="abs" id="tlLine" width="1920" height="1080" style="left:0;top:0"><defs><linearGradient id="tlG" gradientUnits="userSpaceOnUse" x1="120" y1="0" x2="1608" y2="0"><stop offset="0" stop-color="#d5d8dc"/><stop offset=".6" stop-color="#8ab4f8"/><stop offset="1" stop-color="#4285f4"/></linearGradient></defs></svg>
     <div class="card" id="pelThumb"></div>
     <div class="node" id="n0" style="left:312px"></div><div class="node" id="n1" style="left:744px"></div><div class="gen" id="g1" style="left:744px">Gen 1</div>
     <div class="node" id="n2" style="left:1176px"></div><div class="gen" id="g2" style="left:1176px">Gen 2</div>
@@ -432,11 +442,11 @@
     </div>
     <div class="card genCard" id="c2" style="left:984px">
       <h3>定制专属 Harness</h3><div class="sub">如 DeepSeek Harness</div>
-      <div id="g2win" style="margin-top:22px;border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--canvas)"></div>
+      <div id="g2win" style="position:absolute;left:30px;right:30px;bottom:30px;height:186px;border:1px solid var(--line);border-radius:16px;padding:20px 18px;background:var(--canvas)"></div>
     </div>
     <div class="card genCard" id="c3" style="left:1416px;border-color:var(--blue)">
       <h3>Harness OS</h3><div class="sub blue">PenguinHarness</div>
-      <div id="g3desk" style="position:relative;margin-top:18px;height:186px;border-radius:16px;background:var(--canvas);border:1px solid var(--line)"></div>
+      <div id="g3desk" style="display:grid;grid-template-columns:repeat(5,42px);gap:14px 18px;place-content:center;position:absolute;left:30px;right:30px;bottom:30px;height:186px;border-radius:16px;background:var(--canvas);border:1px solid var(--line)"></div>
     </div>
     <div class="abs" id="swarm" style="left:0;top:0;width:1920px;height:1080px"></div>
   </section>
@@ -464,20 +474,22 @@
   </section>
 
   <section class="scene" id="scE" data-om-id="app-center">
-    <div class="eyebrow"><i></i>每个应用都在进化</div>
-    <div class="card" id="center">
+    <div class="eyebrow"><i></i>无数个 HARNESS 应用</div>
+    <div id="stray"></div>
+    <div id="center">
+      <div class="card" id="centerBg">
       <div class="head">
-        <div class="t">应用中心<small id="appCount">24</small></div>
+        <div class="t">应用中心</div>
         <div class="acts"><span class="pill" id="btnFolder"></span><span class="pill ink" id="btnAi"></span></div>
+      </div>
       </div>
       <div class="grid" id="grid"></div>
       <svg class="abs" id="sdkLinks" viewBox="0 0 1408 66"></svg>
-      <div class="abs" id="sdk"><span id="sdkG"></span><span class="n">Penguin SDK</span><span class="mono" style="font-size:24px;color:var(--blue-deep)">@prismshadow/penguin-core</span><span class="p">每个应用都是一个 Harness</span></div>
+      <div class="abs" id="sdk"><span id="sdkG"></span><span class="n">同一套 Harness 框架</span><span class="p">每个应用都是一个 Harness</span></div>
     </div>
     <div class="card" id="harnessCard">
       <div class="top"><div class="icon" id="hcIcon"></div><div><div class="name">竞品监测</div><div class="kind"><span class="pill wash">独立的 Harness</span></div></div></div>
       <div class="parts" id="hcParts"></div>
-      <div id="growth"></div>
     </div>
   </section>
 
@@ -497,7 +509,7 @@
           <div class="bar" id="tokBar"><div class="cap" style="left:100%;margin-left:-2px"></div></div>
         </div>
         <div class="budget" style="top:266px">
-          <div class="bh"><span>本机算力</span><small>CPU <span class="num" id="cpuNum" style="width:44px">0%</span> · 内存 <span class="num" id="memNum" style="width:44px">0%</span></small></div>
+          <div class="bh"><span>本机算力</span><small>CPU <span class="num" id="cpuNum" style="width:52px">0%</span> · 内存 <span class="num" id="memNum" style="width:52px">0%</span></small></div>
           <div class="bar" id="cpuBar"><div class="cap" style="left:85%"></div></div>
         </div>
         <div class="budget" style="top:400px;display:flex;gap:14px"><span class="ok" id="ok1"></span><span class="ok" id="ok2"></span></div>
@@ -516,13 +528,17 @@
 
   <!-- Act 3 -->
   <section class="scene" id="scG" data-om-id="wish">
+    <div class="eyebrow" id="ebOS"><i></i>个人 OS</div>
+    <div class="eyebrow" id="ebGrow"><i></i>应用进化</div>
+    <div class="abs" id="osHead"></div>
     <div class="eyebrow" style="color:var(--muted)" id="ebOld"><i></i>传统开发</div>
-    <div class="eyebrow" style="left:1000px" id="ebNew"><i></i>PENGUINHARNESS</div>
+    <div class="eyebrow" style="left:990px" id="ebNew"><i></i>PENGUINHARNESS</div>
     <div class="abs" id="editor">
       <div class="tabs"><span class="tab on">prompt.md</span><span class="tab">agent.ts</span><span class="tab">config.json</span></div>
       <div class="code" id="code"></div>
       <div class="foot"><span>v1.0</span><span>·</span><span>已发布</span></div>
     </div>
+    <div class="card" id="grow"><div class="top"><span id="growIcon"></span><span>合同台账</span><span class="pill wash">独立的 Harness</span></div><div id="growth"></div></div>
     <div class="card" id="wish">
       <div class="tbar" id="wishBar"></div>
       <div id="miniGrid"></div>
@@ -532,39 +548,34 @@
           <div class="rnode">Evaluator × N<code>agent-evaluation</code></div></div>
         <div class="loops" id="loops"></div>
       </div>
-      <div id="trend"><span class="lab">准确率 · 每轮复测</span><span class="val num" id="accVal" style="width:110px">46.0</span><svg id="trendSvg" width="750" height="250"></svg></div>
+      <div id="trend"><span class="lab">准确率 · 每轮复测</span><span class="val num" id="accVal" style="width:110px">46.0</span><svg id="trendSvg" width="750" height="252"></svg></div>
       <div id="shortcuts"><span class="sc" id="sc1"></span><span class="sc" id="sc2"></span><span class="sc" id="sc3"></span></div>
       <div id="composer"><div class="txt ph" id="ctext">描述你想要的应用…</div>
         <div class="row"><span class="sc" style="border:none;background:var(--panel)" id="chipBuild"></span><span class="status" id="cstatus"></span><span class="send" id="csend"></span></div></div>
     </div>
     <div class="titlePill" id="tp1" style="left:1000px;top:193px;opacity:0">许愿式编程</div>
-    <div class="titlePill" id="tp2" style="left:1000px;top:193px;opacity:0">许愿式调优</div>
+    <div id="tpRow"><span id="costTag"></span><div class="titlePill" id="tp2" style="opacity:0">许愿式调优</div></div>
   </section>
 
-  <section class="scene dark" id="scL" data-om-id="rsi-matrix">
+  <section class="scene dark" id="scW" data-om-id="swarm">
     <div class="eyebrow"><i></i>同一个 HARNESS OS</div>
     <div class="headline big glowtext" id="groupHead"></div>
-    <div class="abs" id="lDia" style="left:0;top:0;width:1920px;height:1080px">
-    <svg class="abs" id="lLines" width="1920" height="1080" style="left:0;top:0"></svg>
-    <div id="lApps"></div>
-    <div class="row" id="nxn"><span class="pill wash" style="font-family:Inter;font-weight:700">N 个应用 × N 种算法</span></div>
-    <div class="card" id="iface"><div class="it">统一 RSI 接口</div><div class="is"><img src="assets/brand/penguin-logo.svg" style="width:30px;height:30px;border-radius:8px" alt="">Harness OS</div></div>
-    <div id="lAlgos"></div>
-    <svg class="abs" id="lDots" width="1920" height="1080" style="left:0;top:0"></svg>
-    </div>
     <div class="abs" id="flow"><svg id="flowLine" width="1920" height="1080"></svg></div>
     <div id="doneRow"></div>
   </section>
 
-
-  <section class="scene dark" id="scM" data-om-id="evolution-cost">
-    <svg class="abs" id="cLines" width="1920" height="1080" style="left:0;top:0"></svg>
-    <div id="cApps"></div>
-    <svg class="abs" id="cRing" viewBox="0 0 700 700"></svg>
-    <div class="abs" id="cPre"></div>
-    <div class="abs glowtext" id="cPre2"></div>
-    <div class="abs" id="cNum">$2</div>
+  <section class="scene dark" id="scL" data-om-id="rsi">
+    <div class="eyebrow"><i></i>RSI 算法</div>
+    <div class="headline big glowtext" id="rsiHead"></div>
+    <svg class="abs" id="lLines" width="1920" height="1080" style="left:0;top:0"></svg>
+    <svg class="abs" id="lDots" width="1920" height="1080" style="left:0;top:0"></svg>
+    <div id="lApps"></div>
+    <div id="nxn"><span class="pill wash">N 个应用 × N 种算法</span></div>
+    <div class="card" id="hub"><img src="assets/brand/penguin-logo.svg" alt=""><div class="hn">PenguinHarness</div><div class="hs">统一 RSI 接口</div></div>
+    <div id="lAlgos"></div>
   </section>
+
+
 
 
 
@@ -659,17 +670,9 @@
   const F = (id, f) => S(id) + f * (E(id) - S(id));
   // the moment a phrase is spoken: the start of the subtitle cue holding it
   // English anchors for the same moments: [phrase in the English cue, seconds to add]
-  const CMAP = { 'GitHub 上已经收获': ['already past 3,000 stars', 0], '一个应用攒下的经验': ['What one app learns', 0], '一个持续自进化': ['A Harness OS foundation', 0], '一套接口': ['A single interface', 0],
-    '不抢资源': ['No fighting over resources', -3.4], '不爆额度': ['No fighting over resources', 1.5], '任何电脑都能': ['Any computer can install', 0], '做好的应用可以一键上架': ['Publish what you build', 0],
-    '全是有 Git 历史': ['apps and context alike', 0], '只需一句话': ['one sentence starts', 0], '回看': ['Look at how Harnesses', 0], '处处延续着': ['and it follows classic OS', 0],
-    '它们各自为战': ['The environment turns', -0.9], '实现群体': ['for collective Harness', 0], '帮我们生成': ['The first generation generated', 0], '干净利落': ['and connect cleanly', 0],
-    '当你同时跑': ['The old way, you run', 0], '我们正式开源第三代': ["And today, we're open-sourcing", 0], '搭出属于自己的个人 OS': ['and build a personal OS', 0], '既省成本': ['It cuts cost', 0],
-    '每一个应用本身': ['Every app is a Harness', 0], '浓缩成了基础 SDK': ['distilled the whole Harness', 0], '用 Skill 加 CLI': ['Skills plus the CLI', 0], '由 Teacher Agent': ['where a Teacher agent', 0],
-    '的完整方案开源到了 GitHub': ['is open source on GitHub', 0], '而 Harness OS 调度的是': ['A Harness OS schedules', 0], '而好的智能系统': ['A good intelligent system', 0],
-    '能从茅草小屋': ['and can grow from a thatched hut', 0], '许愿式编程': ['with wish-style programming', 0], '还会互相抢占': ['they grab compute', 0], '这是首个开源': ["It's the first open-source", 0],
-    '账单再也不会爆炸': ['so your token bill', 0], '群体自进化': ['so your agents evolve', 0], '一次仅需不到': ['An agent evolves for', 0],
-    '天然存算分离': ['which keeps storage', 0], '由 Teacher Agent 自动': ['a teacher agent tunes', 0], '延续类似': ['In the spirit of', 0],
-    '首页底部加群': ['Download it at penguin.ooo', 0] };
+  const CMAP = { '处处延续着': ['and it follows classic OS', 0], '每一个应用本身': ['Every app is a full', 0], '账单再也不会爆炸': ['so your token bill', 0], '还能群体自进化': ['and evolve together', 0.15],
+    '天然存算分离': ['which keeps storage', 0], '由 Teacher Agent 自动': ['a teacher agent tunes', 0], '延续类似': ['In the spirit of', 0], '我们把无数个': ['into one framework', 0],
+    '应用就能从': ['an app evolves from', 0], '都能越用越强': ['and every Harness keeps', 0], '开箱即用': ['ready out of', 0] };
   const C = (text) => { let key = text, d = 0; if (EN && CMAP[text]) [key, d] = CMAP[text]; const c = N.cues.find((q) => q.text.includes(key)); if (!c) throw new Error('no cue ' + key); return c.start + d; };
   const G = (name, size = 24, sw = 2) => `<svg class="glyph g" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><path d="${GLYPHS[name]}"/></svg>`;
   const rnd = OM.random(7);
@@ -784,34 +787,53 @@
 
   // generation 2: one personal Harness
   $('#g2win').innerHTML = `<div style="display:flex;align-items:center;gap:12px;font-size:22px"><span style="width:38px;height:38px;border-radius:11px;background:var(--blue-wash);color:var(--blue);display:grid;place-items:center">${G('robot', 24)}</span>我的 Harness</div>
-    <div style="margin-top:14px;height:12px;width:88%;border-radius:6px;background:#e7e9ec"></div><div style="margin-top:10px;height:12px;width:64%;border-radius:6px;background:#e7e9ec"></div><div style="margin-top:10px;height:12px;width:76%;border-radius:6px;background:#e7e9ec"></div>`;
+    <div style="margin-top:20px;height:14px;width:88%;border-radius:6px;background:#e7e9ec"></div><div style="margin-top:14px;height:14px;width:64%;border-radius:6px;background:#e7e9ec"></div><div style="margin-top:14px;height:14px;width:76%;border-radius:6px;background:#e7e9ec"></div>`;
   // generation 3: a small desktop that the swarm fills
-  const deskKeys = ['models', 'plugins', 'evolution', 'docs', 'slides', 'images', 'support', 'data', 'mail', 'competitor', 'weekly', 'board'];
-  $('#g3desk').innerHTML = deskKeys.map((k, i) => `<div class="dk" style="position:absolute;left:${22 + (i % 6) * 55}px;top:${22 + Math.floor(i / 6) * 76}px;transform:scale(.5);transform-origin:0 0">${iconHTML(k)}</div>`).join('');
+  const deskKeys = ['models', 'plugins', 'evolution', 'docs', 'slides', 'images', 'support', 'data', 'mail', 'competitor', 'weekly', 'board', 'legal', 'meetings', 'planner'];
+  $('#g3desk').innerHTML = deskKeys.map((k) => `<div class="dk" style="width:42px;height:42px"><div style="transform:scale(.5);transform-origin:0 0">${iconHTML(k)}</div></div>`).join('');
+  // the generations stand on a line that climbs, a little more each time; every card hangs under its point
+  const GEN = [[312, 460], [744, 396], [1176, 318], [1608, 226]];
+  GEN.forEach(([, y], i) => {
+    $('#n' + i).style.top = y - 14 + 'px';
+    $(i ? '#c' + i : '#pelThumb').style.top = y + 68 + 'px';
+    if (i) $('#g' + i).style.top = y - 86 + 'px';
+  });
+  {
+    const p = [[120, 484], ...GEN], m = p.map((_, i) => { const a = p[Math.max(0, i - 1)], b = p[Math.min(p.length - 1, i + 1)]; return (b[1] - a[1]) / (b[0] - a[0]); });
+    $('#tlLine').insertAdjacentHTML('beforeend', p.slice(1).map(([x, y], i) => { const [x0, y0] = p[i], h = (x - x0) / 3; return `<path id="tls${i}" d="M${x0} ${y0} C${x0 + h} ${y0 + h * m[i]} ${x - h} ${y - h * m[i + 1]} ${x} ${y}" pathLength="1"/>`; }).join(''));
+  }
   // the swarm: many small Harness nodes gathering into the desktop
   const swarm = $('#swarm');
-  const SW = 46;
+  const SW = deskKeys.length * 4;
   for (let i = 0; i < SW; i++) {
     const shade = ['#015dfc', '#1a73e8', '#4285f4', '#8ab4f8', '#0b57d0'][i % 5];
     swarm.insertAdjacentHTML('beforeend', `<div class="sw" style="position:absolute;left:0;top:0;width:18px;height:18px;border-radius:5px;background:${shade}"></div>`);
   }
   const swarmFrom = [...Array(SW)].map(() => [1960 + rnd() * 500, 80 + rnd() * 900]);
-  const swarmTo = [...Array(SW)].map((_, i) => [1416 + 40 + (i % 12) * 26 + Math.round(rnd() * 6), 528 + 124 + Math.floor(i / 12) * 40 + Math.round(rnd() * 6)]);
+  // four nodes to an icon: they land as its square (panel centre 1608, 514; icons of 42 px every 60 x 56)
+  const swarmTo = [...Array(SW)].map((_, i) => { const k = Math.floor(i / 4); return [1468 + (k % 5) * 60 + (i % 2) * 22, 438 + Math.floor(k / 5) * 56 + Math.floor(i % 4 / 2) * 22]; });
 
   // App Center grid
   const GRID = ['models', 'plugins', 'evolution', 'docs', 'investment', 'legal', 'slides', 'images', 'support', 'expenses', 'terminal', 'browser', 'machines', 'usage', 'meetings', 'data', 'board', 'review', 'mail', 'sales', 'hiring', 'translate', 'planner', 'competitor'];
   $('#grid').innerHTML = GRID.map((k, i) => tileHTML(k, (i % 8) * 176, Math.floor(i / 8) * 160, 'gt-' + k)).join('');
-  $('#sdkLinks').innerHTML = [...Array(8)].map((_, c) => `<line x1="${88 + c * 176}" y1="0" x2="${88 + c * 176}" y2="66" pathLength="1"/>`).join('');
+  $('#sdkLinks').innerHTML = [...Array(8)].map((_, c) => `<line x1="${88 + c * 176}" y1="24" x2="${88 + c * 176}" y2="66" pathLength="1"/>`).join('');
+  // before that they lie scattered over the whole frame, one to a cell, with many more behind them
+  const R7 = OM.random(77), CELLS = [...Array(60)].map((_, i) => [150 + (i % 10) * 180 + Math.round(R7() * 40 - 20), 172 + Math.floor(i / 10) * 132 + Math.round(R7() * 24 - 12)]).map((c) => [R7(), c]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+  const ALLK = Object.keys(APPS), STRAY = CELLS.slice(GRID.length).map(([x, y], i) => ({ x, y, k: ALLK[(i * 7 + 3) % ALLK.length] }));
+  $('#stray').innerHTML = STRAY.map((q, i) => iconHTML(q.k, `id="sy${i}"`)).join('');
+  STRAY.forEach((q, i) => { const el = $('#sy' + i); el.style.left = q.x - 42 + 'px'; el.style.top = q.y - 42 + 'px'; });
   $('#hcIcon').outerHTML = iconHTML('competitor', 'id="hcIcon"');
-  $('#hcParts').innerHTML = [['robot', 'Agent'], ['puzzle', 'Skill'], ['appWindow', 'Workbench'], ['history', 'Trace']].map(([g, t]) => `<div class="part">${G(g, 30)}${t}</div>`).join('');
+  $('#hcParts').innerHTML = [['robot', 'Agent'], ['puzzle', 'Skill'], ['appWindow', 'Workbench'], ['history', 'Trace']].map(([g, t]) => `<div class="part">${G(g, 44, 1.8)}${t}</div>`).join('');
   // a hut that grows into a tower: four versions in the brand blues
+  const floors = (n, cols, x, y, dx, dy, w, h, r, c) => [...Array(n)].map((_, i) => [...Array(cols)].map((_, j) => `<rect x="${x + j * dx}" y="${y + i * dy}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`).join('')).join('');
   const B = [
-    { x: 40, w: 150, svg: `<svg width="150" height="110" viewBox="0 0 150 110"><path d="M10 52 L75 6 L140 52 Z" fill="#8ab4f8"/><rect x="26" y="50" width="98" height="58" rx="4" fill="#d2e3fc"/><rect x="62" y="70" width="26" height="38" rx="3" fill="#4285f4"/></svg>` },
-    { x: 235, w: 140, svg: `<svg width="140" height="150" viewBox="0 0 140 150"><path d="M6 46 L70 4 L134 46 Z" fill="#4285f4"/><rect x="16" y="44" width="108" height="104" rx="5" fill="#aecbfa"/>${[0, 1].map((r) => [0, 1, 2].map((c) => `<rect x="${30 + c * 30}" y="${58 + r * 38}" width="20" height="24" rx="3" fill="#fff"/>`).join('')).join('')}</svg>` },
-    { x: 425, w: 120, svg: `<svg width="120" height="200" viewBox="0 0 120 200"><rect x="6" y="6" width="108" height="192" rx="6" fill="#669df6"/>${[...Array(6)].map((_, r) => [0, 1, 2].map((c) => `<rect x="${20 + c * 30}" y="${20 + r * 29}" width="20" height="18" rx="2" fill="#e8f0fe"/>`).join('')).join('')}</svg>` },
-    { x: 590, w: 100, svg: `<svg width="100" height="262" viewBox="0 0 100 262"><rect x="44" y="0" width="6" height="26" fill="#0b57d0"/><path d="M14 40 L50 22 L86 40 V260 H14 Z" fill="#1a73e8"/>${[...Array(10)].map((_, r) => [0, 1, 2].map((c) => `<rect x="${24 + c * 20}" y="${50 + r * 20}" width="12" height="12" rx="2" fill="#d2e3fc"/>`).join('')).join('')}</svg>` },
+    { x: 4, w: 150, svg: `<svg width="150" height="110" viewBox="0 0 150 110"><path d="M10 52 L75 6 L140 52 Z" fill="#8ab4f8"/><rect x="26" y="50" width="98" height="58" rx="4" fill="#d2e3fc"/><rect x="62" y="70" width="26" height="38" rx="3" fill="#4285f4"/></svg>` },
+    { x: 206, w: 140, svg: `<svg width="140" height="160" viewBox="0 0 140 160"><path d="M6 46 L70 4 L134 46 Z" fill="#4285f4"/><rect x="16" y="44" width="108" height="114" rx="5" fill="#aecbfa"/>${floors(2, 3, 30, 60, 30, 42, 20, 26, 3, '#fff')}</svg>` },
+    { x: 400, w: 124, svg: `<svg width="124" height="262" viewBox="0 0 124 262"><rect x="6" y="6" width="112" height="254" rx="6" fill="#669df6"/>${floors(8, 3, 22, 22, 30, 29, 20, 18, 2, '#e8f0fe')}</svg>` },
+    { x: 578, w: 124, svg: `<svg width="124" height="446" viewBox="0 0 124 446"><rect x="59" y="0" width="6" height="36" fill="#0b57d0"/><path d="M14 58 L62 30 L110 58 V444 H14 Z" fill="#1a73e8"/>${floors(17, 4, 25, 72, 20, 21, 12, 13, 2, '#d2e3fc')}</svg>` },
   ];
-  $('#growth').innerHTML = B.map((b, i) => `<div class="bld" id="bd${i}" style="left:${b.x}px">${b.svg}</div><div class="ver" id="bv${i}" style="left:${b.x + b.w / 2}px">v${i + 1}</div>`).join('')
+  $('#growIcon').innerHTML = iconHTML('contracts');
+  $('#growth').innerHTML = B.map((b, i) => `<div class="bld" id="bd${i}" style="left:${b.x}px">${b.svg}</div><div class="ver" id="bv${i}" style="left:${b.x + b.w / 2}px">v${2 * i + 1}</div>`).join('')
     + `<div style="position:absolute;left:0;right:0;bottom:36px;height:3px;background:var(--line)"></div>`;
 
   // scheduler
@@ -845,7 +867,7 @@
   const FEDGE = [[0, 1], [0, 2], [0, 3], [1, 4], [2, 4], [3, 4], [4, 5], [4, 6], [4, 7], [5, 8], [6, 8], [7, 8]];
   const fxy = (n) => [FCOL[FLOW[n][1]], FROW[FLOW[n][2]]];
   const fcurve = ([a, b]) => { const [x0, y0] = fxy(a), [x1, y1] = fxy(b), xa = x0 + 48, xb = x1 - 48, m = (xa + xb) / 2; return [[xa, y0], [m, y0], [m, y1], [xb, y1]]; };
-  $('#flow').insertAdjacentHTML('beforeend', FLOW.map(([k], i) => { const [x, y] = fxy(i); return `<div class="flowNode" id="fl${i}" style="left:${x - 88}px;top:${y - 48}px">${iconHTML(k)}<span>${APPS[k][0]}</span></div>`; }).join(''));
+  $('#flow').insertAdjacentHTML('beforeend', FLOW.map(([k], i) => { const [x, y] = fxy(i); return `<div class="flowNode" id="fl${i}" style="left:${x - 88}px;top:${y - 48}px"><i class="fr" id="fr${i}"></i>${iconHTML(k)}<span>${APPS[k][0]}</span><b class="fv" id="fv${i}">v1</b></div>`; }).join(''));
   $('#flowLine').innerHTML = FEDGE.map((e, i) => `<path class="fe" id="fe${i}" d="${pathOf(fcurve(e))}" pathLength="1"/>`).join('') + '<g id="flowDots"></g>';
 
   // Act 3: the editor that is changed by hand, one line at a time
@@ -856,7 +878,7 @@
   $('#miniGrid').innerHTML = MINI.map((k, i) => `<div class="tile" style="left:${(i % 5) * 150}px;top:${Math.floor(i / 5) * 150}px">${iconHTML(k)}<div class="label">${APPS[k][0]}</div></div>`).join('')
     + `<div class="tile" id="newApp" style="left:${3 * 150}px;top:150px;width:150px;transform:scale(.9);transform-origin:50% 0">${iconHTML('contracts', 'id="newIcon"')}<div class="label">合同台账</div><svg class="ring" id="newRing" viewBox="0 0 102 102" style="left:24px;top:-9px;width:102px;height:102px"><circle cx="51" cy="51" r="48" style="opacity:.18"/><circle cx="51" cy="51" r="48" pathLength="1" stroke-dasharray=".28 1" id="ringArc"/></svg></div>`;
   const LOOPS = ['医保审核', '服务工单处理', '财务管控', '法院书记员业务'];
-  $('#loops').innerHTML = LOOPS.map((n, i) => `<div class="loop"><svg width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="35" r="28" stroke="#e7e9ec"/><circle id="la${i}" cx="35" cy="35" r="28" stroke="var(--blue)" pathLength="1" stroke-dasharray=".25 1" stroke-linecap="round" transform="rotate(-90 35 35)"/></svg><span class="nm">${n}</span><span class="stg" id="ls${i}">评估中</span></div>`).join('');
+  $('#loops').innerHTML = LOOPS.map((n, i) => `<div class="loop"><svg width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="35" r="28" stroke="#e7e9ec"/><circle id="la${i}" cx="35" cy="35" r="28" stroke="var(--blue)" pathLength="1" stroke-dasharray=".25 1" stroke-linecap="round" transform="rotate(-90 35 35)"/><text id="lw${i}" x="35" y="42" text-anchor="middle" font-family="Inter" font-weight="700" font-size="19" fill="var(--blue)">v1</text></svg><span class="nm">${n}</span><span class="stg" id="ls${i}">评估中</span></div>`).join('');
 
   // Act 4: teacher → students
   $('#tlinks').innerHTML = [70, 232, 394].map((x, i) => `<path id="tl${i}" d="M234 52 C234 96 ${x} 96 ${x} 138" fill="none" stroke="var(--blue-300)" stroke-width="3" pathLength="1"/>`).join('');
@@ -885,22 +907,6 @@
   ];
   $('#groupHead').innerHTML = L('群体自进化，<b>办事越来越高效</b>', 'A swarm that <b>gets more done</b>');
 
-  // ---------- the evolution loop: a ring with an arrowhead, with the cost of one evolution inside ----------
-  const loopRing = (r, cx, sw, arc, col, id) => {
-    const a = arc * 2 * Math.PI, ex = cx + r * Math.cos(a), ey = cx + r * Math.sin(a), tx = -Math.sin(a), ty = Math.cos(a), nx = Math.cos(a), ny = Math.sin(a), h = sw * 1.5;
-    const P = (x, y) => `${x.toFixed(1)} ${y.toFixed(1)}`;
-    return `<circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="rgba(127,176,255,.18)" stroke-width="${sw}"/>`
-      + `<g id="${id}" style="transform-origin:${cx}px ${cx}px"><circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" pathLength="1" stroke-dasharray="${arc} 1"/>`
-      + `<path d="M${P(ex + nx * h, ey + ny * h)} L${P(ex + tx * h * 1.6, ey + ty * h * 1.6)} L${P(ex - nx * h, ey - ny * h)} Z" fill="${col}"/></g>`;
-  };
-  // what one evolution costs: the number inside the loop, the swarm it evolves around it
-  $('#cRing').innerHTML = loopRing(320, 350, 9, 0.86, '#8ab4f8', 'cRingG');
-  $('#cPre').textContent = L('一次进化', 'One evolution');
-  $('#cPre2').textContent = L('仅需不到', 'for under');
-  const CA = [['competitor', 400, 214], ['data', 270, 460], ['slides', 400, 690], ['support', 1520, 214], ['contracts', 1650, 460], ['weekly', 1520, 690]];
-  $('#cApps').innerHTML = CA.map(([k, x, y], i) => `<div class="capp" id="ca${i}" style="left:${x - 75}px;top:${y - 48}px">${iconHTML(k)}<span class="vp num" id="cv${i}">v1</span></div>`).join('');
-  const cEnd = ([, x, y]) => { const d = Math.hypot(x - 960, y - 460), f = 334 / d; return [[x + (960 - x) * 74 / d, y + (460 - y) * 74 / d], [960 + (x - 960) * f, 460 + (y - 460) * f]]; };
-  $('#cLines').innerHTML = CA.map((c) => { const [a, b] = cEnd(c); return `<path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)} L${b[0].toFixed(1)} ${b[1].toFixed(1)}" pathLength="1"/>`; }).join('') + '<g id="cDots"></g>';
 
   // ---------- imagination: personal desktops as far as the eye can see ----------
   const GAL = [];
@@ -954,22 +960,23 @@
     ['Trace', 0, '周报生成 · 第 64 次运行', 'weekly'], ['记忆', 1, '负面舆情先查售后工单', 'monitor']];
   $('#poolRows').innerHTML = PROWS.map(([tag, mem, txt, k], i) => `<div class="prow" id="pr${i}" style="top:${84 + i * 64}px"><span class="tag ${mem ? 'mem' : ''}">${tag}</span>${txt}${iconHTML(k)}</div>`).join('');
 
-  // one interface between n apps and n RSI algorithms
+  // apps on the left, RSI algorithms on the right, and PenguinHarness in the middle: every line goes through it
   const LA = ['contracts', 'competitor', 'support', 'data', 'weekly', 'legal'];
   const LSC = [[52, 81], [48, 77], [55, 84], [50, 79], [46, 75], [53, 82]];
-  $('#lApps').innerHTML = LA.map((k, i) => `<div class="lapp" id="la-${k}" style="top:${250 + i * 92}px">${iconHTML(k)}<span>${APPS[k][0]}</span><span class="bar2"><div id="lb${i}" style="transform:scaleX(${LSC[i][0] / 100})"></div></span><span class="sv num" id="lv${i}">${LSC[i][0]}</span></div>`).join('');
   const ALG = ['Default RSI', 'OPRO', 'APE', 'ACE', 'AWM', 'SkillAdam', 'SkillOpt', 'OpenSkill', 'TRACE', 'RRSI'];
-  $('#lAlgos').innerHTML = ALG.map((a, i) => `<div class="algo" id="al-${i}" style="top:${214 + i * 62}px"><i></i>${a}<small>RSI 工具包</small></div>`).join('');
-  const appY = (i) => 250 + i * 92 + 36, algY = (i) => 214 + i * 62 + 26;
-  const inC = (i) => [[618, appY(i)], [700, appY(i)], [700, 508], [780, 508]];
-  const outC = (i) => [[1140, 508], [1255, 508], [1255, algY(i)], [1370, algY(i)]];
-  $('#lLines').innerHTML = LA.map((_, i) => `<path class="lin" d="${pathOf(inC(i))}" pathLength="1"/>`).join('') + ALG.map((_, i) => `<path class="lout" d="${pathOf(outC(i))}" pathLength="1"/>`).join('');
+  const PICK = [3, 0, 6, 1, 8, 5];   // the algorithm each app picks
+  const appY = (i) => 252 + i * 102 + 44, algY = (i) => 252 + i * 61 + 25, HY = 551;
+  $('#lApps').innerHTML = LA.map((k, i) => `<div class="lapp" id="la-${k}" style="top:${appY(i) - 32}px">${iconHTML(k)}<span>${APPS[k][0]}</span><span class="bar2"><div id="lb${i}"></div></span><span class="sv num" id="lv${i}"></span></div>`).join('');
+  $('#lAlgos').innerHTML = ALG.map((a, i) => `<div class="algo" id="al-${i}" style="top:${algY(i) - 25}px"><i></i>${a}${PICK.includes(i) ? iconHTML(LA[PICK.indexOf(i)]) : ''}</div>`).join('');
+  const inC = (i) => [[596, appY(i)], [673, appY(i)], [673, HY], [750, HY]], outC = (a) => [[1170, HY], [1255, HY], [1255, algY(a)], [1340, algY(a)]];
+  $('#lLines').innerHTML = LA.map((_, i) => `<path id="li${i}" d="${pathOf(inC(i))}" pathLength="1"/>`).join('') + ALG.map((_, i) => `<path id="lo${i}" d="${pathOf(outC(i))}" pathLength="1"/>`).join('');
+  $('#rsiHead').innerHTML = L('自由挑选，<b>开箱即用</b>', 'Pick any one, <b>ready to run</b>');
 
   // end card marks
   $('#starI').innerHTML = `<svg width="40" height="40" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>`;
 
   // English: every text node everything constructed above wrote in Chinese gets its English string
-  const DICT = {"同一个 HARNESS OS": "ONE HARNESS OS", "画一只骑自行车的鹈鹕": "Draw a pelican riding a bicycle", "任何电脑都能直接安装": "Installs on any computer", "HARNESS 的三代演进": "THREE GENERATIONS OF HARNESS", "生成代码仓库": "A code repository", "一次生成，之后不再变化": "Generated once, then frozen", "定制专属 Harness": "A Harness of your own", "如 DeepSeek Harness": "e.g. DeepSeek Harness", "我的 Harness": "My Harness", "开源": "Open source", "传统方式": "THE OLD WAY", "Rate limit reached · 请稍后重试": "Rate limit reached · retry later", "Token 额度已耗尽": "Token quota exhausted", "本月模型 Token 余额 0": "Model tokens left this month: 0", "环境冲突": "Environment conflict", "端口 3000 已被占用 · 依赖版本不一致": "Port 3000 in use · dependency clash", "应用中心": "App Center", "新建分组": "New folder", "用 AI 创建": "Create with AI", "每个应用都是一个 Harness": "Every app is a Harness", "独立的 Harness": "A Harness of its own", "HARNESS OS 内核": "HARNESS OS KERNEL", "调度器": "Scheduler", "统一分配本机算力与模型 Token": "One budget for local compute and model tokens", "传统 OS 调度": "Classic OS schedules", "Harness OS 调度": "Harness OS schedules", "内存": "Memory", "系统资源": "System resources", "+ 模型 Token": "+ Model tokens", "任务队列 · 按优先级": "Task queue · by priority", "模型 Token": "Model tokens", "本机算力": "Local compute", "不抢资源": "No resource fights", "不爆额度": "Within budget", "每日限额": "Daily cap", "上限 85%": "Cap 85%", "共享记忆与 TRACE": "SHARED MEMORY & TRACES", "共享记忆 · Trace": "Shared memory · Traces", "记忆": "Memory", "竞品官网每周二更新定价页": "Rivals update pricing on Tuesdays", "竞品监测 · 第 128 次运行": "Competitor Watch · run #128", "客户最关心交付周期": "Customers care most about lead time", "周报生成 · 第 64 次运行": "Weekly Report · run #64", "负面舆情先查售后工单": "Check support tickets on bad press", "传统开发": "TRADITIONAL DEVELOPMENT", "已发布": "Released", "并行派发 →": "dispatch in parallel →", "← 分数与 Trace": "← scores & Traces", "准确率 · 每轮复测": "Accuracy · each retest", "许愿式编程": "Vibe Coding", "许愿式调优": "Vibe Finetuning", "我的个人 OS": "My personal OS", "A2APP 一句话生成": "A2APP Builder", "构建新应用": "Build New App", "优化已有应用": "Optimize App", "发布应用": "Publish App", "N 个应用 × N 种算法": "N apps × N algorithms", "统一 RSI 接口": "One RSI interface", "架构": "ARCHITECTURE", "经典概念": "CLASSIC OS", "Unix：一切皆文件": "Unix: everything is a file", "File + Git 历史": "Files + Git history", "合同台账/": "contract-ledger/", "初始版本": "first version", "存算分离": "Storage and compute, decoupled", "系统调用 / Shell": "System calls / shell", "Skill + CLI 唯一接口": "Skills + CLI, one interface", "手工调参": "Hand tuning", "类 RSI 统一进化框架": "One RSI-style framework", "类 LlamaFactory 思路": "LlamaFactory-style", "官方应用市场": "OFFICIAL APP MARKET", "应用市场": "App Market", "搜索应用…": "Search apps…", "安装": "Install", "已上架": "Published", "我的应用": "My app", "下载": "Download", "Agent 评测": "Agent Evaluation", "浏览器自动化": "Browser Automation", "Agent 公司": "Agent Company", "持续学习": "Continual Learning", "目标模式": "Goal Mode", "每个应用都在进化": "EVERY APP EVOLVES", "第 3 轮进化": "round 3", "第 2 轮进化": "round 2", "持续自进化的": "The self-evolving", "底座": "", "极简架构，处处延续": "Radically simple, built on ", "经典 OS 哲学": "classic OS design", "群体自进化": "SWARM SELF-EVOLUTION", "群体": "Collective", "自进化": "self-evolution", "首个开源": "The first open-source ", "自进化 Harness OS": "self-evolving Harness OS", "正在查找这款插件…": "Looking up the plugin…", "模型库": "Models", "插件市场": "Plugins", "自进化工作台": "Self-Evolution Workbench", "文档问答": "Document Q&A", "投资分析": "Investment Analyst", "法务助手": "Legal Assistant", "AI PPT": "AI Slides", "图像工作室": "Image Studio", "客服工作台": "Support", "报销登记": "Expense log", "命令行终端": "Terminal", "浏览器": "Browser", "机器管理": "Machines", "成本中心": "Cost Center", "会议纪要": "Meeting Notes", "数据分析": "Data Analyst", "项目看板": "Project Board", "代码审查": "Code Review", "邮件助手": "Mail Assistant", "销售看板": "Sales Dashboard", "简历筛选": "Resume Screening", "文档翻译": "Translator", "日程规划": "Planner", "竞品监测": "Competitor Watch", "库存管理": "Inventory", "周报生成": "Weekly Report", "舆情监控": "Brand Monitor", "报价单": "Quote Builder", "安全巡检": "Security Audit", "运维告警": "Ops Alerts", "错题本": "Study Coach", "合同台账": "Contract Ledger", "阅读工作台": "Reading Desk", "迷你游戏厅": "Pocket Arcade", "医保审核": "Coverage Review", "服务工单处理": "Service Tickets", "财务管控": "Financial Control", "法院书记员业务": "Court Clerk", "排队中": "Queued", "描述你想要的应用…": "Describe the app you want…", "· 内存": "· Memory", "RSI 工具包": "RSI toolkit", "运行中": "Running", "已完成": "Done", "评估中": "Evaluating"};
+  const DICT = {"同一个 HARNESS OS": "ONE HARNESS OS", "画一只骑自行车的鹈鹕": "Draw a pelican riding a bicycle", "任何电脑都能直接安装": "Installs on any computer", "HARNESS 的三代演进": "THREE GENERATIONS OF HARNESS", "生成代码仓库": "A code repository", "一次生成，之后不再变化": "Generated once, then frozen", "定制专属 Harness": "A Harness of your own", "如 DeepSeek Harness": "e.g. DeepSeek Harness", "我的 Harness": "My Harness", "开源": "Open source", "传统方式": "THE OLD WAY", "Rate limit reached · 请稍后重试": "Rate limit reached · retry later", "Token 额度已耗尽": "Token quota exhausted", "本月模型 Token 余额 0": "Model tokens left this month: 0", "环境冲突": "Environment conflict", "端口 3000 已被占用 · 依赖版本不一致": "Port 3000 in use · dependency clash", "应用中心": "App Center", "新建分组": "New folder", "用 AI 创建": "Create with AI", "每个应用都是一个 Harness": "Every app is a Harness", "独立的 Harness": "A Harness of its own", "HARNESS OS 内核": "HARNESS OS KERNEL", "调度器": "Scheduler", "统一分配本机算力与模型 Token": "One budget for local compute and model tokens", "传统 OS 调度": "Classic OS schedules", "Harness OS 调度": "Harness OS schedules", "内存": "Memory", "系统资源": "System resources", "+ 模型 Token": "+ Model tokens", "任务队列 · 按优先级": "Task queue · by priority", "模型 Token": "Model tokens", "本机算力": "Local compute", "不抢资源": "No resource fights", "不爆额度": "Within budget", "每日限额": "Daily cap", "上限 85%": "Cap 85%", "共享记忆与 TRACE": "SHARED MEMORY & TRACES", "共享记忆 · Trace": "Shared memory · Traces", "记忆": "Memory", "竞品官网每周二更新定价页": "Rivals update pricing on Tuesdays", "竞品监测 · 第 128 次运行": "Competitor Watch · run #128", "客户最关心交付周期": "Customers care most about lead time", "周报生成 · 第 64 次运行": "Weekly Report · run #64", "负面舆情先查售后工单": "Check support tickets on bad press", "传统开发": "TRADITIONAL DEVELOPMENT", "已发布": "Released", "并行派发 →": "dispatch in parallel →", "← 分数与 Trace": "← scores & Traces", "准确率 · 每轮复测": "Accuracy · each retest", "许愿式编程": "Vibe Coding", "许愿式调优": "Vibe Finetuning", "我的个人 OS": "My personal OS", "A2APP 一句话生成": "A2APP Builder", "构建新应用": "Build New App", "优化已有应用": "Optimize App", "发布应用": "Publish App", "架构": "ARCHITECTURE", "经典概念": "CLASSIC OS", "Unix：一切皆文件": "Unix: everything is a file", "File + Git 历史": "Files + Git history", "合同台账/": "contract-ledger/", "初始版本": "first version", "存算分离": "Storage and compute, decoupled", "系统调用 / Shell": "System calls / shell", "Skill + CLI 唯一接口": "Skills + CLI, one interface", "手工调参": "Hand tuning", "类 RSI 统一进化框架": "One RSI-style framework", "类 LlamaFactory 思路": "LlamaFactory-style", "官方应用市场": "OFFICIAL APP MARKET", "应用市场": "App Market", "搜索应用…": "Search apps…", "安装": "Install", "已上架": "Published", "我的应用": "My app", "下载": "Download", "Agent 评测": "Agent Evaluation", "浏览器自动化": "Browser Automation", "Agent 公司": "Agent Company", "持续学习": "Continual Learning", "目标模式": "Goal Mode", "第 3 轮进化": "round 3", "第 2 轮进化": "round 2", "持续自进化的": "The self-evolving", "底座": "", "极简架构，处处延续": "Radically simple, built on ", "经典 OS 哲学": "classic OS design", "群体自进化": "SWARM SELF-EVOLUTION", "群体": "Collective", "自进化": "self-evolution", "首个开源": "The first open-source ", "自进化 Harness OS": "self-evolving Harness OS", "正在查找这款插件…": "Looking up the plugin…", "模型库": "Models", "插件市场": "Plugins", "自进化工作台": "Self-Evolution Workbench", "文档问答": "Document Q&A", "投资分析": "Investment Analyst", "法务助手": "Legal Assistant", "AI PPT": "AI Slides", "图像工作室": "Image Studio", "客服工作台": "Support", "报销登记": "Expense log", "命令行终端": "Terminal", "浏览器": "Browser", "机器管理": "Machines", "成本中心": "Cost Center", "会议纪要": "Meeting Notes", "数据分析": "Data Analyst", "项目看板": "Project Board", "代码审查": "Code Review", "邮件助手": "Mail Assistant", "销售看板": "Sales Dashboard", "简历筛选": "Resume Screening", "文档翻译": "Translator", "日程规划": "Planner", "竞品监测": "Competitor Watch", "库存管理": "Inventory", "周报生成": "Weekly Report", "舆情监控": "Brand Monitor", "报价单": "Quote Builder", "安全巡检": "Security Audit", "运维告警": "Ops Alerts", "错题本": "Study Coach", "合同台账": "Contract Ledger", "阅读工作台": "Reading Desk", "迷你游戏厅": "Pocket Arcade", "医保审核": "Coverage Review", "服务工单处理": "Service Tickets", "财务管控": "Financial Control", "法院书记员业务": "Court Clerk", "排队中": "Queued", "描述你想要的应用…": "Describe the app you want…", "· 内存": "· Memory", "运行中": "Running", "已完成": "Done", "评估中": "Evaluating", "无数个 HARNESS 应用": "COUNTLESS HARNESS APPS", "同一套 Harness 框架": "One Harness framework", "个人 OS": "PERSONAL OS", "应用进化": "APP EVOLUTION", "RSI 算法": "RSI ALGORITHMS", "统一 RSI 接口": "One RSI interface", "N 个应用 × N 种算法": "N apps × N algorithms"};
   if (EN) {
     const walk = document.createTreeWalker($('#film'), NodeFilter.SHOW_TEXT), nodes = [];
     while (walk.nextNode()) nodes.push(walk.currentNode);
@@ -1026,10 +1033,12 @@
   fade('#scB', b1 - 0.3, 0.3);
   tl.fromTo('#pelThumb', { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.6 }, b1 + 0.2);
   tl.fromTo('#n0', { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'power3.out' }, b1 + 0.3);
-  tl.fromTo('#tlLine', { scaleX: 0 }, { scaleX: 1, duration: 1.6, ease: 'power2.inOut' }, b1);
+  const draw = (i, at, d = 0.6) => tl.fromTo('#tls' + i, { strokeDasharray: 1, strokeDashoffset: 1, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: d, ease: 'power2.inOut' }, at);
+  draw(0, b1 + 0.1, 0.4);
   const g1 = F('s02', 0.4), g2 = S('s03'), g3 = S('s04');
   rise('#scB .eyebrow', b1 + 0.2);
   [['#n1', '#g1', '#c1', g1 + 0.9], ['#n2', '#g2', '#c2', g2 + 0.2], ['#n3', '#g3', '#c3', S('s04')]].forEach(([n, g, c, at], i) => {
+    draw(i + 1, at - 0.5);   // the line climbs to the next generation as it is named
     tl.fromTo(n, { opacity: 0, scale: 0.4, borderColor: '#c9cdd2', boxShadow: '0 0 0 0px rgba(26,115,232,0)' }, { opacity: 1, scale: 1, borderColor: '#1a73e8', boxShadow: '0 0 0 10px rgba(26,115,232,0.14)', duration: 0.5, ease: 'power3.out' }, at);
     tl.fromTo(g, { opacity: 0.0, y: 16, color: '#979b9f' }, { opacity: 1, y: 0, color: '#1a73e8', duration: 0.5 }, at);
     rise(c, at + 0.15, 0.7, 40);
@@ -1038,13 +1047,13 @@
   const swEls = $$('.sw');
   const sw0 = S('s04');
   swEls.forEach((el, i) => {
-    tl.fromTo(el, { x: swarmFrom[i][0], y: swarmFrom[i][1], opacity: 0, scale: 1 }, { x: swarmTo[i][0], y: swarmTo[i][1], opacity: 1, duration: 1.5, ease: 'power3.inOut' }, sw0 + 0.4 + (i % 12) * 0.05);
-    tl.fromTo(el, { opacity: 1 }, { opacity: 0, scale: 0.3, duration: 0.35 }, sw0 + 2.0 + (i % 12) * 0.03);
+    tl.fromTo(el, { x: swarmFrom[i][0], y: swarmFrom[i][1], opacity: 0, scale: 1 }, { x: swarmTo[i][0], y: swarmTo[i][1], opacity: 1, duration: 1.2, ease: 'power3.inOut' }, sw0 + 0.35 + Math.floor(i / 4) * 0.04);
+    tl.fromTo(el, { opacity: 1 }, { opacity: 0, duration: 0.25 }, sw0 + 1.65 + Math.floor(i / 4) * 0.04);
   });
-  $$('#g3desk .dk').forEach((el, i) => tl.fromTo(el, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 0.5, duration: 0.4, ease: 'power3.out' }, sw0 + 1.7 + i * 0.06));
+  $$('#g3desk .dk').forEach((el, i) => tl.fromTo(el, { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'power2.out' }, sw0 + 1.55 + i * 0.04));
   // the name lands: push into Gen 3 and resolve into the hero
   const hero = C('PenguinHarness') - 0.25;
-  tl.fromTo('#scB', { scale: 1, opacity: 1, transformOrigin: '1608px 700px' }, { scale: 2.2, opacity: 0, duration: 0.8, ease: 'power3.in' }, hero - 0.35);
+  tl.fromTo('#scB', { scale: 1, opacity: 1, transformOrigin: '1608px 466px' }, { scale: 2.2, opacity: 0, duration: 0.8, ease: 'power3.in' }, hero - 0.35);
   tl.addLabel('scene:hero', hero);
   fade('#scHero', hero, 0.3);
   tl.fromTo('#heroLogo', { scale: 0.4, rotation: -12, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 0.9, ease: 'power3.out' }, hero);
@@ -1085,24 +1094,31 @@
   out('#scD', e0 - 0.1, 0.3);
   fade('#scE', e0 - 0.15, 0.3);
   rise('#scE .eyebrow', e0);
-  tl.fromTo('#center', { opacity: 0, scale: 0.92, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.8, ease: 'expo.out' }, e0 - 0.1);
-  GRID.forEach((k, i) => tl.fromTo('#gt-' + k, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'power3.out' }, e0 + 0.2 + ((i % 8) + Math.floor(i / 8)) * 0.07));
-  const sdkT = F('s07', 0.28);
-  tl.fromTo('#sdkLinks line', { strokeDashoffset: 1, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: 0.6, stagger: 0.05 }, sdkT);
-  tl.fromTo('#sdk', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6 }, sdkT - 0.1);
+  // scattered first, then one frame opens and they all settle into it
+  const fitT = L(C('我们把无数个') + 1.0, C('我们把无数个') - 0.9);
+  tl.fromTo('#centerBg', { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.7, ease: 'expo.out' }, fitT - 0.15);
+  GRID.forEach((k, i) => {
+    const [x, y] = CELLS[i], from = { x: x - 210 - 46 - (i % 8) * 176 - 88, y: y - 136 - 116 - Math.floor(i / 8) * 160 - 42 }, d = ((i % 8) + Math.floor(i / 8)) * 0.04;
+    tl.fromTo('#gt-' + k, { opacity: 0, scale: 0.4, ...from }, { opacity: 1, scale: 0.8, ...from, duration: 0.4, ease: 'power3.out' }, e0 - 0.1 + (i * 7 % 24) * 0.02);
+    tl.fromTo('#gt-' + k, { scale: 0.8, ...from }, { scale: 1, x: 0, y: 0, duration: 0.8, ease: 'power3.inOut' }, fitT + d);
+    tl.fromTo('#gt-' + k + ' .label', { opacity: 0 }, { opacity: 1, duration: 0.3 }, fitT + d + 0.6);
+  });
+  STRAY.forEach((q, i) => {
+    const gx = 210 + 46 + (i * 5 % 8) * 176 + 88, gy = 136 + 116 + (i % 3) * 160 + 42;
+    tl.fromTo('#sy' + i, { opacity: 0, scale: 0.4, x: 0, y: 0 }, { opacity: 1, scale: 0.8, x: 0, y: 0, duration: 0.4, ease: 'power3.out' }, e0 - 0.05 + (i * 11 % 36) * 0.014);
+    tl.fromTo('#sy' + i, { opacity: 1, scale: 0.8, x: 0, y: 0 }, { opacity: 0, scale: 0.2, x: gx - q.x, y: gy - q.y, duration: 0.7, ease: 'power2.in' }, fitT + (i % 12) * 0.03);
+  });
+  tl.fromTo('#center .head', { opacity: 0 }, { opacity: 1, duration: 0.4 }, fitT + 0.8);   // after the last icon has passed
+  const sdkT = fitT + 1.2;
+  tl.fromTo('#sdkLinks line', { strokeDashoffset: 1, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: 0.5, stagger: 0.03 }, sdkT);
+  tl.fromTo('#sdk', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5 }, sdkT - 0.1);
   // one app opened up: it is a whole Harness
-  const hcT = F('s07', 0.5);
-  tl.fromTo('#center', { x: 0, scale: 1, transformOrigin: '0px 380px' }, { x: -90, scale: 0.6, duration: 0.8, ease: 'power3.inOut' }, hcT - 0.2);
+  const hcT = C('每一个应用本身') + 0.1;
+  tl.fromTo('#center', { x: 0, scale: 1, transformOrigin: '0px 380px' }, { x: -90, scale: 0.58, duration: 0.8, ease: 'power3.inOut' }, hcT - 0.2);
   tl.fromTo('#center .grid .tile:not(#gt-competitor), #sdk, #sdkLinks', { opacity: 1 }, { opacity: 0.25, duration: 0.5 }, hcT);
   tl.fromTo('#gt-competitor', { scale: 1 }, { scale: 1.25, duration: 0.5, ease: 'power3.out' }, hcT);
   tl.fromTo('#harnessCard', { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.7, ease: 'expo.out' }, hcT + 0.1);
   tl.fromTo('#hcParts .part', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.12 }, hcT + 0.5);
-  // the hut-to-tower aside left the script: its buildings stay hidden (no tweens, so the timeline ends with the film)
-  const grT = F('s07', 0.72);   // from a thatched hut to a skyscraper, one version at a time
-  B.forEach((_, i) => {
-    tl.fromTo('#bd' + i, { opacity: 0, scaleY: 0.2, transformOrigin: '50% 100%' }, { opacity: 1, scaleY: 1, duration: 0.5, ease: 'power3.out' }, grT + i * 0.45);
-    tl.fromTo('#bv' + i, { opacity: 0 }, { opacity: 1, duration: 0.3 }, grT + 0.2 + i * 0.45);
-  });
 
   // the kernel underneath
   const f0 = S('s08');
@@ -1155,21 +1171,28 @@
   [2, 3, 4].forEach((i) => tl.fromTo('#pr' + i, { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.35 }, kW + 0.6 + (i - 2) * 0.22));
 
   // ===== Act 3 =====
-  const a3 = S('s11');
+  const a3 = S('s11a'), a3b = S('s11');
   out('#scK', a3 - 0.45, 0.4);
   tl.addLabel('scene:wish', a3 - 0.1);
   fade('#scG', a3 - 0.1, 0.3);
-  rise('#ebOld', a3);
-  tl.fromTo('#editor', { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.7, ease: 'expo.out' }, a3);
-  const liveT = F('s11', 0.45);
-  rise('#ebNew', liveT);
-  tl.fromTo('#wish', { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.7, ease: 'expo.out' }, liveT);
-  tl.fromTo('#miniGrid .tile:not(#newApp)', { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 0.9, duration: 0.4, stagger: 0.05, ease: 'power3.out' }, liveT + 0.3);
-  tl.fromTo('#shortcuts .sc', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.08 }, liveT + 0.5);
+  rise('#ebOS', a3);
+  $('#osHead').innerHTML = L('属于你自己的<b>个人 OS</b>', 'Build your own<b>personal OS</b>');
+  tl.fromTo('#osHead', { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.8, ease: 'expo.out' }, a3 + 0.1);
+  tl.fromTo('#wish', { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.7, ease: 'expo.out' }, a3 - 0.05);
+  tl.fromTo('#miniGrid .tile:not(#newApp)', { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 0.9, duration: 0.4, stagger: 0.14, ease: 'power3.out' }, a3 + 0.4);
+  tl.fromTo('#shortcuts .sc', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.08 }, a3 + 0.6);
+  tl.fromTo('#myOS', { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.5 }, F('s11a', 0.7));
+  // s11: traditional software takes the empty half, frozen; the OS beside it is alive
+  out('#osHead', a3b - 0.3, 0.3, { x: -60 });
+  out('#ebOS', a3b - 0.3, 0.3);
+  rise('#ebOld', a3b);
+  tl.fromTo('#editor', { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.7, ease: 'expo.out' }, a3b);
+  const liveT = F('s11', 0.5);
+  rise('#ebNew', a3b + 0.2);
+  tl.fromTo('#miniGrid .tile:not(#newApp)', { y: 0 }, { y: -16, duration: 0.22, stagger: 0.07, yoyo: true, repeat: 1, ease: 'power2.out' }, liveT);
   const w1 = S('s12');
   tl.fromTo('#tp1', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45 }, F('s12', 0.4));
   const typeA = [w1 + 0.4, w1 + 3.2];
-  tl.fromTo('#myOS', { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.5 }, F('s12', 0.75));
   const buildT = typeA[1] + 0.35;
   tl.fromTo('#newApp', { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 0.9, duration: 0.5, ease: 'power3.out' }, buildT);
   tl.fromTo('#newIcon, #newApp .label', { opacity: 0.45 }, { opacity: 1, duration: 0.3 }, buildT + 1.6);
@@ -1178,58 +1201,65 @@
   const w2 = S('s13');
   out('#tp1', w2 - 0.1, 0.3);
   tl.fromTo('#tp2', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45 }, w2 + 0.1);
-  const evoT = F('s13', 0.45), typeB = [w2 + 0.2, evoT - 0.45];
+  out('#myOS', w2 - 0.1, 0.3);
+  tl.fromTo('#costTag', { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.45 }, F('s13', L(0.2, 0.17)));   // what one evolution costs, said in passing
+  $('#costTag').textContent = L('每次进化不到 $2', 'Under $2 a run');
+  const evoT = C('应用就能从') - 0.15, typeB = [w2 + 0.2, evoT - 0.7];
   tl.fromTo('#miniGrid', { opacity: 1 }, { opacity: 0, duration: 0.35 }, evoT - 0.3);
   tl.fromTo('#shortcuts, #composer', { opacity: 1, y: 0 }, { opacity: 0, y: 30, duration: 0.4, ease: 'power2.in' }, evoT - 0.35);
   tl.set('#evo, #trend', { opacity: 0, immediateRender: true }, 0);
   tl.fromTo('#evo', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5 }, evoT);
   tl.fromTo('#trend', { opacity: 0 }, { opacity: 1, duration: 0.4 }, evoT + 0.4);
-  tl.fromTo('#editor', { opacity: 1, filter: 'grayscale(0)' }, { opacity: 0.45, filter: 'grayscale(1)', duration: 0.8 }, evoT);
-  tl.fromTo('#ebOld', { opacity: 1 }, { opacity: 0.45, duration: 0.8 }, evoT);
+  // the app being tuned grows, one version at a time, from a hut to a skyscraper
+  out('#editor', evoT - 0.35, 0.35);
+  out('#ebOld', evoT - 0.35, 0.35);
+  rise('#ebGrow', evoT);
+  tl.fromTo('#grow', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: 'expo.out' }, evoT - 0.05);
+  tl.fromTo('#loops .loop', { y: 0 }, { y: -8, duration: 0.25, stagger: 0.12, yoyo: true, repeat: 1, ease: 'power2.out' }, C('都能越用越强') + 0.2);
+  const grS = (C('都能越用越强') - evoT - 0.9) / 3, skyT = evoT + 0.35 + 3 * grS;
+  B.forEach((_, i) => {
+    tl.fromTo('#bd' + i, { opacity: 0, scaleY: 0.15, transformOrigin: '50% 100%' }, { opacity: 1, scaleY: 1, duration: i === 3 ? 0.9 : 0.5, ease: 'power3.out' }, evoT + 0.35 + i * grS);
+    tl.fromTo('#bv' + i, { opacity: 0 }, { opacity: 1, duration: 0.3 }, evoT + 0.5 + i * grS);
+  });
 
-  // one interface: n apps × n RSI algorithms, evolving together
-  const l0 = S('s13b');
-  out('#scG', l0 - 0.45, 0.4);
-  tl.addLabel('scene:rsi-matrix', l0 - 0.2);
-  fade('#scL', l0 - 0.2, 0.3);
-  rise('#scL .eyebrow', l0);
-  tl.fromTo('#iface', { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'expo.out' }, l0 + 0.1);
-  ALG.forEach((_, i) => tl.fromTo('#al-' + i, { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.4 }, l0 + 0.5 + i * 0.12));
-  tl.fromTo('#lLines .lout', { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, stagger: 0.06, ease: 'power2.inOut' }, l0 + 1.4);
-  const lI = S('s13b') + 0.2, lG = S('s13b') + 0.3;
-  LA.forEach((k, i) => tl.fromTo('#la-' + k, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4 }, lI + i * 0.12));
-  tl.fromTo('#lLines .lin', { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, stagger: 0.08, ease: 'power2.inOut' }, lI + 0.5);
-  tl.fromTo('#nxn', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45 }, lI + 1.2);
-  tl.fromTo('#groupHead', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: 'expo.out' }, lG);
-
-  // the swarm at work: the evolved Agents hand work along the branches, faster every round
-  const wfT = C('群体自进化') - 0.1;
-  tl.fromTo('#lDia', { opacity: 1 }, { opacity: 0, duration: 0.3, ease: 'power1.in' }, wfT - 0.2);
-  tl.set('#flow', { opacity: 0, immediateRender: true }, 0);
-  tl.set('#flow', { opacity: 1 }, wfT - 0.05);
-  FLOW.forEach((f, i) => tl.fromTo('#fl' + i, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'power3.out' }, wfT + f[1] * 0.1 + f[2] * 0.04));
-  FEDGE.forEach((e, i) => tl.fromTo('#fe' + i, { strokeDashoffset: 1, strokeDasharray: 1 }, { strokeDashoffset: 0, duration: 0.3, ease: 'power2.inOut' }, wfT + 0.15 + FLOW[e[0]][1] * 0.1));
+  // the apps of the OS stand side by side, join into a branching workflow, and then evolve together
+  const g0 = S('s13b'), l0 = S('s13c'), evG = C('还能群体自进化'), joinT = evG - 1.6, wfT = joinT + 0.65;   // the workflow is complete just as the evolution begins
+  out('#scG', g0 - 0.45, 0.4);
+  tl.addLabel('scene:swarm', g0 - 0.2);
+  fade('#scW', g0 - 0.2, 0.3);
+  rise('#scW .eyebrow', g0);
+  tl.fromTo('#groupHead', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: 'expo.out' }, evG);
+  FLOW.forEach((f, i) => {
+    const [x, y] = fxy(i), from = { x: 208 + i * 188 - x, y: 532 - y };
+    tl.fromTo('#fl' + i, { opacity: 0, scale: 0.6, ...from }, { opacity: 1, scale: 1, ...from, duration: 0.4, ease: 'power3.out' }, g0 + i * 0.05);
+    tl.fromTo('#fl' + i, { y: from.y }, { y: 0, duration: 0.45, ease: 'power2.inOut' }, joinT - 0.1);   // up or down first, so no icon crosses a name
+    tl.fromTo('#fl' + i, { x: from.x }, { x: 0, duration: 0.5, ease: 'power3.inOut' }, joinT + 0.2);
+    tl.fromTo('#fv' + i, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'power3.out' }, wfT + 0.1 + f[1] * 0.12);
+  });
+  FEDGE.forEach((e, i) => tl.fromTo('#fe' + i, { strokeDashoffset: 1, strokeDasharray: 1, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: 0.35, ease: 'power2.inOut' }, wfT + FLOW[e[0]][1] * 0.12));
+  const evStep = (l0 - 0.75 - evG) / 6;   // every app goes up a version at the same moment, six times
   // finished jobs line up, each sooner than the one before
-  const ND = 30, dT0 = wfT + 0.7, dT1 = S('s13d') - 0.5;
+  const ND = 30, dT0 = evG + 0.2, dT1 = l0 - 0.5;
   $('#doneRow').innerHTML = [...Array(ND)].map((_, i) => `<span class="dn" id="dn${i}" style="left:${126 + i * 56.4}px">${G('check', 20, 3)}</span>`).join('');
   [...Array(ND)].forEach((_, i) => tl.fromTo('#dn' + i, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.25 }, dT0 + (dT1 - dT0) * Math.pow((i + 1) / ND, 0.5)));
 
-  // what one evolution costs: the number lands inside the loop that the whole film has been turning
-  const m0 = S('s13d'), mN = C('一次仅需不到'), mL = mN + 0.3 * (E('s13d') - mN);   // the number lands with the words that name it
-  out('#scL', m0 - 0.35, 0.35);
-  tl.addLabel('scene:evolution-cost', m0 - 0.15);
-  fade('#scM', m0 - 0.15, 0.3);
-  tl.fromTo('#cRing', { opacity: 0, scale: 0.6, rotation: -90, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, rotation: 0, duration: 1.0, ease: 'expo.out' }, m0 - 0.1);
-  CA.forEach((_, i) => tl.fromTo('#ca' + i, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'expo.out' }, m0 + 0.1 + i * 0.06));
-  tl.fromTo('#cLines path', { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.5, stagger: 0.05, ease: 'power2.inOut' }, m0 + 0.4);
-  tl.fromTo('#cPre', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: 'expo.out' }, m0 + 0.35);
-  tl.fromTo('#cPre2', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: 'expo.out' }, mN + 0.1);
-  tl.fromTo('#cNum', { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.55, ease: 'expo.out' }, mL);
-
+  // every app picks the RSI algorithm it wants: a pulse leaves the app, passes through PenguinHarness and arrives there
+  out('#scW', l0 - 0.4, 0.35);
+  tl.addLabel('scene:rsi', l0 - 0.2);
+  fade('#scL', l0 - 0.2, 0.3);
+  rise('#scL .eyebrow', l0);
+  tl.fromTo('#rsiHead', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: 'expo.out' }, l0 + 0.05);
+  tl.fromTo('#hub', { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'expo.out' }, l0 - 0.1);
+  LA.forEach((k, i) => tl.fromTo('#la-' + k, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4 }, l0 + i * 0.05));
+  ALG.forEach((_, i) => tl.fromTo('#al-' + i, { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.4 }, l0 + i * 0.03));
+  tl.fromTo('#lLines path', { strokeDasharray: 1, strokeDashoffset: 1, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: 0.5, stagger: 0.015, ease: 'power2.inOut' }, l0 + 0.4);
+  tl.fromTo('#nxn', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45 }, l0 + 0.6);
+  const boxT = C('开箱即用'), pkT = (i) => l0 + 0.9 + i * 0.22, PK = 0.95;   // when an app's pulse leaves, and how long it travels
+  PICK.forEach((a, i) => tl.fromTo('#al-' + a + ' .icon', { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'power3.out' }, pkT(i) + PK));
 
   // ===== Act 4 =====
   const a4 = S('s14');
-  out('#scM', a4 - 0.35, 0.35);
+  out('#scL', a4 - 0.45, 0.4);
   tl.addLabel('scene:architecture', a4 - 0.1);
   fade('#scH', a4 - 0.1, 0.3);
   rise('#scH .eyebrow', a4);
@@ -1345,7 +1375,7 @@
   const subWarm = { last: null };
   const tokTotal = 1642300;
 
-  const BEATS = [[hero, 960, 240, true], [S('s05') - 0.1, 960, 440], [mL, 960, 460], [q0, 960, 360]];
+  const BEATS = [[hero, 960, 240, true], [S('s05') - 0.1, 960, 440], [q0, 960, 360]];
   const GLOW2 = $$('.bgl .glow2');
   OM.clock(tl, (t) => {
     {
@@ -1409,10 +1439,10 @@
     }
 
     // act 3: the hand-edited prompt; the wish typed into the composer; the evolution loop
-    if (t > a3 - 1 && t < l0 + 0.5) {
-      const k = Math.floor(clamp((t - a3) / 1.1, 0, 7));
+    if (t > a3 - 1 && t < g0 + 0.5) {
+      const k = Math.floor(clamp((t - a3b) / 1.1, 0, 7));
       const line = [3, 4, 7, 8, 9, 2, 3][k % 7];
-      $$('#code .ln').forEach((el, i) => { el.className = 'ln' + (i === line && t > a3 + 0.3 ? (Math.floor(t * 1.8) % 2 ? ' add' : ' del') : ''); });
+      $$('#code .ln').forEach((el, i) => { el.className = 'ln' + (i === line && t > a3b + 0.3 ? (Math.floor(t * 1.8) % 2 ? ' add' : ' del') : ''); });
       const ct = $('#ctext');
       if (t < typeA[0]) { ct.textContent = L('描述你想要的应用…', 'Describe the app you want…'); ct.className = 'txt ph'; }
       else if (t < w2) { ct.className = 'txt'; typeTo(ct, L('做一个合同台账应用：登记每份合同的金额与到期日，到期前提醒续签', 'Build a contract ledger app: record each contract’s amount and end date and remind before renewal'), t, typeA[0], typeA[1]); }
@@ -1430,10 +1460,12 @@
         const q = Math.max(0, (t - evoT) / 0.55 + i * 0.7);
         $('#ls' + i).textContent = STG[Math.floor(q) % 4];
         $('#la' + i).setAttribute('transform', `rotate(${-90 + (q % 4) * 90} 35 35)`);
+        const vw = 'v' + (1 + Math.floor(clamp((t - evoT - 0.35 - i * 0.1) / ((skyT + 0.4 - evoT - 0.35) / 6), 0, 6))), lw = $('#lw' + i);
+        if (lw.textContent !== vw) lw.textContent = vw;   // every Harness in the loop climbs
       }
       // the score climbs version by version
       const pts = [46, 53, 59, 65, 70, 75, 79];
-      const prog = clamp((t - evoT - 0.4) / (l0 - 0.6 - evoT - 0.4));
+      const prog = clamp((t - evoT - 0.35) / (skyT + 0.4 - evoT - 0.35));
       const W = 750, H = 240, n = 1 + prog * (pts.length - 1);
       const xy = (i, v) => [10 + i * (W - 20) / (pts.length - 1), H - 8 - (v - 40) / 45 * (H - 16)];
       let d = '', last = pts[0];
@@ -1445,7 +1477,7 @@
         last = v;
       }
       const dots = pts.slice(0, Math.floor(n)).map((v, i) => { const [x, y] = xy(i, v); return `<circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="var(--blue)" stroke-width="3"/><text x="${x}" y="${y + 32}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="19" fill="#686c71">v${i + 1}</text>`; }).join('');
-      $('#trendSvg').innerHTML = `<path d="M10 ${H - 8} H${W - 10}" stroke="#e7e9ec" stroke-width="2"/><path d="${d}" fill="none" stroke="var(--blue)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>${dots}`;
+      $('#trendSvg').innerHTML = `<path d="M10 ${H + 8} H${W - 10}" stroke="#e7e9ec" stroke-width="2"/><path d="${d}" fill="none" stroke="var(--blue)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>${dots}`;
       $('#accVal').textContent = last.toFixed(1);
     }
 
@@ -1459,33 +1491,28 @@
       $('#kDots').innerHTML = dots.map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="var(--blue)"/>`).join('');
     }
 
-    // n × n: work flows from every app through one interface to every algorithm; all apps climb at once
+    // the pulses: in to PenguinHarness, through it, out to the algorithm; then every app's score climbs
     if (t > l0 - 0.5 && t < a4) {
       const dots = [];
-      LA.forEach((_, i) => { const x = t - lI - 1.1 - i * 0.08; if (x > 0) dots.push(bz(...inC(i), (x / 1.3) % 1)); });   // each dot sets off once its line is drawn
-      ALG.forEach((_, i) => { const x = t - l0 - 2.0 - i * 0.06; if (x > 0) dots.push(bz(...outC(i), (x / 1.5) % 1)); });
-      $('#lDots').innerHTML = dots.map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="var(--blue)"/>`).join('');
-      const pg = clamp((t - lG - 0.2) / 2.4), e = 1 - Math.pow(1 - pg, 3);
-      LSC.forEach(([a, b], i) => { const v = a + (b - a) * e; $('#lb' + i).style.transform = `scaleX(${(v / 100).toFixed(4)})`; $('#lv' + i).textContent = String(Math.round(v)); });
+      PICK.forEach((a, i) => {
+        const x = t - pkT(i), arrived = x >= PK, u = x < 0 ? -1 : (arrived ? (x - PK) % 1.5 : x) / PK;   // then it keeps coming
+        if (u >= 0 && u <= 1) { if (u < 0.45) dots.push(bz(...inC(i), u / 0.45)); else if (u > 0.55) dots.push(bz(...outC(a), (u - 0.55) / 0.45)); }
+        $('#li' + i).classList.toggle('on', x >= 0); $('#lo' + a).classList.toggle('on', x >= PK * 0.55); $('#al-' + a).classList.toggle('on', arrived);
+      });
+      $('#lDots').innerHTML = dots.map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="#eef3ff"/>`).join('');
+      LSC.forEach(([a, b], i) => { const v = a + (b - a) * (1 - Math.pow(1 - clamp((t - boxT - i * 0.05) / 1.0), 3)); $('#lb' + i).style.transform = `scaleX(${(v / 100).toFixed(4)})`; $('#lv' + i).textContent = Math.round(v); });
     }
 
     // the swarm at work: work flows along every branch, stage by stage, and keeps speeding up
-    if (t > wfT - 0.5 && t < m0 + 0.5) {
-      const x = Math.max(0, t - wfT - 0.8), q = 0.75 * x + 0.22 * x * x;
-      $('#flowDots').innerHTML = x > 0 ? FEDGE.map((e) => { const st = FLOW[e[0]][1], u = (q - st * 0.22 + 8) % 1; const [px, py] = bz(...fcurve(e), u); return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="8" fill="var(--blue)"/>`; }).join('') : '';
-    }
-    // what one evolution costs: the loop turns, the swarm's versions climb
-    if (t > m0 - 0.5 && t < a4 + 0.5) {
-      $('#cRingG').style.transform = `rotate(${((t * 110) % 360).toFixed(1)}deg)`;
-      const st = (i, x) => Math.min(6, Math.floor(Math.max(0, x - m0 - 0.5 - i * 0.07) / 0.35));
-      CA.forEach((_, i) => {
-        const v = st(i, t), el = $('#cv' + i), tx = 'v' + (3 + v), fresh = v !== st(i, t - 0.18);
-        if (el.textContent !== tx) el.textContent = tx;
-        el.style.background = fresh ? 'rgba(66,133,244,.75)' : 'rgba(26,115,232,.22)';
+    if (t > wfT - 0.5 && t < l0 + 0.5) {
+      const x = Math.max(0, t - wfT - 0.35), q = 0.75 * x + 0.16 * x * x, n = clamp((t - evG) / evStep, 0, 6), u2 = n > 0 && n < 6 ? n % 1 : 1;
+      FLOW.forEach((_, i) => {
+        const v = 'v' + (1 + Math.ceil(n)), el = $('#fv' + i), r = $('#fr' + i);
+        if (el.textContent !== v) el.textContent = v;
+        r.style.opacity = (u2 < 1 ? 0.9 * (1 - u2) : 0).toFixed(3); r.style.transform = `scale(${(1 + 0.28 * u2).toFixed(4)})`;
       });
-      $('#cDots').innerHTML = t > m0 + 1.2 ? CA.map((c, i) => { const [p, r] = cEnd(c), u = ((t - m0 - 1.2) / 0.9 + i * 0.23) % 1; return `<circle cx="${(r[0] + (p[0] - r[0]) * u).toFixed(1)}" cy="${(r[1] + (p[1] - r[1]) * u).toFixed(1)}" r="6" fill="#8ab4f8"/>`; }).join('') : '';
+      $('#flowDots').innerHTML = FEDGE.map((e) => { const u = q - FLOW[e[0]][1] * 0.22; if (u <= 0) return ''; const [px, py] = bz(...fcurve(e), u % 1); return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="8" fill="var(--blue)"/>`; }).join('');
     }
-
     // the star count arrives with the line that says it
     if (t > j0 - 1) {
       const st = F('s19b', 0.55), p = clamp((t - st) / 1.2);
@@ -1506,7 +1533,7 @@
   OM.sfx('subdrop', S('s05') - 0.2, { dur: 1.2, gain: 0.45 });
   OM.sfx('whoosh', e0 - 0.2, { gain: 0.35 });
   OM.sfx('whoosh', blT, { gain: 0.35 });
-  OM.sfx('impact', mL, { gain: 0.45 });
+  OM.sfx('impact', skyT + 0.15, { gain: 0.35 });
   OM.sfx('whoosh', q0 - 0.2, { gain: 0.35 });
   OM.sfx('impact', j0 + 0.3, { gain: 0.55 });
   OM.sfx('chime', F('s19b', 0.55), { gain: 0.4 });
