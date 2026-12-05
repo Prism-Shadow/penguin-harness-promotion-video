@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN" data-om-signature="off">
+<head>
+<meta charset="utf-8">
+<title>PenguinHarness · 15 s teaser</title>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/om.js"></script>
+<script src="lang.js"></script>
+<script src="scene.js"></script>
+<link rel="stylesheet" href="assets/fonts/misans/misans.css">
+<style id="om-fonts">
+@font-face { font-family: "Inter"; src: url("assets/fonts/Inter-var.woff") format("woff"); font-weight: 100 900; font-style: normal; }
+</style>
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #040915; }
+  #film { position: relative; width: 1920px; height: 1080px; overflow: hidden; color: #eef3ff; font-family: "PH MiSans", sans-serif; font-weight: 500; -webkit-font-smoothing: antialiased;
+    background: radial-gradient(1400px 820px at 50% -8%, rgba(46,110,255,.30), rgba(6,14,36,0) 62%), linear-gradient(#071027, #040915 62%, #03060f); }
+  #scene { position: absolute; left: 0; top: 0; }
+  .aur { position: absolute; border-radius: 50%; will-change: transform; }
+  #a1 { left: 200px; top: -300px; width: 1500px; height: 900px; background: radial-gradient(closest-side, rgba(60,120,255,.26), rgba(60,120,255,0)); }
+  #a2 { left: 700px; top: 300px; width: 1400px; height: 900px; background: radial-gradient(closest-side, rgba(126,92,255,.17), rgba(126,92,255,0)); }
+  #halo { position: absolute; left: 460px; top: 0; width: 1000px; height: 1000px; border-radius: 50%; opacity: 0; background: radial-gradient(closest-side, rgba(70,140,255,.42), rgba(70,140,255,0)); }
+  #logo { position: absolute; left: 0; top: 0; width: 450px; height: 450px; display: block; }
+  .row { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; }
+  #name { top: 502px; font: 700 136px/1.2 "Inter"; letter-spacing: -.025em; color: transparent; -webkit-background-clip: text; background-clip: text; }
+  #claim { top: 688px; font-size: 72px; line-height: 1.3; }
+  #repo { top: 822px; display: flex; justify-content: center; align-items: center; gap: 22px; font: 500 57px/1.3 "Inter"; }
+  .en #name { top: 460px; } .en #claim { top: 640px; font-family: "Inter"; font-size: 68px; line-height: 1.24; letter-spacing: -.01em; } .en #repo { top: 856px; }
+  #repo svg { width: 65px; height: 65px; display: block; }
+</style>
+</head>
+<body>
+<div id="film" data-composition-id="teaser" data-width="1920" data-height="1080" data-fps="30" data-duration="15">
+  <div class="aur" id="a1"></div><div class="aur" id="a2"></div>
+  <div id="halo"></div>
+  <canvas id="scene" width="1920" height="1080"></canvas>
+  <img id="logo" src="assets/brand/penguin-logo.svg" alt="">
+  <div class="row" id="name">PenguinHarness</div>
+  <div class="row" id="claim"></div>
+  <div class="row" id="repo"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56C20.21 21.38 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg><span>github.com/Prism-Shadow/penguin-harness</span></div>
+</div>
+<script type="text/vnd.abc" id="om-score">
+X:1
+T:One platform (walls and a mess that climbs, the hit that ends them, the cost, the app getting better, the mark)
+M:8/4
+L:1/8
+Q:1/4=96
+K:D
+V:MAR inst=marimba role=melody gain=1.3
+[M:8/4] !mf! DFAF DFAF _E_G_B_G =EG_Bc | [M:6/4] z12 | [M:5/4] z10 | z10 |
+V:PIZ inst=pizz gain=1.3
+[M:8/4] !mf! D,zA,z D,zA,z _E,z_B,z E,zA,z | [M:6/4] z12 | [M:5/4] z10 | z10 |
+V:UKE inst=uke gain=0.8
+[M:8/4] !mp! z[FA]z[FA] z[FA]z[FA] z[_G_B]z[_G_B] z[G_B]z2 | [M:6/4] z12 | [M:5/4] z10 | z10 |
+V:STA inst=stacc gain=0.6
+[M:8/4] !mp! z8 _E/_G/_E/_G/ _B/_G/_B/_G/ !f! _B/c/_B/c/ e/c/e/c/ | [M:6/4] z12 | [M:5/4] !f! G/G/B/B/ d/d/B/B/ A/A/c/c/ d/d/f/f/ e/e/a/a/ | z10 |
+V:PLK inst=pluck gain=1
+[M:8/4] z16 | [M:6/4] !f! D/F/A/d/ f/a/f/d/ A/F/A/d/ !mf! G/B/d/g/ b/g/d/B/ G/B/d/g/ | [M:5/4] !mf! G/B/d/g/ b/g/d/B/ A/c/e/a/ z4 | z10 |
+V:PAD inst=warmpad gain=0.9
+[M:8/4] !mp! [D,A,D]8 [_E,_B,_E]4 [E,_B,C]4 | [M:6/4] !f! [D,A,DF]6 !mf! [G,DGB]6 | [M:5/4] [G,DGB]4 [A,EAc]2 [B,DF]2[A,CE]2 | [D,A,DF]10 |
+V:STR inst=strings gain=0.8
+[M:8/4] z12 !p! !crescendo(! [A,,E,]4 !crescendo)! | [M:6/4] !ff! [D,A,DF]6 !mp! [G,B,DG]6 | [M:5/4] !mf! !crescendo(! [G,B,DG]4 [A,CEA]2 [B,DFB]2[A,CEA]2 !crescendo)! | !f! [D,A,DF]10 |
+V:BRS inst=brass gain=0.7
+[M:8/4] z16 | [M:6/4] !ff! [D,A,DF]4 z8 | [M:5/4] z10 | !mf! [D,A,DF]4 z6 |
+V:BEL inst=glock gain=0.9
+[M:8/4] z16 | [M:6/4] z4 !f! f/a/d' !mf! g/b/d'/b/ g/b/d'/g'/ z2 | [M:5/4] z10 | z10 |
+V:VLN inst=violins role=melody gain=0.9
+[M:8/4] z16 | [M:6/4] !ff! [Aa]4[Ff]2 !mp! [Gg]4[Bb]2 | [M:5/4] !mf! !crescendo(! [Bb]2[dd']2 [cc']2 [dd']2[ee']2 !crescendo)! | !f! [dd']10 |
+V:BAS inst=synbass gain=0.8
+[M:8/4] !mp! D,,2zD,, D,,2zD,, _E,,2z_E,, E,,2A,,2 | [M:6/4] !ff! D,,4z2 !mf! G,,2zG,,z2 | [M:5/4] !f! G,,zG,,G,, A,,z B,,z A,,z | D,,10 |
+V:PNO inst=piano gain=0.9
+[M:8/4] z16 | [M:6/4] !ff! [D,,D,A,DF]6 !mf! [G,,D,G,B,]6 | [M:5/4] !f! [G,,G,]4 [A,,A,]2 [B,,B,]2[A,,A,]2 | !f! [D,,D,A,DF]10 |
+V:DRM inst=drums kit=cinematic gain=0.9
+[M:8/4] z16 | [M:6/4] !ff! C,,4z8 | [M:5/4] !mf! C,,2zC,, C,,2 C,,C,,C,,C,, | !f! C,,4z6 |
+V:HAT inst=drums kit=pop gain=0.6
+[M:8/4] !mp! ^F,,^F,,^A^F,, ^F,,^F,,^A^F,, ^F,,^F,,^A^F,, !rise(! z4 !rise)! | [M:6/4] !hit! ^C,4z2 !mp! ^F,,z^F,,z^F,,z | [M:5/4] !f! [^C,^F,,]^F,,[D,,^F,,]^F,, ^F,,^F,, [^C,^F,,]^F,,[D,,^F,,][D,,^F,,] | ^C,4z6 |
+</script>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), B = (n) => n * 0.625;   // beats at 96 BPM; a bar is 2.5 s
+  const EN = window.LANG === 'en';
+  if (EN) { $('#film').classList.add('en'); document.documentElement.lang = 'en'; }
+  $('#claim').innerHTML = EN ? 'One open-source framework<br>for all your company’s agent apps' : '一套开源框架，管好公司所有 Agent 应用';
+
+  const tl = gsap.timeline({ paused: true });
+  const film = TeaserScene($('#scene'), $('#logo'), $('#name'), B, EN);
+  OM.clock(tl, film.draw, 15);
+
+  // the end card: the name comes with the logo, then two lines of type, then nothing moves
+  tl.set('#a1', { x: 240 }, 0).set('#a2', { x: -420, y: -40 }, 0).set('#halo', { y: EN ? -208 : -166, scale: 0.6 }, 0);
+  const land = film.LAND, up = (s, at) => tl.fromTo(s, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', immediateRender: true }, at);
+  tl.fromTo('#halo', { opacity: 0 }, { opacity: 0.6, duration: 0.5, ease: 'power2.out', immediateRender: true }, land - 0.3);
+  tl.fromTo('.aur', { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power2.out', immediateRender: true }, land - 0.3);
+  up('#claim', land + 0.2); up('#repo', land + 0.4);
+  tl.set({}, {}, 15);
+
+  // the sound follows the picture
+  OM.music({ bpm: 96 });
+  const side = (k) => 0.35 * (k - 1);
+  film.APPS.forEach(({ t, i, k }) => OM.sfx('pop', t + 0.08, { gain: i > 2 ? 0.34 : 0.16, note: i + k, pan: side(k) }));      // an app is there; the late ones push
+  film.MAIL.forEach((m, n) => {                                                                                      // a message knocks on a wall, twice
+    OM.sfx('stamp', m.hit, { gain: n ? 0.42 : 0.6, pan: side(m.to) - 0.17 * m.s });
+    OM.sfx('stamp', m.hit + 0.1, { gain: n ? 0.16 : 0.25, pan: side(m.to) - 0.17 * m.s });
+  });
+  OM.sfx('whoosh', film.MAIL[0].at + 0.3, { gain: 0.16, pan: -0.3 });
+  OM.sfx('whoosh', film.HIT + 0.17, { gain: 0.25 });                                                                 // everything goes onto the platform
+  film.GETS.forEach(([from, to, at], n) => {                                                                         // a message sets out, and arrives
+    OM.sfx('pop', at + 0.06, { gain: 0.3, note: 5, pan: side(from) });
+    OM.sfx(n ? 'ding' : 'chime', at + 0.58, { gain: n ? 0.3 : 0.6, note: 8, pan: side(to) });
+  });
+  OM.sfx('whoosh', film.PARK + 0.22, { gain: 0.3 });                                                                 // the platform goes down to the taskbar
+  OM.sfx('whoosh', film.RISE + 0.12, { gain: 0.22, pan: -0.4 });                                                     // the coin comes up
+  OM.sfx('slide', film.ROLL, { gain: 0.2, dur: film.DOWN - film.ROLL });                                             // it rolls down, and stops
+  OM.sfx('thud', film.DOWN - 0.03, { gain: 0.35, pan: 0.4 });
+  OM.sfx('whoosh', film.GONE + 0.16, { gain: 0.22 });
+  OM.sfx('pop', film.GO + 0.04, { gain: 0.35 });                                                                     // the app leaves the taskbar, climbs
+  [...film.BETTER, film.TOP].forEach((t, k) => OM.sfx('ding', t, { gain: 0.3, note: 2 * k, pan: 0.25 * k }));         // better, better, up
+  OM.sfx('whoosh', film.IN + 0.18, { gain: 0.35 });
+  OM.sfx('impact', land, { gain: 0.4 });
+  window.__timelines = window.__timelines || {};
+  window.__timelines['teaser'] = tl;
+})();
+</script>
+</body>
+</html>

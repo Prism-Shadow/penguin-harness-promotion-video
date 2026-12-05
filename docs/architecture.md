@@ -40,6 +40,26 @@ narration's timing changes, and once in every fresh clone.
 The result is `dist/penguinharness-promo-<lang>.mp4` (1080p, H.264 + AAC), `-<lang>-720p.mp4` and `.srt`. Everything in
 `build/` and `dist/` can be deleted; the scripts make it again.
 
+## The teaser
+
+`make teaser` renders the 15-second teaser into `dist/penguinharness-teaser-<lang>.mp4` (`scripts/teaser.sh`). It is a
+composition of its own and shares only the logo, the fonts and the tools with the film:
+
+```
+src/teaser/scene.js       the picture: one scene on a canvas, every frame a function of time
+src/teaser/index.html     the end card, the score and the sound effects, on a grid of 24 beats at 96 BPM
+src/teaser/narration.json the five voice lines per language and when each one starts
+assets/voice/teaser/      its recordings
+```
+
+The only text before the end card is the name PenguinHarness. Three departments sit in closed frames, each with a person,
+its data and its own apps, and their messages bounce off the walls while more and more apps pile up. PenguinHarness lands:
+the walls come down, everything is sorted onto one platform by kind, and a message arrives. The platform becomes the taskbar.
+A coin rolls down and leaves a falling gold curve, what it all costs. One app leaves the taskbar, climbs and gets better
+twice, and leaves a rising blue curve. Then everything gathers into the penguin tile, which becomes the logo.
+
+For stills, `scripts/teaser.sh --build zh`, then `FILM=build/teaser-zh scripts/stills.sh <tag> 0,2.5,5`.
+
 ## Editing the scenes
 
 - `src/index.html` is the only place scenes are edited. `scripts/make-lang.sh` copies it into `build/<lang>/` with a
