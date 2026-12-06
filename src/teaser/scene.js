@@ -28,6 +28,7 @@ window.TeaserScene = function (canvas, lockup, B, EN) {
   const RISE = 7.01, ROLL = 7.35, DOWN = 8.15, GONE = 8.5;          // the coin comes up, rolls, is down; the money leaves
   const GO = 8.8, START = 9.12, BETTER = [B(15.5), B(16.25)], TOP = B(17);       // the app leaves the dock, climbs, gets better twice, is up
   const IN = 11.3, GROW = IN + 0.27, LAND = B(19);                  // into the tile; the mark goes to the end card
+  const SHOW = HIT - 0.14, hush = (t) => move(t, SHOW - 0.16, 0.16, out3);   // the mark shows; before that the mess is pushed back and quieter, so nothing bright is behind it
 
   // ---------- the departments ----------
   const DEPT = [                                                    // colour, middle, the shape of its apps (how many pairs of sides; 0: round), its apps
@@ -172,7 +173,7 @@ window.TeaserScene = function (canvas, lockup, B, EN) {
     p.lineTo(X, b - r); p.quadraticCurveTo(X, b, X - r, b); p.lineTo(x + r, b); p.quadraticCurveTo(x, b, x, b - r);
     if (el) { p.lineTo(x, yl + 100); p.bezierCurveTo(x, yl + 45, x + el, yl + 45, x + el, yl); p.bezierCurveTo(x + el, yl - 45, x, yl - 45, x, yl - 100); }
     p.lineTo(x, y + r); p.quadraticCurveTo(x, y, x + r, y); p.closePath();
-    c.save(); c.globalAlpha = open * (1 - clamp(1.6 * fall)); c.fillStyle = rgb(mix(d.rgb, NIGHT, 0.8)); c.fill(p); c.lineWidth = 16; c.strokeStyle = rgb(d.rgb); c.stroke(p); c.restore();
+    c.save(); c.globalAlpha = open * (1 - clamp(1.6 * fall)) * (1 - 0.74 * hush(t)); c.fillStyle = rgb(mix(d.rgb, NIGHT, 0.8)); c.fill(p); c.lineWidth = 16; c.strokeStyle = rgb(d.rgb); c.stroke(p); c.restore();
     for (const m of MAIL) {                                                  // the knock on the other side of the wall
       const u = (t - m.hit) / 0.26; if (m.to !== k || u <= 0 || u >= 1) continue;
       c.strokeStyle = rgb(WHITE); c.lineWidth = 10 * (1 - u); c.beginPath();
@@ -254,7 +255,7 @@ window.TeaserScene = function (canvas, lockup, B, EN) {
 
     // the people go up, out of the way, when PenguinHarness lands; above the platform they are joined to it
     const P = panel(t), [bl, bt, br, bb] = P.box, docked = move(t, PARK, 0.42), leave = move(t, PARK, 0.3, (u) => u * u);
-    const seat = (k) => { const e = move(t, HIT - 0.12, 0.3); return [lerp(DEPT[k].x, CELLS[k], e), lerp(HEAD.y, SEAT.y, e), HEAD.r * move(t, -0.25 + 0.06 * k, 0.45, back) * (1 - leave)]; };
+    const seat = (k) => { const e = move(t, SHOW - 0.16, 0.3); return [lerp(DEPT[k].x, CELLS[k], e), lerp(HEAD.y, SEAT.y, e), HEAD.r * move(t, -0.25 + 0.06 * k, 0.45, back) * (1 - leave)]; };
     const plug = move(t, LIFT + 0.28, 0.14) * (1 - move(t, PARK - 0.1, 0.12));
     if (plug > 0) DEPT.forEach((d, k) => { const [x, y] = seat(k); c.fillStyle = rgb(d.rgb); c.fillRect(x - 9, y + HEAD.r - 4, 18, (bt - y - HEAD.r + 16) * plug); });
     if (leave < 1) GETS.forEach(([from, to, at]) => {                       // down into PenguinHarness beside one, up out of it beside the other
@@ -274,7 +275,7 @@ window.TeaserScene = function (canvas, lockup, B, EN) {
     for (let i = 0; i < 5; i++) DEPT.forEach((d, k) => order.push({ kind: 'app', k, i, n: i * 3 + k, at: COMES(k, i) }));
     DEPT.forEach((d, k) => order.push({ kind: 'data', k, i: 5, n: k, at: 0.5 + 0.1 * k }));
     MAIL.forEach((m, n) => order.push({ kind: 'mail', k: m.from, m, n, at: m.at }));
-    const sh = move(t, HIT, 0.24, out3);
+    const sh = hush(t);
     if (kept > 0) order.forEach((q, j) => {
       if (t < q.at || (q.kind === 'app' && !q.n && t > GO)) return;
       const d = DEPT[q.k], [x, y, a, g] = q.m ? sent(q.m, t) : [...poses(q.k, q.i, t), move(t, q.at, 0.25, back)], e = move(t, LIFT + 0.1 + 0.0025 * j, 0.3, soft), [ci, sx, sy] = slot(q.kind, q.n), C = cell(ci, t);
@@ -292,7 +293,7 @@ window.TeaserScene = function (canvas, lockup, B, EN) {
     const L = pose(t);
 
     // the mark: it lands from a little nearer, settles, and from then on only moves and scales
-    const show = clamp((t - HIT + 0.14) / 0.06), z = t < HIT ? lerp(1.22, 1, clamp((t - HIT + 0.14) / 0.14) ** 2) : 1 - 0.035 * Math.sin(Math.PI * clamp((t - HIT) / 0.16)), s = L[2] / SIZE.xl * z;
+    const show = clamp((t - SHOW) / 0.06), z = t < HIT ? lerp(1.22, 1, clamp((t - SHOW) / (HIT - SHOW)) ** 2) : 1 - 0.035 * Math.sin(Math.PI * clamp((t - HIT) / 0.16)), s = L[2] / SIZE.xl * z;
     lockup.style.opacity = show;
     lockup.style.transform = `translate(${L[0] - wide() * s / 2}px, ${L[1] - SIZE.xl * s / 2}px) scale(${s})`;
   };
