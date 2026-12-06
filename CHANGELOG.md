@@ -3,6 +3,13 @@
 每一版一条，最新的在前。标题链接到成片下载页，「说明」是这一版的完整记录。
 One entry per version, newest first. The heading links to the films; the notes are the full record of that version.
 
+## [v8](https://github.com/Prism-Shadow/penguin-harness-promotion-video/releases/tag/v8) — 预告片重新排版 / the teaser, laid out again
+
+2026-12-05 · 中文 2:38.1、English 2:39.8（正片同 v7 / main film as in v7）· [说明 / notes](docs/releases/v8.md)
+
+- 只改 15 秒预告片的排版：画面元素全程留在安全区里，尺寸只用一套，PenguinHarness 从落在画面正中、成为平台的头部、收进底栏到片尾，都是同一个标识（logo 加白色名字）。正片与 v7 相同。
+- Only the 15-second teaser's layout changes: everything stays inside a safe area, sizes come from one scale, and PenguinHarness is one mark, the logo and the name in white, from its landing at the centre to the head of the platform, the dock and the end card. The main film is the same as v7.
+
 ## [v7](https://github.com/Prism-Shadow/penguin-harness-promotion-video/releases/tag/v7) — 一套框架，装下无数个 Harness 应用 / countless Harness apps, one framework
 
 2026-12-05 · 中文 2:38.1、English 2:39.8 · [说明 / notes](docs/releases/v7.md)
