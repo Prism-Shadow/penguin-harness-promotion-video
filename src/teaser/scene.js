@@ -1,12 +1,17 @@
 // The teaser's picture, drawn on a canvas as a pure function of time, so any frame can be rendered on its own.
-// Three departments, each in a closed frame, build their own apps and keep their own data; the messages they send each other
-// bounce off the walls. PenguinHarness lands, the walls come down, and everything goes onto one platform, where messages
-// arrive. The platform becomes the taskbar, and the middle belongs to one picture at a time: a coin rolls down and leaves
-// the falling curve of what it costs; an app climbs, better each time, and leaves the rising one. Everything goes into the
-// penguin tile, which becomes the logo.
-window.TeaserScene = function (canvas, logo, name, B, EN) {
-  const W = 1920, H = 1080;
-  const clamp = (v) => Math.max(0, Math.min(1, v));
+// Three departments, each in its own card, build their own apps and keep their own data; the messages they send each
+// other bounce off the walls. PenguinHarness lands in the middle and the walls come down; it rises to head one platform,
+// where everything is sorted by kind and a message gets through. The platform becomes the dock, and the space above it
+// belongs to one picture at a time: a coin rolls down and leaves the falling curve of what it costs; an app climbs,
+// better each time, and leaves the rising one. Everything goes into the penguin tile, and the mark settles on the end card.
+//
+// The layout keeps three rules. Everything but the two curve fills stays inside SAFE, also in motion. Every size comes
+// from SIZE. The mark (#mark: the tile and the name) is one element that only moves and scales, so it looks the same
+// when it lands, at the head of the platform, on the dock and on the end card.
+window.TeaserScene = function (canvas, lockup, B, EN) {
+  const W = 1920, H = 1080, SAFE = { l: 120, r: 1800, t: 90, b: 990 };
+  const SIZE = { s: 64, m: 96, l: 144, xl: 208 };                   // the only sizes there are, each about 1.45 times the one before
+  const clamp = (v) => Math.max(0, Math.min(1, v)), within = (v, a, b) => Math.max(a, Math.min(b, v));
   const lerp = (a, b, u) => a + (b - a) * u;
   const inOut = (u) => u * u * u * (u * (u * 6 - 15) + 10), soft = (u) => u * u * (3 - 2 * u);
   const out3 = (u) => 1 - (1 - u) ** 3;
@@ -19,16 +24,16 @@ window.TeaserScene = function (canvas, logo, name, B, EN) {
   const rgb = (q) => `rgb(${q.map(Math.round)})`, mix = (a, b, u) => a.map((v, i) => lerp(v, b[i], u));
 
   // ---------- when things happen ----------
-  const HIT = B(8), TALK = 5.42, PARK = 6.54;                        // PenguinHarness lands, everything goes onto it; a message gets through; it becomes the taskbar
+  const HIT = B(8), LIFT = HIT + 0.32, TALK = 5.8, PARK = 6.54;     // PenguinHarness lands; it rises to head the platform; a message gets through; the platform becomes the dock
   const RISE = 7.01, ROLL = 7.35, DOWN = 8.15, GONE = 8.5;          // the coin comes up, rolls, is down; the money leaves
-  const GO = 8.8, START = 9.12, BETTER = [B(15.5), B(16.25)], TOP = B(17);       // the app leaves the taskbar, climbs, gets better twice, is up
-  const IN = 11.3, GROW = IN + 0.27, LAND = B(19);                  // into the tile; the tile becomes the logo
+  const GO = 8.8, START = 9.12, BETTER = [B(15.5), B(16.25)], TOP = B(17);       // the app leaves the dock, climbs, gets better twice, is up
+  const IN = 11.3, GROW = IN + 0.27, LAND = B(19);                  // into the tile; the mark goes to the end card
 
   // ---------- the departments ----------
   const DEPT = [                                                    // colour, middle, the shape of its apps (how many pairs of sides; 0: round), its apps
-    { rgb: [1, 93, 252], x: 320, sides: 2, apps: ['code', 'wrench', 'term', 'gear', 'layers'] },        // development
+    { rgb: [1, 93, 252], x: 380, sides: 2, apps: ['code', 'wrench', 'term', 'gear', 'layers'] },        // development
     { rgb: [214, 48, 112], x: 960, sides: 0, apps: ['line', 'gauge', 'eye', 'pie', 'chart'] },          // marketing
-    { rgb: [0, 148, 127], x: 1600, sides: 3, apps: ['chat', 'ticket', 'book', 'lens', 'heart'] },       // customer service
+    { rgb: [0, 148, 127], x: 1540, sides: 3, apps: ['chat', 'ticket', 'book', 'lens', 'heart'] },       // customer service
   ];
   const bar = (x, y, w, h, r) => { const p = new Path2D(); p.roundRect(x, y, w, h, r); return p; };
   const sum = (...ps) => { const p = new Path2D(); ps.forEach((q) => p.addPath(typeof q === 'string' ? new Path2D(q) : q)); return p; };
@@ -73,11 +78,12 @@ window.TeaserScene = function (canvas, logo, name, B, EN) {
     if (g.line) { c.lineWidth = g.width || 10; c.stroke(g.line); }
     c.restore();
   };
-  // a department's data; a message, with a cross where it did not get through or a tick where it did
-  const data = (x, y, s, turn, colour, edge) => {
-    c.save(); c.translate(x, y); c.rotate(turn); c.scale(s / 100, s / 100);
+  // a department's data, as high as size; a message, with a cross where it did not get through or a tick where it did
+  const data = (x, y, size, turn, colour, edge) => {
+    const k = size / 112;
+    c.save(); c.translate(x, y); c.rotate(turn); c.scale(k, k);
     const body = new Path2D('M-42-34C-42-56 42-56 42-34V34C42 56-42 56-42 34z');
-    if (edge > 0) { c.lineWidth = 1400 * edge / s; c.strokeStyle = rgb(NIGHT); c.stroke(body); }
+    if (edge > 0) { c.lineWidth = 14 * edge / k; c.strokeStyle = rgb(NIGHT); c.stroke(body); }
     c.fillStyle = rgb(colour); c.fill(body); c.clip(body);
     c.fillStyle = rgb(mix(colour, WHITE, 0.72)); c.beginPath(); c.ellipse(0, -34, 42, 16, 0, 0, 7); c.fill();
     c.strokeStyle = rgb(WHITE); c.lineWidth = 7; c.stroke(new Path2D('M-42-8C-42 14 42 14 42-8M-42 16C-42 38 42 38 42 16'));
@@ -134,72 +140,98 @@ window.TeaserScene = function (canvas, logo, name, B, EN) {
     c.restore();
   };
 
-  // ---------- each department for itself ----------
-  const ROOM = { w: 490, y: 46, b: 1034 }, HEAD = { y: 842, r: 150 };
+  // ---------- each department for itself: three cards of 460 by 600, 120 apart, the person at the top of each ----------
+  const ROOM = { w: 460, y: 240, b: 840 }, HEAD = { y: 356, r: SIZE.l / 2 };
   const COMES = (k, i) => [0.4, 0.6, 0.8, 2.95, 3.85][i] + 0.1 * k;       // when each app is there; the late ones push the others
-  const TIDY = [[-112, 172], [112, 172], [-112, 398], [112, 398]];           // three apps and the data, while there is room
+  const TIDY = [[-96, 540], [96, 540], [-96, 724], [96, 724]];               // three apps and the data, while there is room
   const FULL = [                                                             // then: x, y, turn, for five apps and the data
-    [[-158, 132, -0.5], [92, 118, 0.36], [-52, 300, 0.72], [-150, 566, -0.6], [104, 600, 0.46], [156, 372, -0.46]],
-    [[-120, 120, 0.6], [128, 186, -0.5], [-160, 356, -0.44], [150, 566, 0.62], [-96, 610, 0.5], [64, 388, 0.5]],
-    [[-88, 148, 0.5], [156, 122, 0.3], [-156, 372, -0.56], [78, 590, -0.5], [-146, 596, 0.4], [120, 352, 0.48]],
+    [[-120, 520, -0.45], [110, 500, 0.36], [-20, 676, 0.62], [-150, 810, -0.5], [118, 828, 0.42], [150, 672, -0.42]],
+    [[-112, 506, 0.55], [128, 540, -0.45], [-150, 688, -0.4], [138, 812, 0.6], [-88, 832, 0.5], [56, 690, 0.5]],
+    [[-92, 520, 0.45], [138, 494, 0.3], [-150, 700, -0.55], [92, 822, -0.5], [-140, 832, 0.4], [128, 684, 0.48]],
   ];
   const poses = (k, i, t) => {                                               // i: 0 to 4 an app, 5 the data
     const [fx, fy, fa] = FULL[k][i], [x, y] = i < 3 ? TIDY[i] : i === 5 ? TIDY[3] : [fx, fy], e = i > 2 && i < 5 ? 1 : 0.45 * move(t, COMES(k, 3) - 0.04, 0.3, back) + 0.55 * move(t, COMES(k, 4) - 0.04, 0.3, back);
     return [DEPT[k].x + lerp(x, fx, e), lerp(y, fy, e), lerp(0, fa, e)];
   };
-  // the messages: from, to, when it sets out, how long it flies, where it hits the wall, where it comes to lie in between
-  const MAIL = [[0, 1, 1.35, 0.65, 690, [-8, 968, -0.1]], [2, 1, 2.75, 0.45, 640, [10, 966, 0.14]], [1, 0, 3.15, 0.42, 560, [12, 862, 0.22]], [1, 2, 3.52, 0.4, 480, [-10, 858, -0.2]], [0, 1, 3.92, 0.38, 400, [-10, 752, -0.24]], [2, 1, 4.3, 0.38, 330, [8, 748, 0.28]]]
-    .map(([from, to, at, d, y, rest], n) => { const s = Math.sign(to - from), gap = (DEPT[from].x + DEPT[to].x) / 2, w = n ? 146 : 190; return { from, to, at, d, hit: at + d, stay: n ? 0.1 : 0.34, y, s, w, x: DEPT[to].x - s * (ROOM.w / 2 + 12) - s * w * 0.54, rest: [gap + rest[0], rest[1], rest[2]] }; });
+  // the messages: from, to, when it sets out, how long it flies, where it hits the wall, where it comes to lie in the gap;
+  // the first one is the one to follow, a size larger
+  const MAIL = [[0, 1, 1.35, 0.65, 380, [0, 900, -0.1]], [2, 1, 2.75, 0.45, 420, [8, 912, 0.14]], [1, 0, 3.15, 0.42, 360, [10, 800, 0.22]], [1, 2, 3.52, 0.4, 400, [-8, 820, -0.2]], [0, 1, 3.92, 0.38, 450, [-8, 712, -0.24]], [2, 1, 4.3, 0.38, 380, [6, 728, 0.28]]]
+    .map(([from, to, at, d, y, rest], n) => { const s = Math.sign(to - from), gap = (DEPT[from].x + DEPT[to].x) / 2, w = n ? SIZE.m : SIZE.l; return { from, to, at, d, hit: at + d, stay: n ? 0.1 : 0.34, y, s, w, x: DEPT[to].x - s * (ROOM.w / 2 + 12) - s * w * 0.54, rest: [gap + rest[0], rest[1], rest[2]] }; });
   const sent = (m, t) => {
-    const a = clamp((t - m.at) / m.d), b = clamp((t - m.hit - m.stay) / 0.4), x0 = DEPT[m.from].x + m.s * 120, y0 = HEAD.y - 40;
-    if (b <= 0) return [lerp(x0, m.x, a), lerp(y0, m.y, Math.sin(a * Math.PI / 2)), -0.08 * m.s, lerp(0.4, 1, move(t, m.at, 0.2, out3))];
+    const a = clamp((t - m.at) / m.d), b = clamp((t - m.hit - m.stay) / 0.4), x0 = DEPT[m.from].x + m.s * 100, y0 = HEAD.y + 10;
+    if (b <= 0) return [lerp(x0, m.x, a), lerp(y0, m.y, a) - 60 * Math.sin(Math.PI * a), -0.08 * m.s, lerp(0.4, 1, move(t, m.at, 0.2, out3))];
     return [lerp(m.x, m.rest[0], out3(b)), lerp(m.y, m.rest[1], b * b) - 50 * Math.sin(Math.PI * b) * (1 - b), lerp(-0.08 * m.s, m.rest[2], b), 1];
   };
   const room = (k, t) => {
     const d = DEPT[k], open = move(t, -0.3 + 0.06 * k, 0.5, out3), fall = move(t, HIT - 0.02, 0.3, (u) => u * u), x = d.x - ROOM.w / 2, X = d.x + ROOM.w / 2, y = lerp(ROOM.y, ROOM.b + 60, fall), b = ROOM.b;
     if (fall >= 1 || open <= 0) return;
-    const p = new Path2D(), r = 46, dent = (s) => { const m = MAIL.find((q) => q.to === k && q.s === -s && t > q.hit && t < q.hit + 0.3); return m ? [m.y, 40 * Math.cos((t - m.hit) * 13) * (1 - (t - m.hit) / 0.3)] : [500, 0]; };
+    const p = new Path2D(), r = 46, dent = (s) => { const m = MAIL.find((q) => q.to === k && q.s === -s && t > q.hit && t < q.hit + 0.3); return m ? [m.y, 36 * Math.cos((t - m.hit) * 13) * (1 - (t - m.hit) / 0.3)] : [500, 0]; };
     const [yr, er] = dent(1), [yl, el] = dent(-1);
     p.moveTo(x + r, y); p.lineTo(X - r, y); p.quadraticCurveTo(X, y, X, y + r);
-    if (er) { p.lineTo(X, yr - 110); p.bezierCurveTo(X, yr - 50, X - er, yr - 50, X - er, yr); p.bezierCurveTo(X - er, yr + 50, X, yr + 50, X, yr + 110); }
+    if (er) { p.lineTo(X, yr - 100); p.bezierCurveTo(X, yr - 45, X - er, yr - 45, X - er, yr); p.bezierCurveTo(X - er, yr + 45, X, yr + 45, X, yr + 100); }
     p.lineTo(X, b - r); p.quadraticCurveTo(X, b, X - r, b); p.lineTo(x + r, b); p.quadraticCurveTo(x, b, x, b - r);
-    if (el) { p.lineTo(x, yl + 110); p.bezierCurveTo(x, yl + 50, x + el, yl + 50, x + el, yl); p.bezierCurveTo(x + el, yl - 50, x, yl - 50, x, yl - 110); }
+    if (el) { p.lineTo(x, yl + 100); p.bezierCurveTo(x, yl + 45, x + el, yl + 45, x + el, yl); p.bezierCurveTo(x + el, yl - 45, x, yl - 45, x, yl - 100); }
     p.lineTo(x, y + r); p.quadraticCurveTo(x, y, x + r, y); p.closePath();
-    c.save(); c.globalAlpha = open; c.fillStyle = rgb(mix(d.rgb, NIGHT, 0.8)); c.fill(p); c.lineWidth = 20; c.strokeStyle = rgb(d.rgb); c.stroke(p); c.restore();
+    c.save(); c.globalAlpha = open * (1 - clamp(1.6 * fall)); c.fillStyle = rgb(mix(d.rgb, NIGHT, 0.8)); c.fill(p); c.lineWidth = 16; c.strokeStyle = rgb(d.rgb); c.stroke(p); c.restore();
     for (const m of MAIL) {                                                  // the knock on the other side of the wall
       const u = (t - m.hit) / 0.26; if (m.to !== k || u <= 0 || u >= 1) continue;
-      c.strokeStyle = rgb(WHITE); c.lineWidth = 12 * (1 - u); c.beginPath();
-      for (const w of [-0.75, 0, 0.75]) { const x0 = d.x - m.s * (ROOM.w / 2 - 38), q = 12 + 40 * out3(u); c.moveTo(x0 + m.s * Math.cos(w) * q, m.y + Math.sin(w) * (q + 42)); c.lineTo(x0 + m.s * Math.cos(w) * (q + 34), m.y + Math.sin(w) * (q + 76)); }
+      c.strokeStyle = rgb(WHITE); c.lineWidth = 10 * (1 - u); c.beginPath();
+      for (const w of [-0.75, 0, 0.75]) { const x0 = d.x - m.s * (ROOM.w / 2 - 34), q = 10 + 34 * out3(u); c.moveTo(x0 + m.s * Math.cos(w) * q, m.y + Math.sin(w) * (q + 36)); c.lineTo(x0 + m.s * Math.cos(w) * (q + 30), m.y + Math.sin(w) * (q + 66)); }
       c.stroke();
     }
   };
 
-  // ---------- one platform for all of them ----------
-  const BAR = { y: 944, h: 136 }, TILE = { x: 417, y: 1012, size: 100 }, DOCK = { x: 1354, y: 1012, k: 0.2486 };
-  const PLATE = [100, 436, 1720, 304], CELL = { y: 233, h: 366 };            // the part with the name; the part above it, where things go
-  const CELLS = [[0, 660], [-583, 450], [583, 450]];                         // apps, data, messages: middle and width
-  const dock = (t) => {                                                      // the groups get small first, and come down last, clear of the name
-    const e = move(t, PARK, 0.42), small = soft(clamp(e / 0.65)), bump = 0.04 * Math.sin(Math.PI * clamp((t - HIT - 0.3) / 0.22));
-    return { x: lerp(960, DOCK.x, small), y: lerp(CELL.y, DOCK.y, move(t, PARK + 0.07, 0.4)), k: lerp(1, DOCK.k, small) * (1 - bump), e };
+  // ---------- one platform for all of them, and then the dock ----------
+  const SEAT = { y: 210 }, CELL = { y: 706, w: 432, h: 300 }, CELLS = [496, 960, 1424];   // the people above it; its compartments: data, apps, messages
+  const HEADER = { y: 448, T: SIZE.l }, PAD = 36;                                             // the mark at its head
+  const DOCK = { y: 918, T: SIZE.m, pad: 24, gap: 48, step: SIZE.m + 24 };                    // on the dock: the mark, then three folders at the tile's size
+  const FLOOR = DOCK.y - DOCK.T / 2 - DOCK.pad - 30;                                         // the curves stand on it, clear of the dock
+  const wide = () => lockup.offsetWidth || 1350, lockW = (T) => wide() * T / SIZE.xl;          // the mark's width with a tile of size T
+  const dockAt = () => {
+    const lw = lockW(DOCK.T), w = 2 * DOCK.pad + lw + DOCK.gap + 2 * DOCK.step + DOCK.T, x = (W - w) / 2;
+    return { mark: x + DOCK.pad + lw / 2, tile: x + DOCK.pad + DOCK.T / 2, folder: (i) => x + DOCK.pad + lw + DOCK.gap + DOCK.T / 2 + i * DOCK.step };
   };
-  const slot = (kind, n) => kind === 'app' ? [CELLS[0][0] + (n % 5 - 2) * 124, (Math.floor(n / 5) - 1) * 116] : kind === 'data' ? [CELLS[1][0] + (n - 1) * 138, 0] : [CELLS[2][0] + (n % 3 - 1) * 140, (n > 2 ? 1 : -1) * 76];
+  const SLOT = { data: SIZE.m, app: SIZE.s, mail: SIZE.m };                  // on the platform: compartment, x and y in it
+  const slot = (kind, n) => kind === 'data' ? [0, (n - 1) * 120, 0] : kind === 'app' ? [1, (n % 5 - 2) * 80, (Math.floor(n / 5) - 1) * 80] : [2, (n % 3 - 1) * 128, n > 2 ? 54 : -66];
+  const cell = (i, t) => {                                                   // a compartment; on the dock a folder: it gets small first, and comes down last
+    const small = soft(clamp((t - PARK) / 0.19)), D = dockAt();
+    return { x: lerp(CELLS[i], D.folder(i), move(t, PARK + 0.04, 0.28)), y: lerp(CELL.y, DOCK.y, move(t, PARK + 0.08, 0.26)), w: lerp(CELL.w, DOCK.T, small), h: lerp(CELL.h, DOCK.T, small), k: lerp(1, DOCK.T / CELL.w, small), r: lerp(40, 22, small) };
+  };
+  const pose = (t) => {                                                      // the mark: its middle and the size of its tile
+    const D = dockAt(), a = [960, 540, SIZE.xl], b = [960, HEADER.y, HEADER.T], d = [D.mark, DOCK.y, DOCK.T], e = [960, EN ? 355 : 392, SIZE.xl];
+    const u = move(t, LIFT, 0.3), v = move(t, PARK + 0.12, 0.3), w = move(t, GROW, LAND - GROW);
+    return a.map((_, i) => lerp(lerp(lerp(a[i], b[i], u), d[i], v), e[i], w));
+  };
+  const panel = (t) => {                                                     // the platform hugs the mark and its compartments; on the dock it is the bar
+    const L = pose(Math.min(t, IN)), p = lerp(PAD, DOCK.pad, move(t, PARK, 0.42)), lw = lockW(L[2]) / 2;
+    const rs = [[L[0] - lw, L[1] - L[2] / 2, L[0] + lw, L[1] + L[2] / 2], ...[0, 1, 2].map((i) => { const q = cell(i, t); return [q.x - q.w / 2, q.y - q.h / 2, q.x + q.w / 2, q.y + q.h / 2]; })];
+    const hull = [Math.min(...rs.map((r) => r[0])) - p, Math.min(...rs.map((r) => r[1])) - p, Math.max(...rs.map((r) => r[2])) + p, Math.min(SAFE.b, Math.max(...rs.map((r) => r[3])) + p)];
+    const open = move(t, LIFT + 0.06, 0.3, out3), own = rs[0].map((v, i) => v + (i < 2 ? -PAD : PAD));
+    return { box: hull.map((v, i) => lerp(own[i], v, open)), open };
+  };
 
-  // ---------- what it costs ----------
-  const under = (edge, to, drop, colour) => { c.fillStyle = rgb(colour); c.beginPath(); c.moveTo(0, H + drop); for (let x = 0; x < to; x += 8) c.lineTo(x, edge(x) + drop); c.lineTo(to, edge(to) + drop); c.lineTo(to, H + drop); c.fill(); };
-  const fall = (x) => 870 - 705 * Math.max(0, 1 - x / W) ** 1.6, R = 140;
+  // ---------- what it costs: down from the upper left to the lower right, above the dock ----------
+  const under = (edge, to, drop, colour) => {
+    c.fillStyle = rgb(colour); c.beginPath(); c.moveTo(0, FLOOR);
+    for (let x = 0; x < to; x += 8) c.lineTo(x, Math.min(FLOOR, edge(x) + drop));
+    c.lineTo(to, Math.min(FLOOR, edge(to) + drop)); c.lineTo(to, FLOOR); c.fill();
+  };
+  const fall = (x) => 800 - 670 * Math.max(0, 1 - x / W) ** 1.8, R = SIZE.xl / 2;
   const money = (t) => {                                   // the gold is there up to the coin; when the coin stops, it runs on to the edge
-    const up = move(t, RISE, 0.32, out3) - move(t, GONE, 0.32); if (up <= 0) return;
-    const f = (1 - Math.cos(Math.PI * clamp((t - ROLL) / (DOWN - ROLL)))) / 2, at = lerp(210, 1690, f), s = (fall(at + 1) - fall(at - 1)) / 2, n = Math.hypot(1, s), x = at + R * s / n, drop = (1 - up) * 900;
-    under(fall, lerp(x, W, move(t, DOWN - 0.12, 0.24)), drop, GOLD);
-    c.save(); c.translate(x, fall(at) - R / n + drop); c.rotate(4 * Math.PI * f);
+    const up = move(t, RISE, 0.32, out3) - move(t, GONE, 0.32), size = move(t, RISE, 0.3, back) * (1 - move(t, GONE, 0.24, (u) => u * u)); if (up <= 0) return;
+    const f = (1 - Math.cos(Math.PI * clamp((t - ROLL) / (DOWN - ROLL)))) / 2, at = lerp(280, 1660, f), s = (fall(at + 1) - fall(at - 1)) / 2, n = Math.hypot(1, s), x = at + R * s / n;
+    under(fall, lerp(x, W, move(t, DOWN - 0.12, 0.24)), (1 - up) * 640, GOLD);
+    if (size <= 0) return;
+    c.save(); c.translate(x, fall(at) - R / n); c.rotate(4 * Math.PI * f); c.scale(size, size);
     for (const [k, q] of [[1, '#4d3005'], [0.955, '#ffe0a0'], [0.8, rgb(GOLD)]]) { c.fillStyle = q; c.beginPath(); c.arc(0, 0, R * k, 0, 7); c.fill(); }
     c.scale(R / 92, R / 92); c.strokeStyle = '#4d3005'; c.lineWidth = 13;
     c.stroke(new Path2D(EN ? 'M26-20c-3-13-13-18-26-18s-26 6-26 18 11 17 26 20 27 7 27 20-13 19-27 19-25-6-27-19M0-56v112' : 'M-32-46L0-4L32-46M0-4V50M-28 8H28M-28 29H28'));
     c.restore();
   };
 
-  // ---------- one app getting better, and the curve it leaves ----------
-  const GROWN = [130, 210, 320], X0 = 90, X1 = 1690, rise = (x) => 850 - 612 * (Math.exp(5 * Math.max(0, x - X0) / (X1 - X0)) - 1) / (Math.exp(5) - 1);
+  // ---------- one app getting better, and the curve it leaves: up from the lower left to the upper right ----------
+  const GROWN = [SIZE.m, SIZE.l, SIZE.xl], X0 = 220, X1 = 1640;
+  const rise = (x) => x > X1 ? rise(X1) - 0.3 * (x - X1) : 760 - 510 * (Math.exp(3 * Math.max(0, x - X0) / (X1 - X0)) - 1) / (Math.exp(3) - 1);
   const climb = (t) => lerp(X0, X1, clamp((t - START) / (TOP - START)));
   const area = (t) => { const x = climb(t), up = move(t, START - 0.1, 0.16); if (up > 0) under(rise, lerp(x, W, move(t, TOP, 0.14, out3) - move(t, IN, 0.14)), 120 * (1 - up), SKY); };       // up to the app; when it is up, on to the edge
   const growth = (t) => {
@@ -207,68 +239,63 @@ window.TeaserScene = function (canvas, logo, name, B, EN) {
     const me = DEPT[0].apps[0], x = climb(t), out = move(t, GO, START - GO), lv = BETTER.filter((at) => t > at).length, put = (px, size, n) => icon(me, px, rise(px), size, 0, DEPT[0].rgb, n, 1);
     BETTER.slice(0, lv).forEach((at, i) => put(climb(at), GROWN[i], i));                                // the versions it has left behind
     const from = lv ? BETTER[lv - 1] : START, to = [...BETTER, TOP][lv], size = lerp(GROWN[Math.max(0, lv - 1)], GROWN[lv], clamp((t - from) / (to - from)) ** 0.7) * (1 + (lv && 0.16) * Math.sin(Math.PI * clamp((t - from) / 0.28)));
-    icon(me, lerp(DOCK.x + slot('app', 0)[0] * DOCK.k, x, out), lerp(TILE.y, rise(x), out) - 170 * Math.sin(Math.PI * out), lerp(20, size, out ** 0.5), 0, DEPT[0].rgb, lv, out);
+    const k = DOCK.T / CELL.w, [, sx, sy] = slot('app', 0), fx = dockAt().folder(1) + sx * k, fy = DOCK.y + sy * k;
+    icon(me, lerp(fx, x, out), lerp(fy, rise(x), out) - 170 * Math.sin(Math.PI * out), lerp(SIZE.s * k, size, out ** 0.5), 0, DEPT[0].rgb, lv, out);
   };
 
-  const GETS = [[0, 1, TALK], [2, 0, TALK + 0.3]];                           // from, to, when: the first one is the first that bounced
+  const GETS = [[0, 1, TALK]];                                               // from, to, when: the way the first message went, and this time it arrives
   const draw = (t) => {
     c.clearRect(0, 0, W, H);
-    const into = 1 - move(t, IN, 0.36), away = 1 - move(t, GROW, 0.25), kept = 1 - move(t, IN - 0.02, 0.12, soft);
+    const into = 1 - move(t, IN, 0.36), away = 1 - move(t, GROW, 0.25), kept = 1 - move(t, IN - 0.02, 0.12, soft), D = dockAt();
     money(t);
-    const gather = (f) => { if (into <= 0) return; c.save(); c.translate(TILE.x, BAR.y); c.scale(into, into); c.translate(-TILE.x, -BAR.y); f(t); c.restore(); };       // the curve and its apps, into the tile at the end
+    const gather = (f) => { if (into <= 0) return; c.save(); c.translate(D.tile, DOCK.y); c.scale(into, into); c.translate(-D.tile, -DOCK.y); f(t); c.restore(); };       // the curve and its apps, into the tile at the end
     gather(area);
     DEPT.forEach((_, k) => room(k, t));
 
-    // the platform: the part with the name drops in, the part above it opens; later both are the taskbar
-    const D = dock(t), drop = -(1 - clamp((t - HIT + 0.2) / 0.2) ** 2) * 900 + 16 * Math.sin(Math.PI * clamp((t - HIT) / 0.16)), open = move(t, HIT, 0.2, out3);
-    const box = (x, y, w, h, q) => { c.fillStyle = rgb(q); c.beginPath(); c.roundRect(lerp(x, 0, D.e), lerp(y, BAR.y, D.e), lerp(w, W, D.e), lerp(h, BAR.h, D.e), Math.max(0, 48 * (1 - D.e))); c.fill(); };
-    const way = LAND - GROW, up = move(t, GROW, way - 0.05), over = move(t, GROW + 0.07, way - 0.07), g = move(t, GROW + 0.05, way - 0.05);     // to the end card: the logo up, then over, the name after it
-    const size = lerp(lerp(236, TILE.size, D.e), 270, up), at = (a, b, e, u = g) => lerp(lerp(a, b, D.e), e, u), L = [at(306, TILE.x, 960, over), at(588, TILE.y, EN ? 292 : 334, up) + drop];
-    const draws = move(t, PARK - 0.04, 0.26), side = (v, i) => lerp(v, L[i > 1 ? i - 2 : i] + (i > 1 ? 1 : -1) * size / 2, draws);       // left, top, right, bottom
-    const [l, u, R2, b] = [PLATE[0], PLATE[1] + drop, PLATE[0] + PLATE[2], PLATE[1] + PLATE[3] + drop].map(side);
-    const plate = () => { if (t < HIT - 0.2 || draws >= 1) return; c.fillStyle = '#fff'; c.beginPath(); c.roundRect(l, u, R2 - l, b - u, 48); c.fill(); };
-    if (D.e > 0 && away > 0) { c.globalAlpha = away; box(PLATE[0], PLATE[1], PLATE[2], PLATE[3], mix([24, 46, 112], INK, D.e)); c.globalAlpha = 1; }
-    if (open > 0 && D.e < 1) box(PLATE[0], lerp(PLATE[1], 24, open), PLATE[2], PLATE[1] + PLATE[3] - lerp(PLATE[1], 24, open), mix([24, 46, 112], INK, D.e));
-    if (D.e > 0) plate();
-    c.globalAlpha = open * kept;
-    if (open > 0 && kept > 0) CELLS.forEach(([x, w]) => { const k = D.k; c.fillStyle = 'rgba(146,180,255,0.15)'; c.beginPath(); c.roundRect(D.x + x * k - w * k / 2, D.y - CELL.h * k / 2, w * k, CELL.h * k, 40 * k); c.fill(); });
-    c.globalAlpha = kept;
+    // the people go up, out of the way, when PenguinHarness lands; above the platform they are joined to it
+    const P = panel(t), [bl, bt, br, bb] = P.box, docked = move(t, PARK, 0.42), leave = move(t, PARK, 0.3, (u) => u * u);
+    const seat = (k) => { const e = move(t, HIT - 0.12, 0.3); return [lerp(DEPT[k].x, CELLS[k], e), lerp(HEAD.y, SEAT.y, e), HEAD.r * move(t, -0.25 + 0.06 * k, 0.45, back) * (1 - leave)]; };
+    const plug = move(t, LIFT + 0.28, 0.14) * (1 - move(t, PARK - 0.1, 0.12));
+    if (plug > 0) DEPT.forEach((d, k) => { const [x, y] = seat(k); c.fillStyle = rgb(d.rgb); c.fillRect(x - 9, y + HEAD.r - 4, 18, (bt - y - HEAD.r + 16) * plug); });
+    if (leave < 1) GETS.forEach(([from, to, at]) => {                       // down into PenguinHarness beside one, up out of it beside the other
+      if (t < at) return;
+      const u = move(t, at + 0.1, 0.22), v = move(t, at + 0.32, 0.3, out3), w = SIZE.l * (1 - leave);
+      if (u < 1) bubble(lerp(CELLS[from] + 176, CELLS[from] + 100, u), lerp(SEAT.y, 450, u * u), w * move(t, at, 0.12, back), 0, DEPT[from].rgb);
+      else bubble(lerp(CELLS[to] + 100, CELLS[to] + 176, v), lerp(450, SEAT.y, v), w, 0, DEPT[from].rgb, move(t, at + 0.56, 0.12, back), true);
+    });
 
-    // everything the departments have: in their rooms, then on the platform, by kind
+    // the platform opens below the mark; later it is the dock
+    if (P.open > 0 && away > 0) { c.globalAlpha = P.open * away; c.fillStyle = rgb(mix([24, 46, 112], INK, docked)); c.beginPath(); c.roundRect(bl, bt, br - bl, bb - bt, lerp(48, 36, docked)); c.fill(); }
+    c.globalAlpha = P.open * kept;
+    if (P.open > 0 && kept > 0) [0, 1, 2].forEach((i) => { const q = cell(i, t); c.fillStyle = 'rgba(146,180,255,0.15)'; c.beginPath(); c.roundRect(q.x - q.w / 2, q.y - q.h / 2, q.w, q.h, q.r); c.fill(); });
+
+    // everything the departments have: in their cards; pushed back and quieter when PenguinHarness lands; then on the platform, by kind
     const order = [];
     for (let i = 0; i < 5; i++) DEPT.forEach((d, k) => order.push({ kind: 'app', k, i, n: i * 3 + k, at: COMES(k, i) }));
     DEPT.forEach((d, k) => order.push({ kind: 'data', k, i: 5, n: k, at: 0.5 + 0.1 * k }));
     MAIL.forEach((m, n) => order.push({ kind: 'mail', k: m.from, m, n, at: m.at }));
+    const sh = move(t, HIT, 0.24, out3);
     if (kept > 0) order.forEach((q, j) => {
       if (t < q.at || (q.kind === 'app' && !q.n && t > GO)) return;
-      const d = DEPT[q.k], [x, y, a, g] = q.m ? sent(q.m, t) : [...poses(q.k, q.i, t), move(t, q.at, 0.25, back)], e = move(t, HIT + 0.02 + 0.002 * j, 0.3, soft), [sx, sy] = slot(q.kind, q.n);
-      const px = lerp(x, D.x + sx * D.k, e), py = lerp(y, D.y + sy * D.k, e) - 24 * Math.sin(Math.PI * e), k = D.k, size = (from, to) => lerp(from * g, to * k, e);
-      if (q.kind === 'app') icon(d.apps[q.i], px, py, size(q.i > 2 ? 244 : lerp(188, 206, move(t, COMES(q.k, 4), 0.3)), 104), a * (1 - e), d.rgb, 0, (1 - e) * 0.9, d.sides, e);
-      else if (q.kind === 'data') data(px, py, size(188, 134), a * (1 - e), d.rgb, 1 - e);
-      else bubble(px, py, size(q.m.w, 112), a * (1 - e), d.rgb, move(t, q.m.hit, 0.14, back) * (1 - move(t, HIT, 0.2)));
+      const d = DEPT[q.k], [x, y, a, g] = q.m ? sent(q.m, t) : [...poses(q.k, q.i, t), move(t, q.at, 0.25, back)], e = move(t, LIFT + 0.1 + 0.0025 * j, 0.3, soft), [ci, sx, sy] = slot(q.kind, q.n), C = cell(ci, t);
+      const s0 = q.m ? q.m.w : SIZE.l, half = s0 * 0.7, dx = x - 960, dy = y - 540, dl = Math.hypot(dx, dy) || 1;
+      const qx = sh ? within(x + 70 * sh * dx / dl, SAFE.l + half, SAFE.r - half) : x, qy = sh ? within(y + 70 * sh * dy / dl, SAFE.t + half, SAFE.b - half) : y;
+      const px = lerp(qx, C.x + sx * C.k, e), py = lerp(qy, C.y + sy * C.k, e) - 24 * Math.sin(Math.PI * e), size = lerp(s0 * g * (1 - 0.12 * sh), SLOT[q.kind] * C.k, e);
+      c.globalAlpha = kept * lerp(1 - 0.74 * sh, 1, e);
+      if (q.kind === 'app') icon(d.apps[q.i], px, py, size, a * (1 - e), d.rgb, 0, (1 - e) * 0.9, d.sides, e);
+      else if (q.kind === 'data') data(px, py, size, a * (1 - e), d.rgb, 1 - e);
+      else bubble(px, py, size, a * (1 - e), d.rgb, move(t, q.m.hit, 0.14, back) * (1 - move(t, HIT, 0.2)));
     });
-
     c.globalAlpha = 1;
-    // the people; from now on their messages get through
-    const leave = move(t, PARK, 0.35), seat = (k) => { const e = move(t, HIT - 0.05, 0.3); return [lerp(DEPT[k].x, 440 + 520 * k, e), lerp(HEAD.y, 954, e) + 320 * leave, lerp(HEAD.r * move(t, -0.25 + 0.06 * k, 0.45, back), 112, e)]; };
-    const plug = move(t, HIT + 0.25, 0.15) * (1 - move(t, PARK - 0.1, 0.1));
-    if (plug > 0) DEPT.forEach((d, k) => { const [x] = seat(k); c.fillStyle = rgb(d.rgb); c.fillRect(x - 11, 730, 22, 130 * plug); });
-    if (leave < 1) GETS.forEach(([from, to, at]) => {                // up into PenguinHarness from one, out of it to the other
-      const u = move(t, at + 0.1, 0.22), v = move(t, at + 0.32, 0.3, out3), [x0] = seat(from), [x1] = seat(to); if (t < at) return;
-      if (u < 1) bubble(x0 + lerp(204, 60, u), lerp(872, 640, u), 176 * move(t, at, 0.12, back), 0, DEPT[from].rgb);
-      else bubble(lerp(x1 + 60, x1 + 222, v), lerp(680, 872, v) + 320 * leave, 176, 0, DEPT[from].rgb, move(t, at + 0.56, 0.12, back), true);
-    });
-    if (D.e <= 0) plate();
-    if (leave < 1) DEPT.forEach((_, k) => person(k, ...seat(k)));
+    if (leave < 1) DEPT.forEach((_, k) => { const [x, y, r] = seat(k); if (r > 0.5) person(k, x, y, r); });
     gather(growth);
+    const L = pose(t);
 
-    // the logo and the name: one picture from the landing to the end card
-    logo.style.opacity = name.style.opacity = t > HIT - 0.2 ? 1 : 0;
-    logo.style.transform = `translate(${L[0] - 225}px, ${L[1] - 225}px) scale(${size / 450})`;
-    const mid = EN ? 541.6 : 583.6, x = at(1092, 796, 960), k = at(176, 84, 136) / 136, cut = draws < 1 ? (R2 - x) / k + 960 : 0;
-    name.style.transform = `translate(${x - 960}px, ${at(588, TILE.y, mid) + drop - mid}px) scale(${k})`;
-    name.style.backgroundImage = `linear-gradient(90deg, ${rgb(INK)} ${cut}px, #eef3ff ${cut}px)`;
+    // the mark: it lands from a little nearer, settles, and from then on only moves and scales
+    const show = clamp((t - HIT + 0.14) / 0.06), z = t < HIT ? lerp(1.22, 1, clamp((t - HIT + 0.14) / 0.14) ** 2) : 1 - 0.035 * Math.sin(Math.PI * clamp((t - HIT) / 0.16)), s = L[2] / SIZE.xl * z;
+    lockup.style.opacity = show;
+    lockup.style.transform = `translate(${L[0] - wide() * s / 2}px, ${L[1] - SIZE.xl * s / 2}px) scale(${s})`;
   };
   const APPS = [0, 1, 2, 3, 4].flatMap((i) => DEPT.map((_, k) => ({ t: COMES(k, i), i, k })));
-  return { draw, APPS, MAIL, HIT, GETS, PARK, RISE, ROLL, DOWN, GONE, GO, BETTER, TOP, IN, LAND };
+  return { draw, APPS, MAIL, HIT, LIFT, GETS, PARK, RISE, ROLL, DOWN, GONE, GO, BETTER, TOP, IN, LAND };
 };
