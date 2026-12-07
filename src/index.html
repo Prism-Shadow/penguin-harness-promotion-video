@@ -42,7 +42,8 @@
   .mono { font-family: "Inter", "PH MiSans", monospace; font-feature-settings: "tnum" 1, "zero" 1; letter-spacing: 0; }
 
   /* type: three greys, one size scale (20 · 24 · 32 · 48 · 64 · 100 · 140) */
-  .h-xl { font-weight: 600; font-size: 100px; line-height: 1.12; letter-spacing: -.02em; color: var(--t1); white-space: nowrap; }
+  /* Medium for both scripts: MiSans has no Semibold, so the Latin in a headline matches it at Inter Medium */
+  .h-xl { font-weight: 500; font-size: 100px; line-height: 1.12; letter-spacing: -.02em; color: var(--t1); white-space: nowrap; }
   .h-xl em { font-style: normal; color: var(--blue-tx); }
 
   /* surfaces: a window, a card, a pill. The hairline is a box-shadow, so it never moves the layout */
@@ -199,7 +200,8 @@
     background-color: rgba(255,255,255,.035); box-shadow: inset 0 0 0 1px var(--hair); }
   .mod .mn { font-weight: 600; font-size: 20px; letter-spacing: -.01em; color: var(--t1); white-space: nowrap; }
   .mod .ms { display: flex; gap: 4px; } .mod .ms i { width: 14px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.16); display: block; }
-  .mod.q { align-items: center; color: var(--t3); }
+  /* the unnamed modules sit one step back so the ten named algorithms lead */
+  .mod.q { align-items: center; color: rgba(255,255,255,.24); background-color: rgba(255,255,255,.018); box-shadow: inset 0 0 0 1px rgba(255,255,255,.05); }
   .mod.on { background-color: rgba(1,93,252,.2); box-shadow: inset 0 0 0 1px rgba(59,124,255,.6), 0 0 26px -6px rgba(1,93,252,.7); }
   .mod.on .ms i { background: var(--blue-hi); }
   #bus { position: absolute; left: 860px; top: 170px; width: 2px; height: 588px; border-radius: 1px; background: linear-gradient(rgba(59,124,255,0), rgba(59,124,255,.8) 20%, rgba(59,124,255,.8) 80%, rgba(59,124,255,0)); }
@@ -378,7 +380,9 @@
   const F = (id, f) => S(id) + f * (E(id) - S(id));
   // the moment a phrase is spoken: the start of the subtitle cue holding it; CMAP gives the English phrase for the same moment
   const CMAP = { '而 Harness OS': ['A Harness OS schedules', 0], '每一个应用都将成为一个': ['every app will become', 0], '带来了': ['bringing you Vibe', 0], '仅需不到': ['for under two dollars', 0],
-    'App 和上下文': ['Apps and their context', 0], '天然存算分离': ['which keeps storage', 0], '到一套': ['to a local Harness OS', 0] };
+    'App 和上下文': ['Apps and their context', 0], '天然存算分离': ['which keeps storage', 0], '到一套': ['to a local Harness OS', 0],
+    // en says "It's almost 2027." at the head of a longer cue: the year is gone about 1.1 s in (re-measure on the recorded clip)
+    '总不能': ['almost 2027', 1.1] };
   const C = (text) => { let key = text, d = 0; if (EN && CMAP[text]) [key, d] = CMAP[text]; const c = N.cues.find((q) => q.text.includes(key)); if (!c) throw new Error('no cue ' + key); return c.start + d; };
   const G = (name, size = 24, sw = 1.8) => `<svg class="glyph g" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><path d="${GLYPHS[name]}"/></svg>`;
   const LOGO = 'assets/brand/penguin-logo.svg';
@@ -550,7 +554,28 @@
     const g = 820, line = (d, c, w = 1.6) => `<path d="${d}" stroke="${c}" stroke-width="${w}"/>`;
     const win = (x0, y0, cols, rows, dx, dy, w, h, c) => { let s = ''; for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) s += `<rect x="${x0 + k * dx}" y="${y0 + r * dy}" width="${w}" height="${h}" rx="1.5" stroke="${c}" stroke-width="1.2"/>`; return s; };
     const dim = 'rgba(255,255,255,.34)', mid = 'rgba(255,255,255,.55)', hi = '#9cc0ff';
-    const hut = `<g id="b0">${line(`M360 ${g} V${g - 70} L420 ${g - 128} L480 ${g - 70} V${g}`, dim)}${line(`M346 ${g - 64} L420 ${g - 138} L494 ${g - 64}`, dim)}${line(`M408 ${g} V${g - 38} H432 V${g}`, dim)}</g>`;
+    // v1, a thatched hut: a steep straw roof bulging a little, fine straw strokes in three courses that fan out from the
+    // ridge, a ragged eave, a tuft at the top, rough low walls and a low arched doorway
+    const hut = (() => {
+      const ax = 420, ay = g - 156, H = 118, Wd = 70, P = (u, v) => [ax + v * Wd * u, ay + H * u], f = (n) => n.toFixed(1);
+      const straw = 'rgba(255,255,255,.28)', roof = 'rgba(255,255,255,.42)';
+      let st = '';
+      for (const u of [0.36, 0.6, 0.86]) {
+        const n = Math.floor((Wd * u) / 9);
+        for (let k = -n; k <= n; k++) { const v = ((k * 9) / (Wd * u)) * 0.92, [x0, y0] = P(u - 0.13, v), [x1, y1] = P(u, v); st += `M${f(x0)} ${f(y0)} L${f(x1)} ${f(y1)}`; }
+      }
+      const course = [0.37, 0.61].map((u) => { const [xl, y] = P(u, -0.95), [xr] = P(u, 0.95); return `M${f(xl)} ${f(y)} Q${ax} ${f(y + 5)} ${f(xr)} ${f(y)}`; }).join('');
+      let fringe = `M350 ${g - 38}`;
+      for (let x = 350, i = 0; x < 490; i++) { x += 5; fringe += ` L${x} ${g - (i % 2 ? 38 : 32)}`; }
+      return `<g id="b0">`
+        + line(`M375 ${g} L373 ${g - 15} L376 ${g - 27} L375 ${g - 32} M465 ${g} L467 ${g - 13} L464 ${g - 25} L465 ${g - 32}`, dim)
+        + line(`M381 ${g - 10} h12 M386 ${g - 22} h9 M446 ${g - 8} h11 M443 ${g - 19} h13`, 'rgba(255,255,255,.2)', 1.1)
+        + line(`M409 ${g} V${g - 18} Q421 ${g - 30} 433 ${g - 18} V${g}`, dim)
+        + line(`M350 ${g - 38} Q372 ${g - 96} ${ax} ${ay} Q468 ${g - 96} 490 ${g - 38}`, roof)
+        + line(fringe, roof, 1.2) + line(st, straw, 1) + line(course, straw, 1)
+        + line(`M${ax} ${ay} l-6 -9 M${ax} ${ay} v-12 M${ax} ${ay} l6 -9`, roof, 1.3)
+        + `</g>`;
+    })();
     const house = `<g id="b1">${line(`M600 ${g} V${g - 150} L680 ${g - 214} L760 ${g - 150} V${g}`, dim)}${line(`M590 ${g - 146} L680 ${g - 222} L770 ${g - 146}`, dim)}${win(622, g - 130, 3, 2, 44, 52, 28, 32, dim)}${line(`M666 ${g} V${g - 34} H694 V${g}`, dim)}</g>`;
     const mid8 = `<g id="b2">${line(`M860 ${g} V${g - 360} H1040 V${g}`, mid)}${line(`M850 ${g - 360} H1050 M900 ${g - 360} V${g - 384} H1000 V${g - 360}`, mid)}${win(880, g - 336, 4, 9, 38, 34, 24, 20, mid)}</g>`;
     const tower = `<g id="b3"><path class="fill" d="M1180 ${g} V${g - 470} L1240 ${g - 520} H1300 L1360 ${g - 470} V${g} Z"/>${line(`M1180 ${g} V${g - 470} L1240 ${g - 520} H1300 L1360 ${g - 470} V${g}`, hi, 2.2)}${line(`M1270 ${g - 520} V${g - 566}`, hi, 2.2)}<circle cx="1270" cy="${g - 570}" r="4" fill="#cfe0ff" stroke="none"/>`
@@ -615,23 +640,30 @@
     tl.fromTo(el, { opacity: 1 }, { opacity: 0, duration: d, ease: 'power2.in' }, at);
     tl.fromTo(el + '-cam', { scale: 1, filter: 'blur(0px)' }, { scale: 1.05, filter: 'blur(6px)', duration: d + 0.1, ease: 'power2.in' }, at);
   };
-  // the slow push across a shot, 3 %, easing to rest so the shot's last stretch holds still
-  const push = (el, a, b, k = 1.03) => tl.fromTo(el + '-push', { scale: 1 }, { scale: k, duration: Math.max(0.5, (b - a) * 0.75), ease: 'sine.inOut' }, a);
+  // the slow push across a shot, 3 %, settling at least REST seconds before the shot ends so its last stretch holds
+  // still (room for the stillness checks); a short shot gets a shorter and smaller push, never a faster one
+  const REST = 1.2;
+  const push = (el, a, b, k = 1.03) => {
+    const d = Math.min((b - a) * 0.75, b - a - REST);
+    if (d < 0.8) return;
+    tl.fromTo(el + '-push', { scale: 1 }, { scale: 1 + (k - 1) * Math.min(1, d / 3), duration: d, ease: 'sine.inOut' }, a);
+  };
   // a shot with no end (the end card) holds to the end of the film, so its push spans that whole stretch
   const shot = (el, a, b, label) => { tl.addLabel('scene:' + label, a); enterScene(el, a); push(el, a, b ?? T); if (b != null) leaveScene(el, b); };
   const rise = (el, at, d = 0.8, y = 24) => tl.fromTo(el, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: 'expo.out' }, at);
   const spring = (el, at, d = 0.7, s = 0.86) => tl.fromTo(el, { opacity: 0, scale: s }, { opacity: 1, scale: 1, duration: d, ease: 'back.out(1.5)' }, at);
 
   // ===== Act 1 =====
-  // s01: the pelican is generated line by line, then a bar of light wipes it away
-  const pel0 = 0.55, pel1 = F('s01', 0.94), wipe0 = E('s01') + 0.05, wipe1 = wipe0 + 0.7;
+  // s01: on "快 2027 年了" a ghost year shows alone; it is gone before the first stroke, then the pelican is generated
+  // line by line and a bar of light wipes it away
+  const yearOut = C('总不能'), pel0 = yearOut + 0.05, pel1 = F('s01', 0.94), wipe0 = E('s01') + 0.05, wipe1 = wipe0 + 0.7;
   tl.addLabel('scene:pelican', 0);
   tl.set('#scPelican', { opacity: 1, immediateRender: true }, 0);
   tl.fromTo('#scPelican-key', { opacity: 0 }, { opacity: 1, duration: 1.6, ease: 'power2.out' }, 0);
   push('#scPelican', 0, wipe0, 1.035);
   rise('#promptRow', 0.15, 0.9, 16);
-  tl.fromTo('#year', { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 2.0, ease: 'power2.out' }, 0);
-  tl.fromTo('#year', { opacity: 1 }, { opacity: 0, duration: 0.6, ease: 'power2.in' }, wipe0);
+  tl.fromTo('#year', { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.9, ease: 'expo.out' }, 0.1);
+  tl.fromTo('#year', { opacity: 1 }, { opacity: 0, duration: 0.35, ease: 'power2.in' }, yearOut - 0.4);
   tl.fromTo('#promptRow', { opacity: 1 }, { opacity: 0, duration: 0.4, ease: 'power2.in' }, wipe1 - 0.2);
   tl.fromTo('#wipe', { left: 560, opacity: 0 }, { left: 1360, opacity: 1, duration: wipe1 - wipe0, ease: 'power2.inOut' }, wipe0);
   tl.fromTo('#wipe', { opacity: 1 }, { opacity: 0, duration: 0.2 }, wipe1 - 0.1);
@@ -652,8 +684,10 @@
   const subs0 = S('s04') - 0.4, subs1 = S('s05') - 0.4;
   shot('#scSubs', subs0, subs1, 'subscriptions');
   tl.set('#subsWall', { transformPerspective: 1600, rotationX: 16, immediateRender: true }, 0);
+  // the cards land through the line; the last one (0.65 s to land and count) leaves the total holding for REST before the cut
+  const subsLast = subs1 - REST - 0.75;
   SUBS.forEach((_, i) => {
-    const at = S('s04') + 0.05 + i * ((E('s04') - S('s04') - 0.7) / (SUBS.length - 1));
+    const at = S('s04') + 0.05 + i * ((subsLast - S('s04') - 0.05) / (SUBS.length - 1));
     subT.push(at);
     tl.fromTo('#sb' + i, { opacity: 0, y: -60, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.65, ease: 'back.out(1.3)' }, at);
   });
@@ -755,10 +789,26 @@
   // ---------- everything drawn from time alone: the pen, typing, counters, playheads, subtitles ----------
   const sub = $('#sub');
   const subWarm = { last: null };
+  // On-screen statements and the stretch each one is up. A cue that says the same words as a statement on screen for
+  // most of that cue stays hidden, whole, so nothing reads twice and no subtitle pops off midway; the .srt, written by
+  // build_audio.py from the same cues, still carries every line.
+  const norm = (s) => s.replace(/[\s\p{P}\p{S}]/gu, '').toLowerCase();
+  const STATEMENTS = [['#heroTag', hero + 0.85, S('s07') - 0.15], ['#appsHead', headT - 0.1, apps1 + 0.45], ['#endHead', S('s25') + 0.1, T]]
+    .map(([sel, a, b]) => [norm($(sel).textContent), a, b]);
+  const repeats = (c) => {
+    const k = norm(c.text);
+    return STATEMENTS.some(([h, a, b]) => Math.min(b, c.end) - Math.max(a, c.start) > 0.5 * (c.end - c.start)
+      && ((k.includes(h) && h.length >= 0.75 * k.length) || (h.includes(k) && k.length >= 4)));
+  };
+  const quiet = new Set(N.cues.filter(repeats)), shownCues = N.cues.filter((q) => !quiet.has(q));
+  // text is written only when it changes: a rewrite re-rasters it, and the first rasters of a render batch differ by a
+  // hair, which a stillness check starting there would read as jitter
+  const setHTML = (el, s) => { if (el._shown !== s) { el.innerHTML = s; el._shown = s; } };
+  const setText = (el, s) => { if (el._shown !== s) { el.textContent = s; el._shown = s; } };
   const typeTo = (el, text, t, t0, t1) => {
     const n = Math.round(clamp((t - t0) / (t1 - t0)) * [...text].length);
     const on = t >= t0 && t < t1 + 0.5 && Math.floor(t * 2.4) % 2 === 0;
-    el.innerHTML = [...text].slice(0, n).join('').replace(/[<&]/g, (c) => (c === '<' ? '&lt;' : '&amp;')) + `<span style="opacity:${on ? 1 : 0};color:var(--blue-tx)">▍</span>`;
+    setHTML(el, [...text].slice(0, n).join('').replace(/[<&]/g, (c) => (c === '<' ? '&lt;' : '&amp;')) + `<span style="opacity:${on ? 1 : 0};color:var(--blue-tx)">▍</span>`);
   };
   OM.clock(tl, (t) => {
     // s01: each line drawn in turn; the one being drawn glows, a pen of light at its tip
@@ -768,6 +818,7 @@
       pelEls.forEach((el, i) => {
         const a = i ? pelAt[i - 1] : 0, b = pelAt[i], u = clamp((P - a) / (b - a));
         el.setAttribute('stroke-dashoffset', (1 - u).toFixed(4));
+        el.setAttribute('visibility', u > 0 ? 'visible' : 'hidden');   // an undrawn line's round cap would still leave a dot
         const live = u > 0 && u < 1;
         el.classList.toggle('live', live);
         if (live) { const p = el.getPointAtLength(pelLen[i] * u); pen = p; }
@@ -775,14 +826,14 @@
       $('#pEye').setAttribute('opacity', P >= pelAt[21] ? 1 : 0);
       const pn = $('#pen');
       if (pen && t < wipe0) { pn.setAttribute('cx', pen.x.toFixed(1)); pn.setAttribute('cy', pen.y.toFixed(1)); pn.style.opacity = 1; } else pn.style.opacity = 0;
-      $('#genP').textContent = Math.round(P * 100) + '%';
+      setText($('#genP'), Math.round(P * 100) + '%');
       const W = clamp((t - wipe0) / (wipe1 - wipe0)), We = ease.inOut(W);
       $('#pelClipR').setAttribute('x', (We * 800).toFixed(1));
     }
     // s02: the queue grows and the load climbs; s03: each result settles to its state
     if (t > one0 - 0.5 && t < one1 + 0.6) {
       const n = taskT.filter((x) => t >= x).length;
-      $('#qN').textContent = String(n ? n + 4 : 0);
+      setText($('#qN'), String(n ? n + 4 : 0));
       const ld = clamp((t - S('s02')) / (E('s02') - S('s02')));
       $('#loadM').style.transform = `scaleX(${(0.18 + 0.8 * ease.out3(ld)).toFixed(4)})`;
       $('#loadM').style.background = ld > 0.92 ? 'var(--red)' : 'var(--blue-hi)';
@@ -798,22 +849,22 @@
     if (t > subs0 - 0.5 && t < subs1 + 0.6) {
       let sum = 0;
       SUBS.forEach(([, , p], i) => { const u = clamp((t - subT[i] - 0.15) / 0.5); sum += p * ease.out3(u); $('#sb' + i).classList.toggle('new', t >= subT[i] && t < subT[i] + 0.6); });
-      $('#billN').textContent = L('¥', '$') + Math.round(sum).toLocaleString('en-US');
+      setText($('#billN'), L('¥', '$') + Math.round(sum).toLocaleString('en-US'));
     }
     // s11: one playhead runs through both schedulers
     if (t > sch0 - 0.5 && t < sch1 + 0.6) {
-      const u = ease.sine(clamp((t - sch0) / (sch1 - sch0)));
+      const u = ease.sine(clamp((t - sch0) / (sch1 - REST - sch0)));   // settles with the push, REST before the cut
       const x = Math.round(206 + 60 + u * 420);
       $('#phOld').style.left = x + 'px'; $('#phNew').style.left = x + 'px';
     }
     // s15: the wish is typed
     if (t > rsi0 - 0.5 && t < rsi1 + 0.6) typeTo($('#wishT'), WISH, t, wishT0 + 0.3, growT - 0.3);
 
-    // subtitles
-    const c = N.cues.find((q) => t >= q.start && t < q.end);
+    // subtitles, except a cue an on-screen statement already says
+    const c = shownCues.find((q) => t >= q.start && t < q.end);
     if (c) {
       if (subWarm.last !== c) { sub.textContent = c.text; subWarm.last = c; }
-      const i = N.cues.indexOf(c), prev = N.cues[i - 1], next = N.cues[i + 1];   // touching cues swap with no fade
+      const i = shownCues.indexOf(c), prev = shownCues[i - 1], next = shownCues[i + 1];   // touching cues swap with no fade
       const fin = prev && c.start - prev.end < 0.06 ? 1 : clamp((t - c.start) / 0.08);
       const fout = next && next.start - c.end < 0.06 ? 1 : clamp((c.end - t) / 0.08);
       sub.style.opacity = String(fin * fout);
