@@ -471,6 +471,19 @@
   #save .k { font-size: 22px; color: var(--t3); }
   #save .v { margin-top: 2px; font-weight: 600; font-size: 64px; line-height: 1.1; letter-spacing: -.02em; color: var(--t1); }
   #save .d { margin-top: 10px; }
+  /* a before/after pair as two bars from one axis at 0, beside its readout (s12 the token cost, s16 the time per task):
+     the axis, each bar's faint track and the labels are there from the cut; the bars grow on the readout's cue, grey
+     for before and blue for after, and their values (the readout's own numbers) come in as they land */
+  .cmp { display: inline-grid; grid-template-columns: auto var(--cw, 200px) auto; gap: 6px 12px; align-items: center; font-size: 18px; white-space: nowrap; }
+  .cmp .cl { color: var(--t3); text-align: right; }
+  .cmp .ct { position: relative; height: 22px; border-left: 1.5px solid rgba(var(--ink),.3); }
+  .cmp .ct::before { content: ''; position: absolute; left: 0; right: 0; top: 5px; height: 12px; border-radius: 0 3px 3px 0; background: rgba(var(--ink),.045); }
+  .cmp .cb { position: absolute; left: 0; top: 5px; height: 12px; border-radius: 0 3px 3px 0; background: rgba(var(--ink),.24); transform-origin: 0 50%; }
+  .cmp .cb.on { background: var(--blue-hi); }
+  .cmp .cv { color: var(--t2); }
+  .cmp .cv.on { color: var(--blue-tx); }
+  #saveCmp { display: grid; width: max-content; margin-top: 20px; }
+  #effCmp { --cw: 160px; margin-left: 28px; align-self: center; }
 
   /* ===== s13–s14 · a personal OS for everyone, and a wish that becomes an app ===== */
   #wallD { position: absolute; left: 192px; top: 186px; width: 1536px; height: 588px; }
@@ -1379,7 +1392,11 @@ V:SHK
     + `<div class="ck">Agent Memory</div><div class="chips"><span>${L('客户偏好', 'Preferences')}</span><span>${L('合同条款', 'Terms')}</span><span>${L('历史工单', 'Tickets')}</span><span class="new" id="chipNew">${L('退款前先核对订单', 'Refunds: check the order first')}</span></div>`;
   $('#exp').innerHTML = `${G('lightbulb', 20, 1.8)}<span>${L('退款前先核对订单', 'Refunds: check the order first')}</span>`;
   const SAVE = [L(12480, 1760), L(7240, 1020)];
-  $('#save').innerHTML = `<div class="k">${L('每月 Token 成本', 'Token cost per month')}</div><div class="v num" id="saveV"></div><div class="d"><span class="pill blue num" style="height:40px">−42%</span></div>`;
+  // [label, value as on screen, length (the before value is 1), after?]: two bars from one axis, beside a readout
+  const cmpHTML = (id, rows) => `<div class="cmp" id="${id}">${rows.map(([lab, val, w, on], k) => `<span class="cl">${lab}</span><span class="ct"><i class="cb${on ? ' on' : ''}" id="${id}B${k}" style="width:${(w * 100).toFixed(1)}%"></i></span><span class="cv num${on ? ' on' : ''}" id="${id}V${k}">${val}</span>`).join('')}</div>`;
+  const money = (v) => L('¥', '$') + v.toLocaleString('en-US');
+  $('#save').innerHTML = `<div class="k">${L('每月 Token 成本', 'Token cost per month')}</div><div class="v num" id="saveV"></div><div class="d"><span class="pill blue num" style="height:40px">−42%</span></div>`
+    + cmpHTML('saveCmp', [[L('之前', 'Before'), money(SAVE[0]), 1, 0], [L('共享后', 'Shared'), money(SAVE[1]), SAVE[1] / SAVE[0], 1]]);
 
   // ---------- s13–s14 · personal desktops for everyone; then yours, and a wish that becomes an app ----------
   {
@@ -1484,7 +1501,8 @@ V:SHK
   $('#fnodes').innerHTML = FLOW.map(([g, n], i) => { const [x, y] = fxy(i); return `<div class="card fnode" id="fn${i}" style="left:${x - 120}px;top:${y - 40}px"><i class="fring" id="fr${i}"></i>${icon(g, 44)}<span>${n}</span><b class="fv num" id="fv${i}">v1</b></div>`; }).join('');
   const fEls = FEDGE.map((_, k) => $('#fe' + k)), fLen = fEls.map((p) => p.getTotalLength());
   const EFF = [38, 11];
-  $('#eff').innerHTML = `<span class="k">${L('完成一项任务', 'Time per task')}</span><span class="v num" id="effV"></span><span class="u">${L('分钟', 'min')}</span>`;
+  $('#eff').innerHTML = `<span class="k">${L('完成一项任务', 'Time per task')}</span><span class="v num" id="effV"></span><span class="u">${L('分钟', 'min')}</span>`
+    + cmpHTML('effCmp', [[L('之前', 'Before'), String(EFF[0]), 1, 0], [L('进化后', 'Evolved'), String(EFF[1]), EFF[1] / EFF[0], 1]]);
 
   // ---------- s17 · three principles, three cards ----------
   const PCS = [['folder', L('以文件为中心', 'Files at the core'), L('Unix：一切皆文件', 'Unix: everything is a file')],
@@ -1650,6 +1668,15 @@ V:SHK
   const HL = (v) => ({ '--hl': v, '--hlo': v });
   const lit = (el, at, d = 0.5) => tl.fromTo(el, HL(0), { ...HL(1), duration: d, ease: 'power2.out', autoRound: false }, at);
   const unlit = (el, at, d = 0.6) => tl.fromTo(el, HL(1), { ...HL(0), duration: d, ease: 'power2.inOut', autoRound: false }, at);
+  // a before/after chart (cmpHTML) grows on its readout's count, [at, at + d]: the before bar first, to the value the
+  // readout starts from, then the after bar with the count's own easing (out3), landing as the readout does; each
+  // value comes in as its bar lands
+  const cmpGrow = (id, at, d) => {
+    tl.fromTo(`#${id}B0`, { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: 'power2.out' }, at - 0.2);
+    tl.fromTo(`#${id}V0`, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' }, at + 0.1);
+    tl.fromTo(`#${id}B1`, { scaleX: 0 }, { scaleX: 1, duration: d, ease: 'power2.out' }, at);
+    tl.fromTo(`#${id}V1`, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' }, at + d - 0.3);
+  };
   const pass = (el, at, hold = 0.3, out = 0.7) => { lit(el, at, 0.3); unlit(el, at + 0.3 + hold, out); };
 
   // ===== Act 1 =====
@@ -1800,6 +1827,7 @@ V:SHK
   $('#chipNew').style.opacity = 0;
   const saveT = Math.min(C('不仅节省') - 0.1, sh1 - REST - 3.2);
   lit('#save', saveT);
+  cmpGrow('saveCmp', saveT + 0.2, 1.0);   // the readout's count below
   const expT = Math.min(C('还能复用') - 0.2, sh1 - REST - 1.65), pulseT = expT + 0.9;
   lit('#core, #rapps, #shLines', expT - 0.1);
   unlit('#save', expT - 0.1);
@@ -1873,6 +1901,7 @@ V:SHK
     tl.fromTo('#fr' + i, { opacity: 1 }, { opacity: 0, duration: 0.45, ease: 'power2.inOut' }, r + c * 0.1 + 0.2);
   }));
   lit('#eff', effT);
+  cmpGrow('effCmp', effT + 0.2, 0.8);   // the readout's count below
 
   // ===== Act 4 =====
   // s17: the three principles, three cards, there from the cut; the mark passes over them as the line says the
