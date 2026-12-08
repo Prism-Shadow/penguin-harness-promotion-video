@@ -1,5 +1,7 @@
 # How the film is put together
 
+English | <a href="architecture.zh.md">简体中文</a>
+
 The film is code. `src/index.html` is one [huashu-motion](https://github.com/alchaincyf/huashu-motion) composition
 (HTML, CSS and GSAP) that headless Chrome renders frame by frame. The voice is one TTS clip per narration line, and
 the picture is timed to the voice, never the other way round. One source makes both language cuts.

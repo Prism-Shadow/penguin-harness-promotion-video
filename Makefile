@@ -8,8 +8,8 @@
 #                                            time, smooth camera moves, wording, loudness, sync); read what they print
 #   make release VERSION=vN                  name the finished films for the release and print the publish command
 #
-# e.g. make render LANGS=zh
-LANGS ?= zh en
+# e.g. make render LANGS=en
+LANGS ?= en zh
 
 .PHONY: help setup build render teaser test release
 help:

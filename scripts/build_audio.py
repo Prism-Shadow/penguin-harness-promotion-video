@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Lay the narration clips on one timeline and write the voice track, the timing file and the subtitles.
 
-usage: build_audio.py --lang zh|en [--tempo 1.0] [--draft]
+usage: build_audio.py --lang en|zh [--tempo 1.0] [--draft]
 Reads src/narration-<lang>.json and assets/voice/<lang>/<id>.wav; writes
   build/audio/<lang>/proc/<id>.wav  each clip trimmed of edge silence and played at --tempo (pitch kept)
   build/audio/<lang>/voice.wav      the whole voiceover, 48 kHz stereo, loudness-normalised to -16 LUFS / -1.5 dBTP
@@ -19,7 +19,7 @@ import json, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 args = sys.argv[1:]
 TEMPO = float(args[args.index("--tempo") + 1]) if "--tempo" in args else 1.0
-LANG = args[args.index("--lang") + 1] if "--lang" in args else "zh"
+LANG = args[args.index("--lang") + 1] if "--lang" in args else "en"
 DRAFT = "--draft" in args
 A = os.path.join(ROOT, "build", "audio", LANG)
 MARKS = "，、：；,;:"

@@ -1,5 +1,5 @@
 #!/bin/bash
-# usage: [THEME=dark] [MUSIC=v8|B|C] scripts/teaser.sh [--build] [zh] [en]   (default: both)
+# usage: [THEME=dark] [MUSIC=v8|B|C] scripts/teaser.sh [--build] [en] [zh]   (default: both)
 # The 15-second teaser, from src/teaser/ and the voice lines in assets/voice/teaser/:
 # builds build/teaser-<lang>/, scores it, renders the picture and mixes dist/penguinharness-teaser-<lang>.mp4.
 # By default it is the light theme with the score src/teaser/music/A.abc. THEME=dark renders the dark theme, and MUSIC
@@ -17,7 +17,7 @@ theme=${THEME:-light} music=${MUSIC:-A}
 case $theme in dark | light) ;; *) echo "THEME is light or dark, not $theme" >&2; exit 1 ;; esac
 [ -f src/teaser/music/$music.abc ] || { echo "no score src/teaser/music/$music.abc" >&2; exit 1; }
 tag=; [ "$theme" = light ] || tag=-$theme; [ "$music" = A ] || tag+=-music-$music
-for lang in ${*:-zh en}; do
+for lang in ${*:-en zh}; do
   d=build/teaser-$lang$tag a=build/audio/teaser-$lang$tag
   mkdir -p $d/assets $a dist
   cp src/teaser/index.html src/teaser/scene.js $d/
