@@ -23,9 +23,10 @@ window.TeaserScene = function (world, lockup, B, EN, LIGHT) {
   const quint = (u) => 1 - (1 - u) ** 5;
   const at = (t, a, d, e = inOut) => e(clamp((t - a) / d));
   const mixc = (a, b, u) => `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], u)))})`;
-  // the colours the scene sets itself, per theme; the rest are in index.html, where #film.light overrides the dark values
+  // the colours the scene sets itself, per theme; the rest are in index.html, where #film.light overrides the dark values.
+  // Light: index.html's tokens, the text greys as they show on white (--t1 and --t3), the red, the blue for lines and for text
   const P = LIGHT
-    ? { ink: [20, 23, 30], red: [210, 58, 58], blue: [31, 99, 232], fill: [0.1, 0.04, 0.12], muted: [100, 107, 123], lit: [26, 86, 214], glow: [31, 99, 232, 0.05, 0.08] }
+    ? { ink: [37, 41, 49], red: [214, 54, 59], blue: [47, 110, 246], fill: [0.1, 0.04, 0.12], muted: [108, 111, 116], lit: [13, 88, 236], glow: [47, 110, 246, 0.05, 0.08] }
     : { ink: [235, 238, 245], red: [255, 98, 98], blue: [92, 150, 255], fill: [0.13, 0.05, 0.18], muted: [150, 156, 170], lit: [138, 180, 255], glow: [47, 123, 255, 0.18, 0.12] };
   const INK = P.ink, RED = P.red, BLUE = P.blue;
 

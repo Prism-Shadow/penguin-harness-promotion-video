@@ -12,7 +12,8 @@
 @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-var.woff") format("woff"); font-weight: 100 900; font-style: normal; }
 </style>
 <style>
-  /* one graphite room, one soft key light in the brand blue, a fixed grain */
+  /* the dark theme (THEME=dark): one graphite room, one soft key light in the brand blue, a fixed grain. The light theme,
+     the default, overrides these rules at the end of the sheet */
   html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #08090c; }
   #film { position: relative; width: 1920px; height: 1080px; overflow: hidden; color: rgba(255,255,255,.92); font-family: "PH MiSans", "Inter", sans-serif; font-weight: 400;
     -webkit-font-smoothing: antialiased; background: radial-gradient(1500px 1000px at 50% 46%, #101219, #0a0b0f 58%, #07080b); }
@@ -162,62 +163,66 @@
   #repo .octo { width: 46px; height: 46px; }
   .en #claim { top: 556px; font-family: "Inter"; font-weight: 600; font-size: 60px; letter-spacing: -.015em; } .en #repo { top: 668px; }
 
-  /* the light theme (THEME=light scripts/teaser.sh): the same film in a warm off-white room under a cool key light; white
-     windows with hairline borders and soft shadows; dark text; blue the one accent, red only for failure and over budget.
-     Each rule overrides one above. Tokens: room #f5f4f0 → #eae8e3; surfaces #fff and #f6f7f8; hairline rgba(16,19,26,.1);
-     text #14171e, #474c57, #5f6470; blue #1f63e8 (text #1a56d0); red #d23a3a (text #c42f2f) */
-  #film.light { color: #14171e; background: radial-gradient(1500px 1000px at 50% 46%, #f5f4f0, #f0efea 58%, #eae8e3); }
-  .light #key { background: radial-gradient(closest-side, rgba(240,245,255,.95), rgba(236,242,255,.45) 46%, rgba(236,242,255,0)); }
-  .light #vig { background: radial-gradient(1400px 900px at 50% 50%, rgba(60,52,40,0) 60%, rgba(60,52,40,.04)); }
-  .light #grain { opacity: .025; }
-  .light .ok { color: #1a56d0; } .light .bad { color: #c42f2f; }
-  .light .win { background: #fff; border-color: rgba(16,19,26,.1);
-    box-shadow: 0 1px 2px rgba(16,19,26,.05), 0 10px 24px -8px rgba(16,19,26,.1), 0 44px 90px -36px rgba(16,19,26,.24); }
-  .light .side { background: #f6f7f8; border-right-color: rgba(16,19,26,.07); }
-  .light .dots i { background: rgba(16,19,26,.14); }
-  .light .ws .ic, .light .sec, .light .spin, .light .st .run, .light .st .spin, .light .hd .meta, .light .phd { color: #5f6470; }
-  .light .nav div, .light .sess, .light .user, .light .ch, .light .tools, .light .send { color: #474c57; }
-  .light .sess.on { background: rgba(16,19,26,.06); color: #14171e; }
-  .light .user b { background: #14171e; color: #fff; }
-  .light .hd { border-bottom-color: rgba(16,19,26,.07); }
-  .light .ask { background: #f0f1f3; }
-  .light .card { background: #fbfbfc; border-color: rgba(16,19,26,.1); } .light .card[data-state=bad] { border-color: rgba(210,58,58,.35); }
-  .light .ch { border-bottom-color: rgba(16,19,26,.07); }
-  .light .chip.bad { background: rgba(210,58,58,.07); border-color: rgba(210,58,58,.25); }
-  .light .code { color: #2a2f3a; } .light .code i { color: #5f6470; }
-  .light .code .k { color: #1a56d0; } .light .code .s { color: #3f5f86; } .light .code .f { color: #0f2a5c; }
-  .light .kpi { background: #f6f7f8; border-color: rgba(16,19,26,.07); } .light .kpi span { color: #5f6470; } .light .kpi b { color: #7d828c; }
-  .light .empty { border-color: rgba(16,19,26,.16); color: #5f6470; }
-  .light .cmp { border-color: rgba(16,19,26,.12); background: #fbfbfc; }
-  .light .send { background: rgba(16,19,26,.07); }
-  .light .sub { background: rgba(255,255,255,.94); border-color: rgba(16,19,26,.1); box-shadow: 0 1px 2px rgba(16,19,26,.05), 0 16px 32px -16px rgba(16,19,26,.2); }
-  .light .sub .pr i, .light #total .u, .light #total .bd { color: #5f6470; }
-  .light #total { background: rgba(255,255,255,.94); border-color: rgba(16,19,26,.1); box-shadow: 0 1px 2px rgba(16,19,26,.05), 0 30px 70px -30px rgba(16,19,26,.26); }
-  .light #total .lb { color: #474c57; }
-  .light .tile, .light .f1 { color: #2a2f3a; background: linear-gradient(155deg, #fff, #f1f2f5 72%); border-color: rgba(16,19,26,.1);
-    box-shadow: 0 1px 2px rgba(16,19,26,.06), 0 14px 28px -14px rgba(16,19,26,.22); }
-  .light .lbl { color: #474c57; }
-  .light #dlb { background: #1747b0; box-shadow: 0 1px 2px rgba(16,19,26,.08), 0 18px 40px -18px rgba(31,99,232,.55); }
+  /* the light theme (the default; THEME=dark scripts/teaser.sh builds the dark one): the same film in the main film's light
+     palette (its src/index.html, html[data-theme="light"]): a warm off-white room under a faint blue key light, white
+     windows with hairlines and soft shadows, near-black text whose greys keep 4.5:1 on white, blue the one accent, red only
+     for failure and over budget. Each rule overrides a dark one above. As in the main film, text, lines and faint fills are
+     drawn in --ink (a faint fill keeps its dark alpha), and shadows in --shade at 0.3 of their dark strength */
+  #film.light {
+    --ink: 18,22,31; --t1: rgba(var(--ink),.92); --t2: rgba(var(--ink),.72); --t3: rgba(var(--ink),.62); --t4: rgba(var(--ink),.16);
+    --hair: rgba(var(--ink),.10); --hair2: rgba(var(--ink),.07); --shade: 28,36,58;
+    --blue-hi: #2f6ef6; --blue-tx: #0d58ec; --red: #d6363b; --red-tx: #c62f34; --surface2: #f7f8fa;
+    --lift: 0 2px 6px rgba(var(--shade),.105), 0 30px 60px -20px rgba(var(--shade),.195), 0 90px 160px -50px rgba(var(--shade),.24);   /* a window's shadow */
+    color: var(--t1); background: #f1f0ec; }
+  .light #key { background: radial-gradient(closest-side, rgba(28,96,255,.09), rgba(28,96,255,.033) 46%, rgba(28,96,255,0)); }   /* the dark key at 0.3 */
+  .light #vig { background: radial-gradient(120% 95% at 50% 44%, rgba(var(--shade),0) 52%, rgba(var(--shade),.15)); }
+  .light #grain { opacity: .028; }
+  .light .ok { color: var(--blue-tx); } .light .bad { color: var(--red-tx); }
+  .light .win { background: linear-gradient(180deg, #fff, #fbfbfc); border-color: var(--hair); box-shadow: var(--lift); }
+  .light .side { background: rgba(var(--ink),.022); border-right-color: var(--hair2); }
+  .light .dots i { background: rgba(var(--ink),.12); }
+  .light .ws .ic, .light .sec, .light .spin, .light .st .run, .light .st .spin, .light .hd .meta, .light .phd { color: var(--t3); }
+  .light .nav div, .light .sess, .light .user, .light .ch, .light .tools, .light .send { color: var(--t2); }
+  .light .sess.on { background: rgba(var(--ink),.06); color: var(--t1); }
+  .light .user b { background: rgba(var(--ink),.9); color: #fff; }
+  .light .hd, .light .ch { border-bottom-color: var(--hair2); }
+  .light .ask { background: rgba(var(--ink),.075); }
+  .light .card { background: var(--surface2); border-color: var(--hair); } .light .card[data-state=bad] { border-color: rgba(214,54,59,.35); }
+  .light .chip.bad { background: rgba(214,54,59,.07); border-color: rgba(214,54,59,.25); }
+  .light .code { color: var(--t1); } .light .code i { color: var(--t3); }
+  .light .code .k { color: var(--blue-tx); } .light .code .s { color: #3f5f86; } .light .code .f { color: #0f2a5c; }
+  .light .kpi { background: rgba(var(--ink),.03); border-color: var(--hair2); } .light .kpi span { color: var(--t3); } .light .kpi b { color: rgba(var(--ink),.55); }
+  .light .empty { border-color: var(--t4); color: var(--t3); }
+  .light .cmp { border-color: rgba(var(--ink),.12); background: rgba(var(--ink),.03); }
+  .light .send { background: rgba(var(--ink),.1); }
+  .light .sub { background: rgba(255,255,255,.94); border-color: var(--hair); box-shadow: 0 26px 50px -20px rgba(var(--shade),.255); }
+  .light .sub .pr i, .light #total .u, .light #total .bd { color: var(--t3); }
+  .light #total { background: rgba(255,255,255,.94); border-color: var(--hair); box-shadow: 0 40px 90px -30px rgba(var(--shade),.27); }
+  .light #total .lb { color: var(--t2); }
+  .light .tile, .light .f1 { color: rgba(var(--ink),.82); background: linear-gradient(160deg, #fff 0%, #f5f6f8 58%, #eceef2 100%); border-color: rgba(var(--ink),.08); }
+  .light .tile { box-shadow: 0 1px 2px rgba(var(--shade),.12), 0 10px 24px -8px rgba(var(--shade),.18); }
+  .light .f1 { box-shadow: 0 2px 4px rgba(var(--shade),.12), 0 30px 60px -24px rgba(var(--shade),.24); }
+  .light .lbl { color: var(--t2); }
+  .light #dlb { background: #1747b0; box-shadow: 0 1px 2px rgba(var(--shade),.12), 0 18px 40px -18px rgba(1,93,252,.55); }
   .light #dlb .fill { background: linear-gradient(90deg, #1f5fe0, #3b7cf5); }
-  .light #gh { background: #fff; border-color: rgba(16,19,26,.14); box-shadow: 0 1px 2px rgba(16,19,26,.05); }
-  .light #plat { background: rgba(255,255,255,.72); border-color: rgba(16,19,26,.09); box-shadow: 0 1px 2px rgba(16,19,26,.05), 0 40px 90px -40px rgba(16,19,26,.28); }
-  .light .hair { background: rgba(16,19,26,.08); } .light .hair.v { background: rgba(16,19,26,.12); }
-  .light #bill, .light #eval { background: #fff; border-color: rgba(16,19,26,.1);
-    box-shadow: 0 1px 2px rgba(16,19,26,.05), 0 12px 28px -10px rgba(16,19,26,.1), 0 50px 110px -40px rgba(16,19,26,.26); }
+  .light #gh { background: #fff; border-color: rgba(var(--ink),.15); box-shadow: 0 1px 2px rgba(var(--shade),.1); }
+  .light #plat { background: rgba(255,255,255,.7); border-color: rgba(var(--ink),.09); box-shadow: 0 50px 120px -40px rgba(var(--shade),.285); }
+  .light .hair { background: var(--hair); } .light .hair.v { background: rgba(var(--ink),.14); }
+  .light #bill, .light #eval { background: linear-gradient(180deg, #fff, #fbfbfc); border-color: var(--hair); box-shadow: var(--lift); }
   .light #eval.bare { background: none; border-color: transparent; box-shadow: none; }
-  .light #bill .ib { background: #f4f5f7; border-color: rgba(16,19,26,.08); color: #474c57; }
-  .light #bill .pill, .light #eval .pill { border-color: rgba(16,19,26,.12); color: #474c57; }
-  .light #bill .u, .light #eval .mt { color: #5f6470; }
-  .light #bill .dc { color: #1a56d0; background: rgba(31,99,232,.08); border-color: rgba(31,99,232,.28); }
-  .light .grid { stroke: rgba(16,19,26,.08); } .light .bud { stroke: rgba(16,19,26,.42); } .light .budt { fill: #5f6470; }
-  .light #bdot { filter: drop-shadow(0 2px 5px rgba(16,19,26,.2)); stroke: #fff; }
-  .light #eval .base { background: rgba(16,19,26,.12); }
-  .light .bar { background: linear-gradient(180deg, #e9ebef, #dfe2e7 80%); border-color: rgba(16,19,26,.07); box-shadow: inset 0 1px 0 rgba(255,255,255,.7); }
+  .light #bill .ib { background: rgba(var(--ink),.06); border-color: rgba(var(--ink),.08); color: var(--t2); }
+  .light #bill .pill, .light #eval .pill { border-color: rgba(var(--ink),.12); color: var(--t2); }
+  .light #bill .u, .light #eval .mt { color: var(--t3); }
+  .light #bill .dc { color: var(--blue-tx); background: rgba(47,110,246,.08); border-color: rgba(47,110,246,.28); }
+  .light .grid { stroke: rgba(var(--ink),.08); } .light .bud { stroke: rgba(var(--ink),.42); } .light .budt { fill: var(--t3); }
+  .light #bdot { filter: drop-shadow(0 2px 5px rgba(var(--shade),.2)); stroke: #fff; }
+  .light #eval .base { background: rgba(var(--ink),.12); }
+  .light .bar { background: linear-gradient(180deg, #e9ebef, #dfe2e7 80%); border-color: var(--hair2); box-shadow: inset 0 1px 0 rgba(255,255,255,.7); }
   .light .bar .hi { background: linear-gradient(180deg, #3b7cf5, #1f5fe0 85%); border-color: rgba(31,99,232,.5);
     box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 0 36px rgba(31,99,232,.14), 0 22px 44px -20px rgba(31,99,232,.4); }
-  .light #tilewrap { box-shadow: 0 0 0 1px rgba(16,19,26,.06), 0 14px 32px -14px rgba(16,19,26,.3); }
-  .light #name { background-image: linear-gradient(105deg, #14171e 40%, #2a3344 46%, #1f63e8 50%, #2a3344 54%, #14171e 60%); background-color: #14171e; }
-  .light #repo { color: #474c57; }
+  .light #tilewrap { box-shadow: 0 0 0 1px rgba(var(--ink),.12), 0 25px 83px -25px rgba(var(--shade),.18); }
+  .light #name { background-image: linear-gradient(105deg, var(--t1) 40%, #2b3445 46%, var(--blue-hi) 50%, #2b3445 54%, var(--t1) 60%); background-color: var(--t1); }
+  .light #repo { color: var(--t2); }
 </style>
 </head>
 <body>
@@ -231,45 +236,12 @@
   <div id="grain"></div>
 </div>
 <script type="text/vnd.abc" id="om-score">
-X:1
-T:One OS (one Harness strains and the bills climb, the hit, the savings, the app getting better, the mark)
-M:8/4
-L:1/8
-Q:1/4=96
-K:D
-V:MAR inst=marimba role=melody gain=1.3
-[M:8/4] !mf! DFAF DFAF _E_G_B_G =EG_Bc | [M:6/4] z12 | [M:5/4] z10 | z10 |
-V:PIZ inst=pizz gain=1.3
-[M:8/4] !mf! D,zA,z D,zA,z _E,z_B,z E,zA,z | [M:6/4] z12 | [M:5/4] z10 | z10 |
-V:UKE inst=uke gain=0.8
-[M:8/4] !mp! z[FA]z[FA] z[FA]z[FA] z[_G_B]z[_G_B] z[G_B]z2 | [M:6/4] z12 | [M:5/4] z10 | z10 |
-V:STA inst=stacc gain=0.6
-[M:8/4] !mp! z8 _E/_G/_E/_G/ _B/_G/_B/_G/ !f! _B/c/_B/c/ e/c/e/c/ | [M:6/4] z12 | [M:5/4] !f! G/G/B/B/ d/d/B/B/ A/A/c/c/ d/d/f/f/ e/e/a/a/ | z10 |
-V:PLK inst=pluck gain=1
-[M:8/4] z16 | [M:6/4] !f! D/F/A/d/ f/a/f/d/ A/F/A/d/ !mf! G/B/d/g/ b/g/d/B/ G/B/d/g/ | [M:5/4] !mf! G/B/d/g/ b/g/d/B/ A/c/e/a/ z4 | z10 |
-V:PAD inst=warmpad gain=0.9
-[M:8/4] !mp! [D,A,D]8 [_E,_B,_E]4 [E,_B,C]4 | [M:6/4] !f! [D,A,DF]6 !mf! [G,DGB]6 | [M:5/4] [G,DGB]4 [A,EAc]2 [B,DF]2[A,CE]2 | [D,A,DF]10 |
-V:STR inst=strings gain=0.8
-[M:8/4] z12 !p! !crescendo(! [A,,E,]4 !crescendo)! | [M:6/4] !ff! [D,A,DF]6 !mp! [G,B,DG]6 | [M:5/4] !mf! !crescendo(! [G,B,DG]4 [A,CEA]2 [B,DFB]2[A,CEA]2 !crescendo)! | !f! [D,A,DF]10 |
-V:BRS inst=brass gain=0.7
-[M:8/4] z16 | [M:6/4] !ff! [D,A,DF]4 z8 | [M:5/4] z10 | !mf! [D,A,DF]4 z6 |
-V:BEL inst=glock gain=0.9
-[M:8/4] z16 | [M:6/4] z4 !f! f/a/d' !mf! g/b/d'/b/ g/b/d'/g'/ z2 | [M:5/4] z10 | z10 |
-V:VLN inst=violins role=melody gain=0.9
-[M:8/4] z16 | [M:6/4] !ff! [Aa]4[Ff]2 !mp! [Gg]4[Bb]2 | [M:5/4] !mf! !crescendo(! [Bb]2[dd']2 [cc']2 [dd']2[ee']2 !crescendo)! | !f! [dd']10 |
-V:BAS inst=synbass gain=0.8
-[M:8/4] !mp! D,,2zD,, D,,2zD,, _E,,2z_E,, E,,2A,,2 | [M:6/4] !ff! D,,4z2 !mf! G,,2zG,,z2 | [M:5/4] !f! G,,zG,,G,, A,,z B,,z A,,z | D,,10 |
-V:PNO inst=piano gain=0.9
-[M:8/4] z16 | [M:6/4] !ff! [D,,D,A,DF]6 !mf! [G,,D,G,B,]6 | [M:5/4] !f! [G,,G,]4 [A,,A,]2 [B,,B,]2[A,,A,]2 | !f! [D,,D,A,DF]10 |
-V:DRM inst=drums kit=cinematic gain=0.9
-[M:8/4] z16 | [M:6/4] !ff! C,,4z8 | [M:5/4] !mf! C,,2zC,, C,,2 C,,C,,C,,C,, | !f! C,,4z6 |
-V:HAT inst=drums kit=pop gain=0.6
-[M:8/4] !mp! ^F,,^F,,^A^F,, ^F,,^F,,^A^F,, ^F,,^F,,^A^F,, !rise(! z4 !rise)! | [M:6/4] !hit! ^C,4z2 !mp! ^F,,z^F,,z^F,,z | [M:5/4] !f! [^C,^F,,]^F,,[D,,^F,,]^F,, ^F,,^F,, [^C,^F,,]^F,,[D,,^F,,][D,,^F,,] | ^C,4z6 |
+% the score: scripts/teaser.sh puts src/teaser/music/<MUSIC>.abc here, A unless MUSIC names another
 </script>
 <script>
 (() => {
   const $ = (s) => document.querySelector(s), B = (n) => n * 0.625;   // the picture's grid: beats at 96 BPM, a bar is 2.5 s
-  const EN = window.LANG === 'en', LIGHT = window.THEME === 'light';   // lang.js, written by scripts/teaser.sh
+  const EN = window.LANG === 'en', LIGHT = window.THEME !== 'dark';   // lang.js, written by scripts/teaser.sh; light unless THEME=dark
   if (EN) { $('#film').classList.add('en'); document.documentElement.lang = 'en'; }
   if (LIGHT) $('#film').classList.add('light');
 
@@ -280,8 +252,8 @@ V:HAT inst=drums kit=pop gain=0.6
   OM.clock(tl, film.draw, 15);
   tl.set({}, {}, 15);
 
-  // the music: the score above, or a candidate from src/teaser/music/ that the build put in its place (MUSIC=A scripts/teaser.sh).
-  // A candidate marks the hit and the end card (!mark:hit!, !mark:land!), so its downbeats land on them. The effects take the
+  // the music: the score the build put in the block above, src/teaser/music/A.abc or the one MUSIC names (v8, B, C).
+  // A, B and C mark the hit and the end card (!mark:hit!, !mark:land!), so their downbeats land on them. The effects take the
   // score's key (K:) and tempo (Q:): the pitched ones (notes are scale degrees, 1 the tonic, 8 an octave up) and the chime and
   // the impact, which play degrees 1 and 5, sit in its chords. Each score's row gives the degrees that fit its harmony at
   // each cue, and its effects kit (a written score defaults to the orchestral one)
@@ -289,11 +261,11 @@ V:HAT inst=drums kit=pop gain=0.6
   const bpm = Number(/^Q:\s*1\/4\s*=\s*([\d.]+)/m.exec(abc)[1]), key = 60 + 'C D EF G A B'.indexOf(tonic) + (acc === '#') - (acc === 'b');
   const PENTA = [1, 2, 3, 5, 6, 8, 9, 10, 12];                                                                // the major pentatonic: bright over I, IV and V
   const CUE = {
-    v9: { task: 8, climb: [1, 4, 5, 8, 4, 5, 8, 9, 11], settle: 4, vers: [5, 6, 7] },                        // over D, E♭ and C7 colours; G; A, Bm, A
+    v8: { task: 8, climb: [1, 4, 5, 8, 4, 5, 8, 9, 11], settle: 4, vers: [5, 6, 7] },                        // over D, E♭ and C7 colours; G; A, Bm, A
     A: { kit: 'clean', task: 8, climb: PENTA, settle: 4, vers: [5, 6, 7] },                                   // over I, IV-V; IV; V, vi, V6
     B: { kit: 'clean', task: 8, climb: PENTA, settle: 4, vers: [5, 6, 7] },                                   // over I, IV-V; IV; V, vi, vi
     C: { kit: 'organic', task: 1, climb: PENTA, settle: 4, vers: [5, 6, 7] },                                 // over I, IV-V; IV; V, V, vi
-  }[window.MUSIC || 'v9'];
+  }[window.MUSIC || 'A'];
   OM.music({ bpm, key, marks: { hit: film.HIT, land: film.LAND }, ...(CUE.kit && { kit: CUE.kit }) });
   OM.sfx('whoosh', 0.05, { gain: 0.12 });                                                                     // the window arrives
   for (let k = 0; k < film.FEED; k++) {                                                                       // a task goes in; it comes back right, or quietly wrong
