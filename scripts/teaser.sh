@@ -69,7 +69,7 @@ EOF
 )
   # The music is a bed: at music_db in the gaps, and while a line plays duck_db lower still, with 1–4 kHz (where the voice
   # is understood) carved out. The effects sit below the voice, fx_duck_db lower while it speaks. Then the mix at -16 LUFS.
-  music_db=-9 duck_db=-11 carve_db=-9 fx_db=-12 fx_duck_db=-9
+  music_db=-15 duck_db=-11 carve_db=-9 fx_db=-15 fx_duck_db=-9
   ffmpeg -v error -y -i $a/voice.wav -i $a/music.wav -i $a/fx.wav -filter_complex \
     "[0:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:15[v];\
      [1:a]aformat=sample_rates=48000:channel_layouts=stereo,asetnsamples=n=240:p=0,volume=${music_db}dB,asplit=2[dry][wet];\

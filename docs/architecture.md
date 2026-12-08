@@ -94,8 +94,9 @@ or a score other than the default adds a tag to the build and the film: `THEME=d
 The build renders the score and the effects as two stems (`window.STEM = 'music'` plays the score alone, `--music off`
 the effects alone) and mixes them under the voice itself. While a line plays, from just before its first word to just
 after its last and across gaps under 0.45 s, the music drops another 11 dB with 1–4 kHz carved out, and the effects 9 dB,
-each within 50 ms and steady to the line's end; so every line stands more than 18 dB above the music (LUFS over the line),
-and the hit, the dings and the chime stay audible below it. Then the mix is levelled to -16 LUFS.
+each within 50 ms and steady to the line's end; so every line stands about 25 dB or more above the music (LUFS over the
+line). Where nobody speaks the music still stays well under the voice's level, and the hit, the dings and the chime sit
+below it in support. Then the mix is levelled to -16 LUFS, so the voice carries the loudness.
 
 For stills, `scripts/teaser.sh --build zh`, then `FILM=build/teaser-zh scripts/stills.sh <tag> 0,2.5,5`.
 
