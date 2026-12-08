@@ -90,6 +90,7 @@ For stills, `scripts/teaser.sh --build zh`, then `FILM=build/teaser-zh scripts/s
   maps each Chinese timing anchor to the English phrase that lands at the same moment. The English cut leaves out the
   50-yuan Token line (`#note`).
 - Every scene is a `<section class="scene">`, one per beat, in film order: `#scPelican` the ghost year and the pelican,
+  drawn and then riding,
   `#scOne` one Harness taking on more and getting the operations and the email wrong, `#scSubs` the pile of AI
   subscriptions, `#scWave` the wave of reworked Harnesses, `#scHero` the reveal, `#scAsk` the question, `#scApps` Harness
   apps, `#scUnify` many Harnesses fighting over the machine and one OS to build and evolve them, `#scSched` what the OS
@@ -122,7 +123,11 @@ For stills, `scripts/teaser.sh --build zh`, then `FILM=build/teaser-zh scripts/s
   landing, the hut growing into a tower, the star count, and inside a shot the Harness OS window the dozen Harnesses
   fly into and the app a wish assembles. Where the motion is the point, the picture is whole and what grows is a
   state: in s02 the queue floods, the load runs into the red and the work in progress stalls; in s09 a dozen unlike
-  Harnesses, scattered at odd angles, fight over one shared compute bar.
+  Harnesses, scattered at odd angles, fight over one shared compute bar. The s01 pelican rides once drawn (its crank,
+  legs, spokes, a bob in the saddle and a little drift, all from the time in `OM.clock`) on into the wipe; the shot has
+  no rest, so the stillness check never meets the ride, and the motion check leaves the moving parts out, as it does
+  anything the page moves apart from the camera. The s05 forks each have their own make, size, icon, name and muted
+  accent, like the s09 dozen, but stand upright in rows with a fine line back to DeepSeek Harness.
 - Two themes come from this one page, light (the cut: `data-theme="light"` on `<html>`) and dark (`window.THEME =
   'dark'`, from `THEME=dark`). Lines, faint fills and greys are drawn in `--ink`, the theme's text colour as an r,g,b
   triplet, and shadows in `--shade` scaled by `--shk`; the light theme redefines these and the palette, and one block

@@ -335,11 +335,67 @@
   .code { position: absolute; left: 24px; right: 24px; top: 78px; }
   .code i { display: block; height: 9px; border-radius: 5px; background: rgba(var(--ink),.1); margin-bottom: 13px; transform-origin: 0 50%; }
   .code i.b { background: rgba(59,124,255,.6); }
-  .fk { width: 240px; height: 150px; }
-  .fk .fb { height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 14px; font-size: 18px; color: var(--t1); border-bottom: 1px solid var(--hair2); white-space: nowrap; }
-  .fk .fb .glyph { color: var(--blue-tx); }
-  .fk .code { left: 16px; right: 16px; top: 62px; }
-  .fk .code i { height: 8px; margin-bottom: 12px; }
+  /* the forks: each reworked its own way, so each is its own make (f-*), size, icon, name and muted accent (--ac, on
+     its icons and one part of its body), all in rows, upright; a line back to DeepSeek Harness and a footer naming it */
+  #fkLines { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+  #fkLines path { fill: none; stroke: rgba(var(--ink),.16); stroke-width: 1.5; }
+  .fk { --ac: var(--t2); }
+  .fk .glyph { color: var(--ac); }
+  .fk .fh { position: absolute; left: 0; right: 0; top: 0; height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 14px; font-size: 18px; color: var(--t1); white-space: nowrap; }
+  .fk .fb { position: absolute; left: 16px; right: 16px; top: 58px; bottom: 40px; }
+  .fk .fsrc { position: absolute; left: 16px; bottom: 12px; display: flex; align-items: center; gap: 6px; font-size: 15px; color: var(--t3); white-space: nowrap; }
+  .fk .fsrc .glyph { color: var(--t4); }
+  .fk.f-mac .fh, .fk.f-term .fh { border-bottom: 1px solid var(--hair2); }
+  .fk.f-mac .dots { gap: 6px; } .fk.f-mac .dots i { width: 10px; height: 10px; }
+  .fk.f-tab .fh { height: 40px; padding: 8px 10px 0; align-items: stretch; background: rgba(var(--ink),.04); }
+  .fk.f-tab .ftab { display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 10px 10px 0 0; background: var(--surface); font-size: 17px; }
+  .fk.f-tab .furl { position: absolute; left: 14px; right: 14px; top: 50px; height: 14px; border-radius: 7px; background: rgba(var(--ink),.06); }
+  .fk.f-tab .fb { top: 76px; }
+  .fk.f-term { border-radius: 12px; background-color: #0a0b0e; }
+  .fk.f-term .fh { height: 38px; font-size: 16px; color: var(--t3); }
+  .fk.f-term .fb { top: 50px; font-size: 15px; line-height: 24px; color: var(--t2); white-space: nowrap; }
+  .fk.f-card { border-radius: 24px; background-color: var(--surface2); }
+  .fk.f-card .fh { top: 10px; height: 48px; font-weight: 500; font-size: 19px; }
+  .fk.f-card .ib, .fk.f-widget .ib { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: rgba(var(--ink),.05); box-shadow: inset 0 0 0 1px var(--hair); }
+  .fk.f-card .fb { top: 68px; }
+  .fk.f-phone { border-radius: 28px; }
+  .fk.f-phone::before { content: ''; position: absolute; left: 50%; top: 9px; width: 40px; height: 6px; margin-left: -20px; border-radius: 3px; background: rgba(var(--ink),.12); }
+  .fk.f-phone .fh { top: 18px; justify-content: center; font-size: 17px; }
+  .fk.f-phone .fb { top: 68px; }
+  .fk.f-side .frail { position: absolute; left: 0; top: 0; bottom: 0; width: 44px; display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 14px; background: rgba(var(--ink),.035); border-right: 1px solid var(--hair2); }
+  .fk.f-side .frail .glyph:not(:first-child) { color: var(--t4); }
+  .fk.f-side .fh { left: 44px; }
+  .fk.f-side .fb, .fk.f-side .fsrc { left: 60px; }
+  .fk.f-widget { border-radius: 22px; }
+  .fk.f-widget .fh { top: 8px; height: 50px; }
+  .fk.f-widget .fb { top: 62px; }
+  .fk.f-sheet { border-radius: 6px; }
+  .fk.f-sheet .fh { top: 8px; font-weight: 500; }
+  .fk.f-sheet .fh::after { content: ''; position: absolute; left: 14px; bottom: 2px; width: 28px; height: 2px; border-radius: 1px; background: var(--ac); }
+  /* bodies */
+  .fk .bl { display: block; height: 8px; border-radius: 4px; background: rgba(var(--ink),.1); margin-bottom: 10px; }
+  .fk .bl.a { background: color-mix(in srgb, var(--ac) 45%, transparent); }
+  .fk .cur { display: inline-block; width: 2px; height: 14px; margin: -3px 0 0 4px; vertical-align: top; background: var(--ac); }
+  .fk .bub { height: 18px; border-radius: 9px; margin-bottom: 8px; background: rgba(var(--ink),.08); }
+  .fk .bub.me { margin-left: auto; background: color-mix(in srgb, var(--ac) 32%, transparent); }
+  .fk .row { display: flex; align-items: center; gap: 10px; height: 20px; }
+  .fk .row .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(var(--ink),.25); }
+  .fk .row .dot.a { box-shadow: none; background: var(--ac); }
+  .fk .row > .bl { flex: 1; margin: 0; }
+  .fk .row .v { font-size: 15px; color: var(--t2); }
+  .fk .row .v.a { color: var(--ac); }
+  .fk .big { font-size: 34px; font-weight: 300; letter-spacing: -.02em; color: var(--t1); line-height: 1; }
+  .fk .cols { display: flex; align-items: flex-end; gap: 5px; height: 100%; }
+  .fk .cols i { flex: 1; border-radius: 2px; background: rgba(var(--ink),.12); }
+  .fk .cols i.a { background: var(--ac); }
+  .fk .sw { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; height: 100%; }
+  .fk .sw i { border-radius: 8px; background: rgba(var(--ink),.08); }
+  .fk .sw i.a { background: color-mix(in srgb, var(--ac) 60%, transparent); }
+  .fk .sw i.b { background: color-mix(in srgb, var(--ac) 25%, transparent); }
+  .fk .av { display: flex; gap: 8px; margin-bottom: 12px; }
+  .fk .av i { width: 30px; height: 30px; border-radius: 50%; background: rgba(var(--ink),.08); }
+  .fk .av i.a { box-shadow: 0 0 0 2px var(--ac); }
+  .fk .spark { display: block; width: 100%; height: 100%; color: var(--ac); }
 
   /* ===== s07 · the question ===== */
   #askHead { position: absolute; left: 0; right: 0; text-align: center; }
@@ -1054,6 +1110,23 @@ V:SHK
   // ---------- s01 · the pelican on a bicycle, fine line, drawn as if being generated ----------
   $('#prompt').innerHTML = `<span class="spark">${G('sparkle', 24, 1.8)}</span><span>${L('画一只骑自行车的鹈鹕', 'Draw a pelican riding a bicycle')}</span><span class="gen"><span id="genT"></span> <span class="num" id="genP">0%</span></span>`;
   $('#genT').textContent = L('生成中', 'Generating');
+  // Once drawn, it rides: the crank turns, each foot stays on its pedal (a thigh and a shin, the knee found from the hip
+  // and the pedal), the spokes turn, the bird bobs in the saddle twice a turn, the bicycle drifts forward a little and
+  // ticks under the ground run back beneath it. The crank and the legs below are drawn at the crank's start angle.
+  const BB = [385, 405], CR = 47, HIP = [[360, 252], [340, 254]], THI = 74, SHN = 134, TH0 = Math.PI / 4;
+  const f1 = (v) => v.toFixed(1);
+  const pedal = (a) => [BB[0] + CR * Math.cos(a), BB[1] + CR * Math.sin(a)];
+  const knee = (h, p) => {   // the forward of the two knees that join a thigh from h and a shin to p
+    const dx = p[0] - h[0], dy = p[1] - h[1], d = Math.min(Math.hypot(dx, dy), THI + SHN - 0.5);
+    const a = Math.acos((THI * THI + d * d - SHN * SHN) / (2 * THI * d)), b = Math.atan2(dy, dx);
+    return [h[0] + THI * Math.cos(b - a), h[1] + THI * Math.sin(b - a)];
+  };
+  const crankD = (a) => { const p = pedal(a); return `M385 405 L${f1(p[0])} ${f1(p[1])} M${f1(p[0] - 14)} ${f1(p[1] + 2)} H${f1(p[0] + 14)}`; };
+  const crankFarD = (a) => { const p = pedal(a + Math.PI); return `M385 405 L${f1(p[0])} ${f1(p[1])}`; };
+  const legD = (k, a, by) => {   // k 0: the near leg, on the crank at a; 1: the far one, on the opposite pedal
+    const p = pedal(a + k * Math.PI), h = [HIP[k][0], HIP[k][1] + by], F = [p[0], p[1] - 2], K = knee(h, F);
+    return `M${f1(h[0])} ${f1(h[1])} L${f1(K[0])} ${f1(K[1])} L${f1(F[0])} ${f1(F[1])} M${f1(F[0] - 12)} ${f1(F[1] + 2)} L${f1(F[0] + 20)} ${f1(F[1] + 6)} L${f1(F[0] + 8)} ${f1(F[1] - 6)}`;
+  };
   // [path, fine?]: the order a generator would lay the lines down, bicycle first, then the bird
   const PEL = [
     ['M70 508 H730', 1],
@@ -1062,7 +1135,7 @@ V:SHK
     ['M215 400 L385 405 L345 262 Z'], ['M345 262 L548 250 L560 290 L385 405'], ['M560 290 C572 330 590 370 605 400'],
     ['M312 250 C330 244 356 244 374 248'], ['M345 262 L342 250'],
     ['M548 250 L540 222 C560 214 586 212 596 220 L600 238'],
-    ['M385 383 a22 22 0 1 0 0.1 0', 1], ['M385 405 L420 440 M406 442 H434'], ['M385 405 L352 372', 1],
+    ['M385 383 a22 22 0 1 0 0.1 0', 1], [crankD(TH0)], [crankFarD(TH0), 1],
     ['M232 236 C248 176 330 140 410 150 C462 156 488 188 470 218 C452 248 392 262 330 258 C284 256 246 252 232 236 Z'],
     ['M282 196 C320 168 392 166 432 188 C404 212 344 224 296 214 Z'],
     ['M318 206 L302 226 M346 210 L332 232 M374 208 L362 230', 1],
@@ -1071,13 +1144,18 @@ V:SHK
     ['M440 160 C456 136 452 108 478 92'], ['M462 176 C488 150 474 120 498 102'],
     ['M478 92 C476 70 506 60 520 74 C530 84 526 100 510 104 C504 106 500 104 498 102'],
     ['M522 80 L660 112 C664 114 662 118 656 118 L524 98'], ['M524 98 C560 138 620 142 656 118'],
-    ['M360 252 L412 304 L420 438 M408 440 L440 444 L428 432'],
-    ['M340 254 L378 300 L352 370 M344 372 L372 374', 1],
+    [legD(0, TH0, 0)],
+    [legD(1, TH0, 0), 1],
     ['M215 400 L215 300 M215 400 L299 448 M215 400 L131 448 M215 400 L299 352 M215 400 L131 352 M215 400 L215 500', 1],
     ['M605 400 L605 300 M605 400 L689 448 M605 400 L521 448 M605 400 L689 352 M605 400 L521 352 M605 400 L605 500', 1],
   ];
-  $('#pelG').innerHTML = PEL.map(([d, fine], i) => `<path id="pp${i}" class="${fine ? 'fine' : ''}" d="${d}" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>`).join('')
-    + '<circle class="eye" id="pEye" cx="506" cy="80" r="3.4" opacity="0"/>';
+  // the ground and its ticks stay put; the bicycle (#pelBike) drifts forward, the bird (#pelBird) bobs on it
+  const BIRD = [14, 15, 16, 17, 18, 19, 20, 21, 22, 23];
+  const pp = (i) => `<path id="pp${i}" class="${PEL[i][1] ? 'fine' : ''}" d="${PEL[i][0]}" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>`;
+  const stub = (id) => `<path class="fine" id="${id}" d="M0 0" opacity="0"/>`;
+  $('#pelG').innerHTML = pp(0) + [...Array(10)].map((_, k) => stub('pr' + k)).join('')
+    + `<g id="pelBike">${PEL.map((_, i) => (i && !BIRD.includes(i) ? pp(i) : '')).join('')}`
+    + `<g id="pelBird">${BIRD.map(pp).join('')}<circle class="eye" id="pEye" cx="506" cy="80" r="3.4" opacity="0"/>${[0, 1, 2].map((k) => stub('pv' + k)).join('')}</g></g>`;
   const pelEls = PEL.map((_, i) => $('#pp' + i));
   const pelLen = pelEls.map((p) => p.getTotalLength());
   const pelW = pelLen.map((l, i) => Math.max(60, l) * (PEL[i][1] ? 0.45 : 1));   // fine detail goes quicker
@@ -1143,17 +1221,66 @@ V:SHK
   // ---------- s05 · DeepSeek Harness, then a wave of Harnesses reworked from it ----------
   const skel = (ws, blue = -1) => `<div class="code">${ws.map((w, i) => `<i class="${i === blue ? 'b' : ''}" style="width:${w}%"></i>`).join('')}</div>`;
   $('#dsWin').innerHTML = `<div class="bar">${G('terminalPrompt', 22, 1.8)}<span>DeepSeek Harness</span><span class="pill" id="dsFork"><span class="on"></span>${G('gitBranch', 18, 1.8)}<span>Fork</span></span></div>` + skel([62, 84, 46, 72]);
-  const FORKS = [L('法务', 'Legal'), L('投研', 'Research'), L('写作', 'Writing'), L('客服', 'Support'), L('运维', 'Ops'), L('数据', 'Data'), L('销售', 'Sales'), L('招聘', 'Hiring'),
-    L('设计', 'Design'), L('财务', 'Finance'), L('教学', 'Tutor'), L('电商', 'Shop'), L('合同', 'Contracts'), L('会议', 'Meetings'), L('舆情', 'Brand'), L('翻译', 'Translate')];
+  // Sixteen forks, each reworked its own way (unlike s09's dozen, they stand in rows, upright, apart): [make, width,
+  // height, accent, icon, name, body]. Makes: a desktop window (mac), a browser tab (tab), a terminal (term), a card, a
+  // phone, an app with a side rail (side), a widget and a document (sheet); each body shows what the fork is for.
+  const FA = ['#8fa3b8', '#98ad7e', '#c09a82', '#a891b3', '#7fadb0', '#bfae7a', '#b5929f', '#94a0c8'];
+  // on white the muted accents need more depth to read (as in s09); the terminals keep theirs
+  const FA_DEEP = LIGHT ? { '#8fa3b8': '#55708c', '#98ad7e': '#5f7a45', '#c09a82': '#93664c', '#a891b3': '#76598a', '#7fadb0': '#457d80', '#bfae7a': '#86733a', '#b5929f': '#8a5f70', '#94a0c8': '#5c679c' } : {};
+  const FORKS = [
+    ['sheet', 230, 160, FA[0], 'file', L('合同审查', 'Clause Check'), 'doc'],
+    ['mac', 244, 150, FA[1], 'barChart', L('投研 Copilot', 'ResearchPal'), 'spark'],
+    ['card', 236, 168, FA[2], 'penLine', L('Quill 写作', 'Quill'), 'write'],
+    ['phone', 182, 196, FA[3], 'bubbleLines', L('客服小蜜', 'HelpDesk'), 'chat'],
+    ['term', 240, 140, FA[4], 'terminalPrompt', '~/ops-harness', ['$ ops check --all', '✓ 6 / 6 healthy']],
+    ['widget', 210, 170, FA[5], 'database', L('数据洞察', 'DataLens'), 'big'],
+    ['side', 240, 160, FA[6], 'target', L('销售跟进', 'DealFlow'), 'list'],
+    ['tab', 244, 170, FA[7], 'sparkles', L('设计 Studio', 'Design Studio'), 'swatch'],
+    ['phone', 182, 190, FA[0], 'lightbulb', L('学习教练', 'Tutor Pal'), 'quiz'],
+    ['sheet', 222, 164, FA[2], 'coin', L('财务对账', 'LedgerLite'), 'kv'],
+    ['widget', 214, 162, FA[3], 'microphone', L('会议速记', 'MinuteMate'), 'wave'],
+    ['mac', 240, 156, FA[5], 'house', L('电商运营', 'ShopPilot'), 'cols'],
+    ['term', 236, 140, FA[1], 'terminalPrompt', '~/sec-scan', ['$ scan --deps', '✓ 0 high, 2 low']],
+    ['card', 228, 162, FA[6], 'users', L('招聘助理', 'Hire Scout'), 'people'],
+    ['side', 244, 150, FA[7], 'bell', L('舆情哨兵', 'BrandWatch'), 'spark2'],
+    ['tab', 240, 160, FA[4], 'globe', L('多语翻译', 'Polyglot'), 'trans'],
+  ];
   // three rows of six columns; the middle row leaves its two centre columns to DeepSeek Harness
   const FK_C = [0, 1, 2, 3, 4, 5, 0, 1, 4, 5, 0, 1, 2, 3, 4, 5], FK_R = [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2];
   const fkXY = (i) => [290 + 268 * FK_C[i], 245 + 230 * FK_R[i]];
   {
     const R = OM.random(905);
-    $('#forks').innerHTML = FORKS.map((n, i) => {
-      const [x, y] = fkXY(i), ws = [44 + R() * 44, 52 + R() * 40, 30 + R() * 46].map(Math.round);
-      return `<div class="card fk" id="fk${i}" style="left:${x - 120}px;top:${y - 75}px"><div class="fb">${G('gitBranch', 16, 1.8)}<span>${n} Harness</span></div>${skel(ws, 1)}</div>`;
-    }).join('');
+    const bl = (ws, a = -1) => ws.map((w, k) => `<i class="bl${k === a ? ' a' : ''}" style="width:${w}%"></i>`).join('');
+    const spark = (pts) => `<svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M0 39.5H100" stroke="rgba(var(--ink),.14)" stroke-width="1" fill="none" vector-effect="non-scaling-stroke"/><path d="M${pts.map((v, k) => `${(k * 100 / (pts.length - 1)).toFixed(1)} ${(38 - v * 34).toFixed(1)}`).join(' L')}" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+    const BODY = {
+      doc: () => bl([92, 78, 86], 1),
+      write: () => bl([96, 88]) + `<span class="bl" style="width:46%;display:inline-block;margin:0"></span><span class="cur"></span>`,
+      chat: () => '<div class="bub" style="width:78%"></div><div class="bub me" style="width:56%"></div><div class="bub" style="width:66%"></div>',
+      spark: () => spark([0.2, 0.35, 0.28, 0.5, 0.44, 0.62, 0.58, 0.8, 0.74, 0.95]),
+      spark2: () => spark([0.3, 0.32, 0.28, 0.34, 0.3, 0.92, 0.55, 0.4, 0.36, 0.38]),
+      big: () => `<div class="big num">1.2M</div><div class="cols" style="height:24px;margin-top:8px">${[4, 6, 5, 8, 7, 10, 9].map((h, k) => `<i class="${k === 5 ? 'a' : ''}" style="height:${h * 10}%"></i>`).join('')}</div>`,
+      list: () => [92, 70, 80].map((w, k) => `<div class="row"><span class="dot${k ? '' : ' a'}"></span><span class="bl" style="max-width:${w}%"></span></div>`).join(''),
+      swatch: () => '<div class="sw"><i class="a"></i><i class="b"></i><i></i><i></i><i class="b"></i><i></i></div>',
+      quiz: () => bl([90, 60]) + [1, 0].map((on) => `<div class="row"><span class="dot${on ? ' a' : ''}"></span><span class="bl" style="max-width:${on ? 70 : 54}%"></span></div>`).join(''),
+      kv: () => [['48,200', 0], ['12,950', 1], ['3,410', 0]].map(([v, a]) => `<div class="row"><span class="bl" style="max-width:52%"></span><span class="v num${a ? ' a' : ''}" style="margin-left:auto">${v}</span></div>`).join(''),
+      wave: () => `<div class="cols" style="height:38px;align-items:center">${[...Array(22)].map((_, k) => `<i class="${k < 13 ? 'a' : ''}" style="height:${Math.round(18 + R() * 82)}%"></i>`).join('')}</div><div class="row"><span class="v num">12:48</span></div>`,
+      cols: () => `<div class="cols">${[5, 7, 4, 9, 6, 8].map((h, k) => `<i class="${k === 3 ? 'a' : ''}" style="height:${h * 10}%"></i>`).join('')}</div>`,
+      people: () => `<div class="av"><i class="a"></i><i></i><i></i><i></i><i></i></div>` + bl([74]),
+      trans: () => `<div class="row" style="height:auto;align-items:flex-start"><div style="flex:1">${bl([90, 70])}</div>${G('arrowRightCentered', 18, 1.8)}<div style="flex:1">${bl([84, 62], 0)}</div></div>`,
+    };
+    const fsrc = `<div class="fsrc">${G('gitBranch', 14, 1.8)}<span>DeepSeek Harness</span></div>`;
+    $('#forks').innerHTML = `<svg id="fkLines" viewBox="0 0 1920 1080">${FORKS.map((_, i) => { const [x, y] = fkXY(i); return `<path id="fl${i}" d="M960 475 L${x} ${y}" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>`; }).join('')}</svg>`
+      + FORKS.map(([mk, w, h, ac, g, name, body], i) => {
+        const [x, y] = fkXY(i);
+        const head = mk === 'mac' ? `<div class="fh"><span class="dots"><i></i><i></i><i></i></span>${G(g, 18, 1.8)}<span>${name}</span></div>`
+          : mk === 'tab' ? `<div class="fh"><span class="ftab">${G(g, 16, 1.8)}<span>${name}</span></span></div><div class="furl"></div>`
+          : mk === 'term' ? `<div class="fh mono">${G(g, 16, 1.8)}<span>${name}</span></div>`
+          : mk === 'card' || mk === 'widget' ? `<div class="fh"><span class="ib">${G(g, 20, 1.8)}</span><span>${name}</span></div>`
+          : mk === 'side' ? `<div class="frail">${G(g, 20, 1.8)}${G('search', 18, 1.8)}${G('gear', 18, 1.8)}</div><div class="fh"><span>${name}</span></div>`
+          : `<div class="fh">${mk === 'phone' ? G(g, 18, 1.8) : ''}<span>${name}</span></div>`;
+        const inner = Array.isArray(body) ? body.map((s) => `<div class="mono">${s}</div>`).join('') : BODY[body]();
+        return `<div class="win fk f-${mk}${mk === 'term' ? ' keep-dark' : ''}" id="fk${i}" style="left:${x - w / 2}px;top:${y - h / 2}px;width:${w}px;height:${h}px;--ac:${mk === 'term' ? ac : FA_DEEP[ac] || ac}">${head}<div class="fb">${inner}</div>${fsrc}</div>`;
+      }).join('');
   }
 
   // ---------- s06 · the reveal ----------
@@ -1527,9 +1654,17 @@ V:SHK
 
   // ===== Act 1 =====
   // s01: on "快 2027 年了" a ghost year shows alone; it is gone before the first stroke, then the pelican is generated
-  // line by line and a bar of light wipes it away
+  // line by line, over the first 55 % of the time to the wipe, and rides from then on (spinning up over RIDE_UP
+  // seconds) until a bar of light wipes it away, still pedalling.
   // The wipe is this shot's way out: the scene is gone as soon as the bar has crossed, and only then does s02 come in.
-  const yearOut = C('总不能'), pel0 = yearOut + 0.05, pel1 = F('s01', 0.94), wipe0 = E('s01') + 0.05, wipe1 = wipe0 + 0.5;
+  // The shot has no resting stretch, so the ride never meets the stillness check.
+  const yearOut = C('总不能'), pel0 = yearOut + 0.05, wipe0 = E('s01') + 0.05, wipe1 = wipe0 + 0.5, pel1 = pel0 + 0.55 * (wipe0 - pel0);
+  const RIDE_UP = 0.45;
+  const rideSp = (t) => { const u = clamp((t - pel1) / RIDE_UP); return u * u * (3 - 2 * u); };   // 0 to full speed
+  const rideAt = (t) => {   // how far it has ridden, in seconds at full speed
+    const u = clamp((t - pel1) / RIDE_UP);
+    return RIDE_UP * (u ** 3 - u ** 4 / 2) + Math.max(0, t - pel1 - RIDE_UP);
+  };
   tl.addLabel('scene:pelican', 0);
   tl.set('#scPelican', { opacity: 1, immediateRender: true }, 0);
   tl.fromTo('#scPelican-key', { opacity: 0 }, { opacity: 1, duration: 1.6, ease: 'power2.out' }, 0);
@@ -1587,10 +1722,10 @@ V:SHK
   tl.fromTo('#dsFork', { scale: 0.92 }, { scale: 1, duration: 0.45, ease: 'back.out(2)' }, fkPress + 0.12);
   tl.fromTo('#dsFork .on', { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' }, fkPress);
   const fkD = FORKS.map((_, i) => Math.hypot(fkXY(i)[0] - 960, (fkXY(i)[1] - 475) * 1.6)), fkMax = Math.max(...fkD);
-  FORKS.forEach((_, i) => {
+  FORKS.forEach((_, i) => {   // each fork flies out of DeepSeek Harness, its branch line drawn out behind it
     const [x, y] = fkXY(i), at = fk0 + (fkD[i] / fkMax) * fkSpan;
     tl.fromTo('#fk' + i, { opacity: 0, x: 960 - x, y: 475 - y, scale: 0.4 }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.85, ease: 'expo.out' }, at);
-    tl.fromTo(`#fk${i} .code i.b`, { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: 'expo.out' }, at + 0.3);
+    tl.fromTo('#fl' + i, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.85, ease: 'expo.out' }, at);
   });
 
   // s06: everything dims, the mark lands, a light sweeps across it
@@ -1882,7 +2017,8 @@ V:SHK
       const P = clamp((t - pel0) / (pel1 - pel0));
       let pen = null;
       pelEls.forEach((el, i) => {
-        const a = i ? pelAt[i - 1] : 0, b = pelAt[i], u = clamp((P - a) / (b - a));
+        // P = 1 finishes every line: the running sum can leave the last one a hair short of 1, still "being drawn"
+        const a = i ? pelAt[i - 1] : 0, b = pelAt[i], u = P >= 1 ? 1 : clamp((P - a) / (b - a));
         el.setAttribute('stroke-dashoffset', (1 - u).toFixed(4));
         el.setAttribute('visibility', u > 0 ? 'visible' : 'hidden');   // an undrawn line's round cap would still leave a dot
         const live = u > 0 && u < 1;
@@ -1895,6 +2031,23 @@ V:SHK
       setText($('#genP'), Math.round(P * 100) + '%');
       const W = clamp((t - wipe0) / (wipe1 - wipe0)), We = ease.inOut(W);
       $('#pelClipR').setAttribute('x', (We * 800).toFixed(1));
+      // the ride: 0.8 crank turns and 1 wheel turn a second at full speed (12° of spoke a frame, well short of the 30°
+      // where six spokes would seem to turn backwards); the ground runs back as fast as the rims roll, less the drift
+      const rd = rideAt(t), sp = rideSp(t), th = TH0 + 2 * Math.PI * 0.8 * rd, wh = 360 * rd, by = 2.2 * sp * Math.sin(2 * (th - TH0)), dx = 18 * rd;
+      $('#pelBike').setAttribute('transform', `translate(${f1(dx)} 0)`);
+      $('#pelBird').setAttribute('transform', `translate(0 ${by.toFixed(2)})`);
+      pelEls[12].setAttribute('d', crankD(th)); pelEls[13].setAttribute('d', crankFarD(th));
+      pelEls[24].setAttribute('d', legD(0, th, by)); pelEls[25].setAttribute('d', legD(1, th, by));
+      pelEls[26].setAttribute('transform', `rotate(${f1(wh % 360)} 215 400)`); pelEls[27].setAttribute('transform', `rotate(${f1(wh % 360)} 605 400)`);
+      const road = (2 * Math.PI * 108 - 18) * rd;
+      for (let k = 0; k < 10; k++) {
+        const x = 70 + ((((k * 70 - road) % 700) + 700) % 700), o = sp * clamp((x - 70) / 80) * clamp((708 - x) / 80);
+        const el = $('#pr' + k); el.setAttribute('d', `M${f1(x)} 522 h22`); el.setAttribute('opacity', o.toFixed(3));
+      }
+      for (let k = 0; k < 3; k++) {   // three short lines streaming off behind the tail
+        const u = (rd * 1.4 + k / 3) % 1, x = 186 - 70 * u, y = 214 + 22 * k;
+        const el = $('#pv' + k); el.setAttribute('d', `M${f1(x - 34)} ${y} H${f1(x)}`); el.setAttribute('opacity', (sp * Math.sin(Math.PI * u) * 0.9).toFixed(3));
+      }
     }
     // s02: the queue floods, the load climbs into the red, the work in progress slows to a stall
     if (t > one0 - 0.5 && t < one1 + 0.6) {
