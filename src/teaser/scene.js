@@ -1,4 +1,4 @@
-// The teaser's picture. Product-grade elements in the DOM (windows, cards, tiles, a bill, a curve), and one draw(t)
+// The teaser's picture. Product-grade elements in the DOM (windows, cards, tiles, a bill, an eval chart), and one draw(t)
 // that sets every style from the time alone, so any frame can be rendered on its own.
 //
 // The story, one focal object at a time: one Harness window takes on code, operations and email; the code works and
@@ -6,8 +6,8 @@
 // total climbs past the budget. PenguinHarness lands in the middle with a light sweep and a download that completes;
 // the pile shrinks into uniform app tiles that file into one platform under the mark, and the platform becomes the
 // dock. A Token bill: the same monthly total falls back below the budget line and turns from red to blue. One app
-// leaves the dock and climbs a rising curve, better twice (v1, v2, v3), and keeps rising. Everything goes into the
-// mark, and the mark settles on the end card.
+// leaves the dock and lands as the header of its eval card, where four versions, v1 to v4, rise one after another,
+// each scoring higher. Everything goes into the mark, and the mark settles on the end card.
 //
 // The layout keeps v8's rules. Everything but fills and light stays inside SAFE, also in motion and under the camera
 // push. Tiles come in the sizes of SIZE only. The mark (#mark: the tile and the name) is one element that only moves
@@ -31,7 +31,8 @@ window.TeaserScene = function (world, lockup, B, EN) {
   const DIM = 4.62, SHOW = 4.86, HIT = B(8);                        // the pile dims; the mark shows; it lands
   const DL = 5.12, DONE = 5.6, LIFT = 5.74, FILE = 5.8, PARK = 6.62;   // the download runs, completes; the platform; the dock
   const BILL = 7.0, FALL = 7.3, SETTLE = 8.25, AWAY = 8.5;          // the bill comes, its total falls, settles, goes
-  const GO = 8.58, START = 9.12, BETTER = [B(15.5), B(16.25)], TOP = B(17);   // the app leaves the dock, climbs, gets better twice
+  const CARD = AWAY + 0.3, GO = 8.58, START = 9.12;                 // the eval card comes as the app leaves the dock; the app lands on it
+  const VERS = [START, B(15.5), B(16.25), B(17)];                    // a version bar rises, v1 to v4, each scoring higher
   const IN = 11.3, GROW = 11.56, LAND = B(19);                      // into the mark; the mark goes to the end card
 
   // ---------- the line icons (PenguinHarness's own set, src/glyphs.js; mail drawn on the same grid) ----------
@@ -90,6 +91,9 @@ window.TeaserScene = function (world, lockup, B, EN) {
   const APPS = [['robot', L('Harness', 'Harness')], ...SUBS.map((q) => [q[0], q[3]])];
   const ORDER = [0, 2, 3, 4, 5, 6, 7, 8, 1, 9];                    // app → slot: the analytics app sits second, near the curve's start
   const EVOLVES = 8;                                                 // APPS index of the analytics app
+  const SCORES = [62, 74, 85, 93];                                   // its eval score, version by version
+  // the eval card, in its own coordinates: the slot of the app's tile in the header, the bars' baseline, the bars
+  const EV = { x: 960, y: 480, w: 1120, h: 660, tile: [96, 88], base: 578, H: 360, bw: 148, bx: (k) => 176 + 256 * k };
 
   // ---------- build the elements ----------
   const TASKS = [
@@ -157,16 +161,14 @@ window.TeaserScene = function (world, lockup, B, EN) {
       <path class="grid" d="M0 0H1024M0 250H1024"/><path id="bfill" fill="url(#bf)"/><path id="bline" fill="none" stroke="url(#bs)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
       <path id="bbud" class="bud"/><text id="bbt" class="budt" text-anchor="end">${L('预算', 'Budget')} ${money(BUDGET)}</text><circle id="bdot" r="9"/></svg>
   </div>
-  <svg id="evo" viewBox="0 0 1920 1080"><defs>
-    <linearGradient id="ef" gradientUnits="userSpaceOnUse" x1="0" y1="220" x2="0" y2="800"><stop offset="0" stop-color="rgba(47,123,255,.26)"/><stop offset=".55" stop-color="rgba(47,123,255,.07)"/><stop offset="1" stop-color="rgba(47,123,255,0)"/></linearGradient>
-    <linearGradient id="emg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1920" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient></defs>
-    <path class="grid" id="egrid" d="M200 330H1720M200 480H1720M200 630H1720M200 780H1720"/>
-    <mask id="em" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><rect width="1920" height="1080" fill="url(#emg)"/></mask>
-    <path id="efill" fill="url(#ef)" mask="url(#em)"/><path id="eglow" fill="none" stroke="rgba(77,141,255,.25)" stroke-width="18" stroke-linecap="round"/>
-    <path id="eline" fill="none" stroke="#5b9bff" stroke-width="5" stroke-linecap="round"/><path id="enext" fill="none" stroke="#5b9bff" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 14"/></svg>
-  ${[0, 1].map((k) => `<div class="ghost">${k ? '<div class="face f2">' + ic('barChart') + '</div>' : '<div class="face f1">' + ic('barChart') + '</div>'}</div><div class="gtag">v${k + 1}</div>`).join('')}
-  <div id="app"><div class="face f1">${ic('barChart')}</div><div class="face f2">${ic('barChart')}</div><div class="face f3">${ic('barChart')}</div><div class="ring"></div></div>
-  <div id="badge"></div>`;
+  <div id="eval">
+    <div class="eh"><div class="nm">${L('数据分析', 'Analytics')}</div><div class="mt">${L('评测得分', 'Eval score')}</div></div>
+    <span class="pill">${ic('trophy')}${L('评估中心', 'Evaluation Center')}</span>
+    <div class="base"></div>
+    ${SCORES.map((_, k) => `<div class="bar" style="left:${EV.bx(k) - EV.bw / 2}px; width:${EV.bw}px"><div class="hi"></div></div>
+      <div class="sc" style="left:${EV.bx(k) - 100}px"></div><div class="vl" style="left:${EV.bx(k) - 60}px; top:${EV.base + 24}px">v${k + 1}</div>`).join('')}
+  </div>
+  <div id="app"><div class="face f1">${ic('barChart')}</div></div>`;
 
   const $ = (s) => world.querySelector(s), $$ = (s) => [...world.querySelectorAll(s)];
   const E = {
@@ -176,8 +178,7 @@ window.TeaserScene = function (world, lockup, B, EN) {
     plat: $('#plat'), pdiv: $('#pdiv'), ddiv: $('#ddiv'), tiles: $$('.tile.app'), lbls: $$('.lbl'),
     bill: $('#bill'), billV: $('#bill .v'), billN: $('#bill .bn'), dc: $('#bill .dc'), dcT: $('#bill .dc span'),
     bline: $('#bline'), bfill: $('#bfill'), bbud: $('#bbud'), bbt: $('#bbt'), bdot: $('#bdot'), bs: [$('#bs1'), $('#bs2'), $('#bf1'), $('#bf2')],
-    evo: $('#evo'), efill: $('#efill'), emg: $('#emg'), eline: $('#eline'), eglow: $('#eglow'), enext: $('#enext'), egrid: $('#egrid'),
-    ghosts: $$('.ghost'), gtags: $$('.gtag'), app: $('#app'), faces: $$('#app .face'), ring: $('#app .ring'), badge: $('#badge'),
+    eval: $('#eval'), bars: $$('#eval .bar'), his: $$('#eval .hi'), scs: $$('#eval .sc'), vls: $$('#eval .vl'), app: $('#app'),
     name: lockup.querySelector('#name'), sheen: lockup.querySelector('#sheen'),
   };
   const lines = $$('.code .ln');
@@ -229,15 +230,9 @@ window.TeaserScene = function (world, lockup, B, EN) {
   E.bbud.setAttribute('d', `M0 ${budgetY.toFixed(1)}H${CH.w}`); E.bbt.setAttribute('x', CH.w - 4); E.bbt.setAttribute('y', (budgetY - 14).toFixed(1));
   E.bs.forEach((s, i) => s.setAttribute('offset', (budgetY / CH.h + (i % 2 ? 0.0005 : 0)).toFixed(4)));
 
-  // ---------- the rising curve: lower left to upper right; the app rides it and keeps rising ----------
-  const X0 = 240, X1 = 1640, rise = (x) => 820 - 600 * (Math.exp(3 * (x - X0) / (X1 - X0)) - 1) / (Math.exp(3) - 1);
-  const climb = (t) => X0 + (1590 - X0) * (1 - (1 - clamp((t - START) / (IN - START))) ** 1.8);
-  const GROWN = [SIZE.m, SIZE.l, SIZE.xl];
-  const appSize = (t) => {                                          // 96, then 144, then 208, each step with a spring
-    const lv = BETTER.filter((b) => t >= b).length, from = lv ? BETTER[lv - 1] : START;
-    return lv ? lerp(GROWN[lv - 1], GROWN[lv], spring(clamp((t - from) / 0.42))) : GROWN[0];
-  };
-  const curvePath = (x1) => { let d = `M${X0} ${rise(X0).toFixed(1)}`; for (let x = X0 + 10; x < x1; x += 10) d += `L${x} ${rise(x).toFixed(1)}`; return `${d}L${x1.toFixed(1)} ${rise(x1).toFixed(1)}`; };
+  // ---------- the eval card: a bar rises with a small overshoot; the newest one is lit ----------
+  const lift = (u) => (u >= 1 ? 1 : 1 + 2 * (u - 1) ** 3 + (u - 1) ** 2);   // eases out past the top by about 4 %, and back
+  const GREY = [150, 156, 170], PALE = [138, 180, 255];
 
   // ---------- the grain: one fixed noise tile, the same in every frame ----------
   const grain = document.getElementById('grain');
@@ -256,7 +251,7 @@ window.TeaserScene = function (world, lockup, B, EN) {
     // ---- the one Harness: arrives, takes three tasks, steps back, dims, and goes into a tile ----
     {
       const a = at(t, 0, 0.62, quint), back = at(t, PUSH, 0.55), dim = at(t, DIM, 0.3), gone = at(t, FILE, 0.2);
-      const s = lerp(0.965, 1, a) * lerp(1, 0.66, back) * lerp(1, 0.94, dim) * lerp(1, 0.5, gone);
+      const s = lerp(1, 0.66, back) * lerp(1, 0.94, dim) * lerp(1, 0.5, gone);   // it arrives at full size: its text layer is drawn at that size
       put(E.win, 960, 540 + 40 * (1 - a), { s, o: a * lerp(1, 0.55, back) * lerp(1, 0.5, dim) * (1 - gone), blur: 3 * back + 5 * dim, rx: 9 * (1 - a), depth: lerp(1, 0.5, back) });
       if (gone < 1) {
         const off = 272 * at(t, T[2] - 0.06, 0.4, quint);                // the newest two tasks stay in view
@@ -353,7 +348,7 @@ window.TeaserScene = function (world, lockup, B, EN) {
       x = lerp(x, dx, e2); y = lerp(y, DOCK.y, e2); s = lerp(s, SIZE.s / SIZE.m, e2); depth = 1 - e2;
       const g = at(t, IN + 0.1 + 0.018 * (9 - slot), 0.26);         // into the mark's tile
       x = lerp(x, D.tile, g); y = lerp(y, DOCK.y, g); s *= lerp(1, 0.4, g); o *= 1 - at(t, IN + 0.24 + 0.018 * (9 - slot), 0.12);
-      if (i === EVOLVES && t >= GO) o = 0;                          // it is out climbing
+      if (i === EVOLVES && t >= GO) o = 0;                          // it is out, heading its eval card
       put(E.tiles[i], x, y, { s, r, o, blur, depth });
       put(E.lbls[i], px, py + 74, { o: at(t, FILE + 0.34 + 0.03 * slot, 0.24) * (1 - at(t, PARK, 0.14)) });
     });
@@ -361,7 +356,7 @@ window.TeaserScene = function (world, lockup, B, EN) {
     // ---- the bill: the monthly total falls back below the budget and turns blue ----
     {
       const a = at(t, BILL, 0.5, expo), out = at(t, AWAY, 0.3), o = a * (1 - out);
-      put(E.bill, 960, 470 + 34 * (1 - a) - 18 * out, { s: lerp(0.965, 1, a) * lerp(1, 0.97, out), o });
+      put(E.bill, 960, 470 + 34 * (1 - a) - 18 * out, { s: lerp(1, 0.97, out), o });
       if (o > 0) {
         const h = at(t, FALL, SETTLE - FALL), x1 = Math.max(0.004, h) * CH.w, v = cost(h);
         let d = ''; for (let x = 0; x < x1; x += 6) d += `${x ? 'L' : 'M'}${x} ${cy(cost(x / CH.w)).toFixed(1)}`; d += `L${x1.toFixed(1)} ${cy(v).toFixed(1)}`;
@@ -376,49 +371,43 @@ window.TeaserScene = function (world, lockup, B, EN) {
       }
     }
 
-    // ---- the app leaves the dock and climbs, better twice, and keeps rising ----
+    // ---- the eval card: the app leaves the dock and lands as its header; four versions rise, each scoring higher ----
+    let focus = [960, 540];
     {
-      const up = at(t, GO + 0.05, 0.3) * (1 - at(t, IN, 0.22));      // the scene forms while the app is still in the air
-      put(E.evo, 960, 540, { o: up });
-      const x = climb(t), xe = Math.max(x, X0 + 260 * at(t, GO + 0.1, 0.45, quint));   // the first stretch is drawn before the app lands on it
-      if (up > 0) {
-        const d = xe - X0 < 1 ? '' : curvePath(xe); E.eline.setAttribute('d', d); E.eglow.setAttribute('d', d);
-        E.efill.setAttribute('d', d && `${d}L${xe.toFixed(1)} 850L${X0} 850Z`); E.emg.setAttribute('x1', (xe - 420).toFixed(1)); E.emg.setAttribute('x2', xe.toFixed(1));   // the fill fades out toward its end
-        // where it is heading: a short dotted line on from the app, kept inside the safe area
-        const sl = (rise(x + 1) - rise(x - 1)) / 2, n = Math.hypot(1, sl), r0 = 0.62 * appSize(t), sx = x + r0 / n, sy = rise(x) + (r0 * sl) / n;
-        const room = Math.min((SAFE.r - 10 - sx) * n, ((sy - SAFE.t - 10) * n) / -sl), len = Math.max(0, Math.min(110, room)) * at(t, TOP - 0.2, 0.5, quint);
-        E.enext.setAttribute('d', len < 2 ? '' : `M${sx.toFixed(1)} ${sy.toFixed(1)}l${(len / n).toFixed(1)} ${((len * sl) / n).toFixed(1)}`);
-        // the grid draws in from the left while the app flies, bottom line first, a little brighter until the climb is under way
-        E.egrid.setAttribute('d', [780, 630, 480, 330].map((y, k) => `M200 ${y}H${(200 + 1520 * at(t, GO + 0.05 + 0.06 * k, 0.5, quint)).toFixed(1)}`).join(''));
-        E.egrid.style.stroke = `rgba(255,255,255,${(0.054 + 0.05 * (1 - at(t, START + 0.1, 0.5))).toFixed(3)})`;
+      const a = at(t, CARD, 0.5, expo), g = at(t, IN, 0.3);           // it comes in like the bill; at the end it goes into the mark
+      const cx = lerp(EV.x, D.tile, g), cy = lerp(EV.y + 34 * (1 - a), DOCK.y, g), cs = lerp(1, 0.06, g), depth = 1 - g;
+      put(E.eval, cx, cy, { s: cs, o: a * (1 - at(t, IN + 0.12, 0.16)), depth });
+      if (a > 0) {
+        SCORES.forEach((v, k) => {
+          const u = clamp((t - VERS[k]) / 0.45), h = (EV.H * v) / 100 * lift(u), next = VERS[k + 1];
+          const lit = at(t, VERS[k], 0.1) * (next ? 1 - at(t, next, 0.2) : 1);        // the newest bar is the blue one, lit as it rises
+          E.bars[k].style.opacity = at(t, VERS[k], 0.08).toFixed(3);
+          E.bars[k].style.top = `${(EV.base - h).toFixed(2)}px`; E.bars[k].style.height = `${h.toFixed(2)}px`;
+          E.his[k].style.opacity = lit.toFixed(3);
+          const n = k ? Math.round(lerp(SCORES[k - 1], v, quint(u))) : v;            // each score counts up from the one before
+          if (E.scs[k].textContent !== String(n)) E.scs[k].textContent = n;
+          E.scs[k].style.opacity = at(t, VERS[k], 0.15).toFixed(3); E.scs[k].style.top = `${(EV.base - h - 58).toFixed(2)}px`;
+          E.scs[k].style.color = mixc(GREY, WHITE, lit); E.vls[k].style.color = mixc(GREY, PALE, lit);
+          E.vls[k].style.opacity = at(t, VERS[k], 0.15).toFixed(3);
+        });
       }
-      const lv = BETTER.filter((b) => t >= b).length, gather = at(t, IN, 0.3);
-      BETTER.forEach((b, k) => {                                     // the version it has left behind
-        const gx = climb(b), o = at(t, b, 0.12) * 0.34 * (1 - at(t, IN, 0.2));
-        put(E.ghosts[k], gx, rise(gx), { s: GROWN[k] / SIZE.xl, o });
-        put(E.gtags[k], gx, rise(gx) + GROWN[k] / 2 + 30, { o: o * 2 });
-      });
+      // the analytics app: off its dock slot in an arc, growing from its dock size to the header's, into the header's tile slot
       if (t >= GO) {
-        const out = at(t, GO, START - GO + 0.04), slot = ORDER[EVOLVES], fx = D.slot(slot);
-        const from = lv ? BETTER[lv - 1] : START, pop = lv ? Math.sin(Math.PI * clamp((t - from) / 0.3)) * 0.1 : 0;
-        const size = appSize(t);
-        const sz = lerp(SIZE.s, size, inOut(out)) * (1 + pop), ax = lerp(fx, x, inOut(out)), ay = lerp(DOCK.y, rise(x), inOut(out)) - 120 * Math.sin(Math.PI * out);
-        const gx = lerp(ax, D.tile, gather), gy = lerp(ay, DOCK.y, gather), gs = sz * lerp(1, 0.25, gather);
-        put(E.app, gx, gy, { s: gs / SIZE.xl, o: 1 - at(t, IN + 0.18, 0.12), depth: 1 - gather });
-        E.faces.forEach((f, k) => show(f, k === lv ? 1 : k === lv - 1 ? 1 - at(t, from, 0.08) : 0));
-        const ring = lv ? clamp((t - from) / 0.32) : 1;
-        E.ring.style.opacity = (0.8 * (1 - ring)).toFixed(3); E.ring.style.transform = `scale(${(1 + 0.22 * quint(ring)).toFixed(3)})`;
-        const bo = at(t, START, 0.2) * (1 - at(t, IN, 0.12));
-        if (E.badge.textContent !== `v${lv + 1}`) E.badge.textContent = `v${lv + 1}`;
-        E.badge.classList.toggle('top', lv === 2);
-        put(E.badge, gx - gs / 2 - 2, gy - gs / 2 + 4, { o: bo, s: 1 });      // the upper left corner: the curve leaves by the upper right
-      } else { put(E.app, 0, 0, { o: 0 }); put(E.badge, 0, 0, { o: 0 }); }
+        const out = at(t, GO, START - GO + 0.04), fx = D.slot(ORDER[EVOLVES]);
+        const hx = cx + (EV.tile[0] - EV.w / 2) * cs, hy = cy + (EV.tile[1] - EV.h / 2) * cs, hs = SIZE.m * cs;
+        const ax = lerp(fx, hx, inOut(out)), ay = lerp(DOCK.y, hy, inOut(out)) - 90 * Math.sin(Math.PI * out), sz = lerp(SIZE.s, hs, inOut(out));
+        put(E.app, ax, ay, { s: sz / SIZE.xl, o: 1 - at(t, IN + 0.12, 0.16), depth: out < 1 ? 1 : depth });
+        // the light: with the app while it flies, then over the newest bar
+        const bar = EV.x - EV.w / 2 + EV.bx(0) + 256 * (at(t, VERS[1], 0.6) + at(t, VERS[2], 0.6) + at(t, VERS[3], 0.6));
+        const settle = at(t, START, 0.5);
+        focus = [lerp(ax, bar, settle), lerp(ay, 520, settle)];
+      } else put(E.app, 0, 0, { o: 0 });
     }
 
     // ---- the key light follows the focal object; the end card ----
     {
-      const evo = at(t, GO + 0.1, 0.7) * (1 - at(t, IN, 0.4)), ax = climb(t), ay = rise(ax);   // the light goes with the app as it flies
-      const kx = lerp(960, lerp(960, ax, 0.6), evo), ky = lerp(lerp(lerp(540, 470, at(t, DIM, 0.4)), 520, at(t, LIFT, 0.4)), lerp(540, ay, 0.6), evo);
+      const evo = at(t, GO + 0.1, 0.7) * (1 - at(t, IN, 0.4));         // the light goes with the app as it flies, then over the newest bar
+      const kx = lerp(960, lerp(960, focus[0], 0.5), evo), ky = lerp(lerp(lerp(540, 470, at(t, DIM, 0.4)), 520, at(t, LIFT, 0.4)), lerp(540, focus[1], 0.5), evo);
       const flare = t >= HIT ? 0.45 * Math.exp(-(t - HIT) / 0.6) : 0, ko = 0.5 + 0.15 * at(t, DIM, 0.3) + flare + 0.1 * at(t, GROW, 0.4);
       const kyy = lerp(ky, END[1] + 20, at(t, GROW, LAND - GROW));
       key.style.transform = `translate(${(kx - 900).toFixed(1)}px, ${(kyy - 620).toFixed(1)}px)`;
@@ -431,5 +420,5 @@ window.TeaserScene = function (world, lockup, B, EN) {
   };
 
   const SUBT = SUBS.map((_, i) => SUB(i));
-  return { draw, OCTO, T, TASKS, PUSH, SUBT, DIM, HIT, DL, DONE, LIFT, FILE, PARK, BILL, FALL, SETTLE, AWAY, GO, START, BETTER, TOP, IN, LAND, SAFE };
+  return { draw, OCTO, T, TASKS, PUSH, SUBT, DIM, HIT, DL, DONE, LIFT, FILE, PARK, BILL, FALL, SETTLE, AWAY, GO, START, VERS, IN, LAND, SAFE };
 };

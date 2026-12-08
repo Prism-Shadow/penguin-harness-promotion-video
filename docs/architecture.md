@@ -58,14 +58,18 @@ of the window steps down so the failed card is the one thing to look at. Niche A
 land around it, each with its monthly price, and the monthly total climbs past the budget. PenguinHarness lands in the
 middle with a light sweep, and a download completes beside an open-source cue. The subscriptions shrink into uniform app
 tiles that file into one platform under the mark, and the platform becomes the dock. A Token bill: the same monthly total
-falls back below the budget line and turns from red to blue. One app leaves the dock and climbs a rising curve, better
-twice (v1, v2, v3), and keeps rising. Everything goes into the mark, and the mark settles on the end card.
+falls back below the budget line and turns from red to blue. One app leaves the dock and lands as the header of its eval
+card from the Evaluation Center: four version bars, v1 to v4, rise one after another, each scoring higher (62, 74, 85,
+93), and the newest is lit blue. Everything goes into the mark, and the mark settles on the end card.
 
 The look: a graphite room with one soft key light in the brand blue that follows the focal object, a fixed grain,
 hairline edges and layered shadows, a slow camera push in each shot (the dock does not move), eased and sprung motion.
 Everything but fills and light stays inside x 120–1800 and y 90–990, also in motion and under the push. Tiles come in
 four sizes only: 64, 96, 144 and 208 px. The mark, the tile and the name, is one element (`#mark`) that only moves and
-scales, so it looks the same when it lands, at the head of the platform, on the dock and on the end card.
+scales, so it looks the same when it lands, at the head of the platform, on the dock and on the end card. Cards and
+text that move or scale slowly sit on their own compositor layer (`will-change: transform`), so they glide instead of
+snapping to whole pixels. The mark is the exception: it scales from the dock to the end card, and a layer drawn at one
+size would blur.
 
 For stills, `scripts/teaser.sh --build zh`, then `FILM=build/teaser-zh scripts/stills.sh <tag> 0,2.5,5`.
 

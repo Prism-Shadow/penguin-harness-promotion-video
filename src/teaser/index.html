@@ -23,6 +23,8 @@
   #grain { position: absolute; inset: 0; opacity: .045; pointer-events: none; z-index: 50; }
   #world { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
   #world > * { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; }
+  /* text that moves or scales slowly sits on its own layer, so it glides instead of snapping to whole pixels */
+  .win, .sub, #total, #dl, .lbl, #bill, #eval, .row { will-change: transform; }
   .ic { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; display: block; }
   .num, .pr, #total .n, #bill .bn { font-family: "Inter", sans-serif; font-variant-numeric: tabular-nums; }
   .ok { color: #6fa3ff; } .bad { color: #ff7070; }
@@ -128,19 +130,26 @@
   .budt { font: 400 19px "PH MiSans", "Inter"; fill: rgba(255,255,255,.55); }
   #bdot { filter: drop-shadow(0 0 10px currentColor); stroke: rgba(255,255,255,.85); stroke-width: 3; }
 
-  /* the curve, and the app that rides it, better each time */
-  #evo { width: 1920px; height: 1080px; overflow: visible; }
-  #app, .ghost { width: 208px; height: 208px; }
+  /* the eval card: one app's score, version by version; the newest bar is lit */
+  #eval { width: 1120px; height: 660px; box-sizing: border-box; border-radius: 32px; background: linear-gradient(180deg, rgba(26,28,34,.92), rgba(16,18,22,.92));
+    border: 1px solid rgba(255,255,255,.09); box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 60px 130px -40px rgba(0,0,0,.95); }
+  #eval > * { position: absolute; }
+  #eval .eh { left: 167px; top: 56px; } #eval .nm { font-size: 30px; font-weight: 500; line-height: 1; } #eval .mt { margin-top: 12px; font-size: 20px; line-height: 1; color: rgba(255,255,255,.5); }
+  #eval .pill { right: 47px; top: 69px; height: 36px; padding: 0 18px; border-radius: 18px; border: 1px solid rgba(255,255,255,.12); display: flex; align-items: center; gap: 9px;
+    font-size: 18px; color: rgba(255,255,255,.64); white-space: nowrap; } #eval .pill .ic { font-size: 19px; }
+  #eval .base { left: 47px; right: 47px; top: 578px; height: 1px; background: rgba(255,255,255,.12); }
+  .bar { top: 578px; height: 0; box-sizing: border-box; border-radius: 16px 16px 6px 6px; background: linear-gradient(180deg, #2c313c, #1b1e25 80%);
+    border: 1px solid rgba(255,255,255,.1); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+  .bar .hi { position: absolute; inset: -1px; border-radius: inherit; opacity: 0; background: linear-gradient(180deg, #4b93ff, #0a4fd8 85%); border: 1px solid rgba(170,200,255,.45);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 0 64px rgba(47,123,255,.42), 0 24px 50px -20px rgba(10,60,200,.6); }
+  .sc { width: 200px; text-align: center; font: 600 46px/46px "Inter"; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .vl { width: 120px; text-align: center; font: 500 22px/1 "Inter"; }
+
+  /* the app that leaves the dock to head its eval card */
+  #app { width: 208px; height: 208px; }
   .face { position: absolute; inset: 0; box-sizing: border-box; border-radius: 52px; display: grid; place-items: center; font-size: 96px; }
   .face .ic { stroke-width: 1.7; }
   .f1 { color: rgba(255,255,255,.9); background: linear-gradient(155deg, #2a2e38, #16181e 72%); border: 2px solid rgba(255,255,255,.11); box-shadow: inset 0 2px 0 rgba(255,255,255,.1), 0 30px 60px -24px rgba(0,0,0,.8); }
-  .f2 { color: #fff; background: linear-gradient(155deg, #3a86ff, #0a4fd8 75%); border: 2px solid rgba(160,195,255,.35); box-shadow: inset 0 2px 0 rgba(255,255,255,.25), 0 0 70px rgba(47,123,255,.45), 0 30px 60px -24px rgba(0,0,0,.7); }
-  .f3 { color: #0a5cff; background: linear-gradient(160deg, #ffffff, #e3eaf7); border: 2px solid rgba(255,255,255,.9); box-shadow: inset 0 -3px 0 rgba(10,40,110,.12), 0 0 110px rgba(47,123,255,.6), 0 30px 60px -24px rgba(0,0,0,.6); }
-  .f3 .ic { stroke-width: 2; }
-  #app .ring { position: absolute; inset: -6px; border-radius: 58px; border: 3px solid rgba(110,165,255,.9); opacity: 0; }
-  .gtag { font: 500 22px/1 "Inter"; color: rgba(255,255,255,.4); }
-  #badge { height: 40px; padding: 0 14px; border-radius: 20px; font: 600 22px/40px "Inter"; color: rgba(255,255,255,.92); background: rgba(40,44,54,.9); border: 1px solid rgba(255,255,255,.16); }
-  #badge.top { background: #1f6bff; border-color: rgba(170,200,255,.6); color: #fff; }
 
   /* the mark: the tile and the name, laid out once at the end-card size; the scene only moves and scales it */
   #mark { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 62px; white-space: nowrap; transform-origin: 0 0; opacity: 0; z-index: 10; }
@@ -234,8 +243,8 @@ V:HAT inst=drums kit=pop gain=0.6
   OM.sfx('slide', film.FALL, { gain: 0.18, dur: film.SETTLE - film.FALL });                                   // the total falls
   OM.sfx('ding', film.SETTLE, { gain: 0.3, note: 4 });
   OM.sfx('pop', film.GO + 0.04, { gain: 0.32 });                                                              // the app leaves the dock
-  OM.sfx('whoosh', film.GO + 0.29, { gain: 0.2 });                                                            // the bill goes as the app swoops to the curve
-  [...film.BETTER, film.TOP].forEach((t, k) => OM.sfx('ding', t, { gain: 0.3, note: 2 * k, pan: 0.25 * k })); // better, better, and on up
+  OM.sfx('whoosh', film.GO + 0.29, { gain: 0.2 });                                                            // the bill goes as the app swoops to its eval card
+  film.VERS.slice(1).forEach((t, k) => OM.sfx('ding', t + 0.04, { gain: 0.3, note: [2, 3, 6][k], pan: 0.1 * k })); // one rising ding per new version: G, A, D over the score's G, A, Bm
   OM.sfx('whoosh', film.IN + 0.18, { gain: 0.35 });
   OM.sfx('impact', film.LAND, { gain: 0.4 });
   window.__timelines = window.__timelines || {};
