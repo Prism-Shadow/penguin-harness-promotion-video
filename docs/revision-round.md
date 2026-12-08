@@ -32,7 +32,7 @@ the tools for looking at a render:
 
 ```sh
 tests/jitter.sh zh 30; tests/jitter.sh en 30   # resting passages (tests/jitter-<lang>.txt) must say distinct=1/…
-ONLY=market-grid tests/jitter.sh en 30         # re-check named passages only
+ONLY=market tests/jitter.sh en 30             # re-check named passages only
 node tests/overflow.mjs zh; node tests/overflow.mjs en   # text and icons that leave their panel (run `. scripts/env.sh` first)
 tests/final-checks.sh                          # delivery checks on both cuts: en-check, wording, loudness, peaks, onsets, lag
 tests/en-check.sh                              # no Chinese and no Token-bonus line in the English cut

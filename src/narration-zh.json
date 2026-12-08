@@ -1,11 +1,11 @@
 [
- {"id": "s01", "act": 1, "sub": "快 2027 年了，总不能还在拿 AI 画“鹈鹕骑车”吧？", "tts": "快二零二七年了，总不能还在拿 AI 画鹈鹕骑车吧？", "from": "v3"},
+ {"id": "s01", "act": 1, "sub": "快 2027 年了，总不能还在拿 AI 画“鹈鹕骑车”吧？", "tts": "快二零二七年了，总不能还在拿 AI 画鹈鹕骑车吧？", "from": "v7"},
  {"id": "s02", "act": 1, "sub": "当你让 AI 接管越来越多的繁琐事务，|就会发现，光有一套 Harness 是不够的。", "tts": "当你让 AI 接管越来越多的繁琐事务，就会发现，光有一套 Harness 是不够的。", "from": null},
  {"id": "s03", "act": 1, "sub": "写代码的做不好运营，做运营的又回不好邮件。", "tts": "写代码的做不好运营，做运营的又回不好邮件。", "from": null},
  {"id": "s04", "act": 1, "sub": "可如果去订阅各种垂域 AI 应用，|每个月又会多出一大笔账单。", "tts": "可如果去订阅各种垂域 AI 应用，每个月又会多出一大笔账单。", "from": null},
  {"id": "s05", "act": 1, "sub": "之前，DeepSeek Harness 掀起了“人人都能改造 Harness”的浪潮。", "tts": "之前，DeepSeek Harness 掀起了人人都能改造 Harness 的浪潮。", "from": null},
  {"id": "s06", "act": 1, "sub": "而今天，我们正式开源 PenguinHarness，|一个持续自进化的 Harness OS。", "tts": "而今天，我们正式开源 Penguin Harness，一个持续自进化的 Harness OS。", "from": null},
- {"id": "s07", "act": 2, "sub": "为什么要做 Harness 的操作系统？", "tts": "为什么要做 Harness 的操作系统？", "from": null},
+ {"id": "s07", "act": 2, "sub": "为什么要做 Harness 的操作系统？", "tts": "为什么要做 Harness 的操作系统？", "from": "v7"},
  {"id": "s08", "act": 2, "sub": "随着大模型成为核心资产和竞争力，|每一个应用都将成为一个 Harness。", "tts": "随着大模型成为核心资产和竞争力，每一个应用都将成为一个 Harness。", "from": null},
  {"id": "s09", "act": 2, "sub": "如果任由十几个散装 Harness 各自为战，|它们就会抢占算力、浪费 Token。", "tts": "如果任由十几个散装 Harness 各自为战，它们就会抢占算力、浪费 Token。", "from": null},
  {"id": "s10", "act": 2, "sub": "因此，我们用一套 Harness OS，|统一所有 Harness 的构建与进化。", "tts": "因此，我们用一套 Harness OS，统一所有 Harness 的构建与进化。", "from": null},

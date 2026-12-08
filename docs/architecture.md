@@ -37,6 +37,11 @@ scripts/finalize.sh zh                     # voice over the ducked score, -16 LU
 A picture-only change needs only the last four steps; `build_audio.py` is needed again when a clip or the
 narration's timing changes, and once in every fresh clone.
 
+`build_audio.py --draft` lays the picture out before the voice exists: it estimates every line's length from its text
+and writes only `build/<lang>/timeline.js`, marked `"draft": true`, with no voice and no subtitles file. Use it to block
+out new or rewritten lines, then build again without it once the clips are recorded, and check the timing on the real
+voice before rendering.
+
 The result is `dist/penguinharness-promo-<lang>.mp4` (1080p, H.264 + AAC), `-<lang>-720p.mp4` and `.srt`. Everything in
 `build/` and `dist/` can be deleted; the scripts make it again.
 
@@ -68,27 +73,37 @@ For stills, `scripts/teaser.sh --build zh`, then `FILM=build/teaser-zh scripts/s
 ## Editing the scenes
 
 - `src/index.html` is the only place scenes are edited. `scripts/make-lang.sh` copies it into `build/<lang>/` with a
-  `lang.js` that sets `window.LANG`. Inside `index.html`, `L(zh, en)` picks a string, `DICT` turns every Chinese text
-  node into its English string in the English cut, and `CMAP` maps each Chinese timing anchor to the English phrase
-  that lands at the same moment. The English cut hides the 50-yuan Token line (`#note`).
-- Every scene is a `<section class="scene">`, one per beat, in film order: `#scA` pelican, `#scB` three generations,
-  `#scHero` the reveal, `#scC` why an OS for Harnesses, `#scD` scattered Harnesses, `#scE` Harness apps settling into one
-  framework, one of them opened up, `#scF` scheduler + the token bill, `#scK` shared memory and Trace, `#scG` the personal
-  OS, wish-style programming and tuning, `#scW` apps joining into a workflow and evolving as a swarm, `#scL` apps
-  reaching every RSI algorithm through PenguinHarness, `#scH` the three columns, `#scI` app market, `#scQ` the galaxy of
-  personal desktops, `#scJ` end card. Timeline labels `scene:<id>` name them in the studio
-  (`scripts/om studio build/zh`); the studio edits `build/zh/index.html`, so carry its changes back to `src/index.html`
-  before `scripts/make-lang.sh` copies over them.
+  `lang.js` that sets `window.LANG`. Inside `index.html`, every on-screen string is written as `L(zh, en)`, and `CMAP`
+  maps each Chinese timing anchor to the English phrase that lands at the same moment. The English cut leaves out the
+  50-yuan Token line (`#note`).
+- Every scene is a `<section class="scene">`, one per beat, in film order: `#scPelican` the ghost year and the pelican,
+  `#scOne` one Harness taking on more and getting the operations and the email wrong, `#scSubs` the pile of AI
+  subscriptions, `#scWave` the wave of reworked Harnesses, `#scHero` the reveal, `#scAsk` the question, `#scApps` Harness
+  apps, `#scUnify` many Harnesses fighting over the machine and one OS to build and evolve them, `#scSched` what the OS
+  schedules (model Token and Agent Memory), `#scShare` apps sharing resources and knowledge, `#scPersonal` everyone's
+  own OS and wish-style programming, `#scRSI` wish-style tuning, from a straw hut to a skyscraper, `#scFlow` apps joined into a workflow that evolves as a swarm, `#scCore` the three principles, `#scArch` files
+  and the separation of storage and compute, `#scCli` the CLI against a pile of tool definitions, `#scLoop` the RSI loop
+  and its algorithms, `#scMarket` the app market, `#scLocal` the local Harness OS, `#scStars` the GitHub stars, `#scSite`
+  the download page, `#scEnd` the end card. `shot()` puts a `scene:<name>` timeline label on each, which names it in the
+  studio (`scripts/om studio build/zh`); the studio edits `build/zh/index.html`, so carry its changes back to
+  `src/index.html` before `scripts/make-lang.sh` copies over them.
+- `window.SHOTS` lists every shot as `{name, start, end}` once the page has loaded, for review tools: stills at the
+  middle and at the rest of each shot, and the stillness check's passages (`tests/jitter-<lang>.txt`).
 - What evolves on screen is the apps, each a Harness with its own version number. The OS is where they run, share and
   get scheduled; it has no version of its own.
 - Timing is anchored to the voice: `S('s07')` is when line s07 starts, `F('s09', 0.45)` a share of the way through
   it, `C('我们把无数个')` when the subtitle cue holding that phrase starts. A re-recorded line moves its picture
   with it in both languages.
-- `#space` is the moving background behind every dark scene (aurora, three depths of stars, particles), drawn from
-  time in `OM.clock(...)` at the end of the file, like typing text, logs, counters and the subtitles.
-  `window.FREEZE_BG` and `window.NO_TWINKLE` (set by `tests/jitter.sh`) freeze it so the stillness check sees content only.
+- The background is still: graphite, one blue key light per scene (`#<scene>-key`) and a fixed tile of grain drawn
+  once, so a resting shot is pixel-identical from frame to frame. Whatever changes with time (typing, counters,
+  meters, moving dots and the subtitles) is drawn in `OM.clock(...)` near the end of the file, and writes the page only
+  when its text changes. `tests/jitter.sh` still sets `window.FREEZE_BG` and `window.NO_TWINKLE`; the film no longer
+  reads them.
+- Every shot pushes in slowly and settles at least `REST` (1.2 s) before its cut, and every movement in it lands by
+  then, so the last stretch of each shot holds still.
 - Layout sits on one grid: 120 px outer margins, 12 columns of 118 px with 24 px gutters, headline lines at 84 and
   124, the content floor at 880 and the subtitle line at 966 (`scripts/guides.sh` draws it over stills).
-- End-card values are composition variables: `scripts/om vars src`, `scripts/om set siteNote="…" src`.
+- The GitHub address and the download address are composition variables: `scripts/om vars src`,
+  `scripts/om set siteUrl="…" src`.
 - The "Made with huashu-motion" signature stays off (`data-om-signature="off"` on `<html>`).
 - Pauses between lines are constants at the top of `scripts/build_audio.py` (`LEAD`, `GAP`, `GAP_SOFT`, `GAP_ACT`, `TAIL`).
