@@ -554,27 +554,30 @@
     const g = 820, line = (d, c, w = 1.6) => `<path d="${d}" stroke="${c}" stroke-width="${w}"/>`;
     const win = (x0, y0, cols, rows, dx, dy, w, h, c) => { let s = ''; for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) s += `<rect x="${x0 + k * dx}" y="${y0 + r * dy}" width="${w}" height="${h}" rx="1.5" stroke="${c}" stroke-width="1.2"/>`; return s; };
     const dim = 'rgba(255,255,255,.34)', mid = 'rgba(255,255,255,.55)', hi = '#9cc0ff';
-    // v1, a thatched hut: a steep straw roof bulging a little, fine straw strokes in three courses that fan out from the
-    // ridge, a ragged eave, a tuft at the top, rough low walls and a low arched doorway
+    // v1, a thatched hut that reads at phone size: a squat, rounded straw roof (a beehive, not a tent), two courses of
+    // bold straw strokes fanning from the ridge, a thick ragged eave, a tuft at the top, rough low walls and a low arched
+    // door; drawn at 1.16x about its foot (widths are set so the outline renders as fine as the other buildings')
     const hut = (() => {
-      const ax = 420, ay = g - 156, H = 118, Wd = 70, P = (u, v) => [ax + v * Wd * u, ay + H * u], f = (n) => n.toFixed(1);
-      const straw = 'rgba(255,255,255,.28)', roof = 'rgba(255,255,255,.42)';
+      const K = 1.16, ax = 420, ay = g - 140, E = g - 44, H = 96, Wd = 72, f = (n) => n.toFixed(1);
+      const P = (u, v) => [ax + v * Wd * u, ay + H * u];
+      const straw = 'rgba(255,255,255,.4)', roof = 'rgba(255,255,255,.44)', w = (px) => px / K;
       let st = '';
-      for (const u of [0.36, 0.6, 0.86]) {
-        const n = Math.floor((Wd * u) / 9);
-        for (let k = -n; k <= n; k++) { const v = ((k * 9) / (Wd * u)) * 0.92, [x0, y0] = P(u - 0.13, v), [x1, y1] = P(u, v); st += `M${f(x0)} ${f(y0)} L${f(x1)} ${f(y1)}`; }
+      for (const u of [0.5, 0.86]) {
+        const n = Math.floor((Wd * u) / 15);
+        for (let k = -n; k <= n; k++) { const v = ((k * 15) / (Wd * u)) * 0.85, [x0, y0] = P(u - 0.22, v), [x1, y1] = P(u, v); st += `M${f(x0)} ${f(y0)} L${f(x1)} ${f(y1)}`; }
       }
-      const course = [0.37, 0.61].map((u) => { const [xl, y] = P(u, -0.95), [xr] = P(u, 0.95); return `M${f(xl)} ${f(y)} Q${ax} ${f(y + 5)} ${f(xr)} ${f(y)}`; }).join('');
-      let fringe = `M350 ${g - 38}`;
-      for (let x = 350, i = 0; x < 490; i++) { x += 5; fringe += ` L${x} ${g - (i % 2 ? 38 : 32)}`; }
-      return `<g id="b0">`
-        + line(`M375 ${g} L373 ${g - 15} L376 ${g - 27} L375 ${g - 32} M465 ${g} L467 ${g - 13} L464 ${g - 25} L465 ${g - 32}`, dim)
-        + line(`M381 ${g - 10} h12 M386 ${g - 22} h9 M446 ${g - 8} h11 M443 ${g - 19} h13`, 'rgba(255,255,255,.2)', 1.1)
-        + line(`M409 ${g} V${g - 18} Q421 ${g - 30} 433 ${g - 18} V${g}`, dim)
-        + line(`M350 ${g - 38} Q372 ${g - 96} ${ax} ${ay} Q468 ${g - 96} 490 ${g - 38}`, roof)
-        + line(fringe, roof, 1.2) + line(st, straw, 1) + line(course, straw, 1)
-        + line(`M${ax} ${ay} l-6 -9 M${ax} ${ay} v-12 M${ax} ${ay} l6 -9`, roof, 1.3)
-        + `</g>`;
+      const [cl, cy] = P(0.56, -0.92), [cr] = P(0.56, 0.92);
+      let fringe = `M348 ${E}`;
+      for (let x = 348, i = 0; x < 492; i++) { x += 6; fringe += ` L${x} ${E + (i % 2 ? 0 : 7)}`; }
+      return `<g id="b0"><g transform="translate(${ax} ${g}) scale(${K}) translate(${-ax} ${-g})">`
+        + line(`M376 ${g} L374 ${g - 14} L377 ${g - 27} L376 ${g - 37} M464 ${g} L466 ${g - 12} L463 ${g - 25} L464 ${g - 37}`, dim, w(1.6))
+        + line(`M382 ${g - 11} h12 M387 ${g - 25} h9 M445 ${g - 9} h11 M442 ${g - 23} h13`, 'rgba(255,255,255,.24)', w(1.4))
+        + line(`M409 ${g} V${g - 16} Q421 ${g - 30} 433 ${g - 16} V${g}`, dim, w(1.6))
+        + line(`M348 ${E} Q363 ${g - 106} ${ax} ${ay} Q477 ${g - 106} 492 ${E} Z`, roof, w(1.7))
+        + line(fringe, roof, w(1.5))
+        + line(st, straw, w(2.6)) + line(`M${f(cl)} ${f(cy)} Q${ax} ${f(cy + 6)} ${f(cr)} ${f(cy)}`, straw, w(2))
+        + line(`M${ax} ${ay} l-7 -10 M${ax} ${ay} v-13 M${ax} ${ay} l7 -10`, roof, w(2))
+        + `</g></g>`;
     })();
     const house = `<g id="b1">${line(`M600 ${g} V${g - 150} L680 ${g - 214} L760 ${g - 150} V${g}`, dim)}${line(`M590 ${g - 146} L680 ${g - 222} L770 ${g - 146}`, dim)}${win(622, g - 130, 3, 2, 44, 52, 28, 32, dim)}${line(`M666 ${g} V${g - 34} H694 V${g}`, dim)}</g>`;
     const mid8 = `<g id="b2">${line(`M860 ${g} V${g - 360} H1040 V${g}`, mid)}${line(`M850 ${g - 360} H1050 M900 ${g - 360} V${g - 384} H1000 V${g - 360}`, mid)}${win(880, g - 336, 4, 9, 38, 34, 24, 20, mid)}</g>`;
