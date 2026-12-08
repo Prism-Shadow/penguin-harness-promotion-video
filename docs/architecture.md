@@ -46,6 +46,18 @@ voice before rendering.
 The result is `dist/penguinharness-promo-<lang>.mp4` (1080p, H.264 + AAC), `-<lang>-720p.mp4` and `.srt`. Everything in
 `build/` and `dist/` can be deleted; the scripts make it again.
 
+Two switches build a variant of the cut from the same source, for comparison (`scripts/variant.sh`): `THEME=light`
+the light theme and `MUSIC=A|B|C` one of three candidate scores. With either set, `make-lang.sh`, `build.sh`,
+`render.sh` and `finalize.sh` work in `build/<lang>-light/` (or `-music-A`, and so on) and write
+`dist/penguinharness-promo-<lang>-light.mp4`; the variant shares its language's voice and timeline. A candidate score
+needs no picture of its own:
+
+```sh
+THEME=light scripts/render.sh zh                        # dist/penguinharness-promo-zh-light.mp4 and -720p
+MUSIC=A scripts/build.sh zh                             # build/zh-music-A/assets/sound.wav
+MUSIC=A scripts/finalize.sh zh build/zh/out/<render>.mp4   # the dark picture with score A: dist/penguinharness-promo-zh-music-A.mp4
+```
+
 ## The teaser
 
 `make teaser` renders the 15-second teaser into `dist/penguinharness-teaser-<lang>.mp4` (`scripts/teaser.sh`). It is a
@@ -96,14 +108,34 @@ For stills, `scripts/teaser.sh --build zh`, then `FILM=build/teaser-zh scripts/s
   with a slight push and blur), and the next starts to appear only then (`gone`), fading in over `IN` (0.45 s); the
   cut stays where it was, so the rest before it, the voice and the subtitles are unchanged. The pelican's way out is
   its wipe. `tests/cuts.sh` (part of `make test`) steps through every frame and fails if one shows two scenes.
-- The picture comes first, then what the voice names. Every part of a shot is on screen from its cut, and the camera's
-  entrance is its arrival. A part not yet named is quiet, at opacity `Q` (0.55); `lit(el, t)` brings it up when the
-  narration reaches it and `dim(el, t)` lets it step back when the narration moves on, so the part being named is the
-  one focal point. Things still arrive on their cue only where the arriving is the content: the pelican drawn, the
-  subscriptions piling up, the forks spreading, the mark landing, the hut growing into a tower, the star count, and inside
-  a shot the Harness OS window the dozen Harnesses fly into and the app a wish assembles. Where the motion is the
-  point, the picture is whole and what grows is a state: in s02 the queue floods, the load runs into the red and the
-  work in progress stalls; in s09 a dozen unlike Harnesses, scattered at odd angles, fight over one shared compute bar.
+- The picture comes first, then what the voice names. Every part of a shot is on screen, at full strength, from its
+  cut, and the camera's entrance is its arrival; nothing is darkened to make a point. As the narration reaches a part,
+  `lit(el, t)` marks it and `unlit(el, t)` takes the mark away when the narration moves on, so one part carries it at a
+  time; `pass(el, t)` marks a part for a moment, for a run of parts named together (the dozen Harnesses, the
+  algorithms, the workflow's columns, the files). The mark is two numbers the timeline moves between 0 and 1 and the
+  stylesheet reads: `--hlo`, on a surface (a window, card, tile, module or cover), draws a blue edge and a soft blue
+  glow dropped a little below it, as if the part were lifted, and on a pane a faint blue wash; `--hl`, which inherits,
+  turns the part's label, readout or line to the accent and passes the mark to a child surface where the part is a
+  wrapper (an app's tile, a market cover, the laptop's screen glow). The mark only colours: it neither moves nor
+  scales text, and every one is in place before its shot's resting stretch. Things still arrive on their cue only
+  where the arriving is the content: the pelican drawn, the subscriptions piling up, the forks spreading, the mark
+  landing, the hut growing into a tower, the star count, and inside a shot the Harness OS window the dozen Harnesses
+  fly into and the app a wish assembles. Where the motion is the point, the picture is whole and what grows is a
+  state: in s02 the queue floods, the load runs into the red and the work in progress stalls; in s09 a dozen unlike
+  Harnesses, scattered at odd angles, fight over one shared compute bar.
+- Two themes come from this one page, dark (the cut) and light (`window.THEME = 'light'`, which sets
+  `data-theme="light"` on `<html>`). Lines, faint fills and greys are drawn in `--ink`, the theme's text colour as an
+  r,g,b triplet, and shadows in `--shade` scaled by `--shk`; the light theme redefines these and the palette, and one
+  block at the end of the stylesheet covers the rules with colours of their own (window and tile fills, the laptop, the
+  desktops, the send buttons). Colours given as SVG attributes in the script use `INK` and `HI`, and the key light has
+  30 % of its strength on the light stage. A terminal (`.keep-dark`) keeps the dark palette inside the light theme. Text
+  in the light theme keeps at least 4.5:1 against white; `--t3` is the faintest.
+- The score is synthesized by huashu-motion from the timeline (`OM.music`, near the end of the file): cinematic, 96 BPM,
+  opening up with the reveal. `window.MUSIC` picks one of three brighter candidates from `SCORES` instead, all major,
+  between 104 and 118 BPM and without the riser into the reveal: A the mallet style with piano, pluck and harp leads
+  (104 BPM, D major), B the synth-pop pulse (118 BPM, C major), C the acoustic style with marimba and glockenspiel
+  leads (108 BPM, G major). The synthesizer starts each scene's bar on its cut, so the beat bends at the cuts, by as
+  much as 0.12–0.15 s whatever the tempo.
 - s18–s20 each carry a title (`.kick`, top left at 220, 84, 40 px) naming the principle in the line's own words,
   numbered as on the s17 cards.
 - What evolves on screen is the apps, each a Harness with its own version number. The OS is where they run, share and
@@ -111,7 +143,7 @@ For stills, `scripts/teaser.sh --build zh`, then `FILM=build/teaser-zh scripts/s
 - Timing is anchored to the voice: `S('s07')` is when line s07 starts, `F('s09', 0.45)` a share of the way through
   it, `C('统一所有')` when the subtitle cue holding that phrase starts. A re-recorded line moves its picture
   with it in both languages.
-- The background is still: graphite, one blue key light per scene (`#<scene>-key`) and a fixed tile of grain drawn
+- The background is still: graphite (off-white in the light theme), one blue key light per scene (`#<scene>-key`) and a fixed tile of grain drawn
   once, so a resting shot is pixel-identical from frame to frame. Whatever changes with time (typing, counters,
   meters, moving dots and the subtitles) is drawn in `OM.clock(...)` near the end of the file, which touches the page
   only when a value actually changes. `tests/jitter.sh` still sets `window.FREEZE_BG` and `window.NO_TWINKLE`; the film no longer

@@ -52,6 +52,21 @@ scripts/strip.sh dist/penguinharness-promo-zh.mp4 88 2 10 build/review/strip.png
 
 Everything these write goes to `build/review/`, which is not committed.
 
+## Compare a variant
+
+The light theme and the candidate scores (`docs/architecture.md`, "From source to film") are rendered beside the cut,
+never over it: their folders and files carry the variant's name.
+
+```sh
+THEME=light scripts/render.sh zh                          # the light cut: dist/penguinharness-promo-zh-light.mp4
+FILM=build/zh-light scripts/stills.sh zh-light 6,45,56    # stills of the light theme
+MUSIC=B scripts/build.sh zh && MUSIC=B scripts/finalize.sh zh build/zh/out/<render>.mp4   # score B over the dark picture
+```
+
+`make test` checks the dark cut. Look at a variant by eye before showing it. Once one is chosen, it becomes the cut by
+changing the default in `src/index.html`: the light palette moves to `:root`, or the chosen entry of `SCORES` becomes
+the `OM.music` call.
+
 ## Publish
 
 1. Before merging, make sure the branch is up to date with `main` and that the renders you will publish came from its

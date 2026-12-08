@@ -17,15 +17,38 @@
 </style>
 <style>
   /* ============ the look: graphite stage, one soft key light, hairline product surfaces ============ */
-  :root {
-    --bg: #090a0d;
-    --t1: rgba(255,255,255,.92); --t2: rgba(255,255,255,.64); --t3: rgba(255,255,255,.40); --t4: rgba(255,255,255,.14);
-    --hair: rgba(255,255,255,.08); --hair2: rgba(255,255,255,.05);
+  /* Two themes from one page: dark (graphite, the default) and light (window.THEME = 'light', set by
+     scripts/make-lang.sh, puts data-theme="light" on <html>). Lines, faint fills and greys are drawn in --ink, the
+     theme's text colour as an r,g,b triplet; a custom property that uses another one is worked out where it is
+     declared, so a scope that changes --ink (a terminal kept dark in the light theme) declares the greys again. */
+  :root, .keep-dark {
+    --ink: 255,255,255;
+    --t1: rgba(var(--ink),.92); --t2: rgba(var(--ink),.64); --t3: rgba(var(--ink),.40); --t4: rgba(var(--ink),.14);
+    --hair: rgba(var(--ink),.08); --hair2: rgba(var(--ink),.05);
     --blue: #015dfc;          /* the logo's blue */
     --blue-hi: #3b7cff;       /* the same hue lifted, for strokes and glows on graphite */
     --blue-tx: #8ab0ff;       /* accent text on graphite */
+    --blue-soft: #dbe7ff;     /* text on a blue fill */
     --red: #ff5f57;           /* failed or over budget, nothing else */
+    --red-tx: #ff8a84;        /* red text (a figure over budget) */
     --surface: #121318; --surface2: #17191f; --surface3: #1d2027;
+  }
+  :root {
+    --bg: #090a0d;
+    --shade: 0,0,0; --shk: 1;  /* shadows: their colour, and a scale on every shadow's strength */
+    --hlg: .55;               /* the strength of the glow under a part being named */
+  }
+  /* light: warm off-white stage, white windows with hairlines and soft shadows, near-black text (every grey used for
+     text keeps at least 4.5:1 on white), the same blue key and the same red */
+  html[data-theme="light"] {
+    --ink: 18,22,31;
+    --bg: #f1f0ec;
+    --t1: rgba(var(--ink),.92); --t2: rgba(var(--ink),.72); --t3: rgba(var(--ink),.62); --t4: rgba(var(--ink),.16);
+    --hair: rgba(var(--ink),.10); --hair2: rgba(var(--ink),.07);
+    --blue-hi: #2f6ef6; --blue-tx: #0d58ec; --blue-soft: #0b4fd6;
+    --red: #d6363b; --red-tx: #c62f34;
+    --surface: #ffffff; --surface2: #f7f8fa; --surface3: #eef0f3;
+    --shade: 28,36,58; --shk: .3; --hlg: .38;
   }
   html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--bg); }
   #film { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--t1);
@@ -37,7 +60,7 @@
   .cam, .push { position: absolute; inset: 0; transform-origin: 50% 46%; will-change: transform; }
   .abs { position: absolute; }
   .key { position: absolute; border-radius: 50%; pointer-events: none; }
-  #vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 95% at 50% 44%, rgba(0,0,0,0) 52%, rgba(0,0,0,.5) 100%); }
+  #vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 95% at 50% 44%, rgba(var(--shade),calc(0 * var(--shk))) 52%, rgba(var(--shade),calc(.5 * var(--shk))) 100%); }
   #grain { position: absolute; inset: 0; pointer-events: none; opacity: .028; background-size: 256px 256px; }
   .num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
   .glyph { display: inline-block; flex: none; }
@@ -51,53 +74,69 @@
   /* surfaces: a window, a card, a pill. The hairline is a box-shadow, so it never moves the layout */
   .win { position: absolute; border-radius: 20px; overflow: hidden; background-color: var(--surface);
     background-image: linear-gradient(180deg, #181a20, #111217);
-    box-shadow: inset 0 0 0 1px var(--hair), inset 0 1px 0 rgba(255,255,255,.05), 0 2px 6px rgba(0,0,0,.35), 0 30px 60px -20px rgba(0,0,0,.65), 0 90px 160px -50px rgba(0,0,0,.8); }
+    box-shadow: var(--hlr), inset 0 0 0 1px var(--hair), inset 0 1px 0 rgba(255,255,255,.05), 0 2px 6px rgba(var(--shade),calc(.35 * var(--shk))), 0 30px 60px -20px rgba(var(--shade),calc(.65 * var(--shk))), 0 90px 160px -50px rgba(var(--shade),calc(.8 * var(--shk))); }
   .win > .bar { position: relative; height: 56px; display: flex; align-items: center; gap: 14px; padding: 0 22px; border-bottom: 1px solid var(--hair2); color: var(--t2); font-size: 20px; white-space: nowrap; }
-  .win.lit { box-shadow: inset 0 0 0 1px rgba(59,124,255,.55), inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 1px rgba(1,93,252,.18), 0 30px 70px -20px rgba(1,93,252,.38), 0 90px 160px -50px rgba(0,0,0,.8); }
-  .dots { display: flex; gap: 8px; } .dots i { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,.12); display: block; }
-  .card { position: absolute; border-radius: 16px; background-color: var(--surface2); box-shadow: inset 0 0 0 1px var(--hair), inset 0 1px 0 rgba(255,255,255,.04); overflow: hidden; }
+  .win.lit { box-shadow: var(--hlr), inset 0 0 0 1px rgba(59,124,255,.55), inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 1px rgba(1,93,252,.18), 0 30px 70px -20px rgba(1,93,252,.38), 0 90px 160px -50px rgba(var(--shade),calc(.8 * var(--shk))); }
+  .dots { display: flex; gap: 8px; } .dots i { width: 12px; height: 12px; border-radius: 50%; background: rgba(var(--ink),.12); display: block; }
+  .card { position: absolute; border-radius: 16px; background-color: var(--surface2); box-shadow: var(--hlr), inset 0 0 0 1px var(--hair), inset 0 1px 0 rgba(255,255,255,.04); overflow: hidden; }
   .pill { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px; border-radius: 22px; font-size: 20px; color: var(--t2); white-space: nowrap;
-    background-color: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px var(--hair); }
-  .pill.blue { color: #dbe7ff; background-color: rgba(1,93,252,.22); box-shadow: inset 0 0 0 1px rgba(59,124,255,.5); }
+    background-color: rgba(var(--ink),.04); box-shadow: inset 0 0 0 1px var(--hair); }
+  .pill.blue { color: var(--blue-soft); background-color: rgba(1,93,252,.22); box-shadow: inset 0 0 0 1px rgba(59,124,255,.5); }
 
   /* app tiles: one style for every app, graphite with a white line icon; the active one in the brand blue */
-  .icon { position: relative; width: var(--s); height: var(--s); border-radius: calc(var(--s) * .27); display: grid; place-items: center; color: rgba(255,255,255,.9); flex: none;
+  .icon { position: relative; width: var(--s); height: var(--s); border-radius: calc(var(--s) * .27); display: grid; place-items: center; color: rgba(var(--ink),.9); flex: none;
     background-color: #1c1e24; background-image: linear-gradient(160deg, #2c2f37 0%, #1b1d23 58%, #15161a 100%);
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), inset 0 1px 0 rgba(255,255,255,.11), 0 1px 2px rgba(0,0,0,.4), 0 10px 24px -8px rgba(0,0,0,.6); }
+    box-shadow: var(--hlr), inset 0 0 0 1px rgba(var(--ink),.08), inset 0 1px 0 rgba(255,255,255,.11), 0 1px 2px rgba(var(--shade),calc(.4 * var(--shk))), 0 10px 24px -8px rgba(var(--shade),calc(.6 * var(--shk))); }
   .icon.on { color: #fff; background-color: #0f5af5; background-image: linear-gradient(160deg, #4a86ff 0%, #1662ff 48%, #0646c8 100%);
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), inset 0 1px 0 rgba(255,255,255,.3), 0 0 0 1px rgba(1,93,252,.35), 0 14px 44px -6px rgba(1,93,252,.6); }
+    box-shadow: var(--hlr), inset 0 0 0 1px rgba(255,255,255,.18), inset 0 1px 0 rgba(255,255,255,.3), 0 0 0 1px rgba(1,93,252,.35), 0 14px 44px -6px rgba(1,93,252,.6); }
   .icon img { width: 100%; height: 100%; border-radius: inherit; display: block; }
   .icon > svg { position: relative; }
-  .icon > .litl { position: absolute; inset: 0; border-radius: inherit; opacity: 0; background-image: linear-gradient(160deg, #4a86ff 0%, #1662ff 48%, #0646c8 100%);
+  /* the tile turning blue (an app becoming a Harness, a principle lighting): --on, 0 to 1, on the tile */
+  @property --on { syntax: '<number>'; inherits: true; initial-value: 0; }
+  .icon > .litl { position: absolute; inset: 0; border-radius: inherit; opacity: var(--on); background-image: linear-gradient(160deg, #4a86ff 0%, #1662ff 48%, #0646c8 100%);
     box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), inset 0 1px 0 rgba(255,255,255,.3), 0 0 0 1px rgba(1,93,252,.35), 0 14px 44px -6px rgba(1,93,252,.6); }
   .tlabel { font-size: 20px; color: var(--t2); white-space: nowrap; text-align: center; }
+  .keep-dark { color: var(--t1); }   /* a terminal in the light theme: its own text colour, not the page's */
 
-  /* the brand mark: the logo tile and the name in white, the same everywhere */
+  /* The part being named. The whole picture is at full strength from the cut, and nothing is darkened to make a point:
+     the part the voice reaches is marked instead. lit() raises two numbers on it. --hlo, on a surface (a window, card,
+     tile, module or cover), draws a blue edge and a soft blue glow dropped a little below it, as if the part had been
+     lifted; on a pane it lays a faint blue wash. --hl turns the part's label, readout or line to the accent colour.
+     --hlo does not inherit, so a window's edge never spreads to the tiles inside it; --hl does, so a tile's label can
+     follow it, and a part whose surface is a child (an app's tile, a cover, the laptop) passes it on below. */
+  @property --hl { syntax: '<number>'; inherits: true; initial-value: 0; }
+  @property --hlo { syntax: '<number>'; inherits: false; initial-value: 0; }
+  .win, .card, .icon, .mod, .md, .cov {
+    --hlc: 59,124,255;   /* the edge and glow, r,g,b: the blue, or red on a failed result */
+    --hlr: 0 0 0 calc(var(--hlo) * 1.5px) rgba(var(--hlc),calc(var(--hlo) * .9)), 0 calc(var(--hlo) * 16px) calc(var(--hlo) * 44px) calc(var(--hlo) * -12px) rgba(var(--hlc),calc(var(--hlo) * var(--hlg))); }
+  .pane, #rail, .commits, #note { box-shadow: inset 0 0 0 calc(var(--hlo) * 1px) rgba(59,124,255,calc(var(--hlo) * .32)), inset 0 0 0 2000px rgba(59,124,255,calc(var(--hlo) * .055)); }
+
+  /* the brand mark: the logo tile and the name in the text colour, the same everywhere */
   .lockup { display: inline-flex; align-items: center; gap: calc(var(--s) * .3); white-space: nowrap; }
   .lockup .mark { position: relative; width: var(--s); height: var(--s); border-radius: calc(var(--s) * .241); overflow: hidden; flex: none;
-    box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 calc(var(--s) * .12) calc(var(--s) * .4) calc(var(--s) * -.12) rgba(0,0,0,.6), 0 0 calc(var(--s) * .8) calc(var(--s) * -.2) rgba(1,93,252,.45); }
+    box-shadow: 0 0 0 1px rgba(var(--ink),.12), 0 calc(var(--s) * .12) calc(var(--s) * .4) calc(var(--s) * -.12) rgba(var(--shade),calc(.6 * var(--shk))), 0 0 calc(var(--s) * .8) calc(var(--s) * -.2) rgba(1,93,252,.45); }
   .lockup .mark img { width: 100%; height: 100%; display: block; }
   .lockup .word { position: relative; font-weight: 600; font-size: calc(var(--s) * .86); letter-spacing: -.035em; line-height: 1; color: var(--t1); }
 
   /* subtitles: one quiet line at the bottom */
   #subBand { position: absolute; left: 0; right: 0; bottom: 0; height: 230px; pointer-events: none; background: linear-gradient(to bottom, rgba(6,7,9,0), rgba(6,7,9,.62) 58%, rgba(6,7,9,.78)); }
-  #sub { position: absolute; left: 0; width: 1920px; top: 966px; height: 56px; line-height: 56px; text-align: center; font-size: 38px; font-weight: 400; color: rgba(255,255,255,.88); white-space: nowrap; opacity: 0;
-    text-shadow: 0 1px 2px rgba(0,0,0,.7), 0 2px 16px rgba(0,0,0,.6); }
+  #sub { position: absolute; left: 0; width: 1920px; top: 966px; height: 56px; line-height: 56px; text-align: center; font-size: 38px; font-weight: 400; color: rgba(var(--ink),.88); white-space: nowrap; opacity: 0;
+    text-shadow: 0 1px 2px rgba(var(--shade),calc(.7 * var(--shk))), 0 2px 16px rgba(var(--shade),calc(.6 * var(--shk))); }
   #warm { position: absolute; left: -9999px; top: 0; opacity: 0; white-space: pre; }
 
   /* ===== s01 · the pelican, drawn as if being generated ===== */
-  #year { position: absolute; left: 0; right: 0; top: 250px; text-align: center; font-weight: 200; font-size: 560px; line-height: 1; letter-spacing: -.05em; color: rgba(255,255,255,.03); }
+  #year { position: absolute; left: 0; right: 0; top: 250px; text-align: center; font-weight: 200; font-size: 560px; line-height: 1; letter-spacing: -.05em; color: rgba(var(--ink),.03); }
   #promptRow { position: absolute; left: 0; right: 0; top: 150px; display: flex; justify-content: center; }
   #prompt { position: relative; height: 68px; padding: 0 26px 0 22px; display: flex; align-items: center; gap: 14px; border-radius: 34px; font-size: 28px; color: var(--t1); white-space: nowrap;
-    background-color: rgba(23,25,31,.9); box-shadow: inset 0 0 0 1px var(--hair), inset 0 1px 0 rgba(255,255,255,.05), 0 18px 40px -16px rgba(0,0,0,.7); }
+    background-color: rgba(23,25,31,.9); box-shadow: inset 0 0 0 1px var(--hair), inset 0 1px 0 rgba(255,255,255,.05), 0 18px 40px -16px rgba(var(--shade),calc(.7 * var(--shk))); }
   #prompt .spark { color: var(--blue-tx); display: grid; }
   #prompt .gen { margin-left: 10px; padding-left: 16px; border-left: 1px solid var(--hair); font-size: 22px; color: var(--t3); }
   #genP { display: inline-block; width: 2.6em; text-align: right; }
   #pelican { position: absolute; left: 560px; top: 250px; width: 800px; height: 520px; overflow: visible; }
-  #pelican path, #pelican circle { fill: none; stroke: rgba(255,255,255,.9); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-  #pelican .fine { stroke: rgba(255,255,255,.34); stroke-width: 1.3; }
+  #pelican path, #pelican circle { fill: none; stroke: rgba(var(--ink),.9); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  #pelican .fine { stroke: rgba(var(--ink),.34); stroke-width: 1.3; }
   #pelican .live { stroke: #9cc0ff; filter: drop-shadow(0 0 6px rgba(59,124,255,.9)); }
-  #pelican .eye { fill: rgba(255,255,255,.9); stroke: none; }
+  #pelican .eye { fill: rgba(var(--ink),.9); stroke: none; }
   #pelican #pen { fill: #fff; stroke: none !important; filter: drop-shadow(0 0 6px rgba(120,170,255,1)) drop-shadow(0 0 16px rgba(59,124,255,.9)); }
   #wipe { position: absolute; top: 200px; width: 4px; height: 620px; margin-left: -2px; border-radius: 2px; opacity: 0; background: #cfe0ff;
     box-shadow: 0 0 18px 4px rgba(120,170,255,.9), 0 0 80px 20px rgba(1,93,252,.6); }
@@ -106,23 +145,23 @@
   #oneWin { left: 260px; top: 140px; width: 1400px; height: 720px; }
   #oneWin .bar .ttl { position: absolute; left: 0; right: 0; text-align: center; display: flex; justify-content: center; align-items: center; gap: 10px; color: var(--t1); pointer-events: none; }
   #load { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 20px; color: var(--t3); }
-  #load .m { width: 96px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.08); overflow: hidden; }
+  #load .m { width: 96px; height: 6px; border-radius: 3px; background: rgba(var(--ink),.08); overflow: hidden; }
   #load .m i { display: block; height: 100%; width: 100%; background: var(--blue-hi); transform-origin: 0 50%; }
   #load .v { width: 58px; text-align: right; color: var(--t2); }
-  #nowRow { position: absolute; left: 14px; right: 14px; top: 64px; height: 92px; border-radius: 12px; padding: 16px 16px 0; background: rgba(255,255,255,.04); }
+  #nowRow { position: absolute; left: 14px; right: 14px; top: 64px; height: 92px; border-radius: 12px; padding: 16px 16px 0; background: rgba(var(--ink),.04); }
   #nowRow .l1 { height: 30px; display: flex; align-items: center; gap: 12px; font-size: 22px; color: var(--t1); white-space: nowrap; }
   #nowRow .l1 .ics { margin-left: auto; display: flex; gap: 8px; color: var(--t3); }
   #spin { flex: none; color: var(--blue-hi); }
   #spin.stall { color: var(--t4); }
   #nowRow .l2 { margin-top: 16px; display: flex; align-items: center; gap: 12px; font-size: 18px; color: var(--t3); }
-  #nowRow .tr { flex: 1; height: 6px; border-radius: 3px; background: rgba(255,255,255,.08); overflow: hidden; }
+  #nowRow .tr { flex: 1; height: 6px; border-radius: 3px; background: rgba(var(--ink),.08); overflow: hidden; }
   #progM { display: block; height: 100%; width: 100%; border-radius: 3px; background: var(--blue-hi); transform-origin: 0 50%; }
   #progM.stall { background: var(--t4); }
   #nowRow .l2 .num { width: 44px; text-align: right; }
   #tqv { position: absolute; left: 0; right: 0; top: 166px; bottom: 0; overflow: hidden; }
   #tasks { position: absolute; left: 0; right: 0; top: 0; }
   .task.new { background: rgba(59,124,255,.1); }
-  #rail { position: absolute; left: 0; top: 56px; bottom: 0; width: 384px; border-right: 1px solid var(--hair2); background: rgba(255,255,255,.012); }
+  #rail { position: absolute; left: 0; top: 56px; bottom: 0; width: 384px; border-right: 1px solid var(--hair2); background: rgba(var(--ink),.012); }
   #rail .rh { height: 64px; display: flex; align-items: center; gap: 10px; padding: 0 26px; font-size: 20px; color: var(--t3); }
   #rail .rh .num { margin-left: auto; color: var(--t2); }
   .task { position: absolute; left: 14px; right: 14px; height: 64px; border-radius: 12px; display: flex; align-items: center; gap: 14px; padding: 0 14px; font-size: 22px; color: var(--t1); white-space: nowrap; }
@@ -142,15 +181,15 @@
   .res.bad .body { opacity: .42; filter: saturate(.4); }
   .diff { font-size: 18px; line-height: 34px; white-space: pre; }
   .diff div { padding-left: 10px; border-radius: 6px; }
-  .diff .a { background: rgba(59,124,255,.14); color: #cddcff; } .diff .d { color: var(--t3); text-decoration: line-through; text-decoration-color: rgba(255,255,255,.25); } .diff .c { color: var(--t2); }
+  .diff .a { background: rgba(59,124,255,.14); color: #cddcff; } .diff .d { color: var(--t3); text-decoration: line-through; text-decoration-color: rgba(var(--ink),.25); } .diff .c { color: var(--t2); }
   .kpis { display: flex; gap: 12px; }
-  .kpi { flex: 1; height: 86px; border-radius: 12px; background: rgba(255,255,255,.04); padding: 12px 14px; }
+  .kpi { flex: 1; height: 86px; border-radius: 12px; background: rgba(var(--ink),.04); padding: 12px 14px; }
   .kpi .k { font-size: 18px; color: var(--t3); } .kpi .v { margin-top: 6px; font-size: 30px; font-weight: 600; color: var(--t1); }
   .mail { font-size: 20px; color: var(--t2); line-height: 1.5; }
   .mail .row { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--hair2); white-space: nowrap; }
   .mail .row b { font-weight: 400; color: var(--t3); width: 72px; flex: none; }
   .mail .ph { color: #ffb4ae; }
-  .skel { height: 12px; border-radius: 6px; background: rgba(255,255,255,.08); margin-top: 16px; }
+  .skel { height: 12px; border-radius: 6px; background: rgba(var(--ink),.08); margin-top: 16px; }
 
   /* ===== s04 · subscriptions pile up ===== */
   #subsWall { position: absolute; left: 204px; top: 168px; width: 1512px; height: 420px; transform-origin: 50% 100%; }
@@ -192,15 +231,15 @@
   .lane .lab { position: absolute; left: 0; top: 0; bottom: 0; width: 196px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
   .lane .lab b { font-weight: 500; font-size: 24px; color: var(--t1); white-space: nowrap; }
   .lane .lab span { font-size: 20px; color: var(--t3); white-space: nowrap; }
-  .track { position: absolute; left: 206px; right: 0; top: 50%; height: 64px; margin-top: -32px; border-radius: 14px; background: rgba(255,255,255,.025); box-shadow: inset 0 0 0 1px var(--hair2); }
+  .track { position: absolute; left: 206px; right: 0; top: 50%; height: 64px; margin-top: -32px; border-radius: 14px; background: rgba(var(--ink),.025); box-shadow: inset 0 0 0 1px var(--hair2); }
   .blk { position: absolute; top: 6px; height: 52px; border-radius: 10px; display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 20px; color: var(--t2); white-space: nowrap; overflow: hidden;
-    background-color: #2b2c30; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
+    background-color: #2b2c30; box-shadow: inset 0 0 0 1px rgba(var(--ink),.06); }
   .blk .icon { --s: 30px; border-radius: 8px; }
   /* solid fills (the old translucent ones mixed over the track) hide the playhead passing behind */
-  .lit .blk { background-color: #152c56; color: #dbe7ff; box-shadow: inset 0 0 0 1px rgba(59,124,255,.45); }
+  .lit .blk { background-color: #152c56; color: var(--blue-soft); box-shadow: inset 0 0 0 1px rgba(59,124,255,.45); }
   .lit .blk.mem { background-color: #1e2637; color: #c3d6ff; }
   /* the playhead runs under the blocks, so it never crosses their text */
-  .sweepline { position: absolute; z-index: 0; top: 116px; bottom: 44px; width: 2px; margin-left: -1px; background: rgba(255,255,255,.55); box-shadow: 0 0 10px rgba(255,255,255,.4); }
+  .sweepline { position: absolute; z-index: 0; top: 116px; bottom: 44px; width: 2px; margin-left: -1px; background: rgba(var(--ink),.55); box-shadow: 0 0 10px rgba(var(--ink),.4); }
   .lit .sweepline { background: #cfe0ff; box-shadow: 0 0 12px 2px rgba(59,124,255,.9); }
   .sep { position: absolute; left: 28px; right: 28px; height: 1px; background: var(--hair2); }
 
@@ -212,12 +251,12 @@
   #hub .hn { font-weight: 600; font-size: 24px; letter-spacing: -.02em; color: var(--t1); }
   #rack { position: absolute; left: 910px; top: 206px; width: 880px; height: 588px; }
   .mod { position: absolute; width: 160px; height: 72px; border-radius: 14px; display: flex; flex-direction: column; justify-content: center; padding: 0 16px; gap: 7px;
-    background-color: rgba(255,255,255,.035); box-shadow: inset 0 0 0 1px var(--hair); }
+    background-color: rgba(var(--ink),.035); box-shadow: var(--hlr), inset 0 0 0 1px var(--hair); }
   .mod .mn { font-weight: 600; font-size: 20px; letter-spacing: -.01em; color: var(--t1); white-space: nowrap; }
-  .mod .ms { display: flex; gap: 4px; } .mod .ms i { width: 14px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.16); display: block; }
+  .mod .ms { display: flex; gap: 4px; } .mod .ms i { width: 14px; height: 4px; border-radius: 2px; background: rgba(var(--ink),.16); display: block; }
   /* the unnamed modules sit one step back so the ten named algorithms lead */
-  .mod.q { align-items: center; color: rgba(255,255,255,.24); background-color: rgba(255,255,255,.018); box-shadow: inset 0 0 0 1px rgba(255,255,255,.05); }
-  .mod.on { background-color: rgba(1,93,252,.2); box-shadow: inset 0 0 0 1px rgba(59,124,255,.6), 0 0 26px -6px rgba(1,93,252,.7); }
+  .mod.q { align-items: center; color: rgba(var(--ink),.24); background-color: rgba(var(--ink),.018); box-shadow: var(--hlr), inset 0 0 0 1px rgba(var(--ink),.05); }
+  .mod.on { background-color: rgba(1,93,252,.2); box-shadow: var(--hlr), inset 0 0 0 1px rgba(59,124,255,.6), 0 0 26px -6px rgba(1,93,252,.7); }
   .mod.on .ms i { background: var(--blue-hi); }
   #bus { position: absolute; left: 860px; top: 206px; width: 2px; height: 588px; border-radius: 1px; background: linear-gradient(rgba(59,124,255,0), rgba(59,124,255,.8) 20%, rgba(59,124,255,.8) 80%, rgba(59,124,255,0)); }
   #wishBar { left: 430px; top: 96px; width: 1060px; height: 84px; border-radius: 42px; display: flex; align-items: center; gap: 18px; padding: 0 14px 0 18px; }
@@ -255,16 +294,16 @@
   #compute .icon { --s: 104px; }
   #compute .t { font-size: 28px; color: var(--t1); font-weight: 500; } #compute .s { margin-top: -10px; font-size: 20px; color: var(--t3); }
   .zone { position: absolute; top: 152px; font-size: 22px; letter-spacing: .08em; color: var(--t3); white-space: nowrap; }
-  #link { position: absolute; left: 1080px; top: 489px; width: 240px; height: 2px; background-image: linear-gradient(90deg, rgba(255,255,255,.3) 50%, rgba(255,255,255,0) 0); background-size: 12px 2px; }
+  #link { position: absolute; left: 1080px; top: 489px; width: 240px; height: 2px; background-image: linear-gradient(90deg, rgba(var(--ink),.3) 50%, rgba(var(--ink),0) 0); background-size: 12px 2px; }
   #linkT { position: absolute; left: 1080px; width: 240px; top: 446px; text-align: center; font-size: 22px; color: var(--t2); white-space: nowrap; }
 
   /* ===== s22 · your own local Harness OS ===== */
   #laptop { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
   #lid { position: absolute; left: 410px; top: 132px; width: 1100px; height: 686px; border-radius: 30px; background: #0b0c0f;
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), inset 0 0 0 3px #050506, 0 40px 90px -30px rgba(0,0,0,.9); }
+    box-shadow: var(--hlr), inset 0 0 0 1px rgba(255,255,255,.12), inset 0 0 0 3px #050506, 0 40px 90px -30px rgba(var(--shade),calc(.9 * var(--shk))); }
   #screen { position: absolute; left: 16px; top: 16px; right: 16px; bottom: 16px; border-radius: 16px; overflow: hidden; background: #07080b; }
-  #wall { position: absolute; inset: 0; background: radial-gradient(70% 60% at 50% 105%, rgba(1,93,252,.42), rgba(1,93,252,0) 70%), radial-gradient(60% 50% at 20% 0%, rgba(255,255,255,.05), rgba(255,255,255,0) 70%), linear-gradient(#0d0f14, #08090c); }
-  #menu, .menubar { position: absolute; left: 0; right: 0; top: 0; height: 38px; display: flex; align-items: center; gap: 10px; padding: 0 18px; background: rgba(255,255,255,.04); border-bottom: 1px solid var(--hair2); font-size: 16px; color: var(--t2); white-space: nowrap; }
+  #wall { position: absolute; inset: 0; background: radial-gradient(70% 60% at 50% 105%, rgba(1,93,252,.42), rgba(1,93,252,0) 70%), radial-gradient(60% 50% at 20% 0%, rgba(var(--ink),.05), rgba(var(--ink),0) 70%), linear-gradient(#0d0f14, #08090c); }
+  #menu, .menubar { position: absolute; left: 0; right: 0; top: 0; height: 38px; display: flex; align-items: center; gap: 10px; padding: 0 18px; background: rgba(var(--ink),.04); border-bottom: 1px solid var(--hair2); font-size: 16px; color: var(--t2); white-space: nowrap; }
   #menu .lockup, .menubar .lockup { --s: 20px; } #menu .lockup .word, .menubar .lockup .word { font-size: 16px; letter-spacing: -.01em; }
   #menu .clock, .menubar .clock { margin-left: auto; }
   #deskGrid { position: absolute; left: 0; right: 0; top: 200px; height: 360px; }
@@ -272,10 +311,10 @@
   .dapp .icon { --s: 76px; }
   .dapp .tlabel { font-size: 17px; line-height: 24px; }
   #dock { position: absolute; left: 50%; bottom: 18px; height: 84px; padding: 0 14px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; border-radius: 24px;
-    background-color: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1), 0 10px 30px -10px rgba(0,0,0,.7); }
+    background-color: rgba(var(--ink),.06); box-shadow: inset 0 0 0 1px rgba(var(--ink),.1), 0 10px 30px -10px rgba(var(--shade),calc(.7 * var(--shk))); }
   #dock .icon { --s: 58px; }
   #base { position: absolute; left: 300px; top: 818px; width: 1320px; height: 30px; border-radius: 2px 2px 26px 26px;
-    background: linear-gradient(#34363d, #1d1e23 40%, #111215); box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 24px 40px -12px rgba(0,0,0,.9); }
+    background: linear-gradient(#34363d, #1d1e23 40%, #111215); box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 24px 40px -12px rgba(var(--shade),calc(.9 * var(--shk))); }
   #base::after { content: ''; position: absolute; left: 580px; top: 0; width: 160px; height: 9px; border-radius: 0 0 10px 10px; background: #15161a; box-shadow: inset 0 -1px 0 rgba(255,255,255,.06); }
   #tool { position: absolute; left: 912px; top: 220px; }
   #tool .icon { --s: 96px; }
@@ -294,7 +333,7 @@
   #dsFork .on, #lfPill .on { position: absolute; inset: 0; border-radius: inherit; opacity: 0; background-color: rgba(1,93,252,.3); box-shadow: inset 0 0 0 1px rgba(59,124,255,.7), 0 0 24px -4px rgba(1,93,252,.8); }
   #dsFork > :not(.on), #lfPill > :not(.on) { position: relative; }
   .code { position: absolute; left: 24px; right: 24px; top: 78px; }
-  .code i { display: block; height: 9px; border-radius: 5px; background: rgba(255,255,255,.1); margin-bottom: 13px; transform-origin: 0 50%; }
+  .code i { display: block; height: 9px; border-radius: 5px; background: rgba(var(--ink),.1); margin-bottom: 13px; transform-origin: 0 50%; }
   .code i.b { background: rgba(59,124,255,.6); }
   .fk { width: 240px; height: 150px; }
   .fk .fb { height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 14px; font-size: 18px; color: var(--t1); border-bottom: 1px solid var(--hair2); white-space: nowrap; }
@@ -324,21 +363,21 @@
   .mini.m-slim > .bar { height: 36px; font-size: 17px; gap: 10px; padding: 0 14px; }
   .mini.m-card { border-radius: 28px; background-color: var(--surface2); }
   .mini.m-card .hd { position: absolute; left: 18px; top: 18px; right: 18px; display: flex; align-items: center; gap: 14px; font-weight: 500; font-size: 21px; color: var(--t1); white-space: nowrap; }
-  .mini.m-card .hd .ib { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; color: var(--ac); background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px var(--hair); }
+  .mini.m-card .hd .ib { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; color: var(--ac); background: rgba(var(--ink),.05); box-shadow: inset 0 0 0 1px var(--hair); }
   #waste .tr.seg { width: 300px; height: 12px; border-radius: 6px; display: flex; gap: 2px; }
   .mini .meter .tr i { background: var(--ac); }
   #waste .tr.seg i { flex: none; height: 100%; width: auto; border-radius: 0; opacity: .8; }
   .meter { position: absolute; left: 18px; right: 18px; height: 24px; display: flex; align-items: center; gap: 12px; font-size: 16px; color: var(--t3); white-space: nowrap; }
   .meter b { font-weight: 400; width: 46px; flex: none; }
-  .meter .tr { flex: 1; height: 6px; border-radius: 3px; background: rgba(255,255,255,.07); overflow: hidden; }
+  .meter .tr { flex: 1; height: 6px; border-radius: 3px; background: rgba(var(--ink),.07); overflow: hidden; }
   .meter .tr i { display: block; height: 100%; width: 100%; border-radius: 3px; background: var(--blue-hi); transform-origin: 0 50%; }
   .meter .tr i.hot { background: var(--red); }
   .meter .v { width: 44px; text-align: right; flex: none; color: var(--t2); }
   #waste { left: 460px; top: 770px; width: 1000px; height: 84px; display: flex; align-items: center; padding: 0 30px; gap: 18px; font-size: 22px; color: var(--t3); white-space: nowrap; }
   #waste .glyph { color: var(--red); }
-  #waste .tr { width: 200px; height: 8px; border-radius: 4px; background: rgba(255,255,255,.08); overflow: hidden; }
+  #waste .tr { width: 200px; height: 8px; border-radius: 4px; background: rgba(var(--ink),.08); overflow: hidden; }
   #waste .tr i { display: block; height: 100%; width: 100%; background: var(--red); transform-origin: 0 50%; }
-  #waste .v { font-weight: 600; font-size: 32px; color: #ff8a84; }
+  #waste .v { font-weight: 600; font-size: 32px; color: var(--red-tx); }
   #waste .sp { flex: 1; }
   #osWin { left: 330px; top: 160px; width: 1260px; height: 600px; }
   #osWin > .bar { color: var(--t1); font-size: 22px; }
@@ -352,20 +391,20 @@
   .evo { position: absolute; left: 40px; right: 40px; height: 64px; display: flex; align-items: center; gap: 16px; font-size: 20px; color: var(--t1); white-space: nowrap; }
   .evo .icon { --s: 44px; border-radius: 12px; }
   .evo .nm { width: 130px; }
-  .evo .tr { flex: 1; height: 6px; border-radius: 3px; background: rgba(255,255,255,.07); overflow: hidden; }
+  .evo .tr { flex: 1; height: 6px; border-radius: 3px; background: rgba(var(--ink),.07); overflow: hidden; }
   .evo .tr i { display: block; height: 100%; width: 100%; background: var(--blue-hi); transform-origin: 0 50%; transform: scaleX(0); }
   .evo .vv { width: 52px; text-align: right; font-weight: 600; color: var(--blue-tx); }
 
   /* ===== s12 · shared resources and knowledge ===== */
-  #shLines path { fill: none; stroke: rgba(255,255,255,.14); stroke-width: 1.5; }
+  #shLines path { fill: none; stroke: rgba(var(--ink),.14); stroke-width: 1.5; }
   #core { left: 580px; top: 335px; width: 400px; height: 270px; padding: 24px 26px; }
   #core .ch { display: flex; align-items: center; gap: 12px; font-size: 22px; color: var(--t1); white-space: nowrap; }
   #core .ck { margin-top: 18px; font-size: 18px; color: var(--t3); }
-  #core .pool { margin-top: 10px; height: 10px; border-radius: 5px; background: rgba(255,255,255,.07); overflow: hidden; }
+  #core .pool { margin-top: 10px; height: 10px; border-radius: 5px; background: rgba(var(--ink),.07); overflow: hidden; }
   #core .pool i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #1662ff, #6c9cff); transform-origin: 0 50%; transform: scaleX(.62); }
   #core .chips { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
-  #core .chips span { height: 30px; padding: 0 12px; border-radius: 15px; display: inline-flex; align-items: center; font-size: 16px; color: var(--t2); background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px var(--hair); white-space: nowrap; }
-  #core .chips span.new { color: #dbe7ff; background: rgba(1,93,252,.22); box-shadow: inset 0 0 0 1px rgba(59,124,255,.55); }
+  #core .chips span { height: 30px; padding: 0 12px; border-radius: 15px; display: inline-flex; align-items: center; font-size: 16px; color: var(--t2); background: rgba(var(--ink),.05); box-shadow: inset 0 0 0 1px var(--hair); white-space: nowrap; }
+  #core .chips span.new { color: var(--blue-soft); background: rgba(1,93,252,.22); box-shadow: inset 0 0 0 1px rgba(59,124,255,.55); }
   .rapp { position: absolute; width: 160px; margin-left: -80px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
   .rapp .icon { --s: 84px; }
   .rapp .badge { position: absolute; left: 50%; top: -6px; margin-left: 30px; width: 18px; height: 18px; border-radius: 50%; background: var(--blue-hi); box-shadow: 0 0 0 3px var(--bg), 0 0 12px rgba(59,124,255,.9); }
@@ -379,13 +418,13 @@
 
   /* ===== s13–s14 · a personal OS for everyone, and a wish that becomes an app ===== */
   #wallD { position: absolute; left: 192px; top: 186px; width: 1536px; height: 588px; }
-  .md { position: absolute; width: 288px; height: 180px; border-radius: 14px; overflow: hidden; background-color: #0c0e12; box-shadow: inset 0 0 0 1px rgba(255,255,255,.09), 0 18px 40px -16px rgba(0,0,0,.8); }
-  .md .mm { position: absolute; left: 0; right: 0; top: 0; height: 14px; background: rgba(255,255,255,.05); }
-  .md .mi { position: absolute; width: 28px; height: 28px; border-radius: 8px; background-image: linear-gradient(160deg, #2c2f37, #17181d); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+  .md { position: absolute; width: 288px; height: 180px; border-radius: 14px; overflow: hidden; background-color: #0c0e12; box-shadow: var(--hlr), inset 0 0 0 1px rgba(var(--ink),.09), 0 18px 40px -16px rgba(var(--shade),calc(.8 * var(--shk))); }
+  .md .mm { position: absolute; left: 0; right: 0; top: 0; height: 14px; background: rgba(var(--ink),.05); }
+  .md .mi { position: absolute; width: 28px; height: 28px; border-radius: 8px; background-image: linear-gradient(160deg, #2c2f37, #17181d); box-shadow: inset 0 0 0 1px rgba(var(--ink),.08); }
   .md .mi.on { background-image: linear-gradient(160deg, #4a86ff, #0646c8); }
-  .md .mk { position: absolute; left: 50%; bottom: 10px; width: 132px; height: 20px; margin-left: -66px; border-radius: 7px; background: rgba(255,255,255,.07); }
+  .md .mk { position: absolute; left: 50%; bottom: 10px; width: 132px; height: 20px; margin-left: -66px; border-radius: 7px; background: rgba(var(--ink),.07); }
   #myOS { left: 380px; top: 140px; width: 1160px; height: 690px; border-radius: 22px; background-color: #07080b; }
-  #myOS .wall { position: absolute; inset: 0; background: radial-gradient(70% 60% at 50% 110%, rgba(1,93,252,.38), rgba(1,93,252,0) 70%), radial-gradient(60% 50% at 15% 0%, rgba(255,255,255,.05), rgba(255,255,255,0) 70%), linear-gradient(#0d0f14, #08090c); }
+  #myOS .wall { position: absolute; inset: 0; background: radial-gradient(70% 60% at 50% 110%, rgba(1,93,252,.38), rgba(1,93,252,0) 70%), radial-gradient(60% 50% at 15% 0%, rgba(var(--ink),.05), rgba(var(--ink),0) 70%), linear-gradient(#0d0f14, #08090c); }
   #myOS .dapp .tlabel { font-size: 18px; line-height: 24px; }
   #vibe { left: 120px; top: 584px; width: 920px; height: 72px; border-radius: 36px; display: flex; align-items: center; gap: 16px; padding: 0 10px 0 14px; }
   #vibe .txt { font-size: 26px; color: var(--t1); white-space: nowrap; }
@@ -400,7 +439,7 @@
 
   /* ===== s16 · a workflow that evolves as a swarm ===== */
   #fEdges, #fEdgesLit { position: absolute; left: 0; top: 0; overflow: visible; }
-  #fEdges path { fill: none; stroke: rgba(255,255,255,.18); stroke-width: 2; }
+  #fEdges path { fill: none; stroke: rgba(var(--ink),.18); stroke-width: 2; }
   #fEdgesLit path { fill: none; stroke: rgba(59,124,255,.75); stroke-width: 2; }
   .fnode { width: 240px; height: 80px; display: flex; align-items: center; gap: 12px; padding: 0 16px; font-size: 20px; color: var(--t1); white-space: nowrap; overflow: visible; }
   .fnode .icon { --s: 44px; border-radius: 12px; }
@@ -441,7 +480,7 @@
   #algWin > .bar { color: var(--t1); }
   #lfPill { position: relative; margin-left: auto; height: 36px; font-size: 18px; }
   .alg { position: absolute; left: 30px; right: 30px; height: 56px; display: flex; align-items: center; gap: 16px; font-weight: 500; font-size: 22px; color: var(--t1); border-bottom: 1px solid var(--hair2); white-space: nowrap; }
-  .alg .r { margin-left: auto; height: 34px; padding: 0 14px; border-radius: 17px; display: inline-flex; align-items: center; gap: 8px; font-weight: 400; font-size: 18px; color: #dbe7ff; background-color: rgba(1,93,252,.22); box-shadow: inset 0 0 0 1px rgba(59,124,255,.5); }
+  .alg .r { margin-left: auto; height: 34px; padding: 0 14px; border-radius: 17px; display: inline-flex; align-items: center; gap: 8px; font-weight: 400; font-size: 18px; color: var(--blue-soft); background-color: rgba(1,93,252,.22); box-shadow: inset 0 0 0 1px rgba(59,124,255,.5); }
   #algFt { position: absolute; left: 30px; bottom: 26px; display: flex; align-items: center; gap: 10px; font-size: 20px; color: var(--t2); white-space: nowrap; }
   #algFt .glyph { color: var(--blue-hi); }
 
@@ -452,10 +491,10 @@
   #mBody { position: absolute; left: 0; right: 0; top: 56px; bottom: 0; overflow: hidden; }
   #mGrid { position: absolute; left: 0; top: 0; width: 100%; height: 900px; }
   .mc { position: absolute; width: 306px; }
-  .mc .cov { position: relative; width: 306px; height: 172px; border-radius: 12px; overflow: hidden; background-color: #1a1c22; box-shadow: inset 0 0 0 1px var(--hair), 0 10px 26px -12px rgba(0,0,0,.7); }
+  .mc .cov { position: relative; width: 306px; height: 172px; border-radius: 12px; overflow: hidden; background-color: #1a1c22; box-shadow: var(--hlr), inset 0 0 0 1px var(--hair), 0 10px 26px -12px rgba(var(--shade),calc(.7 * var(--shk))); }
   .mc .cov img { width: 100%; height: 100%; display: block; }
   .mc .meta { margin-top: 16px; height: 34px; display: flex; align-items: center; gap: 10px; font-size: 20px; color: var(--t1); white-space: nowrap; }
-  .mc .btn { margin-left: auto; height: 32px; padding: 0 14px; border-radius: 16px; display: inline-flex; align-items: center; gap: 6px; font-size: 16px; color: var(--t2); background-color: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px var(--hair); }
+  .mc .btn { margin-left: auto; height: 32px; padding: 0 14px; border-radius: 16px; display: inline-flex; align-items: center; gap: 6px; font-size: 16px; color: var(--t2); background-color: rgba(var(--ink),.05); box-shadow: inset 0 0 0 1px var(--hair); }
   #mine .cov { display: grid; place-items: center; background-image: radial-gradient(80% 90% at 50% 100%, rgba(1,93,252,.35), rgba(1,93,252,0) 70%), linear-gradient(#181a20, #111217); }
   #mine .cov .icon { --s: 88px; }
   #mine .ring { position: absolute; inset: -1px; border-radius: 13px; opacity: 0; box-shadow: inset 0 0 0 2px rgba(59,124,255,.8), 0 0 36px -6px rgba(1,93,252,.8); }
@@ -463,7 +502,7 @@
   #pub { position: relative; margin-left: auto; width: 110px; height: 32px; }
   #pub span { position: absolute; inset: 0; border-radius: 16px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 16px; }
   #pub .a { color: #fff; background-image: linear-gradient(160deg, #4a86ff, #1662ff 50%, #0646c8); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), 0 8px 20px -8px rgba(1,93,252,.8); }
-  #pub .b { color: #dbe7ff; background-color: rgba(1,93,252,.22); box-shadow: inset 0 0 0 1px rgba(59,124,255,.5); opacity: 0; }
+  #pub .b { color: var(--blue-soft); background-color: rgba(1,93,252,.22); box-shadow: inset 0 0 0 1px rgba(59,124,255,.5); opacity: 0; }
 
   /* ===== s23 · open source on GitHub ===== */
   #repo { left: 480px; top: 210px; width: 960px; height: 200px; padding: 34px 36px; }
@@ -483,7 +522,7 @@
 
   /* ===== s24 · penguin.ooo ===== */
   #site { left: 400px; top: 170px; width: 1120px; height: 640px; }
-  #site .addr { position: absolute; left: 50%; top: 10px; width: 440px; height: 36px; margin-left: -220px; border-radius: 18px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 20px; color: var(--t1); background-color: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px var(--hair); }
+  #site .addr { position: absolute; left: 50%; top: 10px; width: 440px; height: 36px; margin-left: -220px; border-radius: 18px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 20px; color: var(--t1); background-color: rgba(var(--ink),.05); box-shadow: inset 0 0 0 1px var(--hair); }
   #site .addr .glyph { color: var(--t3); }
   #site .pg { position: absolute; left: 0; right: 0; top: 56px; bottom: 0; background: radial-gradient(60% 70% at 50% 0%, rgba(1,93,252,.22), rgba(1,93,252,0) 70%); }
   #siteLk { position: absolute; left: 0; right: 0; top: 80px; display: flex; justify-content: center; }
@@ -492,9 +531,55 @@
   #dl { position: relative; height: 68px; padding: 0 34px; border-radius: 34px; display: inline-flex; align-items: center; gap: 14px; font-weight: 500; font-size: 26px; color: #fff; white-space: nowrap;
     background-image: linear-gradient(160deg, #4a86ff, #1662ff 50%, #0646c8); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), inset 0 1px 0 rgba(255,255,255,.3), 0 18px 44px -10px rgba(1,93,252,.7); }
   #sitePl { position: absolute; left: 0; right: 0; top: 364px; text-align: center; font-size: 20px; color: var(--t3); }
-  #note { position: absolute; left: 0; right: 0; bottom: 0; height: 104px; border-top: 1px solid var(--hair2); display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 24px; color: var(--t1); white-space: nowrap; background-color: rgba(255,255,255,.02); }
+  #note { position: absolute; left: 0; right: 0; bottom: 0; height: 104px; border-top: 1px solid var(--hair2); display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 24px; color: var(--t1); white-space: nowrap; background-color: rgba(var(--ink),.02); }
   #note > .glyph { color: var(--blue-tx); }
 
+
+  /* ---------- the part being named (see lit() and --hl, --hlo at the top) ---------- */
+  .res.bad { --hlc: 255,95,87; }
+  .app .icon, .otile .icon, .rapp .icon, .mc .cov { --hlo: var(--hl); }   /* the part is the tile around them */
+  #lid { --hlo: var(--hl); --hlr: 0 0 calc(var(--hlo) * 150px) calc(var(--hlo) * -20px) rgba(1,93,252,calc(var(--hlo) * .42)); }   /* a screen's light */
+  .app .tlabel, .otile .tlabel, .rapp .tlabel, #linkT, #algFt, #endGh { color: color-mix(in srgb, var(--blue-tx) calc(var(--hl) * 100%), var(--t2)); }
+  #rail .rh, .commits .ch, .zone { color: color-mix(in srgb, var(--blue-tx) calc(var(--hl) * 100%), var(--t3)); }
+  .fr > span, .mc .meta > span:first-child, #save .v, #eff .v, #note > span { color: color-mix(in srgb, var(--blue-tx) calc(var(--hl) * 100%), var(--t1)); }
+  .fr.in > span { color: color-mix(in srgb, var(--blue-tx) calc(var(--hl) * 100%), var(--t2)); }
+  #save { border-left-color: rgba(59,124,255,calc(.6 + var(--hl) * .4)); }
+  #appsHead em, #endUrl { text-shadow: 0 0 calc(var(--hl) * 30px) rgba(59,124,255,calc(var(--hl) * .5)); }
+  #shLines path { stroke: color-mix(in srgb, rgba(59,124,255,.7) calc(var(--hl) * 100%), rgba(var(--ink),.14)); }
+  #fEdges path { stroke: color-mix(in srgb, rgba(59,124,255,.8) calc(var(--hl) * 100%), rgba(var(--ink),.18)); }
+  #link { background-image: linear-gradient(90deg, color-mix(in srgb, rgba(59,124,255,.9) calc(var(--hl) * 100%), rgba(var(--ink),.3)) 50%, rgba(var(--ink),0) 0); }
+
+  /* ---------- the light theme: what is not drawn in the theme's variables ---------- */
+  html[data-theme="light"] {
+    .res.bad { --hlc: 214,54,59; }
+    .win { background-image: linear-gradient(180deg, #ffffff, #fbfbfc); }
+    .keep-dark.win { background-image: linear-gradient(180deg, #181a20, #111217); }
+    .win.lit { box-shadow: var(--hlr), inset 0 0 0 1px rgba(59,124,255,.6), 0 0 0 1px rgba(1,93,252,.14), 0 2px 6px rgba(var(--shade),.08), 0 30px 70px -24px rgba(1,93,252,.26); }
+    .icon { color: color-mix(in srgb, #fff calc(var(--on) * 100%), rgba(var(--ink),.82)); background-color: #ffffff; background-image: linear-gradient(160deg, #ffffff 0%, #f5f6f8 58%, #eceef2 100%); }
+    .icon.on { color: #fff; background-color: #0f5af5; background-image: linear-gradient(160deg, #4a86ff 0%, #1662ff 48%, #0646c8 100%); }
+    #subBand { background: linear-gradient(to bottom, rgba(241,240,236,0), rgba(241,240,236,.7) 58%, rgba(241,240,236,.86)); }
+    #sub { text-shadow: 0 0 2px rgba(241,240,236,.9), 0 1px 14px rgba(241,240,236,.9); }
+    #prompt { background-color: rgba(255,255,255,.94); }
+    #pelican .live, #pelican #pen { stroke: var(--blue-hi); }
+    #pelican #pen { fill: var(--blue-hi); }
+    #wipe, .lit .sweepline, .pdot, #loopDot { background: var(--blue-hi); fill: var(--blue-hi); }
+    #heroWordLit { background-image: linear-gradient(105deg, rgba(47,110,246,0) 42%, #2f6ef6 50%, rgba(47,110,246,0) 58%); }
+    .diff .a { color: var(--blue-tx); }
+    .mail .ph { color: var(--red-tx); }
+    .blk { background-color: #eceef2; }
+    .lit .blk { background-color: #dde8fd; }
+    .lit .blk.mem { background-color: #e8eefa; color: #2a4f9c; }
+    #wishBar .go, #vibe .go { background: rgb(var(--ink)); color: #fff; }
+    .md, #myOS, #screen { background-color: #eef1f6; }
+    .md .mi { background-image: linear-gradient(160deg, #ffffff, #e6e9ef); }
+    #wall, #myOS .wall { background: radial-gradient(70% 60% at 50% 108%, rgba(1,93,252,.2), rgba(1,93,252,0) 70%), linear-gradient(#f6f7fa, #e9edf3); }
+    #dock { background-color: rgba(255,255,255,.7); }
+    #base { background: linear-gradient(#e9eaed, #d3d5da 40%, #b8bbc2); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 24px 40px -14px rgba(var(--shade),.3); }
+    #base::after { background: #aeb1b8; box-shadow: none; }
+    .stg .pill { background-color: #ffffff; }
+    .mc .cov { background-color: #eef0f3; }
+    #mine .cov { background-image: radial-gradient(80% 90% at 50% 100%, rgba(1,93,252,.16), rgba(1,93,252,0) 70%), linear-gradient(#ffffff, #f1f3f7); }
+  }
   /* layers redrawn every frame get their own compositing layer */
   #pelican, #sub, #oneLoad, .sweepline, #tasks { will-change: transform; }
 </style>
@@ -619,7 +704,7 @@
   <!-- Act 4 · s19 the CLI is the interface -->
   <section class="scene" id="scCli" data-key="900,480,950,.15">
     <div class="kick" id="kick2"></div>
-    <div class="win" id="term"></div>
+    <div class="win keep-dark" id="term"></div>
     <div class="win" id="schema"></div>
   </section>
 
@@ -682,6 +767,11 @@
   const EN = window.LANG === 'en';
   const L = (zh, en) => (EN ? en : zh);
   if (EN) $('#film').classList.add('en');
+  // one source, two themes: lang.js sets window.THEME = 'light' for a light build, dark otherwise; the stylesheet does
+  // the rest, apart from the few colours given as SVG attributes (var() does not reach those), which use INK and HI
+  const LIGHT = window.THEME === 'light';
+  if (LIGHT) document.documentElement.dataset.theme = 'light';
+  const INK = LIGHT ? '18,22,31' : '255,255,255', HI = LIGHT ? '47,110,246' : '156,192,255';
   const seg = (id) => N.segments.find((s) => s.id === id);
   const S = (id) => seg(id).start, E = (id) => seg(id).end;
   const F = (id, f) => S(id) + f * (E(id) - S(id));
@@ -716,7 +806,7 @@
     const cam = document.createElement('div');
     cam.className = 'cam'; cam.id = sc.id + '-cam';
     cam.appendChild(push); sc.appendChild(cam);
-    const [kx, ky, kr, ka] = (sc.dataset.key || '960,500,1000,.16').split(',').map(Number);
+    const [kx, ky, kr, ka0] = (sc.dataset.key || '960,500,1000,.16').split(',').map(Number), ka = LIGHT ? ka0 * 0.3 : ka0;   // on the light stage, a faint cool light
     sc.insertAdjacentHTML('afterbegin', `<div class="key" id="${sc.id}-key" style="left:${kx - kr}px;top:${ky - kr * 0.62}px;width:${2 * kr}px;height:${1.24 * kr}px;`
       + `background:radial-gradient(closest-side, rgba(1,93,252,${ka}), rgba(1,93,252,${(ka * 0.42).toFixed(3)}) 42%, rgba(1,93,252,${(ka * 0.12).toFixed(3)}) 72%, rgba(1,93,252,0))"></div>`);
   });
@@ -794,10 +884,10 @@
       body: `<div class="diff mono"><div class="c"> function login(req) {</div><div class="d">-  if (tok.exp) {</div><div class="a">+  if (expired(tok)) {</div><div class="a">+    await refresh(tok)</div><div class="c">    return retry(req)</div><div class="c">  }</div><div class="a">+  return open(req)</div><div class="c"> }</div></div>` },
     { g: 'dashboard', t: L('运营看板', 'Ops dashboard'), ok: false, foot: L('数据口径不一致', 'Metrics don’t add up'),
       body: `<div class="kpis"><div class="kpi"><div class="k">${L('转化率', 'Conversion')}</div><div class="v num">NaN%</div></div><div class="kpi"><div class="k">GMV</div><div class="v num">—</div></div></div>
-        <svg width="264" height="300" viewBox="0 0 244 300" preserveAspectRatio="none" style="margin-top:18px;overflow:visible"><path d="M0 230 H244" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
-        <rect x="10" y="160" width="28" height="70" rx="4" fill="rgba(255,255,255,.5)"/><rect x="56" y="40" width="28" height="190" rx="4" fill="rgba(255,255,255,.5)"/>
-        <rect x="102" y="230" width="28" height="56" rx="4" fill="rgba(255,255,255,.5)"/><rect x="148" y="-30" width="28" height="260" rx="4" fill="rgba(255,255,255,.5)"/><rect x="194" y="214" width="28" height="16" rx="4" fill="rgba(255,255,255,.5)"/>
-        <path d="M24 120 L70 200 L116 40 L162 260 L208 90" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2.5" stroke-dasharray="6 6"/></svg>` },
+        <svg width="264" height="300" viewBox="0 0 244 300" preserveAspectRatio="none" style="margin-top:18px;overflow:visible"><path d="M0 230 H244" stroke="rgba(${INK},.25)" stroke-width="1.5"/>
+        <rect x="10" y="160" width="28" height="70" rx="4" fill="rgba(${INK},.5)"/><rect x="56" y="40" width="28" height="190" rx="4" fill="rgba(${INK},.5)"/>
+        <rect x="102" y="230" width="28" height="56" rx="4" fill="rgba(${INK},.5)"/><rect x="148" y="-30" width="28" height="260" rx="4" fill="rgba(${INK},.5)"/><rect x="194" y="214" width="28" height="16" rx="4" fill="rgba(${INK},.5)"/>
+        <path d="M24 120 L70 200 L116 40 L162 260 L208 90" fill="none" stroke="rgba(${INK},.7)" stroke-width="2.5" stroke-dasharray="6 6"/></svg>` },
     { g: 'paperPlane', t: L('邮件草稿', 'Email draft'), ok: false, foot: L('收件人与语气有误', 'Wrong name, wrong tone'),
       body: `<div class="mail"><div class="row"><b>${L('收件人', 'To')}</b><span class="ph mono">{${L('客户名称', 'client_name')}}</span></div><div class="row"><b>${L('主题', 'Subj.')}</b><span>Re: Re: Re: ${L('合作', 'Deal')}</span></div>
         <div style="margin-top:16px;color:var(--t1)">${L('亲～收到请速回！！', 'hey!! pls reply asap!!')}</div><div class="skel" style="width:92%"></div><div class="skel" style="width:74%"></div><div class="skel" style="width:84%"></div><div class="skel" style="width:40%"></div></div>` },
@@ -875,6 +965,8 @@
     ['card', 300, 544, 320, 168, -1.6, '#7aa6a1', L('邮件 Agent', 'Mail Agent'), 'sc', L('发送中…', 'Sending…')],
     ['mac', 930, 566, 340, 164, 2.6, '#a094c4', L('简历筛选器', 'Hire Filter'), 'cs', L('检索中…', 'Searching…')],
   ];
+  // on white windows the muted accents need more depth to read; the terminals stay dark and keep theirs
+  const DEEP = LIGHT ? { '#8a9bbd': '#5a6b8f', '#93ab8c': '#5b7a52', '#7aa6a1': '#437a74', '#bba882': '#8a7444', '#a094c4': '#6e5fa3', '#b9939b': '#93606b', '#8ab0ff': '#2f6ef6' } : {};
   const PROMPTS = { 1: '$ gen --all --watch', 7: '$ kb sync --full' };
   const SPIN = (id, s = 20) => `<svg class="spn" id="${id}" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9" opacity=".22"/><path d="M12 3a9 9 0 0 1 9 9"/></svg>`;
   const meter = (k, id) => `<div class="meter"><b>${k}</b><span class="tr"><i id="${id}"></i></span><span class="v num" id="${id}v"></span></div>`;
@@ -888,10 +980,10 @@
       : c === 't' ? `<div class="ln">${G('coin', 18, 1.8)}<span>Token</span><span class="v num" id="ht${i}"></span></div>`
       : c === 's' ? `<div class="ln">${SPIN('hs' + i)}<span>${status}</span></div>`
       : `<div class="ln mono">${PROMPTS[i]}</div>`)).join('');
-    return `<div class="win mini m-${mk}" id="hw${i}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;--ac:${ac}">${head}<div class="mb">${body}</div></div>`;
+    return `<div class="win mini m-${mk}${mk === 'term' ? ' keep-dark' : ''}" id="hw${i}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;--ac:${mk === 'term' ? ac : DEEP[ac] || ac}">${head}<div class="mb">${body}</div></div>`;
   }).join('');
   // the one machine they all draw on: a bar shared out among them, each segment a Harness grabbing what it can
-  $('#waste').innerHTML = `${G('chip', 26, 1.6)}<span>${L('本机算力', 'Compute')}</span><span class="tr seg">${MINI.map((m, i) => `<i id="ws${i}" style="background:${m[6]}"></i>`).join('')}</span><span class="v num" id="wasteCv"></span><span class="sp"></span>`
+  $('#waste').innerHTML = `${G('chip', 26, 1.6)}<span>${L('本机算力', 'Compute')}</span><span class="tr seg">${MINI.map((m, i) => `<i id="ws${i}" style="background:${DEEP[m[6]] || m[6]}"></i>`).join('')}</span><span class="v num" id="wasteCv"></span><span class="sp"></span>`
     + `${G('coin', 26, 1.6)}<span>${L('浪费的 Token', 'Tokens wasted')}</span><span class="v num" id="wasteN"></span>`;
   const tileXY = (i) => [440 + 140 * (i % 4), 358 + 130 * Math.floor(i / 4)];   // where each app lands in the Build pane, in scene pixels
   $('#osWin').innerHTML = `<div class="bar"><span class="lockup" style="--s:28px"><span class="mark"><img src="${LOGO}" alt=""></span></span><span>Harness OS</span></div>`
@@ -975,7 +1067,7 @@
   }).join('');
   {
     const hubL = [540, 470], hubR = [820, 470];
-    const appLines = LAPPS.map((_, i) => { const y = lappY(i) + 42, x0 = 240; return `<path id="ln${i}" d="M${x0 + 150} ${y} C${x0 + 240} ${y} ${hubL[0] - 80} ${hubL[1]} ${hubL[0]} ${hubL[1]}" stroke="${i === 0 ? 'rgba(59,124,255,.85)' : 'rgba(255,255,255,.16)'}" stroke-width="${i === 0 ? 2.5 : 1.5}" fill="none" pathLength="1"/>`; }).join('');
+    const appLines = LAPPS.map((_, i) => { const y = lappY(i) + 42, x0 = 240; return `<path id="ln${i}" d="M${x0 + 150} ${y} C${x0 + 240} ${y} ${hubL[0] - 80} ${hubL[1]} ${hubL[0]} ${hubL[1]}" stroke="${i === 0 ? 'rgba(59,124,255,.85)' : `rgba(${INK},.16)`}" stroke-width="${i === 0 ? 2.5 : 1.5}" fill="none" pathLength="1"/>`; }).join('');
     const stubs = [...Array(7)].map((_, r) => `<path d="M861 ${206 + r * 86 + 36} H910" stroke="rgba(59,124,255,.45)" stroke-width="1.5" fill="none" pathLength="1"/>`).join('');
     $('#rsiLines').innerHTML = appLines + stubs + `<path id="lnBus" d="M${hubR[0]} ${hubR[1]} H860" stroke="rgba(59,124,255,.85)" stroke-width="2.5" fill="none" pathLength="1"/>`;
   }
@@ -985,14 +1077,14 @@
   {
     const g = 820, line = (d, c, w = 1.6) => `<path d="${d}" stroke="${c}" stroke-width="${w}"/>`;
     const win = (x0, y0, cols, rows, dx, dy, w, h, c) => { let s = ''; for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) s += `<rect x="${x0 + k * dx}" y="${y0 + r * dy}" width="${w}" height="${h}" rx="1.5" stroke="${c}" stroke-width="1.2"/>`; return s; };
-    const dim = 'rgba(255,255,255,.34)', mid = 'rgba(255,255,255,.55)', hi = '#9cc0ff';
+    const dim = `rgba(${INK},.34)`, mid = `rgba(${INK},.55)`, hi = `rgb(${HI})`;
     // v1, a thatched hut that reads at phone size: a squat, rounded straw roof (a beehive, not a tent), two courses of
     // bold straw strokes fanning from the ridge, a thick ragged eave, a tuft at the top, rough low walls and a low arched
     // door; drawn at 1.16x about its foot (widths are set so the outline renders as fine as the other buildings')
     const hut = (() => {
       const K = 1.16, ax = 420, ay = g - 140, E = g - 44, H = 96, Wd = 72, f = (n) => n.toFixed(1);
       const P = (u, v) => [ax + v * Wd * u, ay + H * u];
-      const straw = 'rgba(255,255,255,.4)', roof = 'rgba(255,255,255,.44)', w = (px) => px / K;
+      const straw = `rgba(${INK},.4)`, roof = `rgba(${INK},.44)`, w = (px) => px / K;
       let st = '';
       for (const u of [0.5, 0.86]) {
         const n = Math.floor((Wd * u) / 15);
@@ -1003,7 +1095,7 @@
       for (let x = 348, i = 0; x < 492; i++) { x += 6; fringe += ` L${x} ${E + (i % 2 ? 0 : 7)}`; }
       return `<g id="b0"><g transform="translate(${ax} ${g}) scale(${K}) translate(${-ax} ${-g})">`
         + line(`M376 ${g} L374 ${g - 14} L377 ${g - 27} L376 ${g - 37} M464 ${g} L466 ${g - 12} L463 ${g - 25} L464 ${g - 37}`, dim, w(1.6))
-        + line(`M382 ${g - 11} h12 M387 ${g - 25} h9 M445 ${g - 9} h11 M442 ${g - 23} h13`, 'rgba(255,255,255,.24)', w(1.4))
+        + line(`M382 ${g - 11} h12 M387 ${g - 25} h9 M445 ${g - 9} h11 M442 ${g - 23} h13`, `rgba(${INK},.24)`, w(1.4))
         + line(`M409 ${g} V${g - 16} Q421 ${g - 30} 433 ${g - 16} V${g}`, dim, w(1.6))
         + line(`M348 ${E} Q363 ${g - 106} ${ax} ${ay} Q477 ${g - 106} 492 ${E} Z`, roof, w(1.7))
         + line(fringe, roof, w(1.5))
@@ -1014,9 +1106,9 @@
     const house = `<g id="b1">${line(`M600 ${g} V${g - 150} L680 ${g - 214} L760 ${g - 150} V${g}`, dim)}${line(`M590 ${g - 146} L680 ${g - 222} L770 ${g - 146}`, dim)}${win(622, g - 130, 3, 2, 44, 52, 28, 32, dim)}${line(`M666 ${g} V${g - 34} H694 V${g}`, dim)}</g>`;
     const mid8 = `<g id="b2">${line(`M860 ${g} V${g - 360} H1040 V${g}`, mid)}${line(`M850 ${g - 360} H1050 M900 ${g - 360} V${g - 384} H1000 V${g - 360}`, mid)}${win(880, g - 336, 4, 9, 38, 34, 24, 20, mid)}</g>`;
     const tower = `<g id="b3"><path class="fill" d="M1180 ${g} V${g - 470} L1240 ${g - 520} H1300 L1360 ${g - 470} V${g} Z"/>${line(`M1180 ${g} V${g - 470} L1240 ${g - 520} H1300 L1360 ${g - 470} V${g}`, hi, 2.2)}${line(`M1270 ${g - 520} V${g - 566}`, hi, 2.2)}<circle cx="1270" cy="${g - 570}" r="4" fill="#cfe0ff" stroke="none"/>`
-      + `${line(`M1220 ${g} V${g - 488} M1320 ${g} V${g - 488} M1270 ${g} V${g - 520}`, 'rgba(156,192,255,.35)', 1.2)}${win(1194, g - 452, 6, 21, 27, 20, 14, 9, 'rgba(156,192,255,.55)')}</g>`;
+      + `${line(`M1220 ${g} V${g - 488} M1320 ${g} V${g - 488} M1270 ${g} V${g - 520}`, `rgba(${HI},.35)`, 1.2)}${win(1194, g - 452, 6, 21, 27, 20, 14, 9, `rgba(${HI},.55)`)}</g>`;
     $('#town').innerHTML = `<defs><linearGradient id="twrG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b7cff" stop-opacity=".30"/><stop offset="1" stop-color="#3b7cff" stop-opacity=".04"/></linearGradient></defs>`
-      + `<path id="ground" d="M300 ${g} H1620" stroke="rgba(255,255,255,.18)" stroke-width="1.5" pathLength="1"/><g transform="translate(90 0)">` + hut + house + mid8 + tower + '</g>';
+      + `<path id="ground" d="M300 ${g} H1620" stroke="rgba(${INK},.18)" stroke-width="1.5" pathLength="1"/><g transform="translate(90 0)">` + hut + house + mid8 + tower + '</g>';
     $('#vers').innerHTML = [[510, 'v1'], [770, 'v3'], [1040, 'v5'], [1360, 'v7']].map(([x, v], i) => `<div class="ver ${i === 3 ? 'on' : ''}" id="vr${i}" style="left:${x}px">${v}</div>`).join('');
   }
   $('#cost').innerHTML = `<div class="k">${L('调优成本', 'Tuning cost')}</div><div class="v num">&lt; $2</div>`;
@@ -1069,7 +1161,7 @@
   const LC = [600, 470], LR = 200;
   const STAGES = [['play', L('运行', 'Run')], ['history', 'Trace'], ['gauge', L('评估', 'Evaluate')], ['sparkles', L('进化', 'Evolve')]];
   const stXY = (i) => [LC[0] + LR * Math.round(Math.sin((i * Math.PI) / 2)), LC[1] - LR * Math.round(Math.cos((i * Math.PI) / 2))];   // top, right, bottom, left
-  $('#loopSvg').innerHTML = `<circle cx="${LC[0]}" cy="${LC[1]}" r="${LR}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="2"/>`
+  $('#loopSvg').innerHTML = `<circle cx="${LC[0]}" cy="${LC[1]}" r="${LR}" fill="none" stroke="rgba(${INK},.1)" stroke-width="2"/>`
     + `<circle id="loopArc" cx="${LC[0]}" cy="${LC[1]}" r="${LR}" fill="none" stroke="rgba(59,124,255,.85)" stroke-width="2.5" pathLength="1" stroke-dasharray="1 1" transform="rotate(-90 ${LC[0]} ${LC[1]})"/>`
     + `<circle id="loopDot" cx="${LC[0]}" cy="${LC[1] - LR}" r="7" fill="#cfe0ff" style="display:none;filter:drop-shadow(0 0 8px rgba(59,124,255,1))"/>`;
   $('#stages').innerHTML = STAGES.map(([g, n], i) => { const [x, y] = stXY(i); return `<div class="stg" id="sg${i}" style="left:${x}px;top:${y}px"><span class="pill" style="width:${L(128, 168)}px;left:${-L(64, 84)}px">${G(g, 20, 1.8)}<span>${n}</span></span></div>`; }).join('');
@@ -1187,16 +1279,20 @@
   };
   const rise = (el, at, d = 0.8, y = 24) => tl.fromTo(el, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: 'expo.out' }, at);
   const spring = (el, at, d = 0.7, s = 0.86) => tl.fromTo(el, { opacity: 0, scale: s }, { opacity: 1, scale: 1, duration: d, ease: 'back.out(1.5)' }, at);
-  // The picture first, then what the voice names. Every part of a shot is on screen from its cut, and the camera's
-  // entrance is its arrival. A part not yet named is quiet (opacity Q): lit() brings it up as the narration reaches it,
-  // and dim() lets it step back when the narration moves on, so the part being named is the one focal point. Only where
-  // the appearing is itself the content do things still arrive on their cue: the pelican drawn, the subscriptions piling
-  // up, the forks spreading, the mark landing, the hut growing into a tower, the star count; and, inside a shot, the
-  // Harness OS window the dozen Harnesses fly into and the app a wish assembles.
-  // (A lit() or dim() that is an element's first tween also sets where it starts, at time 0: see tl.fromTo above.)
-  const Q = 0.55;
-  const lit = (el, at, d = 0.5) => tl.fromTo(el, { opacity: Q }, { opacity: 1, duration: d, ease: 'power2.out' }, at);
-  const dim = (el, at, d = 0.6) => tl.fromTo(el, { opacity: 1 }, { opacity: Q, duration: d, ease: 'power2.inOut' }, at);
+  // The picture first, then what the voice names. Every part of a shot is on screen, at full strength, from its cut,
+  // and the camera's entrance is its arrival. Nothing is held back or darkened to make a point: as the narration
+  // reaches a part, lit() marks it (a blue edge and a soft raised glow on its surface, its label, readout or line in the
+  // accent: --hl and --hlo in the stylesheet), and unlit() takes the mark away when the narration moves on, so one part
+  // carries it at a time. A run of parts named together (the Harnesses, the modules, the workflow's columns, the
+  // files) has the mark pass over them, each one lit for a moment: pass(). Only where the appearing is itself the
+  // content do things still arrive on their cue: the pelican drawn, the subscriptions piling up, the forks spreading,
+  // the mark landing, the hut growing into a tower, the star count; and, inside a shot, the Harness OS window the dozen
+  // Harnesses fly into and the app a wish assembles.
+  // (A lit() that is an element's first tween also sets where it starts, at time 0: see tl.fromTo above.)
+  const HL = (v) => ({ '--hl': v, '--hlo': v });
+  const lit = (el, at, d = 0.5) => tl.fromTo(el, HL(0), { ...HL(1), duration: d, ease: 'power2.out', autoRound: false }, at);
+  const unlit = (el, at, d = 0.6) => tl.fromTo(el, HL(1), { ...HL(0), duration: d, ease: 'power2.inOut', autoRound: false }, at);
+  const pass = (el, at, hold = 0.3, out = 0.7) => { lit(el, at, 0.3); unlit(el, at + 0.3 + hold, out); };
 
   // ===== Act 1 =====
   // s01: on "快 2027 年了" a ghost year shows alone; it is gone before the first stroke, then the pelican is generated
@@ -1218,14 +1314,14 @@
   window.SHOTS.push({ name: 'pelican', start: 0, end: +wipe0.toFixed(3), move: [0, +pelPush.toFixed(3)] });   // ends in the wipe, so no resting stretch
 
   // s02–s03: one Harness is swamped, then gets the operations and the email wrong. The window, its queue and the three
-  // result cards are there from the cut, the queue and the cards quiet. As the line says "more and more" the queue
-  // lights and floods: new tasks land on top faster and faster, the counter races, the list overflows the window and
+  // result cards are there from the cut, at full strength. As the line says "more and more" the queue is marked and
+  // floods: new tasks land on top faster and faster, the counter races, the list overflows the window and
   // the load runs into the red; on "one Harness isn't enough" the work in progress slows to a stall while the tasks
-  // keep coming (drawn in the clock). Then the queue steps back and each card lights as the line names it.
+  // keep coming (drawn in the clock). Then the mark leaves the queue and moves from card to card as the line names each.
   const one0 = S('s02') - 0.35, one1 = S('s04') - 0.4;
   shot('#scOne', one0, one1, 'one-harness');
   lit('#rail', S('s02'));
-  dim('#rail', S('s03') - 0.1);
+  unlit('#rail', S('s03') - 0.1);
   // the arrivals, closer and closer together, through the whole line; the stall, as it reaches "one Harness"
   const newA = S('s02') + 0.35, newB = E('s02') - 0.35, stallT = C('就会发现', 1.1);
   const newT = NEWT.map((_, k) => newA + (newB - newA) * (k / (NEWT.length - 1)) ** 0.62);
@@ -1234,7 +1330,7 @@
   // after the line is its hold. Word times measured on the recorded clips (zh 回 2.60 s, 邮件 2.94 s; en "can't" about
   // 4.35 s after the stop before it, "email" 5.3 s). The operations card comes in on 做不好运营 / "can't run" (en 0.94 s).
   const resT = [S('s03') + 0.05, L(F('s03', 0.36), S('s03') + 1.0), S('s03') + L(2.55, 4.35)];
-  RES.forEach((_, i) => { lit('#res' + i, resT[i]); if (i) dim('#res' + (i - 1), resT[i]); });
+  RES.forEach((_, i) => { lit('#res' + i, resT[i], 0.35); if (i) unlit('#res' + (i - 1), resT[i], 0.35); });   // zh names the last card 0.4 s before the rest
   $$('.res .stb, .res .ft').forEach((el) => { el.style.opacity = 0; });
   RES.forEach((_, i) => tl.fromTo(`#res${i} .stb, #res${i} .ft`, { opacity: 0 }, { opacity: 1, duration: 0.3 }, resT[i] + 0.55));
 
@@ -1283,82 +1379,79 @@
   const ask0 = S('s07') - 0.3, ask1 = S('s08') - 0.4;
   shot('#scAsk', ask0, ask1, 'question');
 
-  // s08: seven familiar apps, quiet, light up one by one with a model core as they become Harnesses; then the statement
-  // under them lights and the row steps back
+  // s08: seven familiar apps turn blue one by one, a model core in each, as they become Harnesses, the mark passing along
+  // the row with them; then the statement under them is marked
   const apps0 = S('s08') - 0.4, apps1 = S('s09') - 0.4, headT = C('每一个应用都将成为一个');
   shot('#scApps', apps0, apps1, 'apps');
   APPS8.forEach((_, i) => {
     const at = S('s08') + 0.35 + i * 0.32;
-    lit('#ap' + i, at);
-    tl.fromTo('#api' + i + ' > .litl', { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power2.out' }, at);
+    pass('#ap' + i, at, 0.5);
+    tl.fromTo('#api' + i, { '--on': 0 }, { '--on': 1, duration: 0.5, ease: 'power2.out' }, at);
     tl.fromTo('#apc' + i, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.7, ease: 'expo.out' }, at);
     tl.fromTo('#apd' + i, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(2)' }, at + 0.05);
   });
-  dim('#appsRow', headT - 0.1);
   lit('#appsHead', headT - 0.1, 0.6);
 
   // s09: a dozen standalone Harnesses fight over compute and burn tokens (meters drawn in the clock);
   // s10: they fly into the Build pane of one Harness OS window; the Evolve pane ticks up. The Harnesses and the waste
-  // readout are there from the cut: the Harnesses light as the line names them, the readout lights on "它们就会" while
-  // they step back. The Harness OS window still arrives on its cue: the dozen becoming one OS is what the line says, and
-  // a quiet window behind them from the cut showed through them once they stepped back. In it each Build tile, quiet,
-  // lights as its Harness lands, then the Evolve pane lights as its rows run and the Build pane steps back.
+  // readout are there from the cut: the mark sweeps over the Harnesses as the line names them, the readout is marked on
+  // "它们就会". The Harness OS window still arrives on its cue: the dozen becoming one OS is what the line says, and a
+  // window behind them from the cut would show through the gaps between them. In it the mark passes over each Build
+  // tile as its Harness lands, then the Evolve pane is marked as its rows run.
   const un0 = S('s09') - 0.4, un1 = S('s11') - 0.4;
   shot('#scUnify', un0, un1, 'unify');
   const hwOrder = (i) => ((i * 5) % 12);
   MINI.forEach((m, i) => tl.set('#hw' + i, { rotation: m[5], immediateRender: true }, 0));   // each lies at its own angle
-  HAPPS.forEach((_, i) => lit('#hw' + i, S('s09') + 0.05 + hwOrder(i) * 0.07));
+  HAPPS.forEach((_, i) => pass('#hw' + i, S('s09') + 0.05 + hwOrder(i) * 0.07, 0.25));
   const fight0 = F('s09', 0.3), fly0 = S('s10') + 0.15;
   lit('#waste', C('它们就会') - 0.2);
-  dim('#minis', C('它们就会') - 0.2);
   tl.fromTo('#waste', { opacity: 1 }, { opacity: 0, duration: 0.4, ease: 'power2.in' }, fly0 - 0.5);
   tl.fromTo('#osWin', { opacity: 0, scale: 0.94, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 1.0, ease: 'expo.out' }, fly0 - 0.3);
   HAPPS.forEach((_, i) => {
     // each straightens and shrinks to the size of its tile as it flies in
     const [, wx, wy, w, h, rot] = MINI[i], [tx, ty] = tileXY(i), at = fly0 + hwOrder(i) * 0.045;
     tl.fromTo('#hw' + i, { x: 0, y: 0, scale: 1, rotation: rot, opacity: 1 }, { x: tx - (wx + w / 2), y: ty - (wy + h / 2), scale: 66 / w, rotation: 0, opacity: 0, duration: 0.8, ease: 'power3.inOut' }, at);
-    lit('#ot' + i, at + 0.55, 0.4);
+    pass('#ot' + i, at + 0.55, 0.25);
   });
   // the four rows of the Evolve pane each run two rounds, v1 → v3, finishing as the shot comes to rest
   const evo0 = Math.min(Math.max(C('统一所有') + 0.1, fly0 + 1.3), un1 - REST - 1.2), evo1 = un1 - REST - 0.05;
   lit('#osWin .pane.r', evo0 - 0.2);
-  dim('#osWin .pane:not(.r)', evo0 - 0.2);
 
   // s11: a classic OS schedules CPU and memory; a Harness OS schedules model tokens and Agent Memory. Both schedulers
-  // are there, full, from the cut; the Harness OS one is quiet until the line reaches it, then the classic one steps back.
+  // are there, full, from the cut; the classic one is marked as the line names it, then the Harness OS one.
   const sch0 = S('s11') - 0.4, sch1 = S('s12') - 0.4;
   shot('#scSched', sch0, sch1, 'schedulers');
-  dim('#schedOld', C('而 Harness OS') - 0.1);
+  lit('#schedOld', S('s11') + 0.1);
+  unlit('#schedOld', C('而 Harness OS') - 0.1);
   lit('#schedNew', C('而 Harness OS') - 0.1, 0.6);
 
   // s12: apps around one shared core; the monthly token cost falls; one app's lesson goes into the shared memory
-  // and from there reaches every other app. The ring of apps and the cost readout are there from the cut; the cost lights
-  // (and the ring steps back) as the line says it saves tokens, the ring lights again as the line turns to experience.
+  // and from there reaches every other app. The ring of apps and the cost readout are there from the cut; the cost is
+  // marked as the line says it saves tokens, then the core, the ring and its wiring as the line turns to experience.
   const sh0 = S('s12') - 0.4, sh1 = S('s13') - 0.4;
   shot('#scShare', sh0, sh1, 'share');
   $$('.rapp .badge').forEach((el) => { el.style.opacity = 0; });
   $('#chipNew').style.opacity = 0;
   const saveT = Math.min(C('不仅节省') - 0.1, sh1 - REST - 3.2);
   lit('#save', saveT);
-  dim('#core, #rapps, #shLines', saveT);
   const expT = Math.min(C('还能复用') - 0.2, sh1 - REST - 1.65), pulseT = expT + 0.9;
   lit('#core, #rapps, #shLines', expT - 0.1);
-  dim('#save', expT - 0.1);
+  unlit('#save', expT - 0.1);
   tl.fromTo('#expW', { opacity: 0, y: 26, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: 'expo.out' }, expT);
   tl.fromTo('#expW', { x: 0, y: 0, opacity: 1, scale: 1 }, { x: RC[0] - 434, y: RC[1] - 520, opacity: 0, scale: 0.6, duration: 0.5, ease: 'power3.inOut' }, expT + 0.45);
   tl.fromTo('#chipNew', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(1.8)' }, expT + 0.85);
   PULSE.forEach((k) => {
     // the glow and the badges are done 1.65 s after expT, so the clamp on expT keeps them out of the rest
-    tl.fromTo(`#ra${k} .litl`, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'power2.out' }, pulseT + 0.3);
-    tl.fromTo(`#ra${k} .litl`, { opacity: 1 }, { opacity: 0, duration: 0.25, ease: 'power2.inOut' }, pulseT + 0.5);
+    tl.fromTo(`#ra${k} .icon`, { '--on': 0 }, { '--on': 1, duration: 0.2, ease: 'power2.out' }, pulseT + 0.3);
+    tl.fromTo(`#ra${k} .icon`, { '--on': 1 }, { '--on': 0, duration: 0.25, ease: 'power2.inOut' }, pulseT + 0.5);
     tl.fromTo(`#ra${k} .badge`, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'back.out(2)' }, pulseT + 0.4);
   });
 
   // ===== Act 3 =====
   // s13: a wall of personal desktops, everyone's own, there from the cut; one comes forward and opens up as yours, its
-  // apps and its Vibe Coding bar (quiet) already on it
-  // s14: the bar lights and the apps step back; a wish is typed into it, and the app assembles itself on your desktop,
-  // which is the line's content ("把任何 idea 变成应用"), so it still arrives on its cue while the bar steps back
+  // apps and its Vibe Coding bar already on it
+  // s14: the bar is marked; a wish is typed into it, and the app assembles itself on your desktop,
+  // which is the line's content ("把任何 idea 变成应用"), so it still arrives on its cue while the mark leaves the bar
   const po0 = S('s13') - 0.4, po1 = S('s15') - 0.4;
   shot('#scPersonal', po0, po1, 'personal-os');
   tl.set('#wallD', { transformPerspective: 1800, rotationX: 12, immediateRender: true }, 0);
@@ -1369,9 +1462,8 @@
   tl.fromTo('#myOS', { scale: 288 / 1160, y: -5 }, { scale: 1, y: 0, duration: 1.1, ease: 'expo.inOut' }, grow);
   tl.set('#mdk7', { opacity: 0 }, grow + 0.3);
   lit('#vibe', S('s14') - 0.1);
-  dim('#myOS .dapp.o', S('s14') - 0.1);
   const asmEnd = po1 - REST - 0.05, asm0 = asmEnd - 1.3, ty1 = asm0 - 0.3, ty0 = Math.max(S('s14') + 0.3, ty1 - 1.8);
-  dim('#vibe', asm0);
+  unlit('#vibe', asm0);
   tl.fromTo('#vibeGo', { scale: 1 }, { scale: 0.88, duration: 0.1, ease: 'power2.in' }, ty1 + 0.05);
   tl.fromTo('#vibeGo', { scale: 0.88 }, { scale: 1, duration: 0.35, ease: 'back.out(2)' }, ty1 + 0.15);
   tl.fromTo('#newWin', { opacity: 0, scale: 0.94, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: 'expo.out' }, asm0);
@@ -1381,18 +1473,16 @@
   tl.fromTo('#my8', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.8)' }, asm0 + 0.8);
 
   // s15: dozens of RSI algorithms in PenguinHarness; a wish; the Harness grows from a hut to a tower. The hub, its apps,
-  // the rack of algorithms and the wish bar are there, quiet, from the cut: the algorithms light as the line names them,
-  // then the wish bar lights as they step back. The hut growing into a tower, with its versions and its cost, is the
-  // line's content and still arrives on its cue, once the rest has gone.
+  // the rack of algorithms and the wish bar are there, at full strength, from the cut: the mark sweeps over the
+  // algorithms as the line names them, then rests on the wish bar. The hut growing into a tower, with its versions
+  // and its cost, is the line's content and still arrives on its cue, once the rest has gone.
   const rsi0 = S('s15') - 0.4, rsi1 = S('s16') - 0.4, wishT0 = C('带来了'), growT = C('仅需不到');
   shot('#scRSI', rsi0, rsi1, 'rsi');
-  [...Array(MODS)].forEach((_, i) => lit('#md' + i, S('s15') + 0.2 + ((i * 8) % MODS) * 0.045, 0.4));
-  // the wish, then the hub and its rack go for the building, and the wish bar steps back as it grows (the hub, its apps
-  // and the wiring are quiet throughout: this fade, their first tween, sets that from time 0)
+  [...Array(MODS)].forEach((_, i) => pass('#md' + i, S('s15') + 0.2 + ((i * 8) % MODS) * 0.045, 0.2));
+  // the wish, then the hub and its rack go for the building, and the mark leaves the wish bar as it grows
   lit('#wishBar', wishT0 - 0.1);
-  dim('#rack', wishT0 - 0.1);
-  tl.fromTo('#rack, #bus, #hub, #lApps, #rsiLines', { opacity: Q, scale: 1, filter: 'blur(0px)', transformOrigin: '960px 470px' }, { opacity: 0, scale: 0.94, filter: 'blur(4px)', duration: 0.7, ease: 'power2.in' }, growT - 0.5);
-  dim('#wishBar', growT);
+  tl.fromTo('#rack, #bus, #hub, #lApps, #rsiLines', { opacity: 1, scale: 1, filter: 'blur(0px)', transformOrigin: '960px 470px' }, { opacity: 0, scale: 0.94, filter: 'blur(4px)', duration: 0.7, ease: 'power2.in' }, growT - 0.5);
+  unlit('#wishBar', growT);
   tl.fromTo('#ground', { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9, ease: 'expo.out' }, growT - 0.15);
   const BT = [growT, growT + 0.55, growT + 1.1, growT + 1.75];
   BT.forEach((at, i) => {
@@ -1403,12 +1493,12 @@
 
   // s16: Harnesses wired into a workflow that branches and merges; work flows through it (dots drawn in the clock),
   // then the whole swarm evolves together, two rounds, and a task takes a fraction of the time
-  // The whole workflow is there, quiet, from the cut; it lights column by column as the line names it, the evolution
-  // rounds light it blue, and the time per task lights as the line says agents get more done, while the graph steps back.
+  // The whole workflow is there, at full strength, from the cut; the mark runs through it column by column as the line
+  // names it, the evolution rounds light it blue, and the time per task is marked as the line says agents get more done.
   const wf0 = S('s16') - 0.4, wf1 = S('s17') - 0.4, wfLit = C('OS 里的 Harness') - 0.1;
   shot('#scFlow', wf0, wf1, 'workflow');
-  FLOW.forEach(([, , c], i) => lit('#fn' + i, wfLit + c * 0.22));
-  FEDGE.forEach(([a], k) => lit('#fe' + k, wfLit + 0.2 + FLOW[a][2] * 0.22));
+  FLOW.forEach(([, , c], i) => pass('#fn' + i, wfLit + c * 0.22));
+  FEDGE.forEach(([a], k) => pass('#fe' + k, wfLit + 0.2 + FLOW[a][2] * 0.22));
   const effT = Math.min(C('Agent 办事', 1.4), wf1 - REST - 1.05), evoT = Math.min(C('实现群体自进化') - 0.1, wf1 - REST - 1.8);
   const flowT0 = S('s16') + 1.5, EVO_R = [evoT, evoT + 0.75];   // the two rounds of evolution
   tl.fromTo('#fEdgesLit', { opacity: 0 }, { opacity: 1, duration: 0.8, ease: 'power2.out' }, evoT);
@@ -1417,71 +1507,67 @@
     tl.fromTo('#fr' + i, { opacity: 1 }, { opacity: 0, duration: 0.45, ease: 'power2.inOut' }, r + c * 0.1 + 0.2);
   }));
   lit('#eff', effT);
-  dim('#fnodes, #fEdges, #fEdgesLit', effT);
 
   // ===== Act 4 =====
-  // s17: the three principles, three cards, there and quiet from the cut; they light as the line says the architecture
-  // is simple, and their icons light blue as it names classic OS design
+  // s17: the three principles, three cards, there from the cut; the mark passes over them as the line says the
+  // architecture is simple, and their icons turn blue as it names classic OS design
   const pr0 = S('s17') - 0.4, pr1 = S('s18') - 0.4;
   shot('#scCore', pr0, pr1, 'principles');
-  PCS.forEach((_, i) => lit('#pc' + i, C('底层架构', 2.0) + i * 0.15));   // zh 底 2.00 s into its clip (measured)
+  PCS.forEach((_, i) => pass('#pc' + i, C('底层架构', 2.0) + i * 0.15, 0.4));   // zh 底 2.00 s into its clip (measured)
   const lightT = Math.min(C('处处延续') - 0.1, pr1 - REST - 0.8);
-  PCS.forEach((_, i) => tl.fromTo(`#pci${i} > .litl`, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power2.out' }, lightT + i * 0.15));
+  PCS.forEach((_, i) => tl.fromTo('#pci' + i, { '--on': 0 }, { '--on': 1, duration: 0.5, ease: 'power2.out' }, lightT + i * 0.15));
 
   // s18: an app is a folder of files with Git history; storage stands apart from compute. The files, their history and
-  // the compute side are all there, quiet, from the cut: the files light down the tree as the line says files, the Git
-  // history lights as it says Git (the tree steps back), and the compute side, both labels and the link light as it says
-  // storage and compute apart (the history steps back).
+  // the compute side are all there, at full strength, from the cut: the mark runs down the tree as the line says
+  // files, rests on the Git history as it says Git, then moves to the compute side, both labels and the link as it
+  // says storage and compute apart.
   const arch0 = S('s18') - 0.4, arch1 = S('s19') - 0.4, f0 = S('s18');
   shot('#scArch', arch0, arch1, 'architecture');
-  tl.fromTo('#filesWin .fr', { opacity: Q }, { opacity: 1, duration: 0.5, stagger: 0.05, ease: 'power2.out' }, f0 + 0.2);
+  $$('#filesWin .fr').forEach((el, k) => pass(el, f0 + 0.2 + k * 0.05, 0.2));
   lit('#filesWin .commits', C('App 和上下文') + 0.2);
-  dim('#filesWin .ft2', C('App 和上下文') + 0.2);
   const sepT = Math.min(C('天然存算分离'), arch1 - REST - 1.0);
   lit('#compute', sepT - 0.2);
-  dim('#filesWin .commits', sepT - 0.2);
+  unlit('#filesWin .commits', sepT - 0.2);
   lit('#zoneA, #zoneB, #link', sepT);
-  // zh says 天然存算分离 in the last second before the cut, so the card and the link light ahead of it and the label
+  // zh says 天然存算分离 in the last second before the cut, so the card and the link are marked ahead of it and the label
   // waits for the words as long as the rest allows
   lit('#linkT', Math.max(sepT + 0.2, Math.min(C('天然存算分离') - 0.1, arch1 - REST - 0.5)));
 
   // s19: a terminal does the work (typed in the clock) beside a long tool schema that scrolls on; the schema goes away
-  // and the terminal moves to the centre. Both are there from the cut; the line names the terminal first, so the
-  // schema is quiet until it goes (its going is what "无需冗余的工具定义" says).
+  // and the terminal moves to the centre. Both are there from the cut; the line names the terminal first, so it is
+  // marked, and the schema is left alone until it goes (its going is what "无需冗余的工具定义" says).
   const cl0 = S('s19') - 0.4, cl1 = S('s20') - 0.4;
   shot('#scCli', cl0, cl1, 'cli');
   const fadeT = Math.min(C('无需冗余') - 0.15, cl1 - REST - 0.85);
   const TT = [[cl0 + 0.5, cl0 + 0.95], [cl0 + 1.1], [cl0 + 1.35, cl0 + 1.95], [cl0 + 2.1]];   // typing windows, or when an output line appears
-  tl.fromTo('#schema', { opacity: Q, scale: 1, filter: 'blur(0px)' }, { opacity: 0, scale: 0.94, filter: 'blur(6px)', duration: 0.6, ease: 'power2.in' }, fadeT);
+  tl.fromTo('#schema', { opacity: 1, scale: 1, filter: 'blur(0px)' }, { opacity: 0, scale: 0.94, filter: 'blur(6px)', duration: 0.6, ease: 'power2.in' }, fadeT);
   tl.fromTo('#term', { x: 0 }, { x: 240, duration: 0.75, ease: 'expo.inOut' }, fadeT + 0.05);
+  lit('#term', S('s19') + 0.1);
 
   // s20: the self-evolution loop, a dot running round it (clock); the algorithms show Ready, nothing to configure. The
-  // loop and the algorithm window are there from the cut, the window quiet: it lights, with its LlamaFactory pill, as
-  // the line names LlamaFactory (the loop steps back), each algorithm shows Ready as the line says out of the box, and
-  // the footer lights on "无需手动配置" while the list steps back.
+  // loop and the algorithm window are there from the cut: the window is marked, with its LlamaFactory pill lighting,
+  // as the line names LlamaFactory, each algorithm shows Ready as the line says out of the box, and the mark moves to
+  // the footer on "无需手动配置".
   const lp0 = S('s20') - 0.4, lp1 = S('s21') - 0.4;
   shot('#scLoop', lp0, lp1, 'rsi-loop');
   const lfT = Math.min(C('延续 LlamaFactory') - 0.1, lp1 - REST - 2.2);
   lit('#algWin', lfT);
-  dim('#loopSvg, #stages, #loopC', lfT);
   tl.fromTo('#lfPill .on', { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power2.out' }, lfT);
   const readyT = Math.min(C('各类算法') - 0.1, lp1 - REST - 1.7), cfgT = Math.min(C('无需手动', 1.5) - 0.1, lp1 - REST - 0.65);
   ALGS.forEach((_, i) => tl.fromTo(`#al${i} .r`, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2)' }, readyT + i * 0.1));
   lit('#algFt', cfgT);
-  dim('#algWin .alg', cfgT);
+  unlit('#algWin', cfgT);
   const dot0 = lp0 + 1.6, dot1 = readyT;   // the dot runs round the loop between these two times
 
   // ===== Act 5 =====
   // s21: the app market; your app is published in one click; then the grid scrolls on to a row of new arrivals. The
-  // market, your app (quiet) and the new arrivals (quiet, below) are there from the cut: your app lights as the line
-  // reaches publishing and the others step back, then the grid scrolls and the new arrivals light as the line says
-  // ecosystem, while your app steps back.
+  // market, your app and the new arrivals (below) are there from the cut: your app is marked as the line reaches
+  // publishing, then the grid scrolls and the mark passes over the new arrivals as the line says ecosystem.
   const mk0 = S('s21') - 0.4, mk1 = S('s22') - 0.4;
   shot('#scMarket', mk0, mk1, 'market');
   const mkRow = (i) => Math.floor(MK_SLOT[i] / 4);
   const growM = Math.min(C('共建') - 0.1, mk1 - REST - 1.4), pubT = Math.min(EN ? C('一键上架') + 0.3 : C('一键上架', 1.0), growM - 1.0);
   lit('#mine', pubT - 0.4);
-  MKT.forEach((_, i) => { if (mkRow(i) < 2) dim('#mk' + i, pubT - 0.4); });
   tl.fromTo('#pub', { scale: 1 }, { scale: 0.92, duration: 0.1, ease: 'power2.in' }, pubT);
   tl.fromTo('#pub', { scale: 0.92 }, { scale: 1, duration: 0.4, ease: 'back.out(2)' }, pubT + 0.1);
   tl.fromTo('#pub .a', { opacity: 1 }, { opacity: 0, duration: 0.25 }, pubT + 0.12);
@@ -1489,11 +1575,11 @@
   tl.fromTo('#mine .ring', { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' }, pubT + 0.1);
   tl.fromTo('#mine .ring', { opacity: 1 }, { opacity: 0.45, duration: 0.6, ease: 'power2.inOut' }, pubT + 0.5);
   tl.fromTo('#mGrid', { y: 0 }, { y: -274, duration: 1.0, ease: 'expo.inOut' }, growM);
-  dim('#mine', growM);
-  MKT.forEach((_, i) => { if (mkRow(i) === 2) lit('#mk' + i, growM + 0.35 + (MK_SLOT[i] - 8) * 0.1); });
+  unlit('#mine', growM);
+  MKT.forEach((_, i) => { if (mkRow(i) === 2) pass('#mk' + i, growM + 0.2 + (MK_SLOT[i] - 8) * 0.08, 0.1, 0.5); });   // done by the rest
 
-  // s22: one small tool opens out into a whole Harness OS on your own laptop. The laptop is there, quiet, from the cut,
-  // the tool in front of it; the tool opens out and the laptop lights as the line reaches "到一套属于你自己的本地 Harness OS".
+  // s22: one small tool opens out into a whole Harness OS on your own laptop. The laptop is there from the cut, the tool
+  // in front of it; the tool opens out and the laptop's screen glows as the line reaches "到一套属于你自己的本地 Harness OS".
   const loc0 = S('s22') - 0.4, openT = C('到一套') - 0.2;
   shot('#scLocal', loc0, S('s23') - 0.4, 'local-os');
   tl.fromTo('#tool', { scale: 1, opacity: 1 }, { scale: 3.2, opacity: 0, duration: 0.7, ease: 'power3.in' }, openT - 0.1);
@@ -1509,7 +1595,7 @@
   tl.fromTo('#starsPlus', { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, st1);
 
   // s24: penguin.ooo; the download button is pressed; in Chinese, the Token offer at the foot of the page. The page is
-  // there from the cut, the offer quiet: it lights as the line reaches it and the rest of the page steps back.
+  // there from the cut, the offer with it: the offer is marked as the line reaches it.
   const sw0 = S('s24') - 0.4, sw1 = S('s25') - 0.4;
   shot('#scSite', sw0, sw1, 'site');
   const dlT = Math.min(C('下载体验', 1.6), sw1 - REST - 0.45);
@@ -1518,12 +1604,11 @@
   if (!EN) {
     const noteT = Math.min(C('首页底部') - 0.1, sw1 - REST - 0.75);
     lit('#note', noteT);
-    dim('#siteLk, #siteTag, #dlRow, #sitePl', noteT);
   }
 
   // s25: the end card. It comes in once the site page, which carries the same lockup, has almost gone, so the mark
   // never shows twice in the cross-fade. The mark lands (an arrival that is the content); the line is there from the
-  // cut, and the address and the repository below it, quiet, light as the line goes on.
+  // cut, and the address and the repository below it are marked as the line goes on.
   const end0 = sw1 + 0.4;
   shot('#scEnd', end0, null, 'end-card');
   spring('#endLock', end0 + 0.1, 0.9, 0.9);
@@ -1715,9 +1800,20 @@
     } else { sub.style.opacity = '0'; subWarm.last = null; }
   }, T);
 
-  // the score: the synthesized 96 BPM score, opening up with the reveal
-  OM.music({ style: 'cinematic', bpm: 96, drop: 'hero', ending: 'ring', brand: 'PenguinHarness', energy: { 'one-harness': 0.7, subscriptions: 0.75, rsi: 0.95, 'end-card': 0.95 } });
-  OM.sfx('riser', hero - 1.6, { dur: 1.8, gain: 0.45 });
+  // the score, synthesized from the timeline. The cut's score: 96 BPM, cinematic, opening up with the reveal. lang.js
+  // can set window.MUSIC to one of three brighter candidates instead (scripts/make-lang.sh, MUSIC=A|B|C): all major,
+  // a clear beat between 104 and 118 BPM, no riser into the reveal. A: light piano and plucks over a soft kick and
+  // hats; B: an upbeat synth-pop pulse, warm pumping pads, synth bass and plucks; C: a gentle acoustic groove, strummed
+  // guitar, claps and shaker, with marimba and glockenspiel on the tune.
+  const LEADS = (...v) => [...Array(40)].map((_, i) => v[i % v.length]);
+  const SCORES = {
+    A: { style: 'mallet', bpm: 104, key: 62, voices: LEADS('piano', 'pluck', 'piano', 'harp') },
+    B: { style: 'pulse', bpm: 118, key: 60 },
+    C: { style: 'acoustic', bpm: 108, key: 67, voices: LEADS('marimba', 'glock') },
+  };
+  const ALT = SCORES[window.MUSIC];
+  OM.music({ style: 'cinematic', bpm: 96, drop: 'hero', ending: 'ring', brand: 'PenguinHarness', energy: { 'one-harness': 0.7, subscriptions: 0.75, rsi: 0.95, 'end-card': 0.95 }, ...ALT });
+  if (!ALT) OM.sfx('riser', hero - 1.6, { dur: 1.8, gain: 0.45 });
   OM.sfx('impact', hero, { gain: 0.6 });
   OM.sfx('whoosh', wipe0, { gain: 0.3 });
   OM.sfx('click', fkPress, { gain: 0.25 });
