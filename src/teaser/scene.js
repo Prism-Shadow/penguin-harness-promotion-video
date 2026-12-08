@@ -30,8 +30,8 @@ window.TeaserScene = function (world, lockup, B, EN) {
   const PUSH = 2.52, SUB = (i) => 2.62 + 0.2 * i;                   // the window steps back; each subscription lands
   const DIM = 4.62, SHOW = 4.86, HIT = B(8);                        // the pile dims; the mark shows; it lands
   const DL = 5.12, DONE = 5.6, LIFT = 5.74, FILE = 5.8, PARK = 6.62;   // the download runs, completes; the platform; the dock
-  const BILL = 7.0, FALL = 7.3, SETTLE = 8.3, AWAY = 8.62;          // the bill comes, its total falls, settles, goes
-  const GO = 8.84, START = 9.12, BETTER = [B(15.5), B(16.25)], TOP = B(17);   // the app leaves the dock, climbs, gets better twice
+  const BILL = 7.0, FALL = 7.3, SETTLE = 8.25, AWAY = 8.5;          // the bill comes, its total falls, settles, goes
+  const GO = 8.58, START = 9.12, BETTER = [B(15.5), B(16.25)], TOP = B(17);   // the app leaves the dock, climbs, gets better twice
   const IN = 11.3, GROW = 11.56, LAND = B(19);                      // into the mark; the mark goes to the end card
 
   // ---------- the line icons (PenguinHarness's own set, src/glyphs.js; mail drawn on the same grid) ----------

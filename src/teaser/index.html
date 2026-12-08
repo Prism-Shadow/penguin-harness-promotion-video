@@ -222,20 +222,20 @@ V:HAT inst=drums kit=pop gain=0.6
     OM.sfx('pop', t + 0.04, { gain: 0.2, note: 3 + k });
     OM.sfx(film.TASKS[k].ok ? 'ding' : 'thud', t + 0.52, { gain: film.TASKS[k].ok ? 0.26 : 0.22, note: 6 });
   });
-  OM.sfx('whoosh', film.PUSH, { gain: 0.16 });                                                                     // the window steps back
+  OM.sfx('whoosh', film.PUSH + 0.25, { gain: 0.16 });                                                         // the window steps back
   film.SUBT.forEach((t, i) => OM.sfx('pop', t + 0.06, { gain: 0.16 + 0.025 * i, note: i, pan: i % 2 ? 0.35 : -0.35 }));   // a subscription lands; the total ticks up
-  OM.sfx('whoosh', film.DIM, { gain: 0.22 });
+  OM.sfx('whoosh', film.HIT - 0.03, { gain: 0.22 });                                                          // the room dims and the mark drops in
   OM.sfx('impact', film.HIT, { gain: 0.45 });                                                                 // PenguinHarness lands
   OM.sfx('slide', film.DL + 0.12, { gain: 0.14, dur: film.DONE - film.DL - 0.12 });                           // the download runs
   OM.sfx('chime', film.DONE, { gain: 0.4, note: 8 });                                                         // and completes
-  OM.sfx('whoosh', film.FILE + 0.1, { gain: 0.24 });                                                          // the tiles file into the platform
+  OM.sfx('whoosh', film.FILE + 0.2, { gain: 0.24 });                                                          // the tiles file into the platform
   OM.sfx('whoosh', film.PARK + 0.2, { gain: 0.26 });                                                          // the platform becomes the dock
   OM.sfx('whoosh', film.BILL, { gain: 0.2, pan: 0.1 });                                                       // the bill
   OM.sfx('slide', film.FALL, { gain: 0.18, dur: film.SETTLE - film.FALL });                                   // the total falls
   OM.sfx('ding', film.SETTLE, { gain: 0.3, note: 4 });
-  OM.sfx('whoosh', film.AWAY + 0.05, { gain: 0.18 });
-  OM.sfx('pop', film.GO + 0.04, { gain: 0.32 });                                                              // the app leaves the dock, climbs
-  [...film.BETTER, film.TOP].forEach((t, k) => OM.sfx('ding', t, { gain: 0.3, note: 2 * k, pan: 0.25 * k })); // better, better, up
+  OM.sfx('pop', film.GO + 0.04, { gain: 0.32 });                                                              // the app leaves the dock
+  OM.sfx('whoosh', film.GO + 0.29, { gain: 0.2 });                                                            // the bill goes as the app swoops to the curve
+  [...film.BETTER, film.TOP].forEach((t, k) => OM.sfx('ding', t, { gain: 0.3, note: 2 * k, pan: 0.25 * k })); // better, better, and on up
   OM.sfx('whoosh', film.IN + 0.18, { gain: 0.35 });
   OM.sfx('impact', film.LAND, { gain: 0.4 });
   window.__timelines = window.__timelines || {};
