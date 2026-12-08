@@ -53,7 +53,8 @@ assets/voice/teaser/      its recordings
 ```
 
 It is told in pictures built from the product itself. One Harness window, after the real chat page, takes on code,
-operations and email: the code works, the dashboard and the email draft come back quietly wrong. Niche AI subscriptions
+operations and email: the code works, the dashboard and the email draft come back quietly wrong, and each time the rest
+of the window steps down so the failed card is the one thing to look at. Niche AI subscriptions
 land around it, each with its monthly price, and the monthly total climbs past the budget. PenguinHarness lands in the
 middle with a light sweep, and a download completes beside an open-source cue. The subscriptions shrink into uniform app
 tiles that file into one platform under the mark, and the platform becomes the dock. A Token bill: the same monthly total

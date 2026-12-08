@@ -26,8 +26,8 @@ window.TeaserScene = function (world, lockup, B, EN) {
   const WHITE = [235, 238, 245], RED = [255, 98, 98], BLUE = [92, 150, 255];
 
   // ---------- when things happen ----------
-  const T = [0.3, 0.95, 1.7];                                     // the three tasks: code, operations, email
-  const PUSH = 2.45, SUB = (i) => 2.62 + 0.2 * i;                   // the window steps back; each subscription lands
+  const T = [0.25, 0.85, 1.7];                                    // the three tasks: code, operations, email
+  const PUSH = 2.52, SUB = (i) => 2.62 + 0.2 * i;                   // the window steps back; each subscription lands
   const DIM = 4.62, SHOW = 4.86, HIT = B(8);                        // the pile dims; the mark shows; it lands
   const DL = 5.12, DONE = 5.6, LIFT = 5.74, FILE = 5.8, PARK = 6.62;   // the download runs, completes; the platform; the dock
   const BILL = 7.0, FALL = 7.3, SETTLE = 8.3, AWAY = 8.62;          // the bill comes, its total falls, settles, goes
@@ -170,7 +170,7 @@ window.TeaserScene = function (world, lockup, B, EN) {
 
   const $ = (s) => world.querySelector(s), $$ = (s) => [...world.querySelectorAll(s)];
   const E = {
-    win: $('#win'), sess: $$('.sess'), titles: $$('.hd .ti'), scroll: $('.scroll'), asks: $$('.ask'), cards: $$('.card'),
+    win: $('#win'), chrome: $$('.dots, .ws, .nav, .sec, .user, .hd, .cmp'), sess: $$('.sess'), titles: $$('.hd .ti'), scroll: $('.scroll'), asks: $$('.ask'), cards: $$('.card'),
     subs: $$('.sub'), total: $('#total'), totalV: $('#total .v'), totalN: $('#total .n'),
     dl: $('#dl'), fill: $('#dlb .fill'), labA: $('#dlb .a'), labB: $('#dlb .b'), gh: $('#gh'),
     plat: $('#plat'), pdiv: $('#pdiv'), ddiv: $('#ddiv'), tiles: $$('.tile.app'), lbls: $$('.lbl'),
@@ -261,14 +261,17 @@ window.TeaserScene = function (world, lockup, B, EN) {
       if (gone < 1) {
         const off = 272 * at(t, T[2] - 0.06, 0.4, quint);                // the newest two tasks stay in view
         E.scroll.style.transform = `translateY(${(-off).toFixed(2)}px)`;
+        // the focus pull: once a card comes back wrong, everything else in the window steps down, so it is the one thing to look at
+        const FOCUS = 0.58, fail = (k) => at(t, T[k] + 0.5, 0.25), keep = [lerp(1, FOCUS, fail(1)), lerp(1, FOCUS, fail(2)), 1];
+        E.chrome.forEach((el) => { el.style.opacity = keep[0].toFixed(3); });
         TASKS.forEach((q, k) => {
           const k0 = T[k], row = at(t, k0, 0.24, quint), active = t >= k0 && (k === 2 || t < T[k + 1]);
-          E.sess[k].style.opacity = row.toFixed(3); E.sess[k].style.transform = `translateX(${(-14 * (1 - row)).toFixed(2)}px)`;
+          E.sess[k].style.opacity = (row * keep[k]).toFixed(3); E.sess[k].style.transform = `translateX(${(-14 * (1 - row)).toFixed(2)}px)`;
           E.sess[k].classList.toggle('on', active);
           E.titles[k].style.opacity = (at(t, k0 - 0.1, 0.2) * (k === 2 ? 1 : 1 - at(t, T[k + 1] - 0.1, 0.2))).toFixed(3);
           const ask = at(t, k0 + 0.02, 0.26, quint), cd = at(t, k0 + 0.2, 0.36, quint), done = t >= k0 + 0.5;
-          E.asks[k].style.opacity = ask.toFixed(3); E.asks[k].style.transform = `translateY(${(14 * (1 - ask)).toFixed(2)}px)`;
-          E.cards[k].style.opacity = cd.toFixed(3); E.cards[k].style.transform = `translateY(${(22 * (1 - cd)).toFixed(2)}px) scale(${lerp(0.985, 1, cd).toFixed(4)})`;
+          E.asks[k].style.opacity = (ask * keep[k]).toFixed(3); E.asks[k].style.transform = `translateY(${(14 * (1 - ask)).toFixed(2)}px)`;
+          E.cards[k].style.opacity = (cd * keep[k]).toFixed(3); E.cards[k].style.transform = `translateY(${(22 * (1 - cd)).toFixed(2)}px) scale(${lerp(0.985, 1, cd).toFixed(4)})`;
           const state = done ? (q.ok ? 'ok' : 'bad') : 'run';
           [E.cards[k], E.sess[k]].forEach((el) => { el.dataset.state = state; el.querySelector('.spin').style.transform = `rotate(${(t * 540) % 360}deg)`; });
         });
@@ -426,5 +429,5 @@ window.TeaserScene = function (world, lockup, B, EN) {
   };
 
   const SUBT = SUBS.map((_, i) => SUB(i));
-  return { draw, OCTO, T, TASKS, SUBT, DIM, HIT, DL, DONE, LIFT, FILE, PARK, BILL, FALL, SETTLE, AWAY, GO, START, BETTER, TOP, IN, LAND, SAFE };
+  return { draw, OCTO, T, TASKS, PUSH, SUBT, DIM, HIT, DL, DONE, LIFT, FILE, PARK, BILL, FALL, SETTLE, AWAY, GO, START, BETTER, TOP, IN, LAND, SAFE };
 };
