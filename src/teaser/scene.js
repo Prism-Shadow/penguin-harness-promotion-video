@@ -13,7 +13,7 @@
 // 0.6 s before the next one moves. The layout keeps v8's rules. Everything but fills and light stays inside SAFE, also in motion and under the camera
 // push. Tiles come in the sizes of SIZE only. The mark (#mark: the tile and the name) is one element that only moves
 // and scales, so it looks the same when it lands, at the head of the platform, on the dock and on the end card.
-window.TeaserScene = function (world, lockup, B, EN) {
+window.TeaserScene = function (world, lockup, B, EN, LIGHT) {
   const W = 1920, SAFE = { l: 120, r: 1800, t: 90, b: 990 };
   const SIZE = { s: 64, m: 96, l: 144, xl: 208 };
   const L = (zh, en) => (EN ? en : zh);
@@ -23,7 +23,11 @@ window.TeaserScene = function (world, lockup, B, EN) {
   const quint = (u) => 1 - (1 - u) ** 5;
   const at = (t, a, d, e = inOut) => e(clamp((t - a) / d));
   const mixc = (a, b, u) => `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], u)))})`;
-  const WHITE = [235, 238, 245], RED = [255, 98, 98], BLUE = [92, 150, 255];
+  // the colours the scene sets itself, per theme; the rest are in index.html, where #film.light overrides the dark values
+  const P = LIGHT
+    ? { ink: [20, 23, 30], red: [210, 58, 58], blue: [31, 99, 232], fill: [0.1, 0.04, 0.12], muted: [100, 107, 123], lit: [26, 86, 214], glow: [31, 99, 232, 0.05, 0.08] }
+    : { ink: [235, 238, 245], red: [255, 98, 98], blue: [92, 150, 255], fill: [0.13, 0.05, 0.18], muted: [150, 156, 170], lit: [138, 180, 255], glow: [47, 123, 255, 0.18, 0.12] };
+  const INK = P.ink, RED = P.red, BLUE = P.blue;
 
   // ---------- when things happen ----------
   const FEED = 2, T = [0.25, 1.1, 1.25], TD = [1.0, 1.85, 1.85];   // the tasks start, and come back: code and operations in the feed, email in the sidebar
@@ -152,7 +156,7 @@ window.TeaserScene = function (world, lockup, B, EN) {
     <div class="dc">${ic('arrowUp')}<span></span></div>
     <svg class="chart" viewBox="0 0 1024 250"><defs>
       <linearGradient id="bs" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="250"><stop offset="0" stop-color="rgb(${RED})"/><stop id="bs1" stop-color="rgb(${RED})"/><stop id="bs2" stop-color="rgb(${BLUE})"/><stop offset="1" stop-color="rgb(${BLUE})"/></linearGradient>
-      <linearGradient id="bf" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="250"><stop offset="0" stop-color="rgba(${RED},.13)"/><stop id="bf1" stop-color="rgba(${RED},.05)"/><stop id="bf2" stop-color="rgba(${BLUE},.18)"/><stop offset="1" stop-color="rgba(${BLUE},0)"/></linearGradient></defs>
+      <linearGradient id="bf" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="250"><stop offset="0" stop-color="rgba(${RED},${P.fill[0]})"/><stop id="bf1" stop-color="rgba(${RED},${P.fill[1]})"/><stop id="bf2" stop-color="rgba(${BLUE},${P.fill[2]})"/><stop offset="1" stop-color="rgba(${BLUE},0)"/></linearGradient></defs>
       <path class="grid" d="M0 0H1024M0 250H1024"/><path id="bfill" fill="url(#bf)"/><path id="bline" fill="none" stroke="url(#bs)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
       <path id="bbud" class="bud"/><text id="bbt" class="budt" text-anchor="end">${L('预算', 'Budget')} ${money(BUDGET)}</text><circle id="bdot" r="9"/></svg>
   </div>
@@ -226,9 +230,6 @@ window.TeaserScene = function (world, lockup, B, EN) {
   E.bbud.setAttribute('d', `M0 ${budgetY.toFixed(1)}H${CH.w}`); E.bbt.setAttribute('x', CH.w - 4); E.bbt.setAttribute('y', (budgetY - 14).toFixed(1));
   E.bs.forEach((s, i) => s.setAttribute('offset', (budgetY / CH.h + (i % 2 ? 0.0005 : 0)).toFixed(4)));
 
-  // ---------- the eval card: the newest bar is lit ----------
-  const GREY = [150, 156, 170], PALE = [138, 180, 255];
-
   // ---------- the grain: one fixed noise tile, the same in every frame ----------
   const grain = document.getElementById('grain');
   if (grain) {
@@ -247,10 +248,10 @@ window.TeaserScene = function (world, lockup, B, EN) {
     {
       const a = at(t, 0, 0.8, out3), back = at(t, PUSH, 0.85), dim = at(t, DIM, 0.4), gone = at(t, FILE, 0.3);
       const s = lerp(1, 0.66, back) * lerp(1, 0.94, dim) * lerp(1, 0.5, gone);   // it arrives at full size: its text layer is drawn at that size
-      put(E.win, 960, 540 + 28 * (1 - a), { s, o: a * lerp(1, 0.55, back) * lerp(1, 0.5, dim) * (1 - gone), blur: 2.5 * back + 4 * dim, rx: 6 * (1 - a), depth: lerp(1, 0.5, back) });
+      put(E.win, 960, 540 + 28 * (1 - a), { s, o: a * lerp(1, 0.9, back) * lerp(1, 0.9, dim) * (1 - gone), blur: 2.5 * back + 4 * dim, rx: 6 * (1 - a), depth: lerp(1, 0.5, back) });
       if (gone < 1) {
-        // the focus pull: once the operations card comes back wrong, the rest of the window steps down, so it is the one thing to look at
-        const FOCUS = 0.58, keep = [lerp(1, FOCUS, at(t, TD[1], 0.4)), 1, 1];
+        // the focus pull: once the operations card comes back wrong, the rest of the window steps down a little, so it is the one thing to look at
+        const FOCUS = 0.88, keep = [lerp(1, FOCUS, at(t, TD[1], 0.4)), 1, 1];
         E.chrome.forEach((el) => { el.style.opacity = keep[0].toFixed(3); });
         TASKS.forEach((q, k) => {
           const k0 = T[k], row = at(t, k0, 0.4, out3), state = t >= TD[k] ? (q.ok ? 'ok' : 'bad') : 'run', spin = `rotate(${(t * 360) % 360}deg)`;
@@ -273,7 +274,7 @@ window.TeaserScene = function (world, lockup, B, EN) {
     const lie = (i) => {                                             // where card i is, and how it looks, before it is filed
       const [x, y, r] = LIE[i], e = out3(clamp((t - SUB(i)) / 0.7)), o = at(t, SUB(i), 0.3);
       const pull = lerp(1, 0.94, dim);                               // it arrives at full size: its text layer is drawn at that size
-      return { x: 960 + (x - 960) * pull, y: 540 + (y - 22 * (1 - e) - 540) * pull, r: r * lerp(1.4, 1, e), s: lerp(1, 0.94, dim), o: o * lerp(1, 0.3, dim), blur: 4 * (1 - o) + 6 * dim };
+      return { x: 960 + (x - 960) * pull, y: 540 + (y - 22 * (1 - e) - 540) * pull, r: r * lerp(1.4, 1, e), s: lerp(1, 0.94, dim), o: o * lerp(1, 0.88, dim), blur: 4 * (1 - o) + 6 * dim };
     };
     SUBS.forEach((q, i) => {
       if (t < SUB(i)) { put(E.subs[i], 0, 0, { o: 0 }); return; }
@@ -286,7 +287,7 @@ window.TeaserScene = function (world, lockup, B, EN) {
       if (o > 0) {
         const v = SUBS.reduce((s, q, i) => s + q[2] * at(t, SUB(i) + 0.1, 0.35, quint), 0);
         E.totalV.textContent = money(v);
-        E.totalN.style.color = mixc(WHITE, RED, clamp((v - BUDGET) / (0.08 * BUDGET)));
+        E.totalN.style.color = mixc(INK, RED, clamp((v - BUDGET) / (0.08 * BUDGET)));
       }
     }
 
@@ -300,7 +301,7 @@ window.TeaserScene = function (world, lockup, B, EN) {
       lockup.style.transform = `translate(${(X - (wide() * s) / 2).toFixed(2)}px, ${(Y - (SIZE.xl * s) / 2).toFixed(2)}px) scale(${s.toFixed(4)})`;
       // a soft halo while it arrives, once in the middle and once on the end card; one slow light pass, on the end card only
       const glow = o * (1 - at(t, HIT + 0.1, 1)) + at(t, GROW + 0.3, 0.4) * (1 - at(t, LAND + 0.1, 1));
-      lockup.style.filter = `drop-shadow(0 0 ${(18 + 14 * glow).toFixed(1)}px rgba(47,123,255,${(0.18 + 0.12 * glow).toFixed(3)}))`;
+      lockup.style.filter = `drop-shadow(0 0 ${(18 + 14 * glow).toFixed(1)}px rgba(${P.glow.slice(0, 3)},${(P.glow[3] + P.glow[4] * glow).toFixed(3)}))`;
       const pos = `${(130 - 160 * at(t, LAND + 0.05, 1.5)).toFixed(2)}% 0`;
       E.name.style.backgroundPosition = pos; E.sheen.style.backgroundPosition = pos;
     }
@@ -385,7 +386,7 @@ window.TeaserScene = function (world, lockup, B, EN) {
           const n = k ? Math.round(lerp(SCORES[k - 1], v, e)) : v;                     // each score counts up from the one before
           if (E.scs[k].textContent !== String(n)) E.scs[k].textContent = n;
           E.scs[k].style.opacity = at(t, VERS[k], 0.25).toFixed(3); E.scs[k].style.top = `${(EV.base - h - 58).toFixed(2)}px`;
-          E.scs[k].style.color = mixc(GREY, WHITE, lit); E.vls[k].style.color = mixc(GREY, PALE, lit);
+          E.scs[k].style.color = mixc(P.muted, INK, lit); E.vls[k].style.color = mixc(P.muted, P.lit, lit);
           E.vls[k].style.opacity = at(t, VERS[k], 0.25).toFixed(3);
         });
       }

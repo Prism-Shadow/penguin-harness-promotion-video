@@ -1,7 +1,9 @@
 #!/bin/bash
-# usage: scripts/teaser.sh [--build] [zh] [en]   (default: both)
+# usage: [THEME=light] [MUSIC=A] scripts/teaser.sh [--build] [zh] [en]   (default: both)
 # The 15-second teaser, from src/teaser/ and the voice lines in assets/voice/teaser/:
 # builds build/teaser-<lang>/, scores it, renders the picture and mixes dist/penguinharness-teaser-<lang>.mp4.
+# THEME=light renders the light theme; MUSIC=A plays the candidate score src/teaser/music/A.abc in place of the one in
+# index.html. Either adds a tag to the build and the film: build/teaser-zh-light-music-A/, dist/penguinharness-teaser-zh-light-music-A.mp4.
 # --build stops before the render, for stills (FILM=build/teaser-zh scripts/stills.sh …) or the studio.
 # Needs scripts/setup.sh to have run once.
 set -euo pipefail
@@ -10,11 +12,19 @@ cd "$(dirname "$0")/.."
 # the gain that brings a file to a loudness (LUFS)
 gain_to() { ffmpeg -hide_banner -nostats -i "$2" -af ebur128 -f null - 2>&1 | awk -v to="$1" '/I:/ {i = $2} END {print to - i}'; }
 build=; [ "${1:-}" = --build ] && { build=1; shift; }
+theme=${THEME:-dark} music=${MUSIC:-}
+case $theme in dark | light) ;; *) echo "THEME is dark or light, not $theme" >&2; exit 1 ;; esac
+[ -z "$music" ] || [ -f src/teaser/music/$music.abc ] || { echo "no score src/teaser/music/$music.abc" >&2; exit 1; }
+tag=; [ "$theme" = dark ] && [ -z "$music" ] || tag=-$theme${music:+-music-$music}
 for lang in ${*:-zh en}; do
-  d=build/teaser-$lang a=build/audio/teaser-$lang
+  d=build/teaser-$lang$tag a=build/audio/teaser-$lang$tag
   mkdir -p $d/assets $a dist
   cp src/teaser/index.html src/teaser/scene.js $d/
-  echo "window.LANG = '$lang';" > $d/lang.js
+  echo "window.LANG = '$lang'; window.THEME = '$theme'; window.MUSIC = '$music';" > $d/lang.js
+  # a candidate score takes the place of the om-score block's contents
+  [ -z "$music" ] || python3 -c 'import re, sys; p, abc = sys.argv[1], open(sys.argv[2]).read(); h = open(p).read()
+h, n = re.subn(r"(<script type=\"text/vnd.abc\" id=\"om-score\">\n).*?(</script>)", lambda m: m[1] + abc + m[2], h, count=1, flags=re.S)
+assert n == 1, "no om-score block"; open(p, "w").write(h)' $d/index.html src/teaser/music/$music.abc
   ln -sfn ../vendor $d/vendor
   ln -sfn ../../fonts $d/assets/fonts
   ln -sfn ../../../assets/brand $d/assets/brand
@@ -37,7 +47,7 @@ for lang in ${*:-zh en}; do
      [m][key]sidechaincompress=threshold=0.015:ratio=4:attack=20:release=110[md];\
      [v][md]amix=inputs=2:duration=first:normalize=0,atrim=0:15[mix]" -map "[mix]" -c:a pcm_s16le $a/mix-raw.wav
   ffmpeg -v error -y -i $a/mix-raw.wav -af "volume=$(gain_to -16 $a/mix-raw.wav)dB,alimiter=limit=0.8:level=0" -c:a pcm_s16le $a/mix.wav
-  out=dist/penguinharness-teaser-$lang.mp4
+  out=dist/penguinharness-teaser-$lang$tag.mp4
   ffmpeg -v error -y -i $d/out/*.mp4 -i $a/mix.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -ar 48000 -t 15 \
     -movflags +faststart -metadata title="PenguinHarness" $out
   echo "$out  $(ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,pix_fmt,r_frame_rate,nb_frames -of compact=p=0:nk=1 $out | tr '\n' ' ')"

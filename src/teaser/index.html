@@ -161,6 +161,63 @@
   #repo { top: 694px; display: flex; justify-content: center; align-items: center; gap: 18px; font: 400 44px/1.3 "Inter"; color: rgba(255,255,255,.64); }
   #repo .octo { width: 46px; height: 46px; }
   .en #claim { top: 556px; font-family: "Inter"; font-weight: 600; font-size: 60px; letter-spacing: -.015em; } .en #repo { top: 668px; }
+
+  /* the light theme (THEME=light scripts/teaser.sh): the same film in a warm off-white room under a cool key light; white
+     windows with hairline borders and soft shadows; dark text; blue the one accent, red only for failure and over budget.
+     Each rule overrides one above. Tokens: room #f5f4f0 → #eae8e3; surfaces #fff and #f6f7f8; hairline rgba(16,19,26,.1);
+     text #14171e, #474c57, #5f6470; blue #1f63e8 (text #1a56d0); red #d23a3a (text #c42f2f) */
+  #film.light { color: #14171e; background: radial-gradient(1500px 1000px at 50% 46%, #f5f4f0, #f0efea 58%, #eae8e3); }
+  .light #key { background: radial-gradient(closest-side, rgba(240,245,255,.95), rgba(236,242,255,.45) 46%, rgba(236,242,255,0)); }
+  .light #vig { background: radial-gradient(1400px 900px at 50% 50%, rgba(60,52,40,0) 60%, rgba(60,52,40,.04)); }
+  .light #grain { opacity: .025; }
+  .light .ok { color: #1a56d0; } .light .bad { color: #c42f2f; }
+  .light .win { background: #fff; border-color: rgba(16,19,26,.1);
+    box-shadow: 0 1px 2px rgba(16,19,26,.05), 0 10px 24px -8px rgba(16,19,26,.1), 0 44px 90px -36px rgba(16,19,26,.24); }
+  .light .side { background: #f6f7f8; border-right-color: rgba(16,19,26,.07); }
+  .light .dots i { background: rgba(16,19,26,.14); }
+  .light .ws .ic, .light .sec, .light .spin, .light .st .run, .light .st .spin, .light .hd .meta, .light .phd { color: #5f6470; }
+  .light .nav div, .light .sess, .light .user, .light .ch, .light .tools, .light .send { color: #474c57; }
+  .light .sess.on { background: rgba(16,19,26,.06); color: #14171e; }
+  .light .user b { background: #14171e; color: #fff; }
+  .light .hd { border-bottom-color: rgba(16,19,26,.07); }
+  .light .ask { background: #f0f1f3; }
+  .light .card { background: #fbfbfc; border-color: rgba(16,19,26,.1); } .light .card[data-state=bad] { border-color: rgba(210,58,58,.35); }
+  .light .ch { border-bottom-color: rgba(16,19,26,.07); }
+  .light .chip.bad { background: rgba(210,58,58,.07); border-color: rgba(210,58,58,.25); }
+  .light .code { color: #2a2f3a; } .light .code i { color: #5f6470; }
+  .light .code .k { color: #1a56d0; } .light .code .s { color: #3f5f86; } .light .code .f { color: #0f2a5c; }
+  .light .kpi { background: #f6f7f8; border-color: rgba(16,19,26,.07); } .light .kpi span { color: #5f6470; } .light .kpi b { color: #7d828c; }
+  .light .empty { border-color: rgba(16,19,26,.16); color: #5f6470; }
+  .light .cmp { border-color: rgba(16,19,26,.12); background: #fbfbfc; }
+  .light .send { background: rgba(16,19,26,.07); }
+  .light .sub { background: rgba(255,255,255,.94); border-color: rgba(16,19,26,.1); box-shadow: 0 1px 2px rgba(16,19,26,.05), 0 16px 32px -16px rgba(16,19,26,.2); }
+  .light .sub .pr i, .light #total .u, .light #total .bd { color: #5f6470; }
+  .light #total { background: rgba(255,255,255,.94); border-color: rgba(16,19,26,.1); box-shadow: 0 1px 2px rgba(16,19,26,.05), 0 30px 70px -30px rgba(16,19,26,.26); }
+  .light #total .lb { color: #474c57; }
+  .light .tile, .light .f1 { color: #2a2f3a; background: linear-gradient(155deg, #fff, #f1f2f5 72%); border-color: rgba(16,19,26,.1);
+    box-shadow: 0 1px 2px rgba(16,19,26,.06), 0 14px 28px -14px rgba(16,19,26,.22); }
+  .light .lbl { color: #474c57; }
+  .light #dlb { background: #1747b0; box-shadow: 0 1px 2px rgba(16,19,26,.08), 0 18px 40px -18px rgba(31,99,232,.55); }
+  .light #dlb .fill { background: linear-gradient(90deg, #1f5fe0, #3b7cf5); }
+  .light #gh { background: #fff; border-color: rgba(16,19,26,.14); box-shadow: 0 1px 2px rgba(16,19,26,.05); }
+  .light #plat { background: rgba(255,255,255,.72); border-color: rgba(16,19,26,.09); box-shadow: 0 1px 2px rgba(16,19,26,.05), 0 40px 90px -40px rgba(16,19,26,.28); }
+  .light .hair { background: rgba(16,19,26,.08); } .light .hair.v { background: rgba(16,19,26,.12); }
+  .light #bill, .light #eval { background: #fff; border-color: rgba(16,19,26,.1);
+    box-shadow: 0 1px 2px rgba(16,19,26,.05), 0 12px 28px -10px rgba(16,19,26,.1), 0 50px 110px -40px rgba(16,19,26,.26); }
+  .light #eval.bare { background: none; border-color: transparent; box-shadow: none; }
+  .light #bill .ib { background: #f4f5f7; border-color: rgba(16,19,26,.08); color: #474c57; }
+  .light #bill .pill, .light #eval .pill { border-color: rgba(16,19,26,.12); color: #474c57; }
+  .light #bill .u, .light #eval .mt { color: #5f6470; }
+  .light #bill .dc { color: #1a56d0; background: rgba(31,99,232,.08); border-color: rgba(31,99,232,.28); }
+  .light .grid { stroke: rgba(16,19,26,.08); } .light .bud { stroke: rgba(16,19,26,.42); } .light .budt { fill: #5f6470; }
+  .light #bdot { filter: drop-shadow(0 2px 5px rgba(16,19,26,.2)); stroke: #fff; }
+  .light #eval .base { background: rgba(16,19,26,.12); }
+  .light .bar { background: linear-gradient(180deg, #e9ebef, #dfe2e7 80%); border-color: rgba(16,19,26,.07); box-shadow: inset 0 1px 0 rgba(255,255,255,.7); }
+  .light .bar .hi { background: linear-gradient(180deg, #3b7cf5, #1f5fe0 85%); border-color: rgba(31,99,232,.5);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 0 36px rgba(31,99,232,.14), 0 22px 44px -20px rgba(31,99,232,.4); }
+  .light #tilewrap { box-shadow: 0 0 0 1px rgba(16,19,26,.06), 0 14px 32px -14px rgba(16,19,26,.3); }
+  .light #name { background-image: linear-gradient(105deg, #14171e 40%, #2a3344 46%, #1f63e8 50%, #2a3344 54%, #14171e 60%); background-color: #14171e; }
+  .light #repo { color: #474c57; }
 </style>
 </head>
 <body>
@@ -211,29 +268,40 @@ V:HAT inst=drums kit=pop gain=0.6
 </script>
 <script>
 (() => {
-  const $ = (s) => document.querySelector(s), B = (n) => n * 0.625;   // beats at 96 BPM; a bar is 2.5 s
-  const EN = window.LANG === 'en';
+  const $ = (s) => document.querySelector(s), B = (n) => n * 0.625;   // the picture's grid: beats at 96 BPM, a bar is 2.5 s
+  const EN = window.LANG === 'en', LIGHT = window.THEME === 'light';   // lang.js, written by scripts/teaser.sh
   if (EN) { $('#film').classList.add('en'); document.documentElement.lang = 'en'; }
+  if (LIGHT) $('#film').classList.add('light');
 
   const tl = gsap.timeline({ paused: true });
-  const film = TeaserScene($('#world'), $('#mark'), B, EN);
+  const film = TeaserScene($('#world'), $('#mark'), B, EN, LIGHT);
   $('#claim').textContent = EN ? 'The first open-source, self-evolving Harness OS' : '首个开源的自进化 Harness OS';
   $('#repo').innerHTML = `${film.OCTO}<span>github.com/Prism-Shadow/penguin-harness</span>`;
   OM.clock(tl, film.draw, 15);
   tl.set({}, {}, 15);
 
-  // the sound follows the picture: effects only on real movements, a little under the music. The effects' key is the
-  // score's D major (MIDI root 62), so the pitched ones (notes are scale degrees: 1 D, 4 G, 5 A, 8 D an octave up) and
-  // the chime and the impact, which play degrees 1 and 5, sit in its chords
-  OM.music({ bpm: 96, key: 62 });
+  // the music: the score above, or a candidate from src/teaser/music/ that the build put in its place (MUSIC=A scripts/teaser.sh).
+  // A candidate marks the hit and the end card (!mark:hit!, !mark:land!), so its downbeats land on them. The effects take the
+  // score's key (K:) and tempo (Q:): the pitched ones (notes are scale degrees, 1 the tonic, 8 an octave up) and the chime and
+  // the impact, which play degrees 1 and 5, sit in its chords. Each score's row gives the degrees that fit its harmony at
+  // each cue, and its effects kit (a written score defaults to the orchestral one)
+  const abc = $('#om-score').textContent, [, tonic, acc] = /^K:\s*([A-G])([b#]?)/m.exec(abc);
+  const bpm = Number(/^Q:\s*1\/4\s*=\s*([\d.]+)/m.exec(abc)[1]), key = 60 + 'C D EF G A B'.indexOf(tonic) + (acc === '#') - (acc === 'b');
+  const PENTA = [1, 2, 3, 5, 6, 8, 9, 10, 12];                                                                // the major pentatonic: bright over I, IV and V
+  const CUE = {
+    v9: { task: 8, climb: [1, 4, 5, 8, 4, 5, 8, 9, 11], settle: 4, vers: [5, 6, 7] },                        // over D, E♭ and C7 colours; G; A, Bm, A
+    A: { kit: 'clean', task: 8, climb: PENTA, settle: 4, vers: [5, 6, 7] },                                   // over I, IV-V; IV; V, vi, V6
+    B: { kit: 'clean', task: 8, climb: PENTA, settle: 4, vers: [5, 6, 7] },                                   // over I, IV-V; IV; V, vi, vi
+    C: { kit: 'organic', task: 1, climb: PENTA, settle: 4, vers: [5, 6, 7] },                                 // over I, IV-V; IV; V, V, vi
+  }[window.MUSIC || 'v9'];
+  OM.music({ bpm, key, marks: { hit: film.HIT, land: film.LAND }, ...(CUE.kit && { kit: CUE.kit }) });
   OM.sfx('whoosh', 0.05, { gain: 0.12 });                                                                     // the window arrives
   for (let k = 0; k < film.FEED; k++) {                                                                       // a task goes in; it comes back right, or quietly wrong
     OM.sfx('pop', film.T[k] + 0.05, { gain: 0.17, note: 3 + k });
-    OM.sfx(film.TASKS[k].ok ? 'ding' : 'thud', film.TD[k], { gain: film.TASKS[k].ok ? 0.24 : 0.2, note: 8 });
+    OM.sfx(film.TASKS[k].ok ? 'ding' : 'thud', film.TD[k], { gain: film.TASKS[k].ok ? 0.24 : 0.2, note: CUE.task });
   }
   OM.sfx('whoosh', film.PUSH + 0.42, { gain: 0.13 });                                                         // the window steps back
-  const climb = [1, 4, 5, 8, 4, 5, 8, 9, 11];                                                                 // over the score's D, E♭ and C7 colours
-  film.SUBT.forEach((t, i) => OM.sfx('pop', t + 0.08, { gain: 0.13 + 0.02 * i, note: climb[i], pan: i % 2 ? 0.3 : -0.3 }));   // a subscription lands; the total ticks up
+  film.SUBT.forEach((t, i) => OM.sfx('pop', t + 0.08, { gain: 0.13 + 0.02 * i, note: CUE.climb[i], pan: i % 2 ? 0.3 : -0.3 }));   // a subscription lands; the total ticks up
   OM.sfx('whoosh', film.HIT - 0.16, { gain: 0.15 });                                                          // the room dims and the mark fades in
   OM.sfx('impact', film.HIT, { gain: 0.36 });                                                                 // PenguinHarness lands
   OM.sfx('slide', film.DL + 0.12, { gain: 0.12, dur: film.DONE - film.DL - 0.12 });                           // the download runs
@@ -242,10 +310,10 @@ V:HAT inst=drums kit=pop gain=0.6
   OM.sfx('whoosh', film.PARK + 0.4, { gain: 0.18 });                                                          // the platform becomes the dock
   OM.sfx('whoosh', film.BILL + 0.15, { gain: 0.13, pan: 0.1 });                                               // the bill
   OM.sfx('slide', film.FALL, { gain: 0.15, dur: film.SETTLE - film.FALL });                                   // the total falls
-  OM.sfx('ding', film.SETTLE, { gain: 0.26, note: 4 });                                                       // and settles: G over the score's G
+  OM.sfx('ding', film.SETTLE, { gain: 0.26, note: CUE.settle });                                              // and settles
   OM.sfx('pop', film.GO + 0.05, { gain: 0.24 });                                                              // the app leaves the dock
   OM.sfx('whoosh', film.GO + 0.38, { gain: 0.15 });                                                           // and swoops to the bill's frame, which becomes its eval card
-  film.VERS.slice(1).forEach((t, k) => OM.sfx('ding', t + 0.06, { gain: 0.26, note: [5, 6, 7][k], pan: 0.1 * k })); // one rising ding per new version: A, B, C♯ over the score's A, Bm, A
+  film.VERS.slice(1).forEach((t, k) => OM.sfx('ding', t + 0.06, { gain: 0.26, note: CUE.vers[k], pan: 0.1 * k })); // one rising ding per new version
   OM.sfx('whoosh', film.GROW + 0.34, { gain: 0.2 });                                                          // the mark rises out of the dock
   OM.sfx('impact', film.LAND, { gain: 0.28 });                                                                // and settles on the end card
   window.__timelines = window.__timelines || {};

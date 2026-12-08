@@ -48,13 +48,14 @@ composition of its own and shares only the logo, the fonts and the tools with th
 ```
 src/teaser/scene.js       the picture: product-grade elements in the DOM, every style a function of time
 src/teaser/index.html     their styles, the mark, the end card, the score and the sound effects, on a grid of 24 beats at 96 BPM
+src/teaser/music/         candidate scores (A.abc …) that a build can play in place of the one in index.html
 src/teaser/narration.json the five voice lines per language and when each one starts
 assets/voice/teaser/      its recordings
 ```
 
 It is told in pictures built from the product itself. One Harness window, after the real chat page, takes on code,
 operations and email: the code works, the dashboard comes back quietly wrong and the email fails in the sidebar, and the
-rest of the window steps down so the failed card is the one thing to look at. Niche AI subscriptions
+rest of the window steps down a little so the failed card is the one thing to look at. Niche AI subscriptions
 land around it, each with its monthly price, and the monthly total climbs past the budget. PenguinHarness fades in and
 settles in the middle on the score's hit, and a download completes beside an open-source cue. The subscriptions shrink
 into uniform app tiles that file into one platform under the mark, and the platform becomes the dock. A Token bill: the
@@ -67,13 +68,22 @@ The pace is calm: every movement eases in and out without overshoot, few move at
 card, the total, the mark, the download, the platform, the bill, the chart, the end card) holds still for about 0.6 s
 before the next movement. The look: a graphite room with one soft key light in the brand blue that follows the focal
 object, a fixed grain, hairline edges and layered shadows, a slow 1.5 % camera push in each shot that eases back under the
-next big movement (the dock does not move), and one slow light pass over the name on the end card.
+next big movement (the dock does not move), and one slow light pass over the name on the end card. What steps back dims
+only gently, to about 90 %, and blurs, so the picture stays bright. `THEME=light` renders the same scene in its light
+theme: a warm off-white room under a cool key light, white windows with hairline borders and soft shadows, and dark text
+at WCAG AA contrast or better. In both, blue is the one accent and red marks only failure and an over-budget total. The
+light values are a `#film.light` block in index.html's styles and a palette in scene.js, so the two themes cannot drift.
 Everything but fills and light stays inside x 120–1800 and y 90–990, also in motion and under the push. Tiles come in
 four sizes only: 64, 96, 144 and 208 px. The mark, the tile and the name, is one element (`#mark`) that only moves and
 scales, so it looks the same when it lands, at the head of the platform, on the dock and on the end card. Cards and
 text that move or scale slowly sit on their own compositor layer (`will-change: transform`), so they glide instead of
 snapping to whole pixels. The mark is the exception: it scales from the dock to the end card, and a layer drawn at one
 size would blur.
+
+`MUSIC=A` plays `src/teaser/music/A.abc` in place of the score in index.html. A candidate marks the hit and the end card
+(`!mark:hit!`, `!mark:land!`), so om fits its tempo to land its downbeats there, and the sound effects take the key and the
+tempo from whichever score plays (its `K:` and `Q:`), so the pitched ones stay in its chords. A theme or a candidate adds a
+tag to the build and the film: `THEME=light MUSIC=A scripts/teaser.sh zh` makes `dist/penguinharness-teaser-zh-light-music-A.mp4`.
 
 For stills, `scripts/teaser.sh --build zh`, then `FILM=build/teaser-zh scripts/stills.sh <tag> 0,2.5,5`.
 
