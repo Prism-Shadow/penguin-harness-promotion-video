@@ -2,14 +2,15 @@
 // that sets every style from the time alone, so any frame can be rendered on its own.
 //
 // The story, one focal object at a time: one Harness window takes on code, operations and email; the code works and
-// the other two come out wrong. Niche AI subscriptions pile up around it, each with a monthly price, and the monthly
-// total climbs past the budget. PenguinHarness lands in the middle with a light sweep and a download that completes;
+// the other two come out wrong (the email in the sidebar). Niche AI subscriptions pile up around it, each with a monthly
+// price, and the monthly total climbs past the budget. PenguinHarness lands in the middle and a download completes;
 // the pile shrinks into uniform app tiles that file into one platform under the mark, and the platform becomes the
 // dock. A Token bill: the same monthly total falls back below the budget line and turns from red to blue. One app
-// leaves the dock and lands as the header of its eval card, where four versions, v1 to v4, rise one after another,
-// each scoring higher. Everything goes into the mark, and the mark settles on the end card.
+// leaves the dock and lands on the bill's frame, which becomes its eval card, where four versions, v1 to v4, rise one
+// after another, each scoring higher. The rest fades, and the mark rises out of the dock to the end card.
 //
-// The layout keeps v8's rules. Everything but fills and light stays inside SAFE, also in motion and under the camera
+// The pace is calm: each movement eases in and out without overshoot, and each focal state holds still for about
+// 0.6 s before the next one moves. The layout keeps v8's rules. Everything but fills and light stays inside SAFE, also in motion and under the camera
 // push. Tiles come in the sizes of SIZE only. The mark (#mark: the tile and the name) is one element that only moves
 // and scales, so it looks the same when it lands, at the head of the platform, on the dock and on the end card.
 window.TeaserScene = function (world, lockup, B, EN) {
@@ -18,24 +19,23 @@ window.TeaserScene = function (world, lockup, B, EN) {
   const L = (zh, en) => (EN ? en : zh);
   const clamp = (v) => Math.max(0, Math.min(1, v)), lerp = (a, b, u) => a + (b - a) * u;
   const inOut = (u) => u * u * u * (u * (u * 6 - 15) + 10);
+  const out3 = (u) => 1 - (1 - u) ** 3;                              // arrivals: eased out, no overshoot
   const quint = (u) => 1 - (1 - u) ** 5;
-  const expo = (u) => (u >= 1 ? 1 : 1 - 2 ** (-10 * u));
-  const spring = (u) => (u >= 1 ? 1 : 1 - Math.exp(-8 * u) * Math.cos(9 * u));   // arrives with a 6 % overshoot
   const at = (t, a, d, e = inOut) => e(clamp((t - a) / d));
   const mixc = (a, b, u) => `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], u)))})`;
   const WHITE = [235, 238, 245], RED = [255, 98, 98], BLUE = [92, 150, 255];
 
   // ---------- when things happen ----------
-  const T = [0.25, 0.85, 1.7];                                    // the three tasks: code, operations, email
-  const PUSH = 2.52, SUB = (i) => 2.62 + 0.2 * i;                   // the window steps back; each subscription lands
-  const DIM = 4.62, SHOW = 4.86, HIT = B(8);                        // the pile dims; the mark shows; it lands
-  const DL = 5.12, DONE = 5.6, LIFT = 5.74, FILE = 5.8, PARK = 6.62;   // the download runs, completes; the platform; the dock
-  const BILL = 7.0, FALL = 7.3, SETTLE = 8.25, AWAY = 8.5;          // the bill comes, its total falls, settles, goes
-  const CARD = AWAY + 0.3, GO = 8.58, START = 9.12;                 // the eval card comes as the app leaves the dock; the app lands on it
-  const VERS = [START, B(15.5), B(16.25), B(17)];                    // a version bar rises, v1 to v4, each scoring higher
-  const IN = 11.3, GROW = 11.56, LAND = B(19);                      // into the mark; the mark goes to the end card
+  const FEED = 2, T = [0.25, 1.1, 1.25], TD = [1.0, 1.85, 1.85];   // the tasks start, and come back: code and operations in the feed, email in the sidebar
+  const PUSH = 2.35, SUB = (i) => 2.45 + 0.18 * i;                  // the window steps back; each subscription lands
+  const DIM = 4.72, SHOW = 4.68, HIT = B(8);                        // the pile dims; the mark fades in; it lands
+  const DL = 4.95, DONE = DL + 0.52, LIFT = 6.1, FILE = 6.12, PARK = 7.3;   // the download runs, completes; the platform; the dock
+  const BILL = 7.62, FALL = 7.82, SETTLE = 8.9;                      // the bill comes, its total falls and settles
+  const GO = 9.45, START = GO + 0.75, M0 = GO + 0.05, M1 = M0 + 0.4; // the app leaves the dock for the bill's frame, which becomes its eval card
+  const VERS = [9.8, 10.4, 11.0, 11.6], RISE = 0.7;                 // a version bar rises, v1 to v4, each scoring higher
+  const OUT = 12.62, GROW = 12.72, LAND = 13.4;                     // the rest fades; the mark rises to the end card
 
-  // ---------- the line icons (PenguinHarness's own set, src/glyphs.js; mail drawn on the same grid) ----------
+  // ---------- the line icons (PenguinHarness's own set, src/glyphs.js) ----------
   const G = {
     penLine: 'M12 20h9M16.5 3.5a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z',
     bubbleLines: 'M8 10h8M8 14h5M21 12a9 9 0 1 1-4-7.5',
@@ -64,7 +64,6 @@ window.TeaserScene = function (world, lockup, B, EN) {
     file: 'M6 3h8l4 4v14H6zM14 3v4h4',
     dashboard: 'M4 3h5a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM15 3h5a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM15 12h5a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1zM4 16h5a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1z',
     bookOpen: 'M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z',
-    mail: 'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM3.5 6.5 12 13l8.5-6.5',
   };
   const ic = (name, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24"><path d="${G[name]}"/></svg>`;
   const spinner = '<svg class="ic spin" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1-9 9" /></svg>';
@@ -89,7 +88,7 @@ window.TeaserScene = function (world, lockup, B, EN) {
   const LIE = [[340, 236, -2.5], [1580, 252, 2], [454, 432, 1.8], [1468, 448, -1.6], [318, 624, 1.4], [1600, 642, -2.2], [444, 822, -1.8], [1478, 832, 2.4], [960, 890, -1]];
   // the apps on the platform and the dock: the Harness from the opening first, then the subscriptions; the one that evolves
   const APPS = [['robot', L('Harness', 'Harness')], ...SUBS.map((q) => [q[0], q[3]])];
-  const ORDER = [0, 2, 3, 4, 5, 6, 7, 8, 1, 9];                    // app → slot: the analytics app sits second, near the curve's start
+  const ORDER = [0, 2, 3, 4, 5, 6, 7, 8, 1, 9];                    // app → slot: the analytics app sits second, nearest its eval card's header
   const EVOLVES = 8;                                                 // APPS index of the analytics app
   const SCORES = [62, 74, 85, 93];                                   // its eval score, version by version
   // the eval card, in its own coordinates: the slot of the app's tile in the header, the bars' baseline, the bars
@@ -117,10 +116,6 @@ window.TeaserScene = function (world, lockup, B, EN) {
     `${head('dashboard', L('运营看板 · 本周', 'Ops dashboard · this week'), '', L('数据源未连接', 'No data source'))}
      <div class="kpis">${[L('活跃用户', 'Active users'), L('转化率', 'Conversion'), L('留存', 'Retention')].map((s) => `<div class="kpi"><span>${s}</span><b>—</b></div>`).join('')}</div>
      <div class="empty"><span>${L('暂无数据', 'No data')}</span></div>`,
-    `${head('mail', L('草稿 · 回复客户', 'Draft · customer reply'), '', L('内容有误', 'Needs fixing'))}
-     <div class="fld"><span>${L('收件人', 'To')}</span>customer@example.com</div>
-     <div class="fld"><span>${L('主题', 'Subject')}</span>Re: <em class="ph">{{${L('订单号', 'order_id')}}}</em></div>
-     <div class="body"><em class="ph">{{${L('客户姓名', 'customer_name')}}}</em>${L('，您好：关于您反馈的', ', about the')} <em class="ph">{{${L('问题', 'issue')}}}</em>${L('，我们', ' you reported, we')}<div class="bar"></div></div>`,
   ];
   const NAV = [['messagePlus', L('新对话', 'New chat')], ['robot', L('智能体', 'Agents')], ['chip', L('模型库', 'Models')], ['puzzle', L('插件市场', 'Plugins')], ['barChart', L('成本中心', 'Cost Center')], ['trophy', L('评估中心', 'Evaluation Center')]];
   const tile = (name, cls = '') => `<div class="tile ${cls}">${ic(name)}</div>`;
@@ -135,9 +130,9 @@ window.TeaserScene = function (world, lockup, B, EN) {
       <div class="user"><b>D</b>demo</div>
     </div>
     <div class="main">
-      <div class="hd">${TASKS.map((q) => `<span class="ti">${q.title}</span>`).join('')}
+      <div class="hd">${TASKS.slice(0, FEED).map((q) => `<span class="ti">${q.title}</span>`).join('')}
         <span class="meta"><span>${ic('database')}18.2k</span><span>${ic('clock')}2.4s</span></span></div>
-      <div class="feed"><div class="scroll">${TASKS.map((q, k) => `<div class="blk" style="top:${18 + 272 * k}px">
+      <div class="feed"><div class="scroll">${TASKS.slice(0, FEED).map((q, k) => `<div class="blk" style="top:${18 + 272 * k}px">
         <div class="ask">${q.ask}</div><div class="card">${cards[k]}</div></div>`).join('')}</div></div>
       <div class="cmp"><span class="phd">${L('输入消息，Enter 发送', 'Message, Enter to send')}</span>
         <span class="tools">${ic('plus')}<span class="pill">${ic('bookOpen')}${L('技能', 'Skills')}</span></span><span class="send">${ic('arrowUp')}</span></div>
@@ -172,24 +167,25 @@ window.TeaserScene = function (world, lockup, B, EN) {
 
   const $ = (s) => world.querySelector(s), $$ = (s) => [...world.querySelectorAll(s)];
   const E = {
-    win: $('#win'), chrome: $$('.dots, .ws, .nav, .sec, .user, .hd, .cmp'), sess: $$('.sess'), titles: $$('.hd .ti'), scroll: $('.scroll'), asks: $$('.ask'), cards: $$('.card'),
+    win: $('#win'), chrome: $$('.dots, .ws, .nav, .sec, .user, .hd, .cmp'), sess: $$('.sess'), titles: $$('.hd .ti'), asks: $$('.ask'), cards: $$('.card'),
     subs: $$('.sub'), total: $('#total'), totalV: $('#total .v'), totalN: $('#total .n'),
     dl: $('#dl'), fill: $('#dlb .fill'), labA: $('#dlb .a'), labB: $('#dlb .b'), gh: $('#gh'),
     plat: $('#plat'), pdiv: $('#pdiv'), ddiv: $('#ddiv'), tiles: $$('.tile.app'), lbls: $$('.lbl'),
-    bill: $('#bill'), billV: $('#bill .v'), billN: $('#bill .bn'), dc: $('#bill .dc'), dcT: $('#bill .dc span'),
+    bill: $('#bill'), billV: $('#bill .v'), billN: $('#bill .bn'), dc: $('#bill .dc'), dcT: $('#bill .dc span'), billKids: $$('#bill .bh, #bill .pill, #bill .bn, #bill .chart'),
     bline: $('#bline'), bfill: $('#bfill'), bbud: $('#bbud'), bbt: $('#bbt'), bdot: $('#bdot'), bs: [$('#bs1'), $('#bs2'), $('#bf1'), $('#bf2')],
-    eval: $('#eval'), bars: $$('#eval .bar'), his: $$('#eval .hi'), scs: $$('#eval .sc'), vls: $$('#eval .vl'), app: $('#app'),
+    eval: $('#eval'), evIn: $$('#eval .eh, #eval .pill, #eval .base'), bars: $$('#eval .bar'), his: $$('#eval .hi'), scs: $$('#eval .sc'), vls: $$('#eval .vl'), app: $('#app'),
     name: lockup.querySelector('#name'), sheen: lockup.querySelector('#sheen'),
   };
   const lines = $$('.code .ln');
 
-  // ---------- the camera: a slow push in each shot, eased back where the shot changes; the dock does not move ----------
-  const SHOTS = [[0, PUSH + 0.1], [PUSH + 0.1, DIM + 0.1], [DIM + 0.1, PARK + 0.1], [PARK + 0.1, AWAY + 0.1], [AWAY + 0.1, IN + 0.1]];
+  // ---------- the camera: a slow push in each shot, eased back under the next big movement, never over a still focal
+  // state; the dock does not move. A shot: [starts, push peaks, back to 0] ----------
+  const SHOTS = [[0, PUSH, PUSH + 0.6], [PUSH + 0.6, DIM, HIT], [HIT, PARK, PARK + 0.5], [PARK + 0.5, GO, GO + 0.6], [GO + 0.6, OUT, OUT + 0.5]];
   let push = 0;
   const camera = (t) => {
-    const s = SHOTS.find(([a, b]) => t >= a && t < b); if (!s) return 0;
-    const u = (t - s[0]) / (s[1] - s[0]);
-    return 0.02 * (inOut(clamp(u / 0.84)) - inOut(clamp((u - 0.84) / 0.16)));
+    const s = SHOTS.find(([a, , e]) => t >= a && t < e); if (!s) return 0;
+    const [a, h, e] = s;
+    return 0.015 * (inOut(clamp((t - a) / (h - a))) - inOut(clamp((t - h) / (e - h))));
   };
   // place an element by its middle; depth 1 moves with the camera, 0 stays, between is parallax
   const put = (el, x, y, { s = 1, r = 0, o = 1, blur = 0, depth = 1, rx = 0 } = {}) => {
@@ -215,7 +211,7 @@ window.TeaserScene = function (world, lockup, B, EN) {
   const END = [960, EN ? 380 : 400, SIZE.xl];
   const pose = (t) => {
     const D = dockAt(), a = [960, 470, SIZE.xl], b = [960, PLAT.head, SIZE.l], d = [D.mark, DOCK.y, DOCK.T];
-    const u = at(t, LIFT, 0.38), v = at(t, PARK + 0.06, 0.34), w = at(t, GROW, LAND - GROW);
+    const u = at(t, LIFT, 0.6), v = at(t, PARK + 0.06, 0.75), w = at(t, GROW, LAND - GROW);
     return a.map((_, i) => lerp(lerp(lerp(a[i], b[i], u), d[i], v), END[i], w));
   };
 
@@ -230,8 +226,7 @@ window.TeaserScene = function (world, lockup, B, EN) {
   E.bbud.setAttribute('d', `M0 ${budgetY.toFixed(1)}H${CH.w}`); E.bbt.setAttribute('x', CH.w - 4); E.bbt.setAttribute('y', (budgetY - 14).toFixed(1));
   E.bs.forEach((s, i) => s.setAttribute('offset', (budgetY / CH.h + (i % 2 ? 0.0005 : 0)).toFixed(4)));
 
-  // ---------- the eval card: a bar rises with a small overshoot; the newest one is lit ----------
-  const lift = (u) => (u >= 1 ? 1 : 1 + 2 * (u - 1) ** 3 + (u - 1) ** 2);   // eases out past the top by about 4 %, and back
+  // ---------- the eval card: the newest bar is lit ----------
   const GREY = [150, 156, 170], PALE = [138, 180, 255];
 
   // ---------- the grain: one fixed noise tile, the same in every frame ----------
@@ -250,114 +245,115 @@ window.TeaserScene = function (world, lockup, B, EN) {
 
     // ---- the one Harness: arrives, takes three tasks, steps back, dims, and goes into a tile ----
     {
-      const a = at(t, 0, 0.62, quint), back = at(t, PUSH, 0.55), dim = at(t, DIM, 0.3), gone = at(t, FILE, 0.2);
+      const a = at(t, 0, 0.8, out3), back = at(t, PUSH, 0.85), dim = at(t, DIM, 0.4), gone = at(t, FILE, 0.3);
       const s = lerp(1, 0.66, back) * lerp(1, 0.94, dim) * lerp(1, 0.5, gone);   // it arrives at full size: its text layer is drawn at that size
-      put(E.win, 960, 540 + 40 * (1 - a), { s, o: a * lerp(1, 0.55, back) * lerp(1, 0.5, dim) * (1 - gone), blur: 3 * back + 5 * dim, rx: 9 * (1 - a), depth: lerp(1, 0.5, back) });
+      put(E.win, 960, 540 + 28 * (1 - a), { s, o: a * lerp(1, 0.55, back) * lerp(1, 0.5, dim) * (1 - gone), blur: 2.5 * back + 4 * dim, rx: 6 * (1 - a), depth: lerp(1, 0.5, back) });
       if (gone < 1) {
-        const off = 272 * at(t, T[2] - 0.06, 0.4, quint);                // the newest two tasks stay in view
-        E.scroll.style.transform = `translateY(${(-off).toFixed(2)}px)`;
-        // the focus pull: once a card comes back wrong, everything else in the window steps down, so it is the one thing to look at
-        const FOCUS = 0.58, fail = (k) => at(t, T[k] + 0.5, 0.25), keep = [lerp(1, FOCUS, fail(1)), lerp(1, FOCUS, fail(2)), 1];
+        // the focus pull: once the operations card comes back wrong, the rest of the window steps down, so it is the one thing to look at
+        const FOCUS = 0.58, keep = [lerp(1, FOCUS, at(t, TD[1], 0.4)), 1, 1];
         E.chrome.forEach((el) => { el.style.opacity = keep[0].toFixed(3); });
         TASKS.forEach((q, k) => {
-          const k0 = T[k], row = at(t, k0, 0.24, quint), active = t >= k0 && (k === 2 || t < T[k + 1]);
+          const k0 = T[k], row = at(t, k0, 0.4, out3), state = t >= TD[k] ? (q.ok ? 'ok' : 'bad') : 'run', spin = `rotate(${(t * 360) % 360}deg)`;
           E.sess[k].style.opacity = (row * keep[k]).toFixed(3); E.sess[k].style.transform = `translateX(${(-14 * (1 - row)).toFixed(2)}px)`;
-          E.sess[k].classList.toggle('on', active);
-          E.titles[k].style.opacity = (at(t, k0 - 0.1, 0.2) * (k === 2 ? 1 : 1 - at(t, T[k + 1] - 0.1, 0.2))).toFixed(3);
-          const ask = at(t, k0 + 0.02, 0.26, quint), cd = at(t, k0 + 0.2, 0.36, quint), done = t >= k0 + 0.5;
-          E.asks[k].style.opacity = (ask * keep[k]).toFixed(3); E.asks[k].style.transform = `translateY(${(14 * (1 - ask)).toFixed(2)}px)`;
-          E.cards[k].style.opacity = (cd * keep[k]).toFixed(3); E.cards[k].style.transform = `translateY(${(22 * (1 - cd)).toFixed(2)}px) scale(${lerp(0.985, 1, cd).toFixed(4)})`;
-          const state = done ? (q.ok ? 'ok' : 'bad') : 'run';
-          [E.cards[k], E.sess[k]].forEach((el) => { el.dataset.state = state; el.querySelector('.spin').style.transform = `rotate(${(t * 540) % 360}deg)`; });
+          E.sess[k].classList.toggle('on', k < FEED && t >= k0 && (k === FEED - 1 || t < T[k + 1]));
+          E.sess[k].dataset.state = state; E.sess[k].querySelector('.spin').style.transform = spin;
+          if (k >= FEED) return;                                         // the email runs in the sidebar only
+          E.titles[k].style.opacity = (at(t, k0 - 0.1, 0.25) * (k === FEED - 1 ? 1 : 1 - at(t, T[k + 1] - 0.1, 0.25))).toFixed(3);
+          const ask = at(t, k0 + 0.05, 0.45, out3), cd = at(t, k0 + 0.22, 0.55, out3);
+          E.asks[k].style.opacity = (ask * keep[k]).toFixed(3); E.asks[k].style.transform = `translateY(${(12 * (1 - ask)).toFixed(2)}px)`;
+          E.cards[k].style.opacity = (cd * keep[k]).toFixed(3); E.cards[k].style.transform = `translateY(${(18 * (1 - cd)).toFixed(2)}px)`;
+          E.cards[k].dataset.state = state; E.cards[k].querySelector('.spin').style.transform = spin;
         });
-        lines.forEach((l, j) => { l.style.opacity = at(t, T[0] + 0.24 + 0.05 * j, 0.14).toFixed(3); });
+        lines.forEach((l, j) => { l.style.opacity = at(t, T[0] + 0.35 + 0.05 * j, 0.2).toFixed(3); });
       }
     }
 
     // ---- the subscriptions: they land around it, each with its price; the total climbs past the budget ----
-    const dim = at(t, DIM, 0.3);
+    const dim = at(t, DIM, 0.4);
     const lie = (i) => {                                             // where card i is, and how it looks, before it is filed
-      const [x, y, r] = LIE[i], u = clamp((t - SUB(i)) / 0.55), sp = spring(u), o = at(t, SUB(i), 0.16);
-      const pull = lerp(1, 0.94, dim);
-      return { x: 960 + (x - 960) * pull, y: 540 + (y - 30 * (1 - sp) - 540) * pull, r: r * lerp(1.8, 1, sp), s: lerp(0.86, 1, sp) * lerp(1, 0.94, dim), o: o * lerp(1, 0.3, dim), blur: 4 * (1 - o) + 6 * dim };
+      const [x, y, r] = LIE[i], e = out3(clamp((t - SUB(i)) / 0.7)), o = at(t, SUB(i), 0.3);
+      const pull = lerp(1, 0.94, dim);                               // it arrives at full size: its text layer is drawn at that size
+      return { x: 960 + (x - 960) * pull, y: 540 + (y - 22 * (1 - e) - 540) * pull, r: r * lerp(1.4, 1, e), s: lerp(1, 0.94, dim), o: o * lerp(1, 0.3, dim), blur: 4 * (1 - o) + 6 * dim };
     };
     SUBS.forEach((q, i) => {
       if (t < SUB(i)) { put(E.subs[i], 0, 0, { o: 0 }); return; }
-      const c = lie(i), filed = at(t, FILE + 0.025 * i, 0.16);
+      const c = lie(i), filed = at(t, FILE + 0.02 * i, 0.25);
       put(E.subs[i], c.x, c.y, { s: c.s, r: c.r, o: c.o * (1 - filed), blur: c.blur });
     });
     {
-      const o = at(t, SUB(0) - 0.06, 0.32, quint) * (1 - at(t, DIM, 0.24));
-      put(E.total, 960, 540, { s: lerp(0.96, 1, o), o, depth: 1.15 });
+      const o = at(t, SUB(0) - 0.1, 0.5) * (1 - at(t, DIM, 0.35));
+      put(E.total, 960, 540, { o, depth: 1.15 });
       if (o > 0) {
-        const v = SUBS.reduce((s, q, i) => s + q[2] * at(t, SUB(i) + 0.08, 0.3, quint), 0);
+        const v = SUBS.reduce((s, q, i) => s + q[2] * at(t, SUB(i) + 0.1, 0.35, quint), 0);
         E.totalV.textContent = money(v);
         E.totalN.style.color = mixc(WHITE, RED, clamp((v - BUDGET) / (0.08 * BUDGET)));
       }
     }
 
-    // ---- the mark lands, with a light sweep; the download runs and completes ----
+    // ---- the mark fades in and settles on the hit; the download runs and completes ----
     const M = pose(t);
     {
-      const o = at(t, SHOW, 0.08), z = t < HIT ? lerp(1.16, 1, clamp((t - SHOW) / (HIT - SHOW)) ** 2) : 1 - 0.03 * Math.sin(Math.PI * clamp((t - HIT) / 0.2));
-      const docked = at(t, PARK + 0.06, 0.34) * (1 - at(t, GROW, LAND - GROW)), depth = 1 - docked;
+      const o = at(t, SHOW, HIT - SHOW), z = lerp(1.04, 1, o);
+      const docked = at(t, PARK + 0.06, 0.75) * (1 - at(t, GROW, LAND - GROW)), depth = 1 - docked;
       const k = 1 + push * depth, s = (M[2] / SIZE.xl) * z * k, X = 960 + (M[0] - 960) * k, Y = 540 + (M[1] - 540) * k;
       lockup.style.opacity = o.toFixed(3);
       lockup.style.transform = `translate(${(X - (wide() * s) / 2).toFixed(2)}px, ${(Y - (SIZE.xl * s) / 2).toFixed(2)}px) scale(${s.toFixed(4)})`;
-      const flare = Math.max(t >= HIT ? Math.exp(-(t - HIT) / 0.45) : 0, t >= LAND ? 0.6 * Math.exp(-(t - LAND) / 0.6) : 0);
-      lockup.style.filter = `drop-shadow(0 0 ${(18 + 40 * flare).toFixed(1)}px rgba(47,123,255,${(0.18 + 0.5 * flare).toFixed(3)}))`;
-      const sweep = Math.max(at(t, HIT + 0.04, 0.8, inOut) * (t < LAND - 0.2 ? 1 : 0), at(t, LAND - 0.08, 0.8, inOut) * (t >= LAND - 0.2 ? 1 : 0));
-      const pos = `${(130 - 160 * sweep).toFixed(2)}% 0`;
+      // a soft halo while it arrives, once in the middle and once on the end card; one slow light pass, on the end card only
+      const glow = o * (1 - at(t, HIT + 0.1, 1)) + at(t, GROW + 0.3, 0.4) * (1 - at(t, LAND + 0.1, 1));
+      lockup.style.filter = `drop-shadow(0 0 ${(18 + 14 * glow).toFixed(1)}px rgba(47,123,255,${(0.18 + 0.12 * glow).toFixed(3)}))`;
+      const pos = `${(130 - 160 * at(t, LAND + 0.05, 1.5)).toFixed(2)}% 0`;
       E.name.style.backgroundPosition = pos; E.sheen.style.backgroundPosition = pos;
     }
     {
-      const o = at(t, DL, 0.32, quint) * (1 - at(t, LIFT - 0.06, 0.16));
-      put(E.dl, 960, 702 + 18 * (1 - at(t, DL, 0.32, quint)), { o });
+      const a = at(t, DL, 0.45, out3), o = a * (1 - at(t, LIFT - 0.05, 0.3));
+      put(E.dl, 960, 702 + 12 * (1 - a), { o });
       if (o > 0) {
-        const p = at(t, DL + 0.12, DONE - DL - 0.12, inOut), d = at(t, DONE, 0.14);
+        const p = at(t, DL + 0.12, DONE - DL - 0.12), d = at(t, DONE, 0.2);
         E.fill.style.width = `${(100 * p).toFixed(2)}%`;
         show(E.labA, 1 - d); show(E.labB, d);
       }
     }
 
     // ---- the platform under the mark, the tiles filed into it; then the dock ----
-    const open = at(t, LIFT + 0.04, 0.36, quint), park = at(t, PARK, 0.42), shut = at(t, IN + 0.12, 0.3), fade = at(t, GROW - 0.04, 0.2);
+    const open = at(t, LIFT + 0.05, 0.6, out3), park = at(t, PARK, 0.8), fade = at(t, OUT, 0.45);
     {
       const lw = lockW(SIZE.xl);
-      const seed = { x: 960, y: 470, w: lw + 120, h: 300 }, P = PLAT, Dk = { x: 960, y: DOCK.y, w: D.w, h: DOCK.h }, Sh = { x: D.mark, y: DOCK.y, w: lockW(DOCK.T) + 2 * DOCK.pad, h: DOCK.h };
-      const box = ['x', 'y', 'w', 'h'].reduce((b, k) => ({ ...b, [k]: lerp(lerp(lerp(seed[k], P[k], open), Dk[k], park), Sh[k], shut) }), {});
+      const seed = { x: 960, y: 470, w: lw + 120, h: 300 }, P = PLAT, Dk = { x: 960, y: DOCK.y, w: D.w, h: DOCK.h };
+      const box = ['x', 'y', 'w', 'h'].reduce((b, k) => ({ ...b, [k]: lerp(lerp(seed[k], P[k], open), Dk[k], park) }), {});
       const depth = 1 - park;
       E.plat.style.width = `${box.w.toFixed(1)}px`; E.plat.style.height = `${box.h.toFixed(1)}px`; E.plat.style.borderRadius = `${lerp(40, 28, park).toFixed(1)}px`;
       put(E.plat, box.x, box.y, { o: open * (1 - fade), depth });
-      put(E.pdiv, 960, PLAT.div, { o: open * (1 - at(t, PARK, 0.16)) * 0.9 });
-      put(E.ddiv, D.div, DOCK.y, { o: at(t, PARK + 0.2, 0.25) * (1 - at(t, IN, 0.16)), depth: 0 });
+      put(E.pdiv, 960, PLAT.div, { o: open * (1 - at(t, PARK - 0.05, 0.22)) * 0.9 });
+      put(E.ddiv, D.div, DOCK.y, { o: at(t, PARK + 0.45, 0.35) * (1 - at(t, OUT, 0.3)), depth: 0 });
     }
     APPS.forEach((q, i) => {
       const slot = ORDER[i], [px, py] = platSlot(slot), dx = D.slot(slot);
       let x, y, s, r = 0, o = 1, blur = 0, depth = 1;
       if (i === 0) {                                                 // the Harness from the opening becomes a tile where its window was
-        const e = at(t, FILE, 0.44);
-        x = lerp(960, px, e); y = lerp(540, py, e) - 30 * Math.sin(Math.PI * e); s = lerp(1.5, 1, e); o = at(t, FILE, 0.12);
+        const e = at(t, FILE, 0.6);
+        x = lerp(960, px, e); y = lerp(540, py, e) - 18 * Math.sin(Math.PI * e); s = lerp(1.5, 1, e); o = at(t, FILE, 0.2);
       } else {
-        const c = lie(i - 1), e = at(t, FILE + 0.025 * (i - 1), 0.42), rad = (c.r * Math.PI) / 180, ox = -88 * c.s;
+        const c = lie(i - 1), e = at(t, FILE + 0.02 * (i - 1), 0.6), rad = (c.r * Math.PI) / 180, ox = -88 * c.s;
         const cx = c.x + ox * Math.cos(rad), cyy = c.y + ox * Math.sin(rad);
-        x = lerp(cx, px, e); y = lerp(cyy, py, e) - 36 * Math.sin(Math.PI * e); s = lerp((SIZE.s / SIZE.m) * c.s, 1, e); r = c.r * (1 - e);
+        x = lerp(cx, px, e); y = lerp(cyy, py, e) - 20 * Math.sin(Math.PI * e); s = lerp((SIZE.s / SIZE.m) * c.s, 1, e); r = c.r * (1 - e);
         o = t < SUB(i - 1) ? 0 : lerp(c.o, 1, e); blur = c.blur * (1 - e);
       }
-      const e2 = at(t, PARK + 0.02 * slot, 0.38);
+      const e2 = at(t, PARK + 0.015 * slot, 0.75);
       x = lerp(x, dx, e2); y = lerp(y, DOCK.y, e2); s = lerp(s, SIZE.s / SIZE.m, e2); depth = 1 - e2;
-      const g = at(t, IN + 0.1 + 0.018 * (9 - slot), 0.26);         // into the mark's tile
-      x = lerp(x, D.tile, g); y = lerp(y, DOCK.y, g); s *= lerp(1, 0.4, g); o *= 1 - at(t, IN + 0.24 + 0.018 * (9 - slot), 0.12);
+      o *= 1 - at(t, OUT, 0.4);                                      // at the end the dock fades and the mark rises out of it
       if (i === EVOLVES && t >= GO) o = 0;                          // it is out, heading its eval card
       put(E.tiles[i], x, y, { s, r, o, blur, depth });
-      put(E.lbls[i], px, py + 74, { o: at(t, FILE + 0.34 + 0.03 * slot, 0.24) * (1 - at(t, PARK, 0.14)) });
+      put(E.lbls[i], px, py + 74, { o: at(t, FILE + 0.25 + 0.012 * slot, 0.25) * (1 - at(t, PARK - 0.05, 0.22)) });
     });
 
-    // ---- the bill: the monthly total falls back below the budget and turns blue ----
+    // ---- the bill: the monthly total falls back below the budget and turns blue; then its frame becomes the eval card ----
     {
-      const a = at(t, BILL, 0.5, expo), out = at(t, AWAY, 0.3), o = a * (1 - out);
-      put(E.bill, 960, 470 + 34 * (1 - a) - 18 * out, { s: lerp(1, 0.97, out), o });
+      const a = at(t, BILL, 0.6, out3), m = at(t, M0, M1 - M0), o = t < M1 ? at(t, BILL, 0.6) : 0;
+      E.bill.style.height = `${lerp(620, EV.h, m).toFixed(1)}px`;    // the frame grows to the eval card's box while its contents leave
+      put(E.bill, 960, lerp(470 + 20 * (1 - a), EV.y, m), { o });
       if (o > 0) {
+        const keep = 1 - at(t, M0, 0.28);
+        E.billKids.forEach((el) => { el.style.opacity = keep.toFixed(3); });
         const h = at(t, FALL, SETTLE - FALL), x1 = Math.max(0.004, h) * CH.w, v = cost(h);
         let d = ''; for (let x = 0; x < x1; x += 6) d += `${x ? 'L' : 'M'}${x} ${cy(cost(x / CH.w)).toFixed(1)}`; d += `L${x1.toFixed(1)} ${cy(v).toFixed(1)}`;
         E.bline.setAttribute('d', d); E.bfill.setAttribute('d', `${d}L${x1.toFixed(1)} ${CH.h}L0 ${CH.h}Z`);
@@ -365,60 +361,62 @@ window.TeaserScene = function (world, lockup, B, EN) {
         const blue = clamp((BUDGET - v) / (0.06 * BUDGET) + 0.5);
         E.bdot.style.fill = mixc(RED, BLUE, blue);
         E.billV.textContent = money(h <= 0 ? TOTAL : v); E.billN.style.color = mixc(RED, BLUE, blue);
-        const dc = at(t, SETTLE - 0.04, 0.34, quint);
+        const dc = at(t, SETTLE - 0.25, 0.45, out3);
         E.dcT.textContent = L(`节省 ${Math.round(100 * (1 - AFTER / TOTAL))}%`, `${Math.round(100 * (1 - AFTER / TOTAL))}% saved`);
-        E.dc.style.opacity = dc.toFixed(3); E.dc.style.transform = `translateY(${(10 * (1 - dc)).toFixed(2)}px)`;
+        E.dc.style.opacity = (dc * keep).toFixed(3); E.dc.style.transform = `translateY(${(8 * (1 - dc)).toFixed(2)}px)`;
       }
     }
 
-    // ---- the eval card: the app leaves the dock and lands as its header; four versions rise, each scoring higher ----
+    // ---- the eval card, in the bill's frame: the app leaves the dock and lands as its header; four versions rise, each scoring higher ----
     let focus = [960, 540];
     {
-      const a = at(t, CARD, 0.5, expo), g = at(t, IN, 0.3);           // it comes in like the bill; at the end it goes into the mark
-      const cx = lerp(EV.x, D.tile, g), cy = lerp(EV.y + 34 * (1 - a), DOCK.y, g), cs = lerp(1, 0.06, g), depth = 1 - g;
-      put(E.eval, cx, cy, { s: cs, o: a * (1 - at(t, IN + 0.12, 0.16)), depth });
-      if (a > 0) {
+      const out = at(t, OUT, 0.4), cs = lerp(1, 0.97, out), cx = EV.x, cy = EV.y;
+      E.eval.classList.toggle('bare', t < M1);                       // until then the bill's frame stands in for its own
+      put(E.eval, cx, cy, { s: cs, o: t >= M0 ? 1 - out : 0 });
+      if (t >= M0) {
+        const ein = at(t, M0 + 0.15, 0.35);
+        E.evIn.forEach((el) => { el.style.opacity = ein.toFixed(3); });
         SCORES.forEach((v, k) => {
-          const u = clamp((t - VERS[k]) / 0.45), h = (EV.H * v) / 100 * lift(u), next = VERS[k + 1];
-          const lit = at(t, VERS[k], 0.1) * (next ? 1 - at(t, next, 0.2) : 1);        // the newest bar is the blue one, lit as it rises
-          E.bars[k].style.opacity = at(t, VERS[k], 0.08).toFixed(3);
+          const e = out3(clamp((t - VERS[k]) / RISE)), h = (EV.H * v) / 100 * e, next = VERS[k + 1];
+          const lit = at(t, VERS[k], 0.3) * (next ? 1 - at(t, next, 0.4) : 1);         // the newest bar is the blue one, lit as it rises
+          E.bars[k].style.opacity = at(t, VERS[k], 0.15).toFixed(3);
           E.bars[k].style.top = `${(EV.base - h).toFixed(2)}px`; E.bars[k].style.height = `${h.toFixed(2)}px`;
           E.his[k].style.opacity = lit.toFixed(3);
-          const n = k ? Math.round(lerp(SCORES[k - 1], v, quint(u))) : v;            // each score counts up from the one before
+          const n = k ? Math.round(lerp(SCORES[k - 1], v, e)) : v;                     // each score counts up from the one before
           if (E.scs[k].textContent !== String(n)) E.scs[k].textContent = n;
-          E.scs[k].style.opacity = at(t, VERS[k], 0.15).toFixed(3); E.scs[k].style.top = `${(EV.base - h - 58).toFixed(2)}px`;
+          E.scs[k].style.opacity = at(t, VERS[k], 0.25).toFixed(3); E.scs[k].style.top = `${(EV.base - h - 58).toFixed(2)}px`;
           E.scs[k].style.color = mixc(GREY, WHITE, lit); E.vls[k].style.color = mixc(GREY, PALE, lit);
-          E.vls[k].style.opacity = at(t, VERS[k], 0.15).toFixed(3);
+          E.vls[k].style.opacity = at(t, VERS[k], 0.25).toFixed(3);
         });
       }
-      // the analytics app: off its dock slot in an arc, growing from its dock size to the header's, into the header's tile slot
+      // the analytics app: off its dock slot in a low arc, growing from its dock size to the header's, into the header's tile slot
       if (t >= GO) {
-        const out = at(t, GO, START - GO + 0.04), fx = D.slot(ORDER[EVOLVES]);
+        const fly = at(t, GO, START - GO), fx = D.slot(ORDER[EVOLVES]);
         const hx = cx + (EV.tile[0] - EV.w / 2) * cs, hy = cy + (EV.tile[1] - EV.h / 2) * cs, hs = SIZE.m * cs;
-        const ax = lerp(fx, hx, inOut(out)), ay = lerp(DOCK.y, hy, inOut(out)) - 90 * Math.sin(Math.PI * out), sz = lerp(SIZE.s, hs, inOut(out));
-        put(E.app, ax, ay, { s: sz / SIZE.xl, o: 1 - at(t, IN + 0.12, 0.16), depth: out < 1 ? 1 : depth });
+        const ax = lerp(fx, hx, fly), ay = lerp(DOCK.y, hy, fly) - 50 * Math.sin(Math.PI * fly), sz = lerp(SIZE.s, hs, fly);
+        put(E.app, ax, ay, { s: sz / SIZE.xl, o: 1 - out, depth: fly });   // it leaves the dock, which does not move, for the card, which does
         // the light: with the app while it flies, then over the newest bar
-        const bar = EV.x - EV.w / 2 + EV.bx(0) + 256 * (at(t, VERS[1], 0.6) + at(t, VERS[2], 0.6) + at(t, VERS[3], 0.6));
-        const settle = at(t, START, 0.5);
+        const bar = EV.x - EV.w / 2 + EV.bx(0) + 256 * (at(t, VERS[1], 0.7) + at(t, VERS[2], 0.7) + at(t, VERS[3], 0.7));
+        const settle = at(t, START - 0.2, 0.6);
         focus = [lerp(ax, bar, settle), lerp(ay, 520, settle)];
       } else put(E.app, 0, 0, { o: 0 });
     }
 
     // ---- the key light follows the focal object; the end card ----
     {
-      const evo = at(t, GO + 0.1, 0.7) * (1 - at(t, IN, 0.4));         // the light goes with the app as it flies, then over the newest bar
-      const kx = lerp(960, lerp(960, focus[0], 0.5), evo), ky = lerp(lerp(lerp(540, 470, at(t, DIM, 0.4)), 520, at(t, LIFT, 0.4)), lerp(540, focus[1], 0.5), evo);
-      const flare = t >= HIT ? 0.45 * Math.exp(-(t - HIT) / 0.6) : 0, ko = 0.5 + 0.15 * at(t, DIM, 0.3) + flare + 0.1 * at(t, GROW, 0.4);
+      const evo = at(t, GO + 0.1, 0.8) * (1 - at(t, OUT, 0.5));         // the light goes with the app as it flies, then over the newest bar
+      const kx = lerp(960, lerp(960, focus[0], 0.5), evo), ky = lerp(lerp(lerp(540, 470, at(t, DIM, 0.4)), 520, at(t, LIFT, 0.5)), lerp(540, focus[1], 0.5), evo);
+      const swell = at(t, SHOW, HIT - SHOW) * (1 - at(t, HIT + 0.1, 1.2)), ko = 0.5 + 0.12 * at(t, DIM, 0.4) + 0.12 * swell + 0.08 * at(t, GROW, 0.6);
       const kyy = lerp(ky, END[1] + 20, at(t, GROW, LAND - GROW));
       key.style.transform = `translate(${(kx - 900).toFixed(1)}px, ${(kyy - 620).toFixed(1)}px)`;
       key.style.opacity = Math.min(1, ko).toFixed(3);
-      const c1 = at(t, LAND + 0.14, 0.5, quint), c2 = at(t, LAND + 0.3, 0.5, quint);
+      const c1 = at(t, LAND - 0.15, 0.6, out3), c2 = at(t, LAND + 0.05, 0.6, out3);   // they rise in once the mark is clear of them
       const claim = document.getElementById('claim'), repo = document.getElementById('repo');
-      claim.style.opacity = c1.toFixed(3); claim.style.transform = `translateY(${(22 * (1 - c1)).toFixed(2)}px)`;
-      repo.style.opacity = c2.toFixed(3); repo.style.transform = `translateY(${(22 * (1 - c2)).toFixed(2)}px)`;
+      claim.style.opacity = at(t, LAND - 0.15, 0.6).toFixed(3); claim.style.transform = `translateY(${(16 * (1 - c1)).toFixed(2)}px)`;
+      repo.style.opacity = at(t, LAND + 0.05, 0.6).toFixed(3); repo.style.transform = `translateY(${(16 * (1 - c2)).toFixed(2)}px)`;
     }
   };
 
   const SUBT = SUBS.map((_, i) => SUB(i));
-  return { draw, OCTO, T, TASKS, PUSH, SUBT, DIM, HIT, DL, DONE, LIFT, FILE, PARK, BILL, FALL, SETTLE, AWAY, GO, START, VERS, IN, LAND, SAFE };
+  return { draw, OCTO, FEED, T, TD, TASKS, PUSH, SUBT, DIM, HIT, DL, DONE, LIFT, FILE, PARK, BILL, FALL, SETTLE, GO, START, VERS, OUT, GROW, LAND, SAFE };
 };

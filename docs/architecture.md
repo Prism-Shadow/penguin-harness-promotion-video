@@ -53,17 +53,21 @@ assets/voice/teaser/      its recordings
 ```
 
 It is told in pictures built from the product itself. One Harness window, after the real chat page, takes on code,
-operations and email: the code works, the dashboard and the email draft come back quietly wrong, and each time the rest
-of the window steps down so the failed card is the one thing to look at. Niche AI subscriptions
-land around it, each with its monthly price, and the monthly total climbs past the budget. PenguinHarness lands in the
-middle with a light sweep, and a download completes beside an open-source cue. The subscriptions shrink into uniform app
-tiles that file into one platform under the mark, and the platform becomes the dock. A Token bill: the same monthly total
-falls back below the budget line and turns from red to blue. One app leaves the dock and lands as the header of its eval
-card from the Evaluation Center: four version bars, v1 to v4, rise one after another, each scoring higher (62, 74, 85,
-93), and the newest is lit blue. Everything goes into the mark, and the mark settles on the end card.
+operations and email: the code works, the dashboard comes back quietly wrong and the email fails in the sidebar, and the
+rest of the window steps down so the failed card is the one thing to look at. Niche AI subscriptions
+land around it, each with its monthly price, and the monthly total climbs past the budget. PenguinHarness fades in and
+settles in the middle on the score's hit, and a download completes beside an open-source cue. The subscriptions shrink
+into uniform app tiles that file into one platform under the mark, and the platform becomes the dock. A Token bill: the
+same monthly total falls back below the budget line and turns from red to blue. One app leaves the dock and lands as the
+header of its eval card from the Evaluation Center, which forms inside the bill's frame: four version bars, v1 to v4, rise
+one after another, each scoring higher (62, 74, 85, 93), and the newest is lit blue. The card and the dock fade, and the
+mark rises out of the dock to the end card.
 
-The look: a graphite room with one soft key light in the brand blue that follows the focal object, a fixed grain,
-hairline edges and layered shadows, a slow camera push in each shot (the dock does not move), eased and sprung motion.
+The pace is calm: every movement eases in and out without overshoot, few move at once, and each focal state (the failed
+card, the total, the mark, the download, the platform, the bill, the chart, the end card) holds still for about 0.6 s
+before the next movement. The look: a graphite room with one soft key light in the brand blue that follows the focal
+object, a fixed grain, hairline edges and layered shadows, a slow 1.5 % camera push in each shot that eases back under the
+next big movement (the dock does not move), and one slow light pass over the name on the end card.
 Everything but fills and light stays inside x 120–1800 and y 90–990, also in motion and under the push. Tiles come in
 four sizes only: 64, 96, 144 and 208 px. The mark, the tile and the name, is one element (`#mark`) that only moves and
 scales, so it looks the same when it lands, at the head of the platform, on the dock and on the end card. Cards and
