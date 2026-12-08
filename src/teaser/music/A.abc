@@ -1,20 +1,20 @@
 X:1
-T:Candidate A, light piano and plucks (the opening, the hit, the savings, the app getting better, the mark)
+T:A, light piano and plucks (a bed of soft chords, bass and a light pulse under the voice; the tune at the hit and on the end card)
 M:4/4
 L:1/8
 Q:1/4=100
 K:D
 V:PNM inst=piano role=melody gain=0.9
-!mp! !ped! z A d e f3 z | !ped-up! !ped! z B d g/z/ !ped-up! !ped! e2 c z | !ped-up! !f! !ped! z [Aa] [dd'] [ee'] [ff']3 z | !ped-up! !mf! !ped! f2 e d/z/ !ped-up! !ped! B3 z | [M:6/4] !ped-up! !mf! !crescendo(! g2 a2 b2 c'2 d'2 e'2 !crescendo)! | [M:4/4] !f! !ped! [d'f']8 |
+[M:4/4] z8 | z6 !mf! A/d/e/f/ | z8 | z8 | [M:6/4] z12 | [M:2/4] !mf! z [Aa]/[dd']/ [ee']/[ff']3/2 |
 V:PNC inst=piano gain=0.7
-z8 | !mp! !ped! G,2 [B,D]z !ped-up! !ped! A,2 [CE]z | !ped-up! !f! !ped! [A,DF]3 [A,DF] z[A,DF] [A,DF]2 | !ped-up! !mf! !ped! [A,DF]3 [A,DF]/z/ !ped-up! !ped! [B,DG]3 [B,DG] | [M:6/4] !ped-up! [B,DG]2 [CEA]2 [DFB]2 [EAc]2 [GBd]2 [Ace]2 | [M:4/4] !f! !ped! [DFAd]8 |
+[M:4/4] !p! !ped! [D,A,DF]8 | !ped-up! !ped! [G,B,D]4 !ped-up! !ped! [A,CE]4 | !ped-up! !ped! [A,DF]8 | !ped-up! !ped! [A,DF]4 !ped-up! !ped! [B,DG]4 | [M:6/4] !ped-up! [B,DG]2 [CEA]2 [DFB]2 [EAc]2 [GBd]2 [Ace]2 | [M:2/4] !mf! !ped! [DFAd]4 |
 V:PLK inst=pluck gain=0.8
-!mp! DFAF DFAF | DGBG EAcA | !mf! DFAd AFAd | B,DFA DGBG | [M:6/4] B,E CE DF EA GB Ac | [M:4/4] !f! DFAd f3z |
+[M:4/4] z8 | z8 | z8 | z8 | [M:6/4] z12 | [M:2/4] !mf! z D/F/ A/d/ f |
 V:GLK inst=glock gain=0.5
-z8 | z8 | !mf! z a d' e' f'3 z | z8 | [M:6/4] z10 (3ad'e' | [M:4/4] !f! f'4 z4 |
+[M:4/4] z8 | z8 | z8 | z8 | [M:6/4] z12 | [M:2/4] !mf! z2 z/ f'3/2 |
 V:BAS inst=bass gain=0.8
-z8 | !mp! G,,4 A,,3 z | !mark:hit! !f! D,,3 D,, z D,, A,,2 | B,,3B,, G,,3G,, | [M:6/4] E,,2 A,,2 B,,2 C,2 G,,2 A,,2 | [M:4/4] !mark:land! D,,8 |
+[M:4/4] !p! D,,8 | G,,4 A,,3 z | !mark:hit! !mp! D,,3 !p! D,, z D,, A,,2 | B,,3B,, G,,3G,, | [M:6/4] E,,2 A,,2 B,,2 C,2 G,,2 A,,2 | [M:2/4] !mark:land! !mf! D,,4 |
 V:DRM inst=drums kit=pop gain=0.7
-z8 | z6 !mp! D,,/D,,/D,, | !f! [C,,^C,]2 ^D,,2 C,,2 ^D,,2 | !mf! C,,2 ^D,,2 C,,2 ^D,,2 | [M:6/4] C,,2 ^D,,2 C,,2 ^D,,2 C,,2 ^D,,^D,, | [M:4/4] !f! [C,,^C,]2 z6 |
+[M:4/4] z8 | z6 !mp! D,,/D,,/D,, | [C,,^C,]2 !p! z2 C,,2 z2 | C,,2 z2 C,,2 z2 | [M:6/4] C,,2 z2 C,,2 z2 C,,2 z2 | [M:2/4] !mf! [C,,^C,]2 z2 |
 V:SHK inst=drums kit=pop gain=0.5
-z8 | !p! ^A^A^A^A ^A^A^A^A | !mf! ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | [M:6/4] ^A^A^A^A ^A^A^A^A ^A^A^A^A | [M:4/4] ^A2 z6 |
+[M:4/4] z8 | !pp! ^A^A^A^A ^A^A^A^A | !p! ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | [M:6/4] ^A^A^A^A ^A^A^A^A ^A^A^A^A | [M:2/4] ^A2 z2 |

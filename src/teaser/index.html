@@ -267,6 +267,10 @@
     C: { kit: 'organic', task: 1, climb: PENTA, settle: 4, vers: [5, 6, 7] },                                 // over I, IV-V; IV; V, V, vi
   }[window.MUSIC || 'A'];
   OM.music({ bpm, key, marks: { hit: film.HIT, land: film.LAND }, ...(CUE.kit && { kit: CUE.kit }) });
+  window.__timelines = window.__timelines || {};
+  window.__timelines['teaser'] = tl;
+  // scripts/teaser.sh mixes the score and the effects as two stems: with window.STEM = 'music' the page plays the score alone
+  if (window.STEM === 'music') return;
   OM.sfx('whoosh', 0.05, { gain: 0.12 });                                                                     // the window arrives
   for (let k = 0; k < film.FEED; k++) {                                                                       // a task goes in; it comes back right, or quietly wrong
     OM.sfx('pop', film.T[k] + 0.05, { gain: 0.17, note: 3 + k });
@@ -276,20 +280,18 @@
   film.SUBT.forEach((t, i) => OM.sfx('pop', t + 0.08, { gain: 0.13 + 0.02 * i, note: CUE.climb[i], pan: i % 2 ? 0.3 : -0.3 }));   // a subscription lands; the total ticks up
   OM.sfx('whoosh', film.HIT - 0.16, { gain: 0.15 });                                                          // the room dims and the mark fades in
   OM.sfx('impact', film.HIT, { gain: 0.36 });                                                                 // PenguinHarness lands
-  OM.sfx('slide', film.DL + 0.12, { gain: 0.12, dur: film.DONE - film.DL - 0.12 });                           // the download runs
+  OM.sfx('slide', film.DL + 0.12, { gain: 0.07, dur: film.DONE - film.DL - 0.12 });                           // the download runs
   OM.sfx('chime', film.DONE, { gain: 0.32 });                                                                 // and completes
   OM.sfx('whoosh', film.FILE + 0.3, { gain: 0.18 });                                                          // the tiles file into the platform
   OM.sfx('whoosh', film.PARK + 0.4, { gain: 0.18 });                                                          // the platform becomes the dock
   OM.sfx('whoosh', film.BILL + 0.15, { gain: 0.13, pan: 0.1 });                                               // the bill
-  OM.sfx('slide', film.FALL, { gain: 0.15, dur: film.SETTLE - film.FALL });                                   // the total falls
+  OM.sfx('slide', film.FALL, { gain: 0.08, dur: film.SETTLE - film.FALL });                                   // the total falls
   OM.sfx('ding', film.SETTLE, { gain: 0.26, note: CUE.settle });                                              // and settles
   OM.sfx('pop', film.GO + 0.05, { gain: 0.24 });                                                              // the app leaves the dock
   OM.sfx('whoosh', film.GO + 0.38, { gain: 0.15 });                                                           // and swoops to the bill's frame, which becomes its eval card
   film.VERS.slice(1).forEach((t, k) => OM.sfx('ding', t + 0.06, { gain: 0.26, note: CUE.vers[k], pan: 0.1 * k })); // one rising ding per new version
   OM.sfx('whoosh', film.GROW + 0.34, { gain: 0.2 });                                                          // the mark rises out of the dock
   OM.sfx('impact', film.LAND, { gain: 0.28 });                                                                // and settles on the end card
-  window.__timelines = window.__timelines || {};
-  window.__timelines['teaser'] = tl;
 })();
 </script>
 </body>

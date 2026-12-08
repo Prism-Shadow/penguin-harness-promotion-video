@@ -33,9 +33,16 @@ assert n == 1, "no om-score block"; open(p, "w").write(h)' $d/index.html src/tea
   [ -z "$build" ] || continue
   rm -rf $d/out
   "$OM" render $d
-  # the voice lines, each at its time, then the music ducked under them (both run on past the end: the compressor drops its last second), then the mix at -16 LUFS.
-  # The duck's threshold is low enough that the quiet syllables duck the music too, so it stays down across a whole line
-  # (at 0.015 the bed between them was enough for "一堆" in zh line 1 to read back as "一对")
+  # the score and the effects as two stems, each at om's -14 LUFS (the mix below sets their levels): the page plays the
+  # score alone with window.STEM = 'music', and om plays the effects alone with --music off
+  s=build/teaser-$lang$tag-stems; rm -rf $s; mkdir -p $s/assets
+  cp $d/index.html $d/scene.js $s/; cp $d/assets/sound.wav $s/assets/
+  ln -sfn ../vendor $s/vendor; ln -sfn ../../fonts $s/assets/fonts; ln -sfn ../../../assets/brand $s/assets/brand
+  { cat $d/lang.js; echo "window.STEM = 'music';"; } > $s/lang.js
+  "$OM" sound $s --fresh > /dev/null; cp $s/assets/sound.wav $a/music.wav
+  cp $d/lang.js $s/lang.js
+  "$OM" sound $s --music off --fresh > /dev/null; cp $s/assets/sound.wav $a/fx.wav
+  # the voice lines, each at its time
   trim=silenceremove=start_periods=1:start_threshold=-45dB
   n=0 clips=() graph= pads=
   while read -r id at; do
@@ -44,11 +51,35 @@ assert n == 1, "no om-score block"; open(p, "w").write(h)' $d/index.html src/tea
     graph+="[$n:a]volume=$(gain_to -15 $a/$id.wav)dB,alimiter=limit=0.8:level=0,adelay=$at:all=1[v$n];" pads+="[v$n]" n=$((n + 1))
   done < <(python3 -c 'import json, sys; [print(s["id"], round(s["at"] * 1000)) for s in json.load(open("src/teaser/narration.json")) if s["id"].startswith(sys.argv[1])]' $lang)
   ffmpeg -v error -y "${clips[@]}" -filter_complex "$graph${pads}amix=inputs=$n:normalize=0,apad=whole_dur=17[v]" -map "[v]" -c:a pcm_s16le $a/voice.wav
-  ffmpeg -v error -y -i $a/voice.wav -i $d/assets/sound.wav -filter_complex \
-    "[0:a]asetnsamples=n=4800:p=1,aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[v][key];\
-     [1:a]apad=pad_dur=2,asetnsamples=n=4800:p=1,aformat=sample_rates=48000:channel_layouts=stereo[m];\
-     [m][key]sidechaincompress=threshold=0.003:ratio=4:attack=20:release=110[md];\
-     [v][md]amix=inputs=2:duration=first:normalize=0,atrim=0:15[mix]" -map "[mix]" -c:a pcm_s16le $a/mix-raw.wav
+  # L, 0 to 1: 1 while a line plays, from just before its first word to just after its last, with gaps under 0.45 s
+  # bridged, so the music stays down through a whole line and between close lines instead of rising between words
+  L=$(python3 - $lang $a <<'EOF'
+import json, sys, wave
+lang, a = sys.argv[1:]
+spans = []
+for s in json.load(open("src/teaser/narration.json")):
+    if s["id"].startswith(lang):
+        w = wave.open(f"{a}/{s['id']}.wav"); spans.append([s["at"] - 0.04, s["at"] + w.getnframes() / w.getframerate() + 0.06])
+m = []
+for x, y in sorted(spans):
+    if m and x - m[-1][1] < 0.45: m[-1][1] = max(m[-1][1], y)
+    else: m.append([x, y])
+print("min(1," + "+".join(f"clip(min((t-{x - 0.05:.3f})/0.05,({y + 0.15:.3f}-t)/0.15),0,1)" for x, y in m) + ")")
+EOF
+)
+  # The music is a bed: at music_db in the gaps, and while a line plays duck_db lower still, with 1–4 kHz (where the voice
+  # is understood) carved out. The effects sit below the voice, fx_duck_db lower while it speaks. Then the mix at -16 LUFS.
+  music_db=-9 duck_db=-11 carve_db=-9 fx_db=-12 fx_duck_db=-9
+  ffmpeg -v error -y -i $a/voice.wav -i $a/music.wav -i $a/fx.wav -filter_complex \
+    "[0:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:15[v];\
+     [1:a]aformat=sample_rates=48000:channel_layouts=stereo,asetnsamples=n=240:p=0,volume=${music_db}dB,asplit=2[dry][wet];\
+     [wet]equalizer=f=1400:t=o:w=1:g=$carve_db,equalizer=f=2800:t=o:w=1:g=$carve_db[carved];\
+     [dry]volume='1-$L':eval=frame[m1];\
+     [carved]volume='$L*pow(10,$duck_db/20)':eval=frame[m2];\
+     [m1][m2]amix=inputs=2:normalize=0,atrim=0:15,asplit=2[m][mbed];\
+     [2:a]aformat=sample_rates=48000:channel_layouts=stereo,asetnsamples=n=240:p=0,volume='pow(10,$fx_db/20)*(1-(1-pow(10,$fx_duck_db/20))*$L)':eval=frame,atrim=0:15,asplit=2[f][fbed];\
+     [v][m][f]amix=inputs=3:normalize=0,afade=t=out:st=14.7:d=0.3[mix]" \
+    -map "[mix]" -c:a pcm_s16le $a/mix-raw.wav -map "[mbed]" -c:a pcm_s16le $a/music-bed.wav -map "[fbed]" -c:a pcm_s16le $a/fx-bed.wav
   ffmpeg -v error -y -i $a/mix-raw.wav -af "volume=$(gain_to -16 $a/mix-raw.wav)dB,alimiter=limit=0.8:level=0" -c:a pcm_s16le $a/mix.wav
   out=dist/penguinharness-teaser-$lang$tag.mp4
   ffmpeg -v error -y -i $d/out/*.mp4 -i $a/mix.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -ar 48000 -t 15 \

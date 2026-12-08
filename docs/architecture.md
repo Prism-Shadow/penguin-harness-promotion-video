@@ -82,12 +82,20 @@ text that move or scale slowly sit on their own compositor layer (`will-change: 
 snapping to whole pixels. The mark is the exception: it scales from the dock to the end card, and a layer drawn at one
 size would blur.
 
-The score is `src/teaser/music/A.abc`: light piano and plucks at 100 BPM in D major, without drones or risers. The build
-puts it into index.html's score block; `MUSIC=v8`, `B` or `C` puts that score there instead. A, B and C mark the hit and
+The score is `src/teaser/music/A.abc`: light piano and plucks at 100 BPM in D major, without drones or risers. It is a
+bed under the voice: while a line plays only soft chords, the bass and a light pulse sound, and the tune comes in only
+where nobody speaks, as a pickup into the hit and on the end card after the last word. The build puts it into
+index.html's score block; `MUSIC=v8`, `B` or `C` puts that score there instead. A, B and C mark the hit and
 the end card (`!mark:hit!`, `!mark:land!`), so om fits their tempo to land their downbeats there, and the sound effects
 take the key and the tempo from whichever score plays (its `K:` and `Q:`), so the pitched ones stay in its chords. A theme
 or a score other than the default adds a tag to the build and the film: `THEME=dark MUSIC=v8 scripts/teaser.sh zh` makes
 `dist/penguinharness-teaser-zh-dark-music-v8.mp4`.
+
+The build renders the score and the effects as two stems (`window.STEM = 'music'` plays the score alone, `--music off`
+the effects alone) and mixes them under the voice itself. While a line plays, from just before its first word to just
+after its last and across gaps under 0.45 s, the music drops another 11 dB with 1–4 kHz carved out, and the effects 9 dB,
+each within 50 ms and steady to the line's end; so every line stands more than 18 dB above the music (LUFS over the line),
+and the hit, the dings and the chime stay audible below it. Then the mix is levelled to -16 LUFS.
 
 For stills, `scripts/teaser.sh --build zh`, then `FILM=build/teaser-zh scripts/stills.sh <tag> 0,2.5,5`.
 
