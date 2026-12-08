@@ -7,6 +7,7 @@
 #   build/fonts/Inter-var.woff  Inter (SIL OFL 1.1), from the same submodule
 #   build/fonts/misans/         MiSans Regular/Medium slices and the MiSans licence, read from a PenguinHarness
 #                               clone at $MISANS_REV; Xiaomi's licence does not let us redistribute them here
+#   .venv/                      numpy and OpenCV for the motion check (tests/motion.py), at pinned versions
 # Safe to run again; it only writes what is missing or different.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -55,5 +56,12 @@ fi
 # 5. every restored file must match what the published cuts were rendered with
 if ! sha256sum --quiet -c scripts/assets.sha256; then
   fail "the files above differ from scripts/assets.sha256"
+fi
+
+# 6. the motion check's Python packages, in a virtualenv of their own
+PY_PKGS="numpy==2.5.5 opencv-python-headless==5.1.0.95"
+if ! .venv/bin/python -c 'import cv2, numpy' 2>/dev/null; then
+  python3 -m venv .venv || fail "python3 -m venv failed (on Debian and Ubuntu: apt install python3-venv)"
+  .venv/bin/pip install --quiet $PY_PKGS || fail "could not install $PY_PKGS into .venv/"
 fi
 echo "setup: ok — huashu-motion $HM_REV, $(grep -c . scripts/assets.sha256) files verified, browser $OM_CHROME"

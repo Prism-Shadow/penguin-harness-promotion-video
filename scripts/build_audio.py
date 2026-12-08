@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 """Lay the narration clips on one timeline and write the voice track, the timing file and the subtitles.
 
-usage: build_audio.py --lang zh|en [--tempo 1.0]
+usage: build_audio.py --lang zh|en [--tempo 1.0] [--draft]
 Reads src/narration-<lang>.json and assets/voice/<lang>/<id>.wav; writes
   build/audio/<lang>/proc/<id>.wav  each clip trimmed of edge silence and played at --tempo (pitch kept)
   build/audio/<lang>/voice.wav      the whole voiceover, 48 kHz stereo, loudness-normalised to -16 LUFS / -1.5 dBTP
   build/<lang>/timeline.js          window.NARRATION = {segments, acts, cues, duration} for the film's timing
   dist/penguinharness-promo-<lang>.srt
 Gaps: LEAD before the first line, GAP_SOFT after a line ending in ；, GAP after other lines,
-GAP_ACT between acts, TAIL after the last line (the end card's hold). Inside a line, the pause at each
+GAP_ACT between acts, TAIL after the last line (the end card's hold); a line's optional "hold" adds that many
+seconds to the pause after it, so its picture rests longer. Inside a line, the pause at each
 comma, colon or semicolon is lengthened to at least BEAT where the voice ran the clauses together.
+--draft lays the picture out before the voice exists: every line's length is estimated from its text (DRAFT_RATE,
+fitted to the v7 recordings) and only build/<lang>/timeline.js is written, marked "draft": true; no clip is read.
 """
 import json, os, re, subprocess, sys
 
@@ -17,11 +20,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 args = sys.argv[1:]
 TEMPO = float(args[args.index("--tempo") + 1]) if "--tempo" in args else 1.0
 LANG = args[args.index("--lang") + 1] if "--lang" in args else "zh"
+DRAFT = "--draft" in args
 A = os.path.join(ROOT, "build", "audio", LANG)
 MARKS = "，、：；,;:"
 LEAD, GAP_SOFT, GAP, GAP_ACT, TAIL = 0.4, 0.35, 0.4, 0.9, 3.5
 BEAT = 0.2          # the shortest pause left at a comma inside a line; shorter ones are lengthened to this
 SR = 48000
+# --draft: seconds per unit of text (a CJK character 1, a Latin letter, digit or space 0.55) and per clause mark,
+# a least-squares fit to the trimmed v7 clips (tide: mean error 0.46 s a line; stella: 0.49 s)
+DRAFT_RATE = {"zh": (0.1656, 0.176), "en": (0.1159, 0.0)}
 
 def run(cmd):
     return subprocess.run(cmd, capture_output=True, text=True, check=True)
@@ -72,9 +79,17 @@ def comma_beats(path, text):
     w = wave.open(path, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(out.tobytes()); w.close()
     return [round(d, 2) for _, d in sorted(inserts)]
 
+def draft_len(text):
+    unit, mark = DRAFT_RATE[LANG]
+    u = sum(0.55 if re.match(r"[A-Za-z0-9 ']", c) else (0 if c in "，、：；。？！,.;:?!—" else 1) for c in text)
+    return round(u * unit + sum(c in MARKS for c in text) * mark, 3)
+
 # 1. trim edge silence, change tempo, resample
 trim = "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06,areverse"
 for s in segs:
+    if DRAFT:
+        s["beats"], s["len"] = [], draft_len(s["tts"]) / TEMPO
+        continue
     src = os.path.join(ROOT, "assets", "voice", LANG, s["id"] + ".wav")
     dst = os.path.join(A, "proc", s["id"] + ".wav")
     af = f"{trim},atempo={TEMPO},aresample={SR}" if TEMPO != 1.0 else f"{trim},aresample={SR}"
@@ -94,33 +109,36 @@ for i, s in enumerate(segs):
         t = s["end"] + GAP_ACT
     else:
         t = s["end"] + (GAP_SOFT if s["sub"].rstrip().endswith("；") else GAP)
+    t += s.get("hold", 0)
 total = round(t, 3)
 
 # 3. one voice track: clips and silences through the concat demuxer (sample-exact for PCM)
-tmp = os.path.join(A, "tmp"); os.makedirs(tmp, exist_ok=True)
-lst, cursor, k = [], 0.0, 0
-def silence(d):
-    global k
-    k += 1
-    p = os.path.join(tmp, f"sil{k}.wav")
-    run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=mono", "-t", f"{d:.4f}", "-c:a", "pcm_s16le", p])
-    return p
-for s in segs:
-    if s["start"] - cursor > 0.0005:
-        lst.append(silence(s["start"] - cursor))
-    lst.append(os.path.join(A, "proc", s["id"] + ".wav"))
-    cursor = s["start"] + s["len"]
-lst.append(silence(total - cursor))
-with open(os.path.join(tmp, "list.txt"), "w") as f:
-    f.writelines(f"file '{p}'\n" for p in lst)
-raw = os.path.join(tmp, "voice-raw.wav")
-run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", os.path.join(tmp, "list.txt"), "-c:a", "pcm_s16le", raw])
-# two-pass loudness normalisation
-m = run(["ffmpeg", "-hide_banner", "-i", raw, "-af", "loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"]).stderr
-j = json.loads(m[m.rindex("{"):m.rindex("}") + 1])
-ln = (f"loudnorm=I=-16:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}"
-      f":measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
-run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af", f"{ln},aresample={SR}", "-ac", "2", "-c:a", "pcm_s16le", os.path.join(A, "voice.wav")])
+def voice_track():
+    tmp = os.path.join(A, "tmp"); os.makedirs(tmp, exist_ok=True)
+    lst, cursor, k = [], 0.0, [0]
+    def silence(d):
+        k[0] += 1
+        p = os.path.join(tmp, f"sil{k[0]}.wav")
+        run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=mono", "-t", f"{d:.4f}", "-c:a", "pcm_s16le", p])
+        return p
+    for s in segs:
+        if s["start"] - cursor > 0.0005:
+            lst.append(silence(s["start"] - cursor))
+        lst.append(os.path.join(A, "proc", s["id"] + ".wav"))
+        cursor = s["start"] + s["len"]
+    lst.append(silence(total - cursor))
+    with open(os.path.join(tmp, "list.txt"), "w") as f:
+        f.writelines(f"file '{p}'\n" for p in lst)
+    raw = os.path.join(tmp, "voice-raw.wav")
+    run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", os.path.join(tmp, "list.txt"), "-c:a", "pcm_s16le", raw])
+    # two-pass loudness normalisation
+    m = run(["ffmpeg", "-hide_banner", "-i", raw, "-af", "loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"]).stderr
+    j = json.loads(m[m.rindex("{"):m.rindex("}") + 1])
+    ln = (f"loudnorm=I=-16:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}"
+          f":measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
+    run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af", f"{ln},aresample={SR}", "-ac", "2", "-c:a", "pcm_s16le", os.path.join(A, "voice.wav")])
+if not DRAFT:
+    voice_track()
 
 # 4. subtitle cues: split each line at its clause breaks (and at any "|" written into "sub") into cues of
 #    at most ~MAXC characters; a cue boundary sits at the pause in the clip nearest to where the
@@ -163,13 +181,14 @@ for s in segs:
     alnum = lambda x: re.sub(r"[\W_]", "", x)
     assert alnum("".join(pieces)) == alnum(s["sub"].replace("|", "")), f"{s['id']}: subtitle split lost text"
     total_w = sum(width(p) for p in pieces)
-    gaps = pauses(os.path.join(A, "proc", s["id"] + ".wav"))
+    gaps = [] if DRAFT else pauses(os.path.join(A, "proc", s["id"] + ".wav"))
+    cuts = [] if DRAFT else s.get("cuts", [])        # measured on a recording, so meaningless for an estimate
     acc, bounds = 0.0, [0.0]
-    for p in pieces[:-1] if "cuts" not in s else []:
+    for p in pieces[:-1] if not cuts else []:
         acc += width(p) / total_w * s["len"]
         near = min(gaps, key=lambda g: abs(g - acc), default=None)
         bounds.append(near if near is not None and abs(near - acc) < 0.7 and near > bounds[-1] + 0.4 else acc)
-    bounds += s.get("cuts", [])
+    bounds += cuts
     bounds.append(s["len"])
     assert len(bounds) == len(pieces) + 1, f"{s['id']}: one cut per cue after the first"
     for p, a, b in zip(pieces, bounds, bounds[1:]):
@@ -181,15 +200,16 @@ for a, b in zip(cues, cues[1:]):
 def ts(x):
     h, r = divmod(x, 3600); m, s_ = divmod(r, 60)
     return f"{int(h):02d}:{int(m):02d}:{int(s_):02d},{int(round((s_ - int(s_)) * 1000)):03d}"
-with open(os.path.join(ROOT, f"dist/penguinharness-promo-{LANG}.srt"), "w", encoding="utf-8") as f:
-    for i, c in enumerate(cues, 1):
-        f.write(f"{i}\n{ts(c['start'])} --> {ts(c['end'])}\n{c['text']}\n\n")
+if not DRAFT:                                     # a draft has no subtitles to deliver
+    with open(os.path.join(ROOT, f"dist/penguinharness-promo-{LANG}.srt"), "w", encoding="utf-8") as f:
+        for i, c in enumerate(cues, 1):
+            f.write(f"{i}\n{ts(c['start'])} --> {ts(c['end'])}\n{c['text']}\n\n")
 
 acts = {}
 for s in segs:
     a = acts.setdefault(s["act"], {"act": s["act"], "start": s["start"], "end": s["end"]})
     a["end"] = s["end"]
-data = {"tempo": TEMPO, "duration": total,
+data = {"tempo": TEMPO, "duration": total, **({"draft": True} if DRAFT else {}),
         "segments": [{k: s[k] for k in ("id", "act", "start", "end", "sub")} for s in segs],
         "acts": list(acts.values()), "cues": cues}
 with open(os.path.join(ROOT, f"build/{LANG}/timeline.js"), "w", encoding="utf-8") as f:
@@ -199,4 +219,4 @@ for s in segs:
     if s["beats"]: print(f"{s['id']}: comma beats lengthened by {s['beats']} s")
 for a in acts.values():
     print(f"act {a['act']}: {a['start']:7.2f} – {a['end']:7.2f}  ({a['end'] - a['start']:.1f} s)")
-print(f"total {total:.2f} s, {len(cues)} subtitle cues, tempo {TEMPO}")
+print(f"total {total:.2f} s, {len(cues)} subtitle cues, tempo {TEMPO}" + (", DRAFT: lengths estimated from the text" if DRAFT else ""))

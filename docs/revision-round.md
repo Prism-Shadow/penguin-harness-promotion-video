@@ -26,13 +26,17 @@ line's `"cuts"` gives the second at which each later cue begins; drop or re-meas
 
 ## Check the films
 
-`make test` runs the stillness checks and the delivery checks on the films in `dist/`. They print measurements to read:
-a resting passage must say `distinct=1/…` (one distinct frame), and the English cut must report no Chinese. The same checks one by one, and
-the tools for looking at a render:
+`make test` runs the stillness checks, the cut checks, the motion checks and the delivery checks on the films in
+`dist/`. They print measurements to read: a resting passage must say `distinct=1/…` (one distinct frame), no frame may
+show two shots, every camera move must be within the motion limits, and the English cut must report no Chinese. The
+same checks one by one, and the tools for looking at a render:
 
 ```sh
 tests/jitter.sh zh 30; tests/jitter.sh en 30   # resting passages (tests/jitter-<lang>.txt) must say distinct=1/…
-ONLY=market-grid tests/jitter.sh en 30         # re-check named passages only
+ONLY=market tests/jitter.sh en 30             # re-check named passages only
+tests/cuts.sh zh; tests/cuts.sh en             # no frame shows two shots; lists every cut and its blank frames
+tests/motion.sh zh; tests/motion.sh en         # text moving smoothly while the camera enters and pushes (needs .venv/ from make setup)
+tests/motion.sh zh --only rsi-loop --keep build/review/motion-frames   # one shot, keeping the frames it measured
 node tests/overflow.mjs zh; node tests/overflow.mjs en   # text and icons that leave their panel (run `. scripts/env.sh` first)
 tests/final-checks.sh                          # delivery checks on both cuts: en-check, wording, loudness, peaks, onsets, lag
 tests/en-check.sh                              # no Chinese and no Token-bonus line in the English cut
@@ -47,6 +51,20 @@ scripts/strip.sh dist/penguinharness-promo-zh.mp4 88 2 10 build/review/strip.png
 ```
 
 Everything these write goes to `build/review/`, which is not committed.
+
+## Compare a variant
+
+The dark theme and the two other candidate scores (`docs/architecture.md`, "From source to film") are rendered beside
+the cut, never over it: their folders and files carry the variant's name.
+
+```sh
+THEME=dark scripts/render.sh zh                           # the dark cut: dist/penguinharness-promo-zh-dark.mp4
+FILM=build/zh-dark scripts/stills.sh zh-dark 6,45,56      # stills of the dark theme
+MUSIC=B scripts/build.sh zh && MUSIC=B scripts/finalize.sh zh build/zh/out/<render>.mp4   # score B over the cut's picture
+```
+
+`make test` checks the cut (light, with the written score). Look at a variant by eye before showing it. The defaults are
+in `scripts/variant.sh` and `src/index.html` (`LIGHT`, and the `OM.music` call for the written score).
 
 ## Publish
 
