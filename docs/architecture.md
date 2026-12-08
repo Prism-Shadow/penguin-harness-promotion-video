@@ -20,9 +20,9 @@ third_party/huashu-motion the om CLI and runtime, a submodule pinned to v0.6.1
 ## From source to film
 
 `make setup` restores what the repository does not carry (`scripts/setup.sh`): GSAP and the om runtime into
-`build/vendor/`, Inter and MiSans into `build/fonts/`, every file checked against `scripts/assets.sha256`. It stops with
-a message if anything is missing. Chrome, Chromium, Edge and Playwright's Chromium are found automatically; otherwise
-set `OM_CHROME` to the executable.
+`build/vendor/`, Inter and MiSans into `build/fonts/`, every file checked against `scripts/assets.sha256`, and numpy and
+OpenCV for the motion check into `.venv/`. It stops with a message if anything is missing. Chrome, Chromium, Edge and
+Playwright's Chromium are found automatically; otherwise set `OM_CHROME` to the executable.
 
 `make render` runs these steps for each language; run them one by one when you only need part of it. `make build` stops
 before the picture.
@@ -89,8 +89,15 @@ For stills, `scripts/teaser.sh --build zh`, then `FILM=build/teaser-zh scripts/s
   download page, `#scEnd` the end card. `shot()` puts a `scene:<name>` timeline label on each, which names it in the
   studio (`scripts/om studio build/zh`); the studio edits `build/zh/index.html`, so carry its changes back to
   `src/index.html` before `scripts/make-lang.sh` copies over them.
-- `window.SHOTS` lists every shot as `{name, start, end}` once the page has loaded, for review tools: stills at the
-  middle and at the rest of each shot, and the stillness check's passages (`tests/jitter-<lang>.txt`).
+- `window.SHOTS` lists every shot as `{name, start, end, move}` once the page has loaded, for review tools: stills at the
+  middle and at the rest of each shot, the stillness check's passages (`tests/jitter-<lang>.txt`), and the camera move
+  (`move`, from the cut to the end of the push) that the motion check measures.
+- The picture comes first, then what the voice names. Every part of a shot is on screen from its cut, and the camera's
+  entrance is its arrival. A part not yet named is quiet, at opacity `Q` (0.55); `lit(el, t)` brings it up when the
+  narration reaches it and `dim(el, t)` lets it step back when the narration moves on, so the part being named is the
+  one focal point. Things still arrive on their cue only where the arriving is the content: the pelican drawn, the
+  subscriptions piling up, the forks spreading, the mark landing, the hut growing into a tower, the star count, and inside
+  a shot the Harness OS window the dozen Harnesses fly into and the app a wish assembles.
 - What evolves on screen is the apps, each a Harness with its own version number. The OS is where they run, share and
   get scheduled; it has no version of its own.
 - Timing is anchored to the voice: `S('s07')` is when line s07 starts, `F('s09', 0.45)` a share of the way through
@@ -103,6 +110,13 @@ For stills, `scripts/teaser.sh --build zh`, then `FILM=build/teaser-zh scripts/s
   reads them.
 - Every shot pushes in slowly and settles at least `REST` (1.2 s) before its cut, and every movement in it lands by
   then, so the last stretch of each shot holds still.
+- The camera is two wrappers in every scene, `#<scene>-cam` (the entrance: scale 0.965 → 1, y 18 → 0) and
+  `#<scene>-push` (the slow push). Both are composited layers (`will-change: transform`): their text is drawn once and
+  the compositor scales it, so it glides instead of snapping onto the pixel grid at every new scale, and the entrance's
+  y is not rounded to whole pixels. The push runs from 1/1.03 up to scale 1, so the resting picture is the layer's own
+  bitmap and never one scaled up. `tests/motion.sh` measures it (part of `make test`): it captures every frame of
+  each shot's camera move losslessly, tracks the text from frame to frame (OpenCV, in `.venv/` from `make setup`) and
+  fails when it strays from a smooth path by more than 0.1 px locally or 0.4 px for the whole frame.
 - Layout sits on one grid: 120 px outer margins, 12 columns of 118 px with 24 px gutters, headline lines at 84 and
   124, the content floor at 880 and the subtitle line at 966 (`scripts/guides.sh` draws it over stills).
 - The GitHub address and the download address are composition variables: `scripts/om vars src`,

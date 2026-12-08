@@ -17,6 +17,8 @@
 .om/
 
 node_modules/
+# the motion check's numpy and OpenCV (scripts/setup.sh)
+.venv/
 .env
 .env.*
 *.log

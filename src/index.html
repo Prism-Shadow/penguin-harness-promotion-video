@@ -32,7 +32,9 @@
     font-family: "Inter", "PH MiSans", sans-serif; font-weight: 400; font-synthesis: none; -webkit-font-smoothing: antialiased; }
   #film * { box-sizing: border-box; }
   .scene { position: absolute; inset: 0; opacity: 0; }
-  .cam, .push { position: absolute; inset: 0; transform-origin: 50% 46%; }
+  /* the camera's two layers are composited: their text is drawn once and the compositor scales it, so it glides
+     instead of snapping to the pixel grid at every new scale (tests/motion.mjs measures it) */
+  .cam, .push { position: absolute; inset: 0; transform-origin: 50% 46%; will-change: transform; }
   .abs { position: absolute; }
   .key { position: absolute; border-radius: 50%; pointer-events: none; }
   #vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 95% at 50% 44%, rgba(0,0,0,0) 52%, rgba(0,0,0,.5) 100%); }
@@ -161,14 +163,14 @@
   #heroOss { position: absolute; left: 0; right: 0; top: 690px; display: flex; justify-content: center; }
 
   /* ===== s08 · every app becomes a Harness ===== */
-  #appsRow { position: absolute; left: 0; right: 0; top: 380px; height: 200px; }
+  #appsRow { position: absolute; left: 0; right: 0; top: 300px; height: 200px; }
   .app { position: absolute; top: 0; width: 160px; margin-left: -80px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
   .app .icon { --s: 132px; }
   .app .core { position: absolute; left: 50%; top: 66px; width: 0; height: 0; }
   .app .core i { position: absolute; left: -84px; top: -84px; width: 168px; height: 168px; border-radius: 50%; background: radial-gradient(closest-side, rgba(120,170,255,.55), rgba(1,93,252,.25) 55%, rgba(1,93,252,0)); }
   .app .core b { position: absolute; left: 34px; top: -54px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px 2px rgba(150,190,255,1), 0 0 30px 6px rgba(59,124,255,.9); }
   .app .tlabel { font-size: 24px; }
-  #appsHead { position: absolute; left: 0; right: 0; top: 600px; text-align: center; }
+  #appsHead { position: absolute; left: 0; right: 0; top: 548px; text-align: center; }
 
   /* ===== s11 · two schedulers ===== */
   .sched { top: 250px; width: 790px; height: 470px; }
@@ -195,7 +197,7 @@
   #hub { left: 540px; top: 330px; width: 280px; height: 280px; border-radius: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; }
   #hub .lockup { --s: 118px; }
   #hub .hn { font-weight: 600; font-size: 24px; letter-spacing: -.02em; color: var(--t1); }
-  #rack { position: absolute; left: 910px; top: 170px; width: 880px; height: 588px; }
+  #rack { position: absolute; left: 910px; top: 206px; width: 880px; height: 588px; }
   .mod { position: absolute; width: 160px; height: 72px; border-radius: 14px; display: flex; flex-direction: column; justify-content: center; padding: 0 16px; gap: 7px;
     background-color: rgba(255,255,255,.035); box-shadow: inset 0 0 0 1px var(--hair); }
   .mod .mn { font-weight: 600; font-size: 20px; letter-spacing: -.01em; color: var(--t1); white-space: nowrap; }
@@ -204,8 +206,8 @@
   .mod.q { align-items: center; color: rgba(255,255,255,.24); background-color: rgba(255,255,255,.018); box-shadow: inset 0 0 0 1px rgba(255,255,255,.05); }
   .mod.on { background-color: rgba(1,93,252,.2); box-shadow: inset 0 0 0 1px rgba(59,124,255,.6), 0 0 26px -6px rgba(1,93,252,.7); }
   .mod.on .ms i { background: var(--blue-hi); }
-  #bus { position: absolute; left: 860px; top: 170px; width: 2px; height: 588px; border-radius: 1px; background: linear-gradient(rgba(59,124,255,0), rgba(59,124,255,.8) 20%, rgba(59,124,255,.8) 80%, rgba(59,124,255,0)); }
-  #wishBar { left: 430px; top: 120px; width: 1060px; height: 84px; border-radius: 42px; display: flex; align-items: center; gap: 18px; padding: 0 14px 0 18px; }
+  #bus { position: absolute; left: 860px; top: 206px; width: 2px; height: 588px; border-radius: 1px; background: linear-gradient(rgba(59,124,255,0), rgba(59,124,255,.8) 20%, rgba(59,124,255,.8) 80%, rgba(59,124,255,0)); }
+  #wishBar { left: 430px; top: 96px; width: 1060px; height: 84px; border-radius: 42px; display: flex; align-items: center; gap: 18px; padding: 0 14px 0 18px; }
   #wishBar .txt { font-size: 28px; color: var(--t1); white-space: nowrap; }
   #wishBar .go { margin-left: auto; width: 56px; height: 56px; border-radius: 50%; background: #fff; color: #0b0c10; display: grid; place-items: center; flex: none; }
   #town { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
@@ -249,7 +251,7 @@
   #menu, .menubar { position: absolute; left: 0; right: 0; top: 0; height: 38px; display: flex; align-items: center; gap: 10px; padding: 0 18px; background: rgba(255,255,255,.04); border-bottom: 1px solid var(--hair2); font-size: 16px; color: var(--t2); white-space: nowrap; }
   #menu .lockup, .menubar .lockup { --s: 20px; } #menu .lockup .word, .menubar .lockup .word { font-size: 16px; letter-spacing: -.01em; }
   #menu .clock, .menubar .clock { margin-left: auto; }
-  #deskGrid { position: absolute; left: 0; right: 0; top: 156px; height: 360px; }
+  #deskGrid { position: absolute; left: 0; right: 0; top: 200px; height: 360px; }
   .dapp { position: absolute; width: 120px; margin-left: -60px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
   .dapp .icon { --s: 76px; }
   .dapp .tlabel { font-size: 17px; line-height: 24px; }
@@ -259,7 +261,7 @@
   #base { position: absolute; left: 300px; top: 818px; width: 1320px; height: 30px; border-radius: 2px 2px 26px 26px;
     background: linear-gradient(#34363d, #1d1e23 40%, #111215); box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 24px 40px -12px rgba(0,0,0,.9); }
   #base::after { content: ''; position: absolute; left: 580px; top: 0; width: 160px; height: 9px; border-radius: 0 0 10px 10px; background: #15161a; box-shadow: inset 0 -1px 0 rgba(255,255,255,.06); }
-  #tool { position: absolute; left: 912px; top: 428px; }
+  #tool { position: absolute; left: 912px; top: 220px; }
   #tool .icon { --s: 96px; }
 
   /* ===== s25 · end card ===== */
@@ -651,7 +653,7 @@
     '它们就会': ['and they fight', 0], '统一所有': ['to unify how', 0], '不仅节省': ['it saves tokens', 0], '还能复用': ['and hard-won', 0], '实现群体自进化': ['and evolve together', 0],
     'Agent 办事': ['so your agents', 0], '处处延续': ['and it follows classic', 0], '无需冗余': ['with no pile', 0], '延续 LlamaFactory': ['In the spirit', 0],
     '各类算法': ['every kind of algorithm', 0], '无需手动': ['with nothing to', 0], '一键上架': ['publish in one click', 0], '共建': ['and grow an', 0],
-    'Star 数量': ['with more than', 0], '下载体验': ['Get it at', 0.5],
+    'Star 数量': ['with more than', 0], '下载体验': ['Get it at', 0.5], '底层架构': ['under the hood', 0], 'OS 里的 Harness': ['Harnesses in the OS', 0],
     // en says "It's almost 2027." at the head of a longer cue. Measured on the recorded clip: "2027" ends 1.46 s in and
     // "Are" starts at 1.98 s, so the year fades in that pause and is gone as "Are" starts, as it is at 总不能 in zh
     '总不能': ['almost 2027', 1.9] };
@@ -895,7 +897,7 @@
   {
     const hubL = [540, 470], hubR = [820, 470];
     const appLines = LAPPS.map((_, i) => { const y = lappY(i) + 42, x0 = 240; return `<path id="ln${i}" d="M${x0 + 150} ${y} C${x0 + 240} ${y} ${hubL[0] - 80} ${hubL[1]} ${hubL[0]} ${hubL[1]}" stroke="${i === 0 ? 'rgba(59,124,255,.85)' : 'rgba(255,255,255,.16)'}" stroke-width="${i === 0 ? 2.5 : 1.5}" fill="none" pathLength="1"/>`; }).join('');
-    const stubs = [...Array(7)].map((_, r) => `<path d="M861 ${170 + r * 86 + 36} H910" stroke="rgba(59,124,255,.45)" stroke-width="1.5" fill="none" pathLength="1"/>`).join('');
+    const stubs = [...Array(7)].map((_, r) => `<path d="M861 ${206 + r * 86 + 36} H910" stroke="rgba(59,124,255,.45)" stroke-width="1.5" fill="none" pathLength="1"/>`).join('');
     $('#rsiLines').innerHTML = appLines + stubs + `<path id="lnBus" d="M${hubR[0]} ${hubR[1]} H860" stroke="rgba(59,124,255,.85)" stroke-width="2.5" fill="none" pathLength="1"/>`;
   }
   $('#wishBar').innerHTML = `<span class="pill blue">${G('sparkles', 20, 1.8)}${L('许愿式调优', 'Vibe Finetuning')}</span><span class="txt" id="wishT"></span><span class="go">${G('arrowUp', 26, 2.2)}</span>`;
@@ -1051,6 +1053,7 @@
     const SKIP = new Set(['duration', 'ease', 'stagger', 'yoyo', 'repeat', 'immediateRender']);
     tl.fromTo = (targets, from, to, at) => {
       if (('x' in to || 'y' in to) && !('snap' in to)) to = { ...to, snap: 'x,y' };
+      if (to.snap === false) { to = { ...to }; delete to.snap; }   // snap: false keeps fractional x and y
       if ('strokeDashoffset' in to) to = { ...to, autoRound: false };
       const fresh = gsap.utils.toArray(targets).filter((el) => !seen.has(el));
       fresh.forEach((el) => seen.add(el));
@@ -1065,7 +1068,8 @@
   const enterScene = (el, at, until = Infinity, d = 0.5) => {
     const k = Math.max(0.6, Math.min(1.6, until - at - REST));
     tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: d, ease: 'power2.out' }, at);
-    tl.fromTo(el + '-cam', { scale: 0.965, y: 18 }, { scale: 1, y: 0, duration: Math.min(1.3, k), ease: 'expo.out' }, at);
+    // the camera's y is not snapped: on a composited layer a fractional y glides, a whole-pixel one steps
+    tl.fromTo(el + '-cam', { scale: 0.965, y: 18 }, { scale: 1, y: 0, snap: false, duration: Math.min(1.3, k), ease: 'expo.out' }, at);
     tl.fromTo(el + '-key', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: k, ease: 'power2.out' }, at);
   };
   const leaveScene = (el, at, d = 0.45) => {
@@ -1073,22 +1077,37 @@
     tl.fromTo(el + '-cam', { scale: 1, filter: 'blur(0px)' }, { scale: 1.05, filter: 'blur(6px)', duration: d + 0.1, ease: 'power2.in' }, at);
   };
   // the slow push across a shot, 3 %, settling at least REST seconds before the shot ends so its last stretch holds
-  // still (room for the stillness checks); a short shot gets a shorter and smaller push, never a faster one
+  // still (room for the stillness checks); a short shot gets a shorter and smaller push, never a faster one. It ends at
+  // scale 1, so the resting picture is the layer's own bitmap, never one scaled up (which would look soft). Returns
+  // the push's length (0 when there is none).
   const REST = 1.2;
   const push = (el, a, b, k = 1.03) => {
     const d = Math.min((b - a) * 0.75, b - a - REST);
-    if (d < 0.8) return;
-    tl.fromTo(el + '-push', { scale: 1 }, { scale: 1 + (k - 1) * Math.min(1, d / 3), duration: d, ease: 'sine.inOut' }, a);
+    if (d < 0.8) return 0;
+    tl.fromTo(el + '-push', { scale: 1 / (1 + (k - 1) * Math.min(1, d / 3)) }, { scale: 1, duration: d, ease: 'sine.inOut' }, a);
+    return d;
   };
   // a shot with no end (the end card) holds to the end of the film, so its push spans that whole stretch;
-  // window.SHOTS lists every shot and its cut for the review tools (stills at rest, the stillness passages)
+  // window.SHOTS lists every shot, its cut and its camera move for the review tools (stills at rest, the stillness
+  // passages, the motion check)
   window.SHOTS = [];
   const shot = (el, a, b, label) => {
-    tl.addLabel('scene:' + label, a); enterScene(el, a, b ?? T); push(el, a, b ?? T); if (b != null) leaveScene(el, b);
-    window.SHOTS.push({ name: label, start: +a.toFixed(3), end: +(b ?? T).toFixed(3) });
+    tl.addLabel('scene:' + label, a); enterScene(el, a, b ?? T); const d = push(el, a, b ?? T); if (b != null) leaveScene(el, b);
+    const cam = Math.min(1.3, Math.max(0.6, Math.min(1.6, (b ?? T) - a - REST)));
+    window.SHOTS.push({ name: label, start: +a.toFixed(3), end: +(b ?? T).toFixed(3), move: [+a.toFixed(3), +(a + Math.max(d, cam)).toFixed(3)] });
   };
   const rise = (el, at, d = 0.8, y = 24) => tl.fromTo(el, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: 'expo.out' }, at);
   const spring = (el, at, d = 0.7, s = 0.86) => tl.fromTo(el, { opacity: 0, scale: s }, { opacity: 1, scale: 1, duration: d, ease: 'back.out(1.5)' }, at);
+  // The picture first, then what the voice names. Every part of a shot is on screen from its cut, and the camera's
+  // entrance is its arrival. A part not yet named is quiet (opacity Q): lit() brings it up as the narration reaches it,
+  // and dim() lets it step back when the narration moves on, so the part being named is the one focal point. Only where
+  // the appearing is itself the content do things still arrive on their cue: the pelican drawn, the subscriptions piling
+  // up, the forks spreading, the mark landing, the hut growing into a tower, the star count; and, inside a shot, the
+  // Harness OS window the dozen Harnesses fly into and the app a wish assembles.
+  // (A lit() or dim() that is an element's first tween also sets where it starts, at time 0: see tl.fromTo above.)
+  const Q = 0.55;
+  const lit = (el, at, d = 0.5) => tl.fromTo(el, { opacity: Q }, { opacity: 1, duration: d, ease: 'power2.out' }, at);
+  const dim = (el, at, d = 0.6) => tl.fromTo(el, { opacity: 1 }, { opacity: Q, duration: d, ease: 'power2.inOut' }, at);
 
   // ===== Act 1 =====
   // s01: on "快 2027 年了" a ghost year shows alone; it is gone before the first stroke, then the pelican is generated
@@ -1097,7 +1116,7 @@
   tl.addLabel('scene:pelican', 0);
   tl.set('#scPelican', { opacity: 1, immediateRender: true }, 0);
   tl.fromTo('#scPelican-key', { opacity: 0 }, { opacity: 1, duration: 1.6, ease: 'power2.out' }, 0);
-  push('#scPelican', 0, wipe0, 1.035);
+  const pelPush = push('#scPelican', 0, wipe0, 1.035);
   rise('#promptRow', 0.15, 0.9, 16);
   tl.fromTo('#year', { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.9, ease: 'expo.out' }, 0.1);
   tl.fromTo('#year', { opacity: 1 }, { opacity: 0, duration: 0.35, ease: 'power2.in' }, yearOut - 0.4);
@@ -1105,19 +1124,21 @@
   tl.fromTo('#wipe', { left: 560, opacity: 0 }, { left: 1360, opacity: 1, duration: wipe1 - wipe0, ease: 'power2.inOut' }, wipe0);
   tl.fromTo('#wipe', { opacity: 1 }, { opacity: 0, duration: 0.2 }, wipe1 - 0.1);
   tl.set('#scPelican', { opacity: 0 }, wipe1 + 0.1);
-  window.SHOTS.push({ name: 'pelican', start: 0, end: +wipe0.toFixed(3) });   // ends in the wipe, so no resting stretch
+  window.SHOTS.push({ name: 'pelican', start: 0, end: +wipe0.toFixed(3), move: [0, +pelPush.toFixed(3)] });   // ends in the wipe, so no resting stretch
 
-  // s02–s03: one Harness takes on more and more, then gets the operations and the email wrong
+  // s02–s03: one Harness takes on more and more, then gets the operations and the email wrong. The tasks and the three
+  // result cards are there, quiet, from the cut. The tasks light one after another as the line says "more and more" (the
+  // lit part of the queue is what grows); then the queue steps back and each card lights as the line names it.
   const one0 = S('s02') - 0.35, one1 = S('s04') - 0.4;
   shot('#scOne', one0, one1, 'one-harness');
-  tl.fromTo('#oneWin', { y: 40, rotationX: 8, transformPerspective: 1800 }, { y: 0, rotationX: 0, duration: 1.4, ease: 'expo.out' }, one0);
   const taskT = TASKS.map((_, i) => S('s02') + 0.2 + i * ((E('s02') - S('s02') - 0.6) / (TASKS.length - 1)));
-  TASKS.forEach((_, i) => tl.fromTo('#tk' + i, { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.6, ease: 'expo.out' }, taskT[i]));
+  TASKS.forEach((_, i) => lit('#tk' + i, taskT[i]));
+  dim('#rail', S('s03') - 0.1);
   // the email card arrives on 回不好 / "can't answer" and has settled, its status shown, by 邮件 / "email"; the pause
   // after the line is its hold. Word times measured on the recorded clips (zh 回 2.60 s, 邮件 2.94 s; en "can't" about
   // 4.35 s after the stop before it, "email" 5.3 s). The operations card comes in on 做不好运营 / "can't run" (en 0.94 s).
   const resT = [S('s03') + 0.05, L(F('s03', 0.36), S('s03') + 1.0), S('s03') + L(2.55, 4.35)];
-  RES.forEach((_, i) => tl.fromTo('#res' + i, { opacity: 0, y: 26, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: 'expo.out' }, resT[i]));
+  RES.forEach((_, i) => { lit('#res' + i, resT[i]); if (i) dim('#res' + (i - 1), resT[i]); });
   $$('.res .stb, .res .ft').forEach((el) => { el.style.opacity = 0; });
   RES.forEach((_, i) => tl.fromTo(`#res${i} .stb, #res${i} .ft`, { opacity: 0 }, { opacity: 1, duration: 0.3 }, resT[i] + 0.55));
 
@@ -1162,65 +1183,69 @@
   rise('#heroOss', hero + 1.1, 0.9, 16);
 
   // ===== Act 2 =====
-  // s07: the question, alone on a dark stage
+  // s07: the question, alone on a dark stage; it is the whole picture and the line, so it is there from the cut
   const ask0 = S('s07') - 0.3, ask1 = S('s08') - 0.4;
   shot('#scAsk', ask0, ask1, 'question');
-  tl.fromTo('#askHead', { opacity: 0, y: 24, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9, ease: 'expo.out' }, S('s07') - 0.1);
 
-  // s08: familiar apps light up a model core and become Harnesses; then the statement, large
+  // s08: seven familiar apps, quiet, light up one by one with a model core as they become Harnesses; then the statement
+  // under them lights and the row steps back
   const apps0 = S('s08') - 0.4, apps1 = S('s09') - 0.4, headT = C('每一个应用都将成为一个');
   shot('#scApps', apps0, apps1, 'apps');
   APPS8.forEach((_, i) => {
     const at = S('s08') + 0.35 + i * 0.32;
-    tl.fromTo('#ap' + i, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out' }, apps0 + 0.1 + i * 0.05);
+    lit('#ap' + i, at);
     tl.fromTo('#api' + i + ' > .litl', { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power2.out' }, at);
     tl.fromTo('#apc' + i, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.7, ease: 'expo.out' }, at);
     tl.fromTo('#apd' + i, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(2)' }, at + 0.05);
   });
-  tl.fromTo('#appsRow', { y: 0, scale: 1, opacity: 1, filter: 'blur(0px)' }, { y: -150, scale: 0.62, opacity: 0.4, filter: 'blur(1.5px)', duration: 1.0, ease: 'expo.inOut' }, headT - 0.55);
-  rise('#appsHead', headT - 0.1, 1.0, 30);
+  dim('#appsRow', headT - 0.1);
+  lit('#appsHead', headT - 0.1, 0.6);
 
   // s09: a dozen standalone Harnesses fight over compute and burn tokens (meters drawn in the clock);
-  // s10: one Harness OS frame rises behind them and they fly into its Build pane; the Evolve pane ticks up
+  // s10: they fly into the Build pane of one Harness OS window; the Evolve pane ticks up. The Harnesses and the waste
+  // readout are there from the cut: the Harnesses light as the line names them, the readout lights on "它们就会" while
+  // they step back. The Harness OS window still arrives on its cue: the dozen becoming one OS is what the line says, and
+  // a quiet window behind them from the cut showed through them once they stepped back. In it each Build tile, quiet,
+  // lights as its Harness lands, then the Evolve pane lights as its rows run and the Build pane steps back.
   const un0 = S('s09') - 0.4, un1 = S('s11') - 0.4;
   shot('#scUnify', un0, un1, 'unify');
   const hwOrder = (i) => ((i * 5) % 12);
-  HAPPS.forEach((_, i) => tl.fromTo('#hw' + i, { opacity: 0, y: 30, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: 'expo.out' }, S('s09') + 0.05 + hwOrder(i) * 0.07));
+  HAPPS.forEach((_, i) => lit('#hw' + i, S('s09') + 0.05 + hwOrder(i) * 0.07));
   const fight0 = F('s09', 0.3), fly0 = S('s10') + 0.15;
-  rise('#waste', C('它们就会') - 0.2, 0.8, 16);
+  lit('#waste', C('它们就会') - 0.2);
+  dim('#minis', C('它们就会') - 0.2);
   tl.fromTo('#waste', { opacity: 1 }, { opacity: 0, duration: 0.4, ease: 'power2.in' }, fly0 - 0.5);
   tl.fromTo('#osWin', { opacity: 0, scale: 0.94, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 1.0, ease: 'expo.out' }, fly0 - 0.3);
   HAPPS.forEach((_, i) => {
     const [wx, wy] = miniXY[i], [tx, ty] = tileXY(i), at = fly0 + hwOrder(i) * 0.045;
     tl.fromTo('#hw' + i, { x: 0, y: 0, scale: 1, opacity: 1 }, { x: tx - (wx + 150), y: ty - (wy + 75), scale: 0.22, opacity: 0, duration: 0.8, ease: 'power3.inOut' }, at);
-    tl.fromTo('#ot' + i, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(1.6)' }, at + 0.55);
+    lit('#ot' + i, at + 0.55, 0.4);
   });
   // the four rows of the Evolve pane each run two rounds, v1 → v3, finishing as the shot comes to rest
   const evo0 = Math.min(Math.max(C('统一所有') + 0.1, fly0 + 1.3), un1 - REST - 1.2), evo1 = un1 - REST - 0.05;
+  lit('#osWin .pane.r', evo0 - 0.2);
+  dim('#osWin .pane:not(.r)', evo0 - 0.2);
 
-  // s11: a classic OS schedules CPU and memory; a Harness OS schedules model tokens and Agent Memory
+  // s11: a classic OS schedules CPU and memory; a Harness OS schedules model tokens and Agent Memory. Both schedulers
+  // are there, full, from the cut; the Harness OS one is quiet until the line reaches it, then the classic one steps back.
   const sch0 = S('s11') - 0.4, sch1 = S('s12') - 0.4;
   shot('#scSched', sch0, sch1, 'schedulers');
-  rise('#schedOld', sch0 + 0.1, 0.9, 30);
-  tl.fromTo('#schedNew', { opacity: 0, y: 30 }, { opacity: 0.35, y: 0, duration: 0.9, ease: 'expo.out' }, sch0 + 0.2);
-  tl.fromTo('#schedOld', { opacity: 1 }, { opacity: 0.5, duration: 0.6, ease: 'power2.out' }, C('而 Harness OS') - 0.1);
-  tl.fromTo('#schedNew', { opacity: 0.35 }, { opacity: 1, duration: 0.6, ease: 'power2.out' }, C('而 Harness OS') - 0.1);
-  tl.fromTo('#schedOld .blk', { opacity: 0, scaleX: 0.6, transformOrigin: '0 50%' }, { opacity: 1, scaleX: 1, duration: 0.6, stagger: 0.05, ease: 'expo.out' }, sch0 + 0.5);
-  tl.fromTo('#schedNew .blk', { opacity: 0, scaleX: 0.6, transformOrigin: '0 50%' }, { opacity: 1, scaleX: 1, duration: 0.6, stagger: 0.05, ease: 'expo.out' }, C('而 Harness OS') + 0.1);
+  dim('#schedOld', C('而 Harness OS') - 0.1);
+  lit('#schedNew', C('而 Harness OS') - 0.1, 0.6);
 
   // s12: apps around one shared core; the monthly token cost falls; one app's lesson goes into the shared memory
-  // and from there reaches every other app
+  // and from there reaches every other app. The ring of apps and the cost readout are there from the cut; the cost lights
+  // (and the ring steps back) as the line says it saves tokens, the ring lights again as the line turns to experience.
   const sh0 = S('s12') - 0.4, sh1 = S('s13') - 0.4;
   shot('#scShare', sh0, sh1, 'share');
-  spring('#core', sh0 + 0.15, 0.9, 0.9);
-  SAPPS.forEach((_, i) => tl.fromTo('#ra' + i, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.7, ease: 'back.out(1.5)' }, sh0 + 0.35 + i * 0.07));
-  tl.fromTo('#shLines path', { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.7, stagger: 0.06, ease: 'power2.inOut' }, sh0 + 0.6);
   $$('.rapp .badge').forEach((el) => { el.style.opacity = 0; });
   $('#chipNew').style.opacity = 0;
   const saveT = Math.min(C('不仅节省') - 0.1, sh1 - REST - 3.2);
-  rise('#save', saveT, 0.8, 16);
-  rise('#save .d', saveT + 1.1, 0.6, 8);
+  lit('#save', saveT);
+  dim('#core, #rapps, #shLines', saveT);
   const expT = Math.min(C('还能复用') - 0.2, sh1 - REST - 1.65), pulseT = expT + 0.9;
+  lit('#core, #rapps, #shLines', expT - 0.1);
+  dim('#save', expT - 0.1);
   tl.fromTo('#expW', { opacity: 0, y: 26, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: 'expo.out' }, expT);
   tl.fromTo('#expW', { x: 0, y: 0, opacity: 1, scale: 1 }, { x: RC[0] - 434, y: RC[1] - 520, opacity: 0, scale: 0.6, duration: 0.5, ease: 'power3.inOut' }, expT + 0.45);
   tl.fromTo('#chipNew', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(1.8)' }, expT + 0.85);
@@ -1232,21 +1257,23 @@
   });
 
   // ===== Act 3 =====
-  // s13: a wall of personal desktops, everyone's own; one comes forward and opens up as yours
-  // s14: a wish typed into the Vibe Coding bar, and the app assembles itself on your desktop
+  // s13: a wall of personal desktops, everyone's own, there from the cut; one comes forward and opens up as yours, its
+  // apps and its Vibe Coding bar (quiet) already on it
+  // s14: the bar lights and the apps step back; a wish is typed into it, and the app assembles itself on your desktop,
+  // which is the line's content ("把任何 idea 变成应用"), so it still arrives on its cue while the bar steps back
   const po0 = S('s13') - 0.4, po1 = S('s15') - 0.4;
   shot('#scPersonal', po0, po1, 'personal-os');
   tl.set('#wallD', { transformPerspective: 1800, rotationX: 12, immediateRender: true }, 0);
-  [...Array(15)].forEach((_, i) => tl.fromTo('#mdk' + i, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out' }, po0 + 0.15 + (Math.abs((i % 5) - 2) + Math.abs(Math.floor(i / 5) - 1)) * 0.09));
   const grow = F('s13', 0.5);
   tl.fromTo('#wallD', { opacity: 1, scale: 1, filter: 'blur(0px)' }, { opacity: 0.16, scale: 1.08, filter: 'blur(3px)', duration: 1.1, ease: 'expo.inOut' }, grow);
   // (opacity first: only an element's first tween sets its starting state at time 0)
   tl.fromTo('#myOS', { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' }, grow);
   tl.fromTo('#myOS', { scale: 288 / 1160, y: -5 }, { scale: 1, y: 0, duration: 1.1, ease: 'expo.inOut' }, grow);
   tl.set('#mdk7', { opacity: 0 }, grow + 0.3);
-  tl.fromTo('#myOS .dapp.o', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.6, stagger: 0.04, ease: 'back.out(1.6)' }, grow + 0.55);
-  rise('#vibe', S('s14') - 0.1, 0.8, 16);
+  lit('#vibe', S('s14') - 0.1);
+  dim('#myOS .dapp.o', S('s14') - 0.1);
   const asmEnd = po1 - REST - 0.05, asm0 = asmEnd - 1.3, ty1 = asm0 - 0.3, ty0 = Math.max(S('s14') + 0.3, ty1 - 1.8);
+  dim('#vibe', asm0);
   tl.fromTo('#vibeGo', { scale: 1 }, { scale: 0.88, duration: 0.1, ease: 'power2.in' }, ty1 + 0.05);
   tl.fromTo('#vibeGo', { scale: 0.88 }, { scale: 1, duration: 0.35, ease: 'back.out(2)' }, ty1 + 0.15);
   tl.fromTo('#newWin', { opacity: 0, scale: 0.94, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: 'expo.out' }, asm0);
@@ -1255,20 +1282,19 @@
   tl.fromTo('#nFill', { opacity: 0 }, { opacity: 1, duration: 0.45, ease: 'power2.out' }, asm0 + 0.8);
   tl.fromTo('#my8', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.8)' }, asm0 + 0.8);
 
-  // s15: dozens of RSI algorithms click into PenguinHarness; a wish; the Harness grows from a hut to a tower
+  // s15: dozens of RSI algorithms in PenguinHarness; a wish; the Harness grows from a hut to a tower. The hub, its apps,
+  // the rack of algorithms and the wish bar are there, quiet, from the cut: the algorithms light as the line names them,
+  // then the wish bar lights as they step back. The hut growing into a tower, with its versions and its cost, is the
+  // line's content and still arrives on its cue, once the rest has gone.
   const rsi0 = S('s15') - 0.4, rsi1 = S('s16') - 0.4, wishT0 = C('带来了'), growT = C('仅需不到');
   shot('#scRSI', rsi0, rsi1, 'rsi');
-  spring('#hub', rsi0 + 0.1, 0.9, 0.85);
-  LAPPS.forEach((_, i) => tl.fromTo('#la' + i, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.8, ease: 'expo.out' }, rsi0 + 0.3 + i * 0.05));
-  tl.fromTo('#rsiLines path', { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.7, stagger: 0.05, ease: 'power2.inOut' }, rsi0 + 0.6);
-  tl.fromTo('#bus', { scaleY: 0 }, { scaleY: 1, duration: 0.8, ease: 'expo.out' }, rsi0 + 0.5);
-  [...Array(MODS)].forEach((_, i) => {
-    const at = S('s15') + 0.2 + ((i * 8) % MODS) * 0.045, [x] = modXY(i);
-    tl.fromTo('#md' + i, { opacity: 0, x: 120 + x * 0.25 }, { opacity: 1, x: 0, duration: 0.55, ease: 'back.out(1.6)' }, at);
-  });
-  // the wish, then the hub and its rack step back for the building
-  tl.fromTo('#wishBar', { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out' }, wishT0 - 0.1);
-  tl.fromTo('#rack, #bus, #hub, #lApps, #rsiLines', { opacity: 1, scale: 1, filter: 'blur(0px)', transformOrigin: '960px 470px' }, { opacity: 0, scale: 0.94, filter: 'blur(4px)', duration: 0.7, ease: 'power2.in' }, growT - 0.5);
+  [...Array(MODS)].forEach((_, i) => lit('#md' + i, S('s15') + 0.2 + ((i * 8) % MODS) * 0.045, 0.4));
+  // the wish, then the hub and its rack go for the building, and the wish bar steps back as it grows (the hub, its apps
+  // and the wiring are quiet throughout: this fade, their first tween, sets that from time 0)
+  lit('#wishBar', wishT0 - 0.1);
+  dim('#rack', wishT0 - 0.1);
+  tl.fromTo('#rack, #bus, #hub, #lApps, #rsiLines', { opacity: Q, scale: 1, filter: 'blur(0px)', transformOrigin: '960px 470px' }, { opacity: 0, scale: 0.94, filter: 'blur(4px)', duration: 0.7, ease: 'power2.in' }, growT - 0.5);
+  dim('#wishBar', growT);
   tl.fromTo('#ground', { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9, ease: 'expo.out' }, growT - 0.15);
   const BT = [growT, growT + 0.55, growT + 1.1, growT + 1.75];
   BT.forEach((at, i) => {
@@ -1279,10 +1305,12 @@
 
   // s16: Harnesses wired into a workflow that branches and merges; work flows through it (dots drawn in the clock),
   // then the whole swarm evolves together, two rounds, and a task takes a fraction of the time
-  const wf0 = S('s16') - 0.4, wf1 = S('s17') - 0.4;
+  // The whole workflow is there, quiet, from the cut; it lights column by column as the line names it, the evolution
+  // rounds light it blue, and the time per task lights as the line says agents get more done, while the graph steps back.
+  const wf0 = S('s16') - 0.4, wf1 = S('s17') - 0.4, wfLit = C('OS 里的 Harness') - 0.1;
   shot('#scFlow', wf0, wf1, 'workflow');
-  FLOW.forEach(([, , c], i) => tl.fromTo('#fn' + i, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.7, ease: 'expo.out' }, S('s16') + 0.1 + c * 0.22));
-  FEDGE.forEach(([a], k) => tl.fromTo('#fe' + k, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: 'power2.inOut' }, S('s16') + 0.45 + FLOW[a][2] * 0.22));
+  FLOW.forEach(([, , c], i) => lit('#fn' + i, wfLit + c * 0.22));
+  FEDGE.forEach(([a], k) => lit('#fe' + k, wfLit + 0.2 + FLOW[a][2] * 0.22));
   const effT = Math.min(C('Agent 办事', 1.4), wf1 - REST - 1.05), evoT = Math.min(C('实现群体自进化') - 0.1, wf1 - REST - 1.8);
   const flowT0 = S('s16') + 1.5, EVO_R = [evoT, evoT + 0.75];   // the two rounds of evolution
   tl.fromTo('#fEdgesLit', { opacity: 0 }, { opacity: 1, duration: 0.8, ease: 'power2.out' }, evoT);
@@ -1290,85 +1318,88 @@
     tl.fromTo('#fr' + i, { opacity: 0 }, { opacity: 1, duration: 0.18, ease: 'power2.out' }, r + c * 0.1);
     tl.fromTo('#fr' + i, { opacity: 1 }, { opacity: 0, duration: 0.45, ease: 'power2.inOut' }, r + c * 0.1 + 0.2);
   }));
-  rise('#eff', effT, 0.7, 14);
+  lit('#eff', effT);
+  dim('#fnodes, #fEdges, #fEdgesLit', effT);
 
   // ===== Act 4 =====
-  // s17: the three principles, three cards; their icons light as the line names classic OS design
+  // s17: the three principles, three cards, there and quiet from the cut; they light as the line says the architecture
+  // is simple, and their icons light blue as it names classic OS design
   const pr0 = S('s17') - 0.4, pr1 = S('s18') - 0.4;
   shot('#scCore', pr0, pr1, 'principles');
-  PCS.forEach((_, i) => rise('#pc' + i, S('s17') + 0.3 + i * 0.18, 0.9, 30));
+  PCS.forEach((_, i) => lit('#pc' + i, C('底层架构', 2.0) + i * 0.15));   // zh 底 2.00 s into its clip (measured)
   const lightT = Math.min(C('处处延续') - 0.1, pr1 - REST - 0.8);
   PCS.forEach((_, i) => tl.fromTo(`#pci${i} > .litl`, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power2.out' }, lightT + i * 0.15));
 
-  // s18: an app is a folder of files with Git history; storage stands apart from compute
+  // s18: an app is a folder of files with Git history; storage stands apart from compute. The files, their history and
+  // the compute side are all there, quiet, from the cut: the files light down the tree as the line says files, the Git
+  // history lights as it says Git (the tree steps back), and the compute side, both labels and the link light as it says
+  // storage and compute apart (the history steps back).
   const arch0 = S('s18') - 0.4, arch1 = S('s19') - 0.4, f0 = S('s18');
   shot('#scArch', arch0, arch1, 'architecture');
-  rise('#filesWin', f0 - 0.2, 0.9, 30);
-  tl.fromTo('#filesWin .fr', { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.6, stagger: 0.05, ease: 'expo.out' }, f0 + 0.2);
-  tl.fromTo('#filesWin .cm', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.12, ease: 'expo.out' }, C('App 和上下文') + 0.2);
-  rise('#zoneA', f0, 0.8, 10);
+  tl.fromTo('#filesWin .fr', { opacity: Q }, { opacity: 1, duration: 0.5, stagger: 0.05, ease: 'power2.out' }, f0 + 0.2);
+  lit('#filesWin .commits', C('App 和上下文') + 0.2);
+  dim('#filesWin .ft2', C('App 和上下文') + 0.2);
   const sepT = Math.min(C('天然存算分离'), arch1 - REST - 1.0);
-  rise('#compute', sepT - 0.2, 0.9, 20);
-  rise('#zoneB', sepT - 0.1, 0.8, 10);
-  tl.fromTo('#link', { scaleX: 0, transformOrigin: '0 50%' }, { scaleX: 1, duration: 0.7, ease: 'expo.out' }, sepT);
-  // zh says 天然存算分离 in the last second before the cut, so the card and the link come in ahead of it and the label
+  lit('#compute', sepT - 0.2);
+  dim('#filesWin .commits', sepT - 0.2);
+  lit('#zoneA, #zoneB, #link', sepT);
+  // zh says 天然存算分离 in the last second before the cut, so the card and the link light ahead of it and the label
   // waits for the words as long as the rest allows
-  rise('#linkT', Math.max(sepT + 0.2, Math.min(C('天然存算分离') - 0.1, arch1 - REST - 0.5)), 0.5, 8);
+  lit('#linkT', Math.max(sepT + 0.2, Math.min(C('天然存算分离') - 0.1, arch1 - REST - 0.5)));
 
   // s19: a terminal does the work (typed in the clock) beside a long tool schema that scrolls on; the schema goes away
-  // and the terminal moves to the centre
+  // and the terminal moves to the centre. Both are there from the cut; the line names the terminal first, so the
+  // schema is quiet until it goes (its going is what "无需冗余的工具定义" says).
   const cl0 = S('s19') - 0.4, cl1 = S('s20') - 0.4;
   shot('#scCli', cl0, cl1, 'cli');
-  rise('#term', cl0 + 0.1, 0.9, 24);
-  rise('#schema', cl0 + 0.25, 0.9, 24);
   const fadeT = Math.min(C('无需冗余') - 0.15, cl1 - REST - 0.85);
   const TT = [[cl0 + 0.5, cl0 + 0.95], [cl0 + 1.1], [cl0 + 1.35, cl0 + 1.95], [cl0 + 2.1]];   // typing windows, or when an output line appears
-  tl.fromTo('#schema', { opacity: 1, scale: 1, filter: 'blur(0px)' }, { opacity: 0, scale: 0.94, filter: 'blur(6px)', duration: 0.6, ease: 'power2.in' }, fadeT);
+  tl.fromTo('#schema', { opacity: Q, scale: 1, filter: 'blur(0px)' }, { opacity: 0, scale: 0.94, filter: 'blur(6px)', duration: 0.6, ease: 'power2.in' }, fadeT);
   tl.fromTo('#term', { x: 0 }, { x: 240, duration: 0.75, ease: 'expo.inOut' }, fadeT + 0.05);
 
-  // s20: the self-evolution loop draws and a dot runs round it (clock); the algorithms show Ready, nothing to configure
+  // s20: the self-evolution loop, a dot running round it (clock); the algorithms show Ready, nothing to configure. The
+  // loop and the algorithm window are there from the cut, the window quiet: it lights, with its LlamaFactory pill, as
+  // the line names LlamaFactory (the loop steps back), each algorithm shows Ready as the line says out of the box, and
+  // the footer lights on "无需手动配置" while the list steps back.
   const lp0 = S('s20') - 0.4, lp1 = S('s21') - 0.4;
   shot('#scLoop', lp0, lp1, 'rsi-loop');
-  tl.fromTo('#loopArc', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut' }, lp0 + 0.3);
-  STAGES.forEach((_, i) => spring('#sg' + i, lp0 + 0.4 + i * 0.25, 0.6, 0.7));
-  rise('#loopC', lp0 + 0.3, 0.9, 12);
-  rise('#algWin', lp0 + 0.2, 0.9, 26);
-  tl.fromTo('#algWin .alg', { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.5, stagger: 0.06, ease: 'expo.out' }, lp0 + 0.5);
   const lfT = Math.min(C('延续 LlamaFactory') - 0.1, lp1 - REST - 2.2);
+  lit('#algWin', lfT);
+  dim('#loopSvg, #stages, #loopC', lfT);
   tl.fromTo('#lfPill .on', { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power2.out' }, lfT);
   const readyT = Math.min(C('各类算法') - 0.1, lp1 - REST - 1.7), cfgT = Math.min(C('无需手动', 1.5) - 0.1, lp1 - REST - 0.65);
   ALGS.forEach((_, i) => tl.fromTo(`#al${i} .r`, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2)' }, readyT + i * 0.1));
-  rise('#algFt', cfgT, 0.6, 8);
+  lit('#algFt', cfgT);
+  dim('#algWin .alg', cfgT);
   const dot0 = lp0 + 1.6, dot1 = readyT;   // the dot runs round the loop between these two times
 
   // ===== Act 5 =====
-  // s21: the app market; your app is published in one click; then the grid scrolls on to a row of new arrivals
+  // s21: the app market; your app is published in one click; then the grid scrolls on to a row of new arrivals. The
+  // market, your app (quiet) and the new arrivals (quiet, below) are there from the cut: your app lights as the line
+  // reaches publishing and the others step back, then the grid scrolls and the new arrivals light as the line says
+  // ecosystem, while your app steps back.
   const mk0 = S('s21') - 0.4, mk1 = S('s22') - 0.4;
   shot('#scMarket', mk0, mk1, 'market');
-  rise('#mkt', mk0 + 0.1, 0.9, 30);
   const mkRow = (i) => Math.floor(MK_SLOT[i] / 4);
-  MKT.forEach((_, i) => { if (mkRow(i) < 2) tl.fromTo('#mk' + i, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, ease: 'expo.out' }, mk0 + 0.4 + MK_SLOT[i] * 0.05); });
-  tl.fromTo('#mine', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, ease: 'expo.out' }, mk0 + 0.6);
   const growM = Math.min(C('共建') - 0.1, mk1 - REST - 1.4), pubT = Math.min(EN ? C('一键上架') + 0.3 : C('一键上架', 1.0), growM - 1.0);
+  lit('#mine', pubT - 0.4);
+  MKT.forEach((_, i) => { if (mkRow(i) < 2) dim('#mk' + i, pubT - 0.4); });
   tl.fromTo('#pub', { scale: 1 }, { scale: 0.92, duration: 0.1, ease: 'power2.in' }, pubT);
   tl.fromTo('#pub', { scale: 0.92 }, { scale: 1, duration: 0.4, ease: 'back.out(2)' }, pubT + 0.1);
   tl.fromTo('#pub .a', { opacity: 1 }, { opacity: 0, duration: 0.25 }, pubT + 0.12);
   tl.fromTo('#pub .b', { opacity: 0 }, { opacity: 1, duration: 0.25 }, pubT + 0.12);
   tl.fromTo('#mine .ring', { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' }, pubT + 0.1);
   tl.fromTo('#mine .ring', { opacity: 1 }, { opacity: 0.45, duration: 0.6, ease: 'power2.inOut' }, pubT + 0.5);
-  // the focus pull: once your app shows 已上架 the seven covers beside it step down, so the blue tile leads
-  tl.fromTo(MKT.map((_, i) => i).filter((i) => mkRow(i) < 2).map((i) => `#mk${i} .cov img`), { opacity: 1 }, { opacity: 0.65, duration: 0.6, ease: 'expo.out' }, pubT + 0.12);
   tl.fromTo('#mGrid', { y: 0 }, { y: -274, duration: 1.0, ease: 'expo.inOut' }, growM);
-  MKT.forEach((_, i) => { if (mkRow(i) === 2) tl.fromTo('#mk' + i, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(1.5)' }, growM + 0.35 + (MK_SLOT[i] - 8) * 0.1); });
+  dim('#mine', growM);
+  MKT.forEach((_, i) => { if (mkRow(i) === 2) lit('#mk' + i, growM + 0.35 + (MK_SLOT[i] - 8) * 0.1); });
 
-  // s22: one small tool opens out into a whole Harness OS on your own laptop
+  // s22: one small tool opens out into a whole Harness OS on your own laptop. The laptop is there, quiet, from the cut,
+  // the tool in front of it; the tool opens out and the laptop lights as the line reaches "到一套属于你自己的本地 Harness OS".
   const loc0 = S('s22') - 0.4, openT = C('到一套') - 0.2;
   shot('#scLocal', loc0, S('s23') - 0.4, 'local-os');
-  spring('#tool', loc0 + 0.2, 0.8, 0.6);
   tl.fromTo('#tool', { scale: 1, opacity: 1 }, { scale: 3.2, opacity: 0, duration: 0.7, ease: 'power3.in' }, openT - 0.1);
-  tl.fromTo('#laptop', { opacity: 0, scale: 0.9, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 1.3, ease: 'expo.out' }, openT);
-  tl.fromTo('#deskGrid .dapp', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.7, stagger: 0.04, ease: 'back.out(1.6)' }, openT + 0.35);
-  tl.fromTo('#dock', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out' }, openT + 0.5);
+  lit('#laptop', openT, 0.8);
 
   // s23: the repository on GitHub; the star count climbs (clock) and settles at 3,000+
   const gh0 = S('s23') - 0.4, gh1 = S('s24') - 0.4;
@@ -1379,23 +1410,27 @@
   $('#starsPlus').style.opacity = 0;
   tl.fromTo('#starsPlus', { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, st1);
 
-  // s24: penguin.ooo; the download button is pressed; in Chinese, the Token offer at the foot of the page
+  // s24: penguin.ooo; the download button is pressed; in Chinese, the Token offer at the foot of the page. The page is
+  // there from the cut, the offer quiet: it lights as the line reaches it and the rest of the page steps back.
   const sw0 = S('s24') - 0.4, sw1 = S('s25') - 0.4;
   shot('#scSite', sw0, sw1, 'site');
-  rise('#site', sw0 + 0.05, 0.8, 24);
   const dlT = Math.min(C('下载体验', 1.6), sw1 - REST - 0.45);
   tl.fromTo('#dl', { scale: 1 }, { scale: 0.94, duration: 0.12, ease: 'power2.in' }, dlT);
   tl.fromTo('#dl', { scale: 0.94 }, { scale: 1, duration: 0.3, ease: 'back.out(2)' }, dlT + 0.12);
-  if (!EN) rise('#note', Math.min(C('首页底部') - 0.1, sw1 - REST - 0.75), 0.7, 12);
+  if (!EN) {
+    const noteT = Math.min(C('首页底部') - 0.1, sw1 - REST - 0.75);
+    lit('#note', noteT);
+    dim('#siteLk, #siteTag, #dlRow, #sitePl', noteT);
+  }
 
   // s25: the end card. It comes in once the site page, which carries the same lockup, has almost gone, so the mark
-  // never shows twice in the cross-fade.
+  // never shows twice in the cross-fade. The mark lands (an arrival that is the content); the line is there from the
+  // cut, and the address and the repository below it, quiet, light as the line goes on.
   const end0 = sw1 + 0.4;
   shot('#scEnd', end0, null, 'end-card');
   spring('#endLock', end0 + 0.1, 0.9, 0.9);
-  rise('#endHead', end0 + 0.2, 1.0, 26);
-  rise('#endUrl', S('s25') + 0.7, 0.9, 16);
-  rise('#endGh', S('s25') + 0.95, 0.9, 12);
+  lit('#endUrl', S('s25') + 0.7);
+  lit('#endGh', S('s25') + 0.95);
   tl.addLabel('scene:sign-off', E('s25') + 0.25);
   tl.to({}, { duration: Math.max(0, T - tl.duration()) });
 

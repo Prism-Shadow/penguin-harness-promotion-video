@@ -26,13 +26,16 @@ line's `"cuts"` gives the second at which each later cue begins; drop or re-meas
 
 ## Check the films
 
-`make test` runs the stillness checks and the delivery checks on the films in `dist/`. They print measurements to read:
-a resting passage must say `distinct=1/…` (one distinct frame), and the English cut must report no Chinese. The same checks one by one, and
-the tools for looking at a render:
+`make test` runs the stillness checks, the motion checks and the delivery checks on the films in `dist/`. They print
+measurements to read: a resting passage must say `distinct=1/…` (one distinct frame), every camera move must be within
+the motion limits, and the English cut must report no Chinese. The same checks one by one, and the tools for looking
+at a render:
 
 ```sh
 tests/jitter.sh zh 30; tests/jitter.sh en 30   # resting passages (tests/jitter-<lang>.txt) must say distinct=1/…
 ONLY=market tests/jitter.sh en 30             # re-check named passages only
+tests/motion.sh zh; tests/motion.sh en         # text moving smoothly while the camera enters and pushes (needs .venv/ from make setup)
+tests/motion.sh zh --only rsi-loop --keep build/review/motion-frames   # one shot, keeping the frames it measured
 node tests/overflow.mjs zh; node tests/overflow.mjs en   # text and icons that leave their panel (run `. scripts/env.sh` first)
 tests/final-checks.sh                          # delivery checks on both cuts: en-check, wording, loudness, peaks, onsets, lag
 tests/en-check.sh                              # no Chinese and no Token-bonus line in the English cut
