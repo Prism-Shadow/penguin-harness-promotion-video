@@ -81,10 +81,11 @@ For stills, `scripts/teaser.sh --build zh`, then `FILM=build/teaser-zh scripts/s
   subscriptions, `#scWave` the wave of reworked Harnesses, `#scHero` the reveal, `#scAsk` the question, `#scApps` Harness
   apps, `#scUnify` many Harnesses fighting over the machine and one OS to build and evolve them, `#scSched` what the OS
   schedules (model Token and Agent Memory), `#scShare` apps sharing resources and knowledge, `#scPersonal` everyone's
-  own OS and wish-style programming, `#scRSI` wish-style tuning, from a straw hut to a skyscraper, `#scFlow` apps joined into a workflow that evolves as a swarm, `#scCore` the three principles, `#scArch` files
-  and the separation of storage and compute, `#scCli` the CLI against a pile of tool definitions, `#scLoop` the RSI loop
-  and its algorithms, `#scMarket` the app market, `#scLocal` the local Harness OS, `#scStars` the GitHub stars, `#scSite`
-  the download page, `#scEnd` the end card. `shot()` puts a `scene:<name>` timeline label on each, which names it in the
+  own OS and wish-style programming, `#scRSI` wish-style tuning, from a straw hut to a skyscraper, `#scFlow` apps
+  joined into a workflow that evolves as a swarm, `#scCore` the three principles, `#scArch` files and the separation
+  of storage and compute, `#scCli` the CLI against a pile of tool definitions, `#scLoop` the RSI loop and its
+  algorithms, `#scMarket` the app market, `#scLocal` the local Harness OS, `#scStars` the GitHub stars, `#scSite` the
+  download page, `#scEnd` the end card. `shot()` puts a `scene:<name>` timeline label on each, which names it in the
   studio (`scripts/om studio build/zh`); the studio edits `build/zh/index.html`, so carry its changes back to
   `src/index.html` before `scripts/make-lang.sh` copies over them.
 - `window.SHOTS` lists every shot as `{name, start, end}` once the page has loaded, for review tools: stills at the
@@ -92,12 +93,12 @@ For stills, `scripts/teaser.sh --build zh`, then `FILM=build/teaser-zh scripts/s
 - What evolves on screen is the apps, each a Harness with its own version number. The OS is where they run, share and
   get scheduled; it has no version of its own.
 - Timing is anchored to the voice: `S('s07')` is when line s07 starts, `F('s09', 0.45)` a share of the way through
-  it, `C('我们把无数个')` when the subtitle cue holding that phrase starts. A re-recorded line moves its picture
+  it, `C('统一所有')` when the subtitle cue holding that phrase starts. A re-recorded line moves its picture
   with it in both languages.
 - The background is still: graphite, one blue key light per scene (`#<scene>-key`) and a fixed tile of grain drawn
   once, so a resting shot is pixel-identical from frame to frame. Whatever changes with time (typing, counters,
-  meters, moving dots and the subtitles) is drawn in `OM.clock(...)` near the end of the file, and writes the page only
-  when its text changes. `tests/jitter.sh` still sets `window.FREEZE_BG` and `window.NO_TWINKLE`; the film no longer
+  meters, moving dots and the subtitles) is drawn in `OM.clock(...)` near the end of the file, which touches the page
+  only when a value actually changes. `tests/jitter.sh` still sets `window.FREEZE_BG` and `window.NO_TWINKLE`; the film no longer
   reads them.
 - Every shot pushes in slowly and settles at least `REST` (1.2 s) before its cut, and every movement in it lands by
   then, so the last stretch of each shot holds still.
