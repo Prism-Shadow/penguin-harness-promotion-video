@@ -69,11 +69,14 @@ def grid(h, w):
 
 def textured(img, tiles):
     """the tiles with text or edges in them in this frame (mean corner strength), strongest first, at most MAX_TILES;
-    things appear during a shot, so this is asked again for every frame"""
+    things appear during a shot, so this is asked again for every frame. Only what lies inside the search margin
+    counts: a line that only grazes a tile's edge band, sliding into it as the camera pushes, is tracked poorly there
+    (a title near the frame's corner sliding 12 px into a tile read 1.1 px off, while the tiles holding the whole line
+    read 0.05)"""
     ii = cv2.integral(cv2.cornerMinEigenVal(img, 5))
     xy = np.array(tiles)
-    x0, y0, x1, y1 = xy[:, 0], xy[:, 1], xy[:, 0] + TILE, xy[:, 1] + TILE
-    score = (ii[y1, x1] - ii[y0, x1] - ii[y1, x0] + ii[y0, x0]) / TILE ** 2
+    x0, y0, x1, y1 = xy[:, 0] + M, xy[:, 1] + M, xy[:, 0] + TILE - M, xy[:, 1] + TILE - M
+    score = (ii[y1, x1] - ii[y0, x1] - ii[y1, x0] + ii[y0, x0]) / (TILE - 2 * M) ** 2
     idx = np.nonzero(score > 8.0)[0]
     return idx[np.argsort(-score[idx])][:MAX_TILES]
 

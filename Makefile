@@ -4,8 +4,8 @@
 #   make build                               voice, subtitles, timing and score, into build/<lang>/
 #   make render                              build, then the finished films, into dist/
 #   make teaser                              the 15-second teaser in src/teaser/, into dist/
-#   make test                                the film checks on a finished render (stillness at rest, smooth camera
-#                                            moves, wording, loudness, sync); read what they print
+#   make test                                the film checks on a finished render (stillness at rest, one shot at a
+#                                            time, smooth camera moves, wording, loudness, sync); read what they print
 #   make release VERSION=vN                  name the finished films for the release and print the publish command
 #
 # e.g. make render LANGS=zh
@@ -28,7 +28,7 @@ teaser:
 	scripts/teaser.sh $(LANGS)
 
 test:
-	set -e; for l in $(LANGS); do tests/jitter.sh $$l 30; tests/motion.sh $$l; done
+	set -e; for l in $(LANGS); do tests/jitter.sh $$l 30; tests/cuts.sh $$l; tests/motion.sh $$l; done
 	tests/final-checks.sh
 
 release:

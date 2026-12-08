@@ -11,6 +11,8 @@ One entry per version, newest first. The heading links to the films; the notes a
 - The main film is rebuilt on the new final narration, one shot per line: one Harness isn't enough and subscriptions cost too much, so PenguinHarness goes open source; why Harnesses need an operating system; the personal OS, Vibe Finetuning and swarm evolution; three classic-OS principles; the app market, GitHub and the address. The three generations are gone. The new look is a graphite background with one blue key light and a fine grain, blue as the only accent, and resting frames that hold still.
 - 每个镜头先给出整幅画面，还没讲到的部分安静地暗着，旁白讲到哪里，哪里亮起；只有出现本身就是内容的地方才随旁白出现。镜头进场和推进时文字平滑移动，`make test` 新增一项检查来量它。
 - Every shot shows its whole picture first, with the parts not yet named quiet, and lights each part as the narration reaches it; things arrive on their cue only where the arriving is the content. Text now moves smoothly while the camera enters and pushes in, and `make test` has a new check that measures it.
+- 镜头之间不再叠化：上一个镜头淡出到背景，下一个才淡入，`make test` 逐帧检查没有一帧同时出现两个镜头。一套 Harness 被越压越多的任务压垮；十几个散装 Harness 各不相同、散乱地抢同一份算力；三条原则各有一个标题。
+- Shots no longer dissolve into each other: one fades out to the background before the next fades in, and `make test` checks every frame for two shots at once. One Harness buckles under a flood of tasks; a dozen unlike Harnesses lie scattered, fighting over one machine's compute; each of the three principles carries a title.
 - 预告片按新文案另行重做，见单独的 PR「feat: the teaser, rebuilt for v9」。
 - The teaser is rebuilt for the new lines in its own pull request, "feat: the teaser, rebuilt for v9".
 

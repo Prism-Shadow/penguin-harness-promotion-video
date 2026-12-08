@@ -1,8 +1,8 @@
 // node tests/motion.mjs <lang> [--dir build/<lang>] [--only a,b] [--workers 6] [--keep dir] [--json file] — does text move smoothly while the
 // camera moves? For every shot, every frame of its camera move (the entrance, then the slow push, from 0.5 s after
-// the cut, when the scene before is gone, to the end of the push) is captured losslessly the way om render draws it,
-// one page per shot, and handed to tests/motion.py, which tracks text across the frames and reports how far it
-// strays from a smooth path. Each frame goes with the boxes of whatever the timeline is moving then, which the
+// the shot starts to appear, when it has nearly faded in, to the end of the push) is captured losslessly the way om
+// render draws it, one page per shot, and handed to tests/motion.py, which tracks text across the frames and reports
+// how far it strays from a smooth path. Each frame goes with the boxes of whatever the timeline is moving then, which the
 // analysis leaves out. The film grain is hidden while measuring: it is a fixed overlay, not part of the camera, and
 // it would pull the tracking towards standing still. Fails (exit 1) when a shot's residual is over the limits.
 import { spawn } from "node:child_process";
@@ -77,8 +77,8 @@ const first = await open();
 const shots = JSON.parse(await first.evaluate("JSON.stringify(window.SHOTS)")).filter((s) => !only || only.has(s.name)).map((s) => {
   // the camera move: s.move when the film lists it, else the same rule push() and enterScene() follow
   const len = s.end - s.start, d = Math.min(len * 0.75, len - REST), cam = Math.min(1.3, Math.max(0.6, Math.min(1.6, len - REST)));
-  const end = s.move ? s.move[1] : s.start + Math.max(d, cam);
-  return { name: s.name, f0: Math.ceil((s.start + 0.5) * FPS), f1: Math.floor(end * FPS) };
+  const begin = s.move ? s.move[0] : s.start, end = s.move ? s.move[1] : s.start + Math.max(d, cam);
+  return { name: s.name, f0: Math.ceil((begin + 0.5) * FPS), f1: Math.floor(end * FPS) };
 }).filter((s) => s.f1 - s.f0 >= 10);
 
 const measure = async (film, s) => {

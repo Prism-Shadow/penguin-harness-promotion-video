@@ -108,13 +108,26 @@
   #load { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 20px; color: var(--t3); }
   #load .m { width: 96px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.08); overflow: hidden; }
   #load .m i { display: block; height: 100%; width: 100%; background: var(--blue-hi); transform-origin: 0 50%; }
+  #load .v { width: 58px; text-align: right; color: var(--t2); }
+  #nowRow { position: absolute; left: 14px; right: 14px; top: 64px; height: 92px; border-radius: 12px; padding: 16px 16px 0; background: rgba(255,255,255,.04); }
+  #nowRow .l1 { height: 30px; display: flex; align-items: center; gap: 12px; font-size: 22px; color: var(--t1); white-space: nowrap; }
+  #nowRow .l1 .ics { margin-left: auto; display: flex; gap: 8px; color: var(--t3); }
+  #spin { flex: none; color: var(--blue-hi); }
+  #spin.stall { color: var(--t4); }
+  #nowRow .l2 { margin-top: 16px; display: flex; align-items: center; gap: 12px; font-size: 18px; color: var(--t3); }
+  #nowRow .tr { flex: 1; height: 6px; border-radius: 3px; background: rgba(255,255,255,.08); overflow: hidden; }
+  #progM { display: block; height: 100%; width: 100%; border-radius: 3px; background: var(--blue-hi); transform-origin: 0 50%; }
+  #progM.stall { background: var(--t4); }
+  #nowRow .l2 .num { width: 44px; text-align: right; }
+  #tqv { position: absolute; left: 0; right: 0; top: 166px; bottom: 0; overflow: hidden; }
+  #tasks { position: absolute; left: 0; right: 0; top: 0; }
+  .task.new { background: rgba(59,124,255,.1); }
   #rail { position: absolute; left: 0; top: 56px; bottom: 0; width: 384px; border-right: 1px solid var(--hair2); background: rgba(255,255,255,.012); }
   #rail .rh { height: 64px; display: flex; align-items: center; gap: 10px; padding: 0 26px; font-size: 20px; color: var(--t3); }
   #rail .rh .num { margin-left: auto; color: var(--t2); }
   .task { position: absolute; left: 14px; right: 14px; height: 64px; border-radius: 12px; display: flex; align-items: center; gap: 14px; padding: 0 14px; font-size: 22px; color: var(--t1); white-space: nowrap; }
   .task .icon { --s: 38px; }
   .task .st { margin-left: auto; width: 26px; height: 26px; display: grid; place-items: center; }
-  .task.now { background: rgba(255,255,255,.045); }
   .st-ok { color: var(--blue-hi); } .st-no { color: var(--red); } .st-wait { color: var(--t4); }
   #out { position: absolute; left: 384px; top: 56px; right: 0; bottom: 0; }
   .res { top: 32px; width: 300px; height: 600px; }
@@ -220,6 +233,9 @@
   #cost .v { margin-top: 2px; font-weight: 600; font-size: 64px; line-height: 1.1; letter-spacing: -.02em; color: var(--t1); }
 
   /* ===== s17–s20 · the three principles ===== */
+  /* s18–s20 each name their principle in the same place, from the cut */
+  .kick { position: absolute; left: 220px; top: 84px; display: flex; align-items: baseline; gap: 20px; font-weight: 500; font-size: 40px; line-height: 48px; letter-spacing: -.01em; color: var(--t1); white-space: nowrap; }
+  .kick .n { color: var(--blue-tx); }
   #filesWin { left: 220px; top: 190px; width: 860px; height: 620px; }
   #filesWin .bar .br { margin-left: auto; }
   .ft2 { position: absolute; left: 0; top: 56px; bottom: 0; width: 420px; padding: 22px 0; border-right: 1px solid var(--hair2); }
@@ -238,7 +254,7 @@
   #compute { left: 1320px; top: 330px; width: 400px; height: 320px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; }
   #compute .icon { --s: 104px; }
   #compute .t { font-size: 28px; color: var(--t1); font-weight: 500; } #compute .s { margin-top: -10px; font-size: 20px; color: var(--t3); }
-  .zone { position: absolute; top: 132px; font-size: 22px; letter-spacing: .08em; color: var(--t3); white-space: nowrap; }
+  .zone { position: absolute; top: 152px; font-size: 22px; letter-spacing: .08em; color: var(--t3); white-space: nowrap; }
   #link { position: absolute; left: 1080px; top: 489px; width: 240px; height: 2px; background-image: linear-gradient(90deg, rgba(255,255,255,.3) 50%, rgba(255,255,255,0) 0); background-size: 12px 2px; }
   #linkT { position: absolute; left: 1080px; width: 240px; top: 446px; text-align: center; font-size: 22px; color: var(--t2); white-space: nowrap; }
 
@@ -290,9 +306,28 @@
   #askHead { position: absolute; left: 0; right: 0; text-align: center; }
 
   /* ===== s09–s10 · scattered Harnesses, then one Harness OS ===== */
-  .mini { width: 300px; height: 150px; }
+  /* s09: a dozen standalone Harnesses, each its own make, size and (muted) accent, scattered at odd angles */
+  .mini { --ac: var(--t2); }
+  .mini::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--ac); opacity: .75; z-index: 1; }
   .mini > .bar { height: 46px; font-size: 20px; color: var(--t1); gap: 12px; padding: 0 16px; }
-  .mini > .bar .icon { --s: 28px; border-radius: 8px; }
+  .mini > .bar > .glyph { color: var(--ac); }
+  .mini .mb { position: absolute; left: 18px; right: 18px; bottom: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .mini .mb .meter { position: static; left: auto; right: auto; }
+  .mini .ln { height: 24px; display: flex; align-items: center; gap: 10px; font-size: 16px; color: var(--t3); white-space: nowrap; }
+  .mini .ln .v { margin-left: auto; color: var(--t2); }
+  .mini .ln .glyph { color: var(--ac); }
+  .mini .spn { flex: none; color: var(--ac); }
+  .mini.m-term { background-color: #0a0b0e; border-radius: 12px; }
+  .mini.m-term > .bar { height: 38px; font-size: 16px; color: var(--t3); border-bottom: none; }
+  .mini.m-term .ln { font-size: 16px; color: var(--t2); }
+  .mini.m-slim { border-radius: 14px; }
+  .mini.m-slim > .bar { height: 36px; font-size: 17px; gap: 10px; padding: 0 14px; }
+  .mini.m-card { border-radius: 28px; background-color: var(--surface2); }
+  .mini.m-card .hd { position: absolute; left: 18px; top: 18px; right: 18px; display: flex; align-items: center; gap: 14px; font-weight: 500; font-size: 21px; color: var(--t1); white-space: nowrap; }
+  .mini.m-card .hd .ib { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; color: var(--ac); background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px var(--hair); }
+  #waste .tr.seg { width: 300px; height: 12px; border-radius: 6px; display: flex; gap: 2px; }
+  .mini .meter .tr i { background: var(--ac); }
+  #waste .tr.seg i { flex: none; height: 100%; width: auto; border-radius: 0; opacity: .8; }
   .meter { position: absolute; left: 18px; right: 18px; height: 24px; display: flex; align-items: center; gap: 12px; font-size: 16px; color: var(--t3); white-space: nowrap; }
   .meter b { font-weight: 400; width: 46px; flex: none; }
   .meter .tr { flex: 1; height: 6px; border-radius: 3px; background: rgba(255,255,255,.07); overflow: hidden; }
@@ -461,7 +496,7 @@
   #note > .glyph { color: var(--blue-tx); }
 
   /* layers redrawn every frame get their own compositing layer */
-  #pelican, #sub, #oneLoad, .sweepline { will-change: transform; }
+  #pelican, #sub, #oneLoad, .sweepline, #tasks { will-change: transform; }
 </style>
 </head>
 <body>
@@ -478,8 +513,8 @@
   <!-- Act 1 · s02–s03 one Harness -->
   <section class="scene" id="scOne" data-key="960,500,1000,.13">
     <div class="win" id="oneWin">
-      <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl" id="oneTtl"></span><span id="load"><span id="loadT"></span><span class="m"><i id="loadM"></i></span></span></div>
-      <div id="rail"><div class="rh" id="railH"></div><div id="tasks"></div></div>
+      <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl" id="oneTtl"></span><span id="load"><span id="loadT"></span><span class="m"><i id="loadM"></i></span><span class="v num" id="loadV"></span></span></div>
+      <div id="rail"><div class="rh" id="railH"></div><div id="nowRow"></div><div id="tqv"><div id="tasks"></div></div></div>
       <div id="out"></div>
     </div>
   </section>
@@ -573,6 +608,7 @@
 
   <!-- Act 4 · s17–s20 the three principles -->
   <section class="scene" id="scArch" data-key="760,500,900,.14">
+    <div class="kick" id="kick1"></div>
     <div class="zone" id="zoneA" style="left:222px"></div>
     <div class="zone" id="zoneB" style="left:1330px;top:276px"></div>
     <div class="win" id="filesWin"></div>
@@ -582,12 +618,14 @@
 
   <!-- Act 4 · s19 the CLI is the interface -->
   <section class="scene" id="scCli" data-key="900,480,950,.15">
+    <div class="kick" id="kick2"></div>
     <div class="win" id="term"></div>
     <div class="win" id="schema"></div>
   </section>
 
   <!-- Act 4 · s20 RSI-style self-evolution -->
   <section class="scene" id="scLoop" data-key="760,470,950,.16">
+    <div class="kick" id="kick3"></div>
     <svg id="loopSvg" width="1920" height="1080"></svg>
     <div id="stages"></div>
     <div id="loopC"></div>
@@ -648,7 +686,7 @@
   const S = (id) => seg(id).start, E = (id) => seg(id).end;
   const F = (id, f) => S(id) + f * (E(id) - S(id));
   // the moment a phrase is spoken: the start of the subtitle cue holding it; CMAP gives the English phrase for the same moment
-  const CMAP = { '而 Harness OS': ['A Harness OS schedules', 0], '每一个应用都将成为一个': ['every app will become', 0], '带来了': ['bringing you Vibe', 0], '仅需不到': ['for under two dollars', 0],
+  const CMAP = { '就会发现': ['you find that', 0.7], '而 Harness OS': ['A Harness OS schedules', 0], '每一个应用都将成为一个': ['every app will become', 0], '带来了': ['bringing you Vibe', 0], '仅需不到': ['for under two dollars', 0],
     'App 和上下文': ['Apps and their context', 0], '天然存算分离': ['which keeps storage', 0], '到一套': ['to a local Harness OS', 0],
     '它们就会': ['and they fight', 0], '统一所有': ['to unify how', 0], '不仅节省': ['it saves tokens', 0], '还能复用': ['and hard-won', 0], '实现群体自进化': ['and evolve together', 0],
     'Agent 办事': ['so your agents', 0], '处处延续': ['and it follows classic', 0], '无需冗余': ['with no pile', 0], '延续 LlamaFactory': ['In the spirit', 0],
@@ -728,19 +766,29 @@
   // ---------- s02–s03 · one Harness ----------
   $('#oneTtl').innerHTML = `${G('terminalPrompt', 22, 1.8)}<span>Coding Agent</span>`;
   $('#loadT').textContent = L('负载', 'Load');
+  // The Harness works on three things at once (the three result cards) while its queue floods: the waiting tasks at
+  // the cut, then new ones arriving on top, faster and faster, pushing the list down and out of the window.
   const TASKS = [
-    ['angleBrackets', L('修复登录接口超时', 'Fix login timeout'), 'ok'],
-    ['dashboard', L('生成本周运营看板', 'Weekly ops dashboard'), 'no'],
-    ['paperPlane', L('回复客户合作邮件', 'Reply to a partner'), 'no'],
-    ['coin', L('整理发票并报销', 'File expenses'), 'wait'],
-    ['calendar', L('安排下周例会', 'Schedule the sync'), 'wait'],
-    ['eye', L('监测竞品价格', 'Track competitors'), 'wait'],
-    ['penLine', L('撰写季度总结', 'Quarterly review'), 'wait'],
-    ['users', L('筛选候选人简历', 'Screen résumés'), 'wait'],
+    ['coin', L('整理发票并报销', 'File expenses')], ['calendar', L('安排下周例会', 'Schedule the sync')], ['eye', L('监测竞品价格', 'Track competitors')],
+    ['penLine', L('撰写季度总结', 'Quarterly review')], ['users', L('筛选候选人简历', 'Screen résumés')], ['file', L('更新产品文档', 'Update the docs')],
+    ['target', L('跟进销售线索', 'Follow up leads')], ['globe', L('翻译用户手册', 'Translate the manual')],
   ];
+  const NEWT = [
+    ['bubbleLines', L('回复客户工单', 'Answer tickets')], ['bell', L('排查线上告警', 'Triage an alert')], ['appWindow', L('准备路演材料', 'Pitch deck')],
+    ['shieldCheck', L('审核合同条款', 'Review a contract')], ['sparkles', L('发布社媒内容', 'Post on social')], ['database', L('核对库存', 'Check inventory')],
+    ['dollarCircle', L('月度对账', 'Reconcile accounts')], ['microphone', L('整理会议纪要', 'Meeting notes')], ['textLines', L('撰写周报', 'Weekly report')],
+    ['wrench', L('优化落地页', 'Fix the landing page')], ['airplane', L('预订差旅', 'Book travel')], ['archive', L('清理收件箱', 'Clear the inbox')],
+    ['barChart', L('统计用户反馈', 'Sort feedback')], ['bookOpen', L('制作培训课件', 'Training slides')], ['clock', L('安排面试', 'Book interviews')],
+    ['chainLink', L('续签供应商', 'Renew a supplier')],
+  ];
+  const ROW = 70;
   $('#railH').innerHTML = `${G('layoutList', 20, 1.8)}<span>${L('任务队列', 'Task queue')}</span><span class="num" id="qN">0</span>`;
-  const stIcon = (s) => (s === 'ok' ? `<span class="st st-ok">${G('checkCircle', 26, 1.8)}</span>` : s === 'no' ? `<span class="st st-no">${G('xCircle', 26, 1.8)}</span>` : `<span class="st st-wait">${G('clock', 24, 1.8)}</span>`);
-  $('#tasks').innerHTML = TASKS.map(([g, t, s], i) => `<div class="task" id="tk${i}" style="top:${64 + i * 70}px">${icon(g, 38)}<span>${t}</span><span class="stw" id="tks${i}">${stIcon('wait')}</span></div>`).join('');
+  $('#nowRow').innerHTML = `<div class="l1"><svg id="spin" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9" opacity=".22"/><path d="M12 3a9 9 0 0 1 9 9"/></svg>`
+    + `<span id="nowT">${L('正在处理 3 项', 'Working on 3')}</span><span class="ics">${['angleBrackets', 'dashboard', 'paperPlane'].map((g) => G(g, 20, 1.8)).join('')}</span></div>`
+    + `<div class="l2"><span class="tr"><i id="progM"></i></span><span class="num" id="progV"></span></div>`;
+  const stIcon = () => `<span class="st st-wait">${G('clock', 24, 1.8)}</span>`;
+  const qRow = ([g, t], j, id) => `<div class="task" id="${id}" style="top:${j * ROW}px">${icon(g, 38)}<span>${t}</span>${stIcon()}</div>`;
+  $('#tasks').innerHTML = TASKS.map((r, j) => qRow(r, j, 'tk' + j)).join('') + NEWT.map((r, k) => qRow(r, -(k + 1), 'tn' + k)).join('');
   const RES = [
     { g: 'angleBrackets', t: L('代码', 'Code'), ok: true, foot: L('12 项测试全部通过', 'All 12 tests pass'),
       body: `<div class="diff mono"><div class="c"> function login(req) {</div><div class="d">-  if (tok.exp) {</div><div class="a">+  if (expired(tok)) {</div><div class="a">+    await refresh(tok)</div><div class="c">    return retry(req)</div><div class="c">  }</div><div class="a">+  return open(req)</div><div class="c"> }</div></div>` },
@@ -809,10 +857,41 @@
   const HAPPS = [['rectangleCheck', L('合同台账', 'Ledger')], ['penLine', L('周报生成', 'Weekly')], ['bubbleLines', L('客服工作台', 'Support')], ['eye', L('竞品监测', 'Watch')],
     ['barChart', L('数据分析', 'Analytics')], ['appWindow', L('AI PPT', 'Slides')], ['calendar', L('日程规划', 'Planner')], ['bookOpen', L('知识库', 'Knowledge')],
     ['microphone', L('会议纪要', 'Notes')], ['coin', L('报销登记', 'Expenses')], ['paperPlane', L('邮件助手', 'Mail')], ['users', L('简历筛选', 'Hiring')]];
-  const miniXY = (() => { const R = OM.random(909); return HAPPS.map((_, i) => [270 + (i % 4) * 360 + Math.round((R() - 0.5) * 36), 150 + Math.floor(i / 4) * 200 + Math.round((R() - 0.5) * 30)]); })();
-  const meter = (y, k, id) => `<div class="meter" style="top:${y}px"><b>${k}</b><span class="tr"><i id="${id}"></i></span><span class="v num" id="${id}v"></span></div>`;
-  $('#minis').innerHTML = HAPPS.map(([g, n], i) => `<div class="win mini" id="hw${i}" style="left:${miniXY[i][0]}px;top:${miniXY[i][1]}px"><div class="bar">${icon(g, 28)}<span>${n}</span></div>${meter(66, 'CPU', 'hc' + i)}${meter(104, 'Token', 'ht' + i)}</div>`).join('');
-  $('#waste').innerHTML = `${G('chip', 26, 1.6)}<span>${L('本机算力', 'Compute')}</span><span class="tr"><i id="wasteC"></i></span><span class="v num" id="wasteCv"></span><span class="sp"></span>`
+  // Each standalone Harness is its own make: a desktop window, a terminal, a card or a slim panel, its own size, a muted
+  // accent (only the top edge and its icons) and its own name; they lie where they were dropped, overlapping at odd
+  // angles, each busy with its own thing (c: a CPU meter, t: a racing Token counter, s: a spinner and its status).
+  // [make, left, top, width, height, rotation, accent, name, what it shows, status]
+  const MINI = [
+    ['mac', 150, 124, 330, 168, -3.0, '#8a9bbd', L('合同台账 Bot', 'LedgerBot'), 'ct'],
+    ['term', 512, 150, 300, 150, 2.2, '#93ab8c', '~/weekly-gen', 'pt'],
+    ['card', 850, 112, 360, 176, -1.2, '#7aa6a1', L('客服工作台 v2', 'Support Desk v2'), 'st', L('答复 37 个会话', '37 chats open')],
+    ['slim', 1250, 140, 280, 128, 4.0, '#bba882', L('竞品雷达', 'Rival Radar'), 'c'],
+    ['mac', 1480, 252, 300, 168, -2.4, '#a094c4', L('数据分析 Copilot', 'Analytics Copilot'), 'tc'],
+    ['card', 180, 352, 290, 160, 1.8, '#b9939b', L('AI PPT 助手', 'Slides Helper'), 'sc', L('渲染第 12 页', 'Rendering p. 12')],
+    ['slim', 478, 334, 250, 128, -4.5, '#8ab0ff', L('日程管家', 'Planner Pal'), 's', L('排队中', 'Queued')],
+    ['term', 708, 362, 380, 186, 0.8, '#8a9bbd', '~/kb-sync', 'ptc'],
+    ['mac', 1080, 330, 300, 164, -2.0, '#93ab8c', L('会议纪要', 'Notes Bot'), 'ct'],
+    ['slim', 1336, 494, 270, 128, 3.2, '#bba882', L('报销小助手', 'Expense Buddy'), 't'],
+    ['card', 300, 544, 320, 168, -1.6, '#7aa6a1', L('邮件 Agent', 'Mail Agent'), 'sc', L('发送中…', 'Sending…')],
+    ['mac', 930, 566, 340, 164, 2.6, '#a094c4', L('简历筛选器', 'Hire Filter'), 'cs', L('检索中…', 'Searching…')],
+  ];
+  const PROMPTS = { 1: '$ gen --all --watch', 7: '$ kb sync --full' };
+  const SPIN = (id, s = 20) => `<svg class="spn" id="${id}" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9" opacity=".22"/><path d="M12 3a9 9 0 0 1 9 9"/></svg>`;
+  const meter = (k, id) => `<div class="meter"><b>${k}</b><span class="tr"><i id="${id}"></i></span><span class="v num" id="${id}v"></span></div>`;
+  $('#minis').innerHTML = MINI.map(([mk, x, y, w, h, , ac, name, what, status], i) => {
+    const g = HAPPS[i][0];
+    const head = mk === 'card' ? `<div class="hd"><span class="ib">${G(g, 24, 1.8)}</span><span>${name}</span></div>`
+      : mk === 'term' ? `<div class="bar mono">${G('terminalPrompt', 18, 1.8)}<span>${name}</span></div>`
+      : mk === 'mac' ? `<div class="bar"><span class="dots"><i></i><i></i><i></i></span>${G(g, 22, 1.8)}<span>${name}</span></div>`
+      : `<div class="bar">${G(g, 20, 1.8)}<span>${name}</span></div>`;
+    const body = [...what].map((c) => (c === 'c' ? meter('CPU', 'hc' + i)
+      : c === 't' ? `<div class="ln">${G('coin', 18, 1.8)}<span>Token</span><span class="v num" id="ht${i}"></span></div>`
+      : c === 's' ? `<div class="ln">${SPIN('hs' + i)}<span>${status}</span></div>`
+      : `<div class="ln mono">${PROMPTS[i]}</div>`)).join('');
+    return `<div class="win mini m-${mk}" id="hw${i}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;--ac:${ac}">${head}<div class="mb">${body}</div></div>`;
+  }).join('');
+  // the one machine they all draw on: a bar shared out among them, each segment a Harness grabbing what it can
+  $('#waste').innerHTML = `${G('chip', 26, 1.6)}<span>${L('本机算力', 'Compute')}</span><span class="tr seg">${MINI.map((m, i) => `<i id="ws${i}" style="background:${m[6]}"></i>`).join('')}</span><span class="v num" id="wasteCv"></span><span class="sp"></span>`
     + `${G('coin', 26, 1.6)}<span>${L('浪费的 Token', 'Tokens wasted')}</span><span class="v num" id="wasteN"></span>`;
   const tileXY = (i) => [440 + 140 * (i % 4), 358 + 130 * Math.floor(i / 4)];   // where each app lands in the Build pane, in scene pixels
   $('#osWin').innerHTML = `<div class="bar"><span class="lockup" style="--s:28px"><span class="mark"><img src="${LOGO}" alt=""></span></span><span>Harness OS</span></div>`
@@ -963,6 +1042,9 @@
     ['refresh', L('类 RSI 自进化', 'RSI-style evolution'), L('延续 LlamaFactory 的思路', 'In the spirit of LlamaFactory')]];
   $('#pcs').innerHTML = PCS.map(([g, t, s], i) => `<div class="card pc" id="pc${i}" style="left:${260 + i * 480}px">${icon(g, 72, { id: 'pci' + i })}<span class="no num">0${i + 1}</span><div class="tt">${t}</div><div class="ss">${s}</div></div>`).join('');
   $$('#pcs .icon').forEach((ic) => ic.insertAdjacentHTML('afterbegin', '<span class="litl"></span>'));
+  // the principle each of s18–s20 shows, in the line's own words, numbered as on the cards above
+  [L('以文件为中心', 'Everything is a file'), L('以 CLI 作为核心接口', 'CLI as the core interface'), L('类 RSI 自进化', 'RSI-style self-evolution')]
+    .forEach((t, i) => { $('#kick' + (i + 1)).innerHTML = `<span class="n num">0${i + 1}</span><span>${t}</span>`; });
 
   // ---------- s18 · files and Git, storage apart from compute ----------
   $('#zoneA').textContent = L('存储', 'STORAGE');
@@ -1044,7 +1126,7 @@
   $('#endGh').innerHTML = `${GH(30)}<span data-var-text="githubUrl">${V.githubUrl}</span>`;
 
   // every string drawn later, laid out once now so its font slices load before the first frame
-  $('#warm').textContent = N.cues.map((c) => c.text).join('') + $('#film').textContent.replace(/\s+/g, '') + WISH + VIBE + TERM.map(([, s]) => s).join('') + '0123456789,.%¥$/+−kMv';
+  $('#warm').textContent = N.cues.map((c) => c.text).join('') + $('#film').textContent.replace(/\s+/g, '') + WISH + VIBE + TERM.map(([, s]) => s).join('') + L('进度停滞', 'Stalled') + '0123456789,.%¥$/+−kMv';
 
   // ---------- the timeline ----------
   const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out', immediateRender: false } });
@@ -1063,18 +1145,24 @@
   }
   const T = N.duration;
   const isScene = (el) => typeof el === 'string' && /^#sc[A-Z][A-Za-z]*$/.test(el);
-  // a scene arrives with the camera settling in and leaves with the camera moving on; act changes go through black
+  // Two shots are never on screen together. At a cut the shot going out fades to the bare graphite in OUT seconds, with
+  // the camera moving on, and only then does the next one fade in (IN seconds), with the camera settling in. The cut
+  // itself (a shot's end) stays where it was: the fade out begins after the shot's resting stretch, and the next shot
+  // arrives OUT seconds later, just before its line starts. tests/cuts.mjs checks every frame.
   // A shot shorter than about 2.8 s (the question) shortens the camera and the light so they too settle REST before it ends.
-  const enterScene = (el, at, until = Infinity, d = 0.5) => {
+  const OUT = 0.3, IN = 0.45;
+  let gone = 0;   // when the shot before has faded out completely
+  const enterScene = (el, at, until = Infinity, d = IN) => {
     const k = Math.max(0.6, Math.min(1.6, until - at - REST));
     tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: d, ease: 'power2.out' }, at);
     // the camera's y is not snapped: on a composited layer a fractional y glides, a whole-pixel one steps
     tl.fromTo(el + '-cam', { scale: 0.965, y: 18 }, { scale: 1, y: 0, snap: false, duration: Math.min(1.3, k), ease: 'expo.out' }, at);
     tl.fromTo(el + '-key', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: k, ease: 'power2.out' }, at);
   };
-  const leaveScene = (el, at, d = 0.45) => {
-    tl.fromTo(el, { opacity: 1 }, { opacity: 0, duration: d, ease: 'power2.in' }, at);
-    tl.fromTo(el + '-cam', { scale: 1, filter: 'blur(0px)' }, { scale: 1.05, filter: 'blur(6px)', duration: d + 0.1, ease: 'power2.in' }, at);
+  const leaveScene = (el, at, d = OUT) => {
+    tl.fromTo(el, { opacity: 1 }, { opacity: 0, duration: d, ease: 'sine.inOut' }, at);   // nearly gone a frame before the next one starts
+    tl.fromTo(el + '-cam', { scale: 1, filter: 'blur(0px)' }, { scale: 1.03, filter: 'blur(4px)', duration: d, ease: 'power2.in' }, at);
+    gone = at + d;
   };
   // the slow push across a shot, 3 %, settling at least REST seconds before the shot ends so its last stretch holds
   // still (room for the stillness checks); a short shot gets a shorter and smaller push, never a faster one. It ends at
@@ -1092,9 +1180,10 @@
   // passages, the motion check)
   window.SHOTS = [];
   const shot = (el, a, b, label) => {
-    tl.addLabel('scene:' + label, a); enterScene(el, a, b ?? T); const d = push(el, a, b ?? T); if (b != null) leaveScene(el, b);
-    const cam = Math.min(1.3, Math.max(0.6, Math.min(1.6, (b ?? T) - a - REST)));
-    window.SHOTS.push({ name: label, start: +a.toFixed(3), end: +(b ?? T).toFixed(3), move: [+a.toFixed(3), +(a + Math.max(d, cam)).toFixed(3)] });
+    const at = Math.max(a, gone);   // the shot appears once the one before is gone
+    tl.addLabel('scene:' + label, a); enterScene(el, at, b ?? T); const d = push(el, a, b ?? T); if (b != null) leaveScene(el, b);
+    const cam = Math.min(1.3, Math.max(0.6, Math.min(1.6, (b ?? T) - at - REST)));
+    window.SHOTS.push({ name: label, start: +a.toFixed(3), end: +(b ?? T).toFixed(3), move: [+at.toFixed(3), +Math.max(a + d, at + cam).toFixed(3)] });
   };
   const rise = (el, at, d = 0.8, y = 24) => tl.fromTo(el, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: 'expo.out' }, at);
   const spring = (el, at, d = 0.7, s = 0.86) => tl.fromTo(el, { opacity: 0, scale: s }, { opacity: 1, scale: 1, duration: d, ease: 'back.out(1.5)' }, at);
@@ -1112,7 +1201,8 @@
   // ===== Act 1 =====
   // s01: on "快 2027 年了" a ghost year shows alone; it is gone before the first stroke, then the pelican is generated
   // line by line and a bar of light wipes it away
-  const yearOut = C('总不能'), pel0 = yearOut + 0.05, pel1 = F('s01', 0.94), wipe0 = E('s01') + 0.05, wipe1 = wipe0 + 0.7;
+  // The wipe is this shot's way out: the scene is gone as soon as the bar has crossed, and only then does s02 come in.
+  const yearOut = C('总不能'), pel0 = yearOut + 0.05, pel1 = F('s01', 0.94), wipe0 = E('s01') + 0.05, wipe1 = wipe0 + 0.5;
   tl.addLabel('scene:pelican', 0);
   tl.set('#scPelican', { opacity: 1, immediateRender: true }, 0);
   tl.fromTo('#scPelican-key', { opacity: 0 }, { opacity: 1, duration: 1.6, ease: 'power2.out' }, 0);
@@ -1120,20 +1210,26 @@
   rise('#promptRow', 0.15, 0.9, 16);
   tl.fromTo('#year', { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.9, ease: 'expo.out' }, 0.1);
   tl.fromTo('#year', { opacity: 1 }, { opacity: 0, duration: 0.35, ease: 'power2.in' }, yearOut - 0.4);
-  tl.fromTo('#promptRow', { opacity: 1 }, { opacity: 0, duration: 0.4, ease: 'power2.in' }, wipe1 - 0.2);
+  tl.fromTo('#promptRow', { opacity: 1 }, { opacity: 0, duration: 0.35, ease: 'power2.in' }, wipe1 - 0.25);
   tl.fromTo('#wipe', { left: 560, opacity: 0 }, { left: 1360, opacity: 1, duration: wipe1 - wipe0, ease: 'power2.inOut' }, wipe0);
   tl.fromTo('#wipe', { opacity: 1 }, { opacity: 0, duration: 0.2 }, wipe1 - 0.1);
   tl.set('#scPelican', { opacity: 0 }, wipe1 + 0.1);
+  gone = wipe1 + 0.1;
   window.SHOTS.push({ name: 'pelican', start: 0, end: +wipe0.toFixed(3), move: [0, +pelPush.toFixed(3)] });   // ends in the wipe, so no resting stretch
 
-  // s02–s03: one Harness takes on more and more, then gets the operations and the email wrong. The tasks and the three
-  // result cards are there, quiet, from the cut. The tasks light one after another as the line says "more and more" (the
-  // lit part of the queue is what grows); then the queue steps back and each card lights as the line names it.
+  // s02–s03: one Harness is swamped, then gets the operations and the email wrong. The window, its queue and the three
+  // result cards are there from the cut, the queue and the cards quiet. As the line says "more and more" the queue
+  // lights and floods: new tasks land on top faster and faster, the counter races, the list overflows the window and
+  // the load runs into the red; on "one Harness isn't enough" the work in progress slows to a stall while the tasks
+  // keep coming (drawn in the clock). Then the queue steps back and each card lights as the line names it.
   const one0 = S('s02') - 0.35, one1 = S('s04') - 0.4;
   shot('#scOne', one0, one1, 'one-harness');
-  const taskT = TASKS.map((_, i) => S('s02') + 0.2 + i * ((E('s02') - S('s02') - 0.6) / (TASKS.length - 1)));
-  TASKS.forEach((_, i) => lit('#tk' + i, taskT[i]));
+  lit('#rail', S('s02'));
   dim('#rail', S('s03') - 0.1);
+  // the arrivals, closer and closer together, through the whole line; the stall, as it reaches "one Harness"
+  const newA = S('s02') + 0.35, newB = E('s02') - 0.35, stallT = C('就会发现', 1.1);
+  const newT = NEWT.map((_, k) => newA + (newB - newA) * (k / (NEWT.length - 1)) ** 0.62);
+  const newInc = NEWT.map((_, k) => 1 + Math.floor(k / 3));   // the counter climbs faster than rows can show
   // the email card arrives on 回不好 / "can't answer" and has settled, its status shown, by 邮件 / "email"; the pause
   // after the line is its hold. Word times measured on the recorded clips (zh 回 2.60 s, 邮件 2.94 s; en "can't" about
   // 4.35 s after the stop before it, "email" 5.3 s). The operations card comes in on 做不好运营 / "can't run" (en 0.94 s).
@@ -1210,6 +1306,7 @@
   const un0 = S('s09') - 0.4, un1 = S('s11') - 0.4;
   shot('#scUnify', un0, un1, 'unify');
   const hwOrder = (i) => ((i * 5) % 12);
+  MINI.forEach((m, i) => tl.set('#hw' + i, { rotation: m[5], immediateRender: true }, 0));   // each lies at its own angle
   HAPPS.forEach((_, i) => lit('#hw' + i, S('s09') + 0.05 + hwOrder(i) * 0.07));
   const fight0 = F('s09', 0.3), fly0 = S('s10') + 0.15;
   lit('#waste', C('它们就会') - 0.2);
@@ -1217,8 +1314,9 @@
   tl.fromTo('#waste', { opacity: 1 }, { opacity: 0, duration: 0.4, ease: 'power2.in' }, fly0 - 0.5);
   tl.fromTo('#osWin', { opacity: 0, scale: 0.94, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 1.0, ease: 'expo.out' }, fly0 - 0.3);
   HAPPS.forEach((_, i) => {
-    const [wx, wy] = miniXY[i], [tx, ty] = tileXY(i), at = fly0 + hwOrder(i) * 0.045;
-    tl.fromTo('#hw' + i, { x: 0, y: 0, scale: 1, opacity: 1 }, { x: tx - (wx + 150), y: ty - (wy + 75), scale: 0.22, opacity: 0, duration: 0.8, ease: 'power3.inOut' }, at);
+    // each straightens and shrinks to the size of its tile as it flies in
+    const [, wx, wy, w, h, rot] = MINI[i], [tx, ty] = tileXY(i), at = fly0 + hwOrder(i) * 0.045;
+    tl.fromTo('#hw' + i, { x: 0, y: 0, scale: 1, rotation: rot, opacity: 1 }, { x: tx - (wx + w / 2), y: ty - (wy + h / 2), scale: 66 / w, rotation: 0, opacity: 0, duration: 0.8, ease: 'power3.inOut' }, at);
     lit('#ot' + i, at + 0.55, 0.4);
   });
   // the four rows of the Evolve pane each run two rounds, v1 → v3, finishing as the shot comes to rest
@@ -1454,7 +1552,7 @@
   const setHTML = (el, s) => { if (el._shown !== s) { el.innerHTML = s; el._shown = s; } };
   const setText = (el, s) => { if (el._shown !== s) { el.textContent = s; el._shown = s; } };
   const setMeter = (bar, val, v) => { bar.style.transform = `scaleX(${v.toFixed(3)})`; bar.classList.toggle('hot', v > 0.88); setText(val, Math.round(v * 100) + '%'); };
-  const hwEls = HAPPS.map((_, i) => [$('#hc' + i), $('#hc' + i + 'v'), $('#ht' + i), $('#ht' + i + 'v')]);
+  const hwEls = MINI.map((_, i) => [$('#hc' + i), $('#hc' + i + 'v'), $('#ht' + i), $('#hs' + i), $('#ws' + i)]);
   const evEls = [0, 1, 2, 3].map((i) => [$('#evb' + i), $('#evv' + i)]);
   const fdEls = FEDGE.map((_, k) => $('#fd' + k)), fvEls = FLOW.map((_, i) => $('#fv' + i));
   const typeTo = (el, text, t, t0, t1) => {
@@ -1482,20 +1580,29 @@
       const W = clamp((t - wipe0) / (wipe1 - wipe0)), We = ease.inOut(W);
       $('#pelClipR').setAttribute('x', (We * 800).toFixed(1));
     }
-    // s02: the queue grows and the load climbs; s03: each result settles to its state
+    // s02: the queue floods, the load climbs into the red, the work in progress slows to a stall
     if (t > one0 - 0.5 && t < one1 + 0.6) {
-      const n = taskT.filter((x) => t >= x).length;
-      setText($('#qN'), String(n ? n + 4 : 0));
-      const ld = clamp((t - S('s02')) / (E('s02') - S('s02')));
-      $('#loadM').style.transform = `scaleX(${(0.18 + 0.8 * ease.out3(ld)).toFixed(4)})`;
-      $('#loadM').style.background = ld > 0.92 ? 'var(--red)' : 'var(--blue-hi)';
-      TASKS.forEach(([, , s], i) => {
-        const done = i < 3 && t >= resT[i] + 0.55, now = i < 3 && t >= resT[i] && !done;
-        const want = done ? s : 'wait';
-        const el = $('#tks' + i);
-        if (el.dataset.s !== want) { el.dataset.s = want; el.innerHTML = stIcon(want); }
-        $('#tk' + i).classList.toggle('now', now || (i === 2 && done && t < one1));
+      let m = 0, n = TASKS.length;
+      newT.forEach((a, k) => {
+        const gap = (newT[k + 1] ?? a + 0.4) - a, u = clamp((t - a) / Math.min(0.32, 0.9 * gap));
+        m += ease.out3(u); if (t >= a) n += newInc[k];
+        $('#tn' + k).classList.toggle('new', t >= a && t < a + 0.45);
       });
+      $('#tasks').style.transform = `translateY(${Math.round(m * ROW)}px)`;
+      setText($('#qN'), String(n));
+      const ld = 0.3 + 0.7 * ease.out3(clamp((t - S('s02')) / (stallT - S('s02'))));
+      $('#loadM').style.transform = `scaleX(${ld.toFixed(4)})`;
+      $('#loadM').style.background = ld > 0.92 ? 'var(--red)' : 'var(--blue-hi)';
+      setText($('#loadV'), Math.round(ld * 100) + '%');
+      const pr = 0.08 + 0.54 * ease.out3(clamp((t - S('s02')) / (stallT - S('s02')))), stalled = t >= stallT;
+      $('#progM').style.transform = `scaleX(${pr.toFixed(4)})`;
+      $('#progM').classList.toggle('stall', stalled); $('#spin').classList.toggle('stall', stalled);
+      setText($('#progV'), Math.round(pr * 100) + '%');
+      setText($('#nowT'), stalled ? L('进度停滞', 'Stalled') : L('正在处理 3 项', 'Working on 3'));
+      // the spinner turns at a steady pace, slows over the last 0.8 s and stops at the stall
+      const w = 360 * 1.4, s1 = stallT - 0.8, tt = Math.min(t, stallT);
+      const ang = w * (Math.min(tt, s1) - one0) + (tt > s1 ? w * ((tt - s1) - (tt - s1) ** 2 / 1.6) : 0);
+      $('#spin').style.transform = `rotate(${(ang % 360).toFixed(1)}deg)`;
     }
     // s04: the total climbs with every subscription that lands
     if (t > subs0 - 0.5 && t < subs1 + 0.6) {
@@ -1512,16 +1619,24 @@
     // s15: the wish is typed
     if (t > rsi0 - 0.5 && t < rsi1 + 0.6) typeTo($('#wishT'), WISH, t, wishT0 + 0.3, growT - 0.3);
     // s09: the standalone Harnesses fight over compute and tokens; the shared readout climbs
+    // each one's own CPU meter, Token counter and spinner, and the shared machine they all grab at: its bar is shared out
+    // in proportion to what each wants, and once they want more than there is, every share squeezes the others
     if (t > un0 - 0.5 && t < fly0 + 1.0) {
-      const f = ease.out3(clamp((t - fight0) / 1.4));
-      HAPPS.forEach((_, i) => {
+      const f = ease.out3(clamp((t - fight0) / 1.4)), run = Math.max(0, t - un0);
+      let want = 0;
+      const wants = MINI.map((_, i) => {
         const ph = i * 1.7;
         const c = clamp(0.28 + 0.14 * Math.sin(ph) + f * (0.5 + 0.16 * Math.sin(t * (4.2 + (i % 3)) + ph)));
-        const k = clamp(0.22 + 0.12 * Math.cos(ph) + f * (0.56 + 0.18 * Math.sin(t * (3.4 + (i % 4)) + ph * 1.3)));
-        setMeter(hwEls[i][0], hwEls[i][1], c);
-        setMeter(hwEls[i][2], hwEls[i][3], k);
+        const [cm, cv, tk, sp] = hwEls[i];
+        if (cm) setMeter(cm, cv, c);
+        if (tk) setText(tk, ((0.12 + 0.05 * i) * (run + (1.6 + 0.3 * (i % 4)) * run * run * (0.4 + f))).toFixed(2) + 'M');
+        if (sp) sp.style.transform = `rotate(${((run * (300 + 70 * (i % 5))) % 360).toFixed(1)}deg)`;
+        want += c;
+        return c;
       });
-      setMeter($('#wasteC'), $('#wasteCv'), clamp(0.55 + 0.45 * f));
+      const full = 300 - 2 * (MINI.length - 1), fill = clamp(want / 5.4);   // past 5.4 CPUs' worth, the machine is full
+      wants.forEach((c, i) => { hwEls[i][4].style.width = (full * fill * c / want).toFixed(1) + 'px'; });
+      setText($('#wasteCv'), Math.round(fill * 100) + '%');
       setText($('#wasteN'), (0.4 + 9.4 * ease.out3(clamp((t - fight0) / (fly0 - fight0)))).toFixed(1) + 'M');
     }
     // s10: each row of the Evolve pane runs two rounds, v1 → v2 → v3

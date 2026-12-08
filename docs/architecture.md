@@ -91,13 +91,21 @@ For stills, `scripts/teaser.sh --build zh`, then `FILM=build/teaser-zh scripts/s
   `src/index.html` before `scripts/make-lang.sh` copies over them.
 - `window.SHOTS` lists every shot as `{name, start, end, move}` once the page has loaded, for review tools: stills at the
   middle and at the rest of each shot, the stillness check's passages (`tests/jitter-<lang>.txt`), and the camera move
-  (`move`, from the cut to the end of the push) that the motion check measures.
+  (`move`, from when the shot starts to appear to the end of the push) that the motion check measures.
+- Two shots are never on screen together. At its cut a shot fades out to the graphite background in `OUT` (0.3 s,
+  with a slight push and blur), and the next starts to appear only then (`gone`), fading in over `IN` (0.45 s); the
+  cut stays where it was, so the rest before it, the voice and the subtitles are unchanged. The pelican's way out is
+  its wipe. `tests/cuts.sh` (part of `make test`) steps through every frame and fails if one shows two scenes.
 - The picture comes first, then what the voice names. Every part of a shot is on screen from its cut, and the camera's
   entrance is its arrival. A part not yet named is quiet, at opacity `Q` (0.55); `lit(el, t)` brings it up when the
   narration reaches it and `dim(el, t)` lets it step back when the narration moves on, so the part being named is the
   one focal point. Things still arrive on their cue only where the arriving is the content: the pelican drawn, the
   subscriptions piling up, the forks spreading, the mark landing, the hut growing into a tower, the star count, and inside
-  a shot the Harness OS window the dozen Harnesses fly into and the app a wish assembles.
+  a shot the Harness OS window the dozen Harnesses fly into and the app a wish assembles. Where the motion is the
+  point, the picture is whole and what grows is a state: in s02 the queue floods, the load runs into the red and the
+  work in progress stalls; in s09 a dozen unlike Harnesses, scattered at odd angles, fight over one shared compute bar.
+- s18–s20 each carry a title (`.kick`, top left at 220, 84, 40 px) naming the principle in the line's own words,
+  numbered as on the s17 cards.
 - What evolves on screen is the apps, each a Harness with its own version number. The OS is where they run, share and
   get scheduled; it has no version of its own.
 - Timing is anchored to the voice: `S('s07')` is when line s07 starts, `F('s09', 0.45)` a share of the way through
