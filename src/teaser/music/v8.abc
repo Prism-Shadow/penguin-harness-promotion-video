@@ -1,0 +1,34 @@
+X:1
+T:One OS (one Harness strains and the bills climb, the hit, the savings, the app getting better, the mark)
+M:8/4
+L:1/8
+Q:1/4=96
+K:D
+V:MAR inst=marimba role=melody gain=1.3
+[M:8/4] !mf! DFAF DFAF _E_G_B_G =EG_Bc | [M:6/4] z12 | [M:5/4] z10 | z10 |
+V:PIZ inst=pizz gain=1.3
+[M:8/4] !mf! D,zA,z D,zA,z _E,z_B,z E,zA,z | [M:6/4] z12 | [M:5/4] z10 | z10 |
+V:UKE inst=uke gain=0.8
+[M:8/4] !mp! z[FA]z[FA] z[FA]z[FA] z[_G_B]z[_G_B] z[G_B]z2 | [M:6/4] z12 | [M:5/4] z10 | z10 |
+V:STA inst=stacc gain=0.6
+[M:8/4] !mp! z8 _E/_G/_E/_G/ _B/_G/_B/_G/ !f! _B/c/_B/c/ e/c/e/c/ | [M:6/4] z12 | [M:5/4] !f! G/G/B/B/ d/d/B/B/ A/A/c/c/ d/d/f/f/ e/e/a/a/ | z10 |
+V:PLK inst=pluck gain=1
+[M:8/4] z16 | [M:6/4] !f! D/F/A/d/ f/a/f/d/ A/F/A/d/ !mf! G/B/d/g/ b/g/d/B/ G/B/d/g/ | [M:5/4] !mf! G/B/d/g/ b/g/d/B/ A/c/e/a/ z4 | z10 |
+V:PAD inst=warmpad gain=0.9
+[M:8/4] !mp! [D,A,D]8 [_E,_B,_E]4 [E,_B,C]4 | [M:6/4] !f! [D,A,DF]6 !mf! [G,DGB]6 | [M:5/4] [G,DGB]4 [A,EAc]2 [B,DF]2[A,CE]2 | [D,A,DF]10 |
+V:STR inst=strings gain=0.8
+[M:8/4] z12 !p! !crescendo(! [A,,E,]4 !crescendo)! | [M:6/4] !ff! [D,A,DF]6 !mp! [G,B,DG]6 | [M:5/4] !mf! !crescendo(! [G,B,DG]4 [A,CEA]2 [B,DFB]2[A,CEA]2 !crescendo)! | !f! [D,A,DF]10 |
+V:BRS inst=brass gain=0.7
+[M:8/4] z16 | [M:6/4] !ff! [D,A,DF]4 z8 | [M:5/4] z10 | !mf! [D,A,DF]4 z6 |
+V:BEL inst=glock gain=0.9
+[M:8/4] z16 | [M:6/4] z4 !f! f/a/d' !mf! g/b/d'/b/ g/b/d'/g'/ z2 | [M:5/4] z10 | z10 |
+V:VLN inst=violins role=melody gain=0.9
+[M:8/4] z16 | [M:6/4] !ff! [Aa]4[Ff]2 !mp! [Gg]4[Bb]2 | [M:5/4] !mf! !crescendo(! [Bb]2[dd']2 [cc']2 [dd']2[ee']2 !crescendo)! | !f! [dd']10 |
+V:BAS inst=synbass gain=0.8
+[M:8/4] !mp! D,,2zD,, D,,2zD,, _E,,2z_E,, E,,2A,,2 | [M:6/4] !ff! D,,4z2 !mf! G,,2zG,,z2 | [M:5/4] !f! G,,zG,,G,, A,,z B,,z A,,z | D,,10 |
+V:PNO inst=piano gain=0.9
+[M:8/4] z16 | [M:6/4] !ff! [D,,D,A,DF]6 !mf! [G,,D,G,B,]6 | [M:5/4] !f! [G,,G,]4 [A,,A,]2 [B,,B,]2[A,,A,]2 | !f! [D,,D,A,DF]10 |
+V:DRM inst=drums kit=cinematic gain=0.9
+[M:8/4] z16 | [M:6/4] !ff! C,,4z8 | [M:5/4] !mf! C,,2zC,, C,,2 C,,C,,C,,C,, | !f! C,,4z6 |
+V:HAT inst=drums kit=pop gain=0.6
+[M:8/4] !mp! ^F,,^F,,^A^F,, ^F,,^F,,^A^F,, ^F,,^F,,^A^F,, !rise(! z4 !rise)! | [M:6/4] !hit! ^C,4z2 !mp! ^F,,z^F,,z^F,,z | [M:5/4] !f! [^C,^F,,]^F,,[D,,^F,,]^F,, ^F,,^F,, [^C,^F,,]^F,,[D,,^F,,][D,,^F,,] | ^C,4z6 |

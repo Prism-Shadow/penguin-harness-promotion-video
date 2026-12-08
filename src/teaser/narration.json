@@ -1,12 +1,12 @@
 [
- {"id": "zh-1", "voice": "tide", "at": 0.35, "tts": "公司里的 Agent 应用越来越乱？"},
- {"id": "zh-2", "voice": "tide", "at": 5.25, "tts": "统一到一套框架，"},
- {"id": "zh-3", "voice": "tide", "at": 7.2, "tts": "既省钱，"},
- {"id": "zh-4", "voice": "tide", "at": 9.1, "tts": "还能自进化。"},
+ {"id": "zh-1", "voice": "tide", "at": 0.35, "tts": "一套 Harness 不够用，订阅一堆又太贵？"},
+ {"id": "zh-2", "voice": "tide", "at": 5.1, "tts": "下载这个开源的 Harness OS。"},
+ {"id": "zh-3", "voice": "tide", "at": 7.65, "tts": "帮你节省 Token，"},
+ {"id": "zh-4", "voice": "tide", "at": 9.1, "tts": "还能不断自我进化。"},
  {"id": "zh-5", "voice": "tide", "at": 12, "tts": "这就是 Penguin Harness。"},
- {"id": "en-1", "voice": "stella", "at": 0.3, "tts": "Agent apps all over your company?"},
- {"id": "en-2", "voice": "stella", "at": 5.2, "tts": "Bring them into one framework."},
- {"id": "en-3", "voice": "stella", "at": 7.2, "tts": "It saves money,"},
- {"id": "en-4", "voice": "stella", "at": 9.05, "tts": "and it evolves by itself."},
- {"id": "en-5", "voice": "stella", "at": 12.2, "tts": "This is Penguin Harness."}
+ {"id": "en-1", "voice": "stella", "at": 0.35, "tts": "One Harness isn't enough. Ten subscriptions cost too much."},
+ {"id": "en-2", "voice": "stella", "at": 5.1, "tts": "Download this open-source Harness OS."},
+ {"id": "en-3", "voice": "stella", "at": 7.6, "tts": "It saves you tokens,"},
+ {"id": "en-4", "voice": "stella", "at": 9.15, "tts": "and keeps evolving on its own."},
+ {"id": "en-5", "voice": "stella", "at": 12, "tts": "This is Penguin Harness."}
 ]

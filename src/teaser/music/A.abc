@@ -1,0 +1,20 @@
+X:1
+T:A, light piano and plucks (a bed of soft chords, bass and a light pulse under the voice; the tune at the hit and on the end card)
+M:4/4
+L:1/8
+Q:1/4=100
+K:D
+V:PNM inst=piano role=melody gain=0.9
+[M:4/4] z8 | z6 !mf! A/d/e/f/ | z8 | z8 | [M:6/4] z12 | [M:2/4] !mf! z [Aa]/[dd']/ [ee']/[ff']3/2 |
+V:PNC inst=piano gain=0.7
+[M:4/4] !p! !ped! [D,A,DF]8 | !ped-up! !ped! [G,B,D]4 !ped-up! !ped! [A,CE]4 | !ped-up! !ped! [A,DF]8 | !ped-up! !ped! [A,DF]4 !ped-up! !ped! [B,DG]4 | [M:6/4] !ped-up! [B,DG]2 [CEA]2 [DFB]2 [EAc]2 [GBd]2 [Ace]2 | [M:2/4] !mf! !ped! [DFAd]4 |
+V:PLK inst=pluck gain=0.8
+[M:4/4] z8 | z8 | z8 | z8 | [M:6/4] z12 | [M:2/4] !mf! z D/F/ A/d/ f |
+V:GLK inst=glock gain=0.5
+[M:4/4] z8 | z8 | z8 | z8 | [M:6/4] z12 | [M:2/4] !mf! z2 z/ f'3/2 |
+V:BAS inst=bass gain=0.8
+[M:4/4] !p! D,,8 | G,,4 A,,3 z | !mark:hit! !mp! D,,3 !p! D,, z D,, A,,2 | B,,3B,, G,,3G,, | [M:6/4] E,,2 A,,2 B,,2 C,2 G,,2 A,,2 | [M:2/4] !mark:land! !mf! D,,4 |
+V:DRM inst=drums kit=pop gain=0.7
+[M:4/4] z8 | z6 !mp! D,,/D,,/D,, | [C,,^C,]2 !p! z2 C,,2 z2 | C,,2 z2 C,,2 z2 | [M:6/4] C,,2 z2 C,,2 z2 C,,2 z2 | [M:2/4] !mf! [C,,^C,]2 z2 |
+V:SHK inst=drums kit=pop gain=0.5
+[M:4/4] z8 | !pp! ^A^A^A^A ^A^A^A^A | !p! ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | [M:6/4] ^A^A^A^A ^A^A^A^A ^A^A^A^A | [M:2/4] ^A2 z2 |
