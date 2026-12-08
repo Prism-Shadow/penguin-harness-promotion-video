@@ -1386,11 +1386,12 @@
   tl.fromTo('#dl', { scale: 0.94 }, { scale: 1, duration: 0.3, ease: 'back.out(2)' }, dlT + 0.12);
   if (!EN) rise('#note', Math.min(C('首页底部') - 0.1, sw1 - REST - 0.75), 0.7, 12);
 
-  // s25: the end card
-  const end0 = S('s25') - 0.3;
+  // s25: the end card. It comes in once the site page, which carries the same lockup, has almost gone, so the mark
+  // never shows twice in the cross-fade.
+  const end0 = sw1 + 0.4;
   shot('#scEnd', end0, null, 'end-card');
   spring('#endLock', end0 + 0.1, 0.9, 0.9);
-  rise('#endHead', S('s25') + 0.1, 1.0, 26);
+  rise('#endHead', end0 + 0.2, 1.0, 26);
   rise('#endUrl', S('s25') + 0.7, 0.9, 16);
   rise('#endGh', S('s25') + 0.95, 0.9, 12);
   tl.addLabel('scene:sign-off', E('s25') + 0.25);
@@ -1403,7 +1404,7 @@
   // most of that cue stays hidden, whole, so nothing reads twice and no subtitle pops off midway; the .srt, written by
   // build_audio.py from the same cues, still carries every line.
   const norm = (s) => s.replace(/[\s\p{P}\p{S}]/gu, '').toLowerCase();
-  const STATEMENTS = [['#heroTag', hero + 0.85, S('s07') - 0.15], ['#askHead', S('s07') - 0.1, ask1 + 0.45], ['#appsHead', headT - 0.1, apps1 + 0.45], ['#endHead', S('s25') + 0.1, T]]
+  const STATEMENTS = [['#heroTag', hero + 0.85, S('s07') - 0.15], ['#askHead', S('s07') - 0.1, ask1 + 0.45], ['#appsHead', headT - 0.1, apps1 + 0.45], ['#endHead', end0 + 0.2, T]]
     .map(([sel, a, b]) => [norm($(sel).textContent), a, b]);
   const repeats = (c) => {
     const k = norm(c.text);
