@@ -52,11 +52,16 @@ src/teaser/narration.json the five voice lines per language and when each one st
 assets/voice/teaser/      its recordings
 ```
 
-The only text before the end card is the name PenguinHarness. Three departments sit in closed frames, each with a person,
-its data and its own apps, and their messages bounce off the walls while more and more apps pile up. PenguinHarness lands:
-the walls come down, everything is sorted onto one platform by kind, and a message arrives. The platform becomes the taskbar.
-A coin rolls down and leaves a falling gold curve, what it all costs. One app leaves the taskbar, climbs and gets better
-twice, and leaves a rising blue curve. Then everything gathers into the penguin tile, which becomes the logo.
+The only text before the end card is the name PenguinHarness. Three departments sit in their own cards, each with a person
+at the top, its data and its own apps, and their messages bounce off the walls while more and more apps pile up.
+PenguinHarness lands in the middle: the walls come down, it rises to head one platform, everything is sorted onto it by
+kind, and a message arrives. The platform becomes the dock at the bottom. A coin rolls down and leaves a falling gold curve,
+what it all costs. One app leaves the dock, climbs and gets better twice, and leaves a rising blue curve. Then everything
+gathers into the penguin tile, and the mark settles on the end card.
+
+The layout keeps to a few rules. Everything but the two curve fills stays inside x 120–1800 and y 90–990, also in motion.
+Sizes come from one scale: 64, 96, 144 and 208 px. The mark, the tile and the name, is one element (`#mark`) that only
+moves and scales, so it looks the same when it lands, at the head of the platform, on the dock and on the end card.
 
 For stills, `scripts/teaser.sh --build zh`, then `FILM=build/teaser-zh scripts/stills.sh <tag> 0,2.5,5`.
 
