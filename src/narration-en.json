@@ -22,6 +22,6 @@
  {"id": "s21", "act": 5, "sub": "And just like iOS has the App Store, there's an official app market:|publish in one click, and grow an open-source Harness OS ecosystem together.", "tts": "And just like iOS has the App Store, there's an official app market: publish in one click, and grow an open-source Harness OS ecosystem together.", "from": null},
  {"id": "s22", "act": 5, "sub": "From a tool that just does one job,|to a local Harness OS that's all your own.", "tts": "From a tool that just does one job, to a local Harness OS that's all your own.", "from": null},
  {"id": "s23", "act": 5, "sub": "PenguinHarness is now open source on GitHub,|with more than 3,000 stars.", "tts": "Penguin Harness is now open source on GitHub, with more than 3,000 stars.", "from": null},
- {"id": "s24", "act": 5, "sub": "Get it at penguin.ooo.", "tts": "Get it at penguin dot O O O.", "from": "v7"},
+ {"id": "s24", "act": 5, "sub": "Get it at penguin.ooo.", "tts": "Gettit at penguin dot O O O.", "from": null},
  {"id": "s25", "act": 5, "sub": "Start building your own Harness OS.", "tts": "Start building your own Harness OS.", "from": null}
 ]
