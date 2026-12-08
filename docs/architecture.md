@@ -46,22 +46,25 @@ The result is `dist/penguinharness-promo-<lang>.mp4` (1080p, H.264 + AAC), `-<la
 composition of its own and shares only the logo, the fonts and the tools with the film:
 
 ```
-src/teaser/scene.js       the picture: one scene on a canvas, every frame a function of time
-src/teaser/index.html     the end card, the score and the sound effects, on a grid of 24 beats at 96 BPM
+src/teaser/scene.js       the picture: product-grade elements in the DOM, every style a function of time
+src/teaser/index.html     their styles, the mark, the end card, the score and the sound effects, on a grid of 24 beats at 96 BPM
 src/teaser/narration.json the five voice lines per language and when each one starts
 assets/voice/teaser/      its recordings
 ```
 
-The only text before the end card is the name PenguinHarness. Three departments sit in their own cards, each with a person
-at the top, its data and its own apps, and their messages bounce off the walls while more and more apps pile up.
-PenguinHarness lands in the middle: the walls come down, it rises to head one platform, everything is sorted onto it by
-kind, and a message arrives. The platform becomes the dock at the bottom. A coin rolls down and leaves a falling gold curve,
-what it all costs. One app leaves the dock, climbs and gets better twice, and leaves a rising blue curve. Then everything
-gathers into the penguin tile, and the mark settles on the end card.
+It is told in pictures built from the product itself. One Harness window, after the real chat page, takes on code,
+operations and email: the code works, the dashboard and the email draft come back quietly wrong. Niche AI subscriptions
+land around it, each with its monthly price, and the monthly total climbs past the budget. PenguinHarness lands in the
+middle with a light sweep, and a download completes beside an open-source cue. The subscriptions shrink into uniform app
+tiles that file into one platform under the mark, and the platform becomes the dock. A Token bill: the same monthly total
+falls back below the budget line and turns from red to blue. One app leaves the dock and climbs a rising curve, better
+twice (v1, v2, v3), and keeps rising. Everything goes into the mark, and the mark settles on the end card.
 
-The layout keeps to a few rules. Everything but the two curve fills stays inside x 120–1800 and y 90–990, also in motion.
-Sizes come from one scale: 64, 96, 144 and 208 px. The mark, the tile and the name, is one element (`#mark`) that only
-moves and scales, so it looks the same when it lands, at the head of the platform, on the dock and on the end card.
+The look: a graphite room with one soft key light in the brand blue that follows the focal object, a fixed grain,
+hairline edges and layered shadows, a slow camera push in each shot (the dock does not move), eased and sprung motion.
+Everything but fills and light stays inside x 120–1800 and y 90–990, also in motion and under the push. Tiles come in
+four sizes only: 64, 96, 144 and 208 px. The mark, the tile and the name, is one element (`#mark`) that only moves and
+scales, so it looks the same when it lands, at the head of the platform, on the dock and on the end card.
 
 For stills, `scripts/teaser.sh --build zh`, then `FILM=build/teaser-zh scripts/stills.sh <tag> 0,2.5,5`.
 
