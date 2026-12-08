@@ -16,9 +16,9 @@
 @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-var.woff") format("woff"); font-weight: 100 900; font-style: normal; }
 </style>
 <style>
-  /* ============ the look: graphite stage, one soft key light, hairline product surfaces ============ */
-  /* Two themes from one page: dark (graphite, the default) and light (window.THEME = 'light', set by
-     scripts/make-lang.sh, puts data-theme="light" on <html>). Lines, faint fills and greys are drawn in --ink, the
+  /* ============ the look: a warm off-white stage (graphite in the dark theme), one soft key light, hairline product surfaces ============ */
+  /* Two themes from one page: light (the cut: data-theme="light" on <html>) and dark (graphite, window.THEME = 'dark', set
+     by scripts/make-lang.sh for THEME=dark). Lines, faint fills and greys are drawn in --ink, the
      theme's text colour as an r,g,b triplet; a custom property that uses another one is worked out where it is
      declared, so a scope that changes --ink (a terminal kept dark in the light theme) declares the greys again. */
   :root, .keep-dark {
@@ -83,7 +83,7 @@
     background-color: rgba(var(--ink),.04); box-shadow: inset 0 0 0 1px var(--hair); }
   .pill.blue { color: var(--blue-soft); background-color: rgba(1,93,252,.22); box-shadow: inset 0 0 0 1px rgba(59,124,255,.5); }
 
-  /* app tiles: one style for every app, graphite with a white line icon; the active one in the brand blue */
+  /* app tiles: one style for every app, a white tile with a dark line icon (graphite and white in the dark theme); the active one in the brand blue */
   .icon { position: relative; width: var(--s); height: var(--s); border-radius: calc(var(--s) * .27); display: grid; place-items: center; color: rgba(var(--ink),.9); flex: none;
     background-color: #1c1e24; background-image: linear-gradient(160deg, #2c2f37 0%, #1b1d23 58%, #15161a 100%);
     box-shadow: var(--hlr), inset 0 0 0 1px rgba(var(--ink),.08), inset 0 1px 0 rgba(255,255,255,.11), 0 1px 2px rgba(var(--shade),calc(.4 * var(--shk))), 0 10px 24px -8px rgba(var(--shade),calc(.6 * var(--shk))); }
@@ -757,6 +757,237 @@
   <div id="warm"></div>
 </div>
 
+<!-- The score (om plays it: om sound). Light piano and plucks in D major, the teaser's palette and its tune: the melody
+     and the chords on the piano, plucked arpeggios, a glockenspiel, a bass, the pop kit's kick, clap and crash, a
+     shaker. One performance for the whole film, so the beat runs on through every cut; it changes tempo only where a
+     !mark:name! lands on the picture (the start, the reveal, the three act changes, the end card; OM.music's marks and
+     the scene labels), by a few percent. The English cut is longer in the middle: lines starting "%en: " are its extra
+     bars (scripts/make-lang.sh keeps them for en; elsewhere they are comments), so both cuts play at about 100 BPM. -->
+<script type="text/vnd.abc" id="om-score">
+X:1
+T:PenguinHarness, the main film: light piano and plucks
+M:4/4
+L:1/8
+Q:1/4=101
+K:D
+% ---- the opening, to the reveal: zh 11 bars, en 12. Plucks alone, then the piano, bass and a soft kick come in
+V:PNM inst=piano role=melody gain=0.9
+z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 |
+V:PNC inst=piano gain=0.7
+z8 | z8 | !p! [B,DF]4 [B,DF]4 | [A,CE]4 [A,CE]4 | !mp! [A,DF]4 [A,DF]4 | [A,CE]4 [A,CE]4 | [B,DF]4 [B,DF]4 | [B,DG]4 [B,DG]4 |
+V:PLK inst=pluck gain=0.8
+!mark:start! !mp! DFAF DFAF | DGBG DGBG | DFBF DFBF | CEAE CEAE | DFAF DFAF | CEAE CEAE | DFBF DFBF | DGBG DGBG |
+V:GLK inst=glock gain=0.5
+z8 | z8 | z8 | z8 | !p! f'4 z4 | z8 | d'4 z4 | z8 |
+V:BAS inst=bass gain=0.8
+z8 | z8 | z8 | z8 | !mp! D,,4 D,,4 | A,,4 A,,4 | B,,4 B,,4 | G,,4 G,,4 |
+V:DRM inst=drums kit=pop gain=0.7
+z8 | z8 | z8 | z8 | !mp! C,,4 ^D,,4 | C,,4 ^D,,4 | C,,4 ^D,,4 | C,,4 ^D,,4 |
+V:SHK inst=drums kit=pop gain=0.5
+z8 | z8 | !p! ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A |
+%en: V:PNM
+%en: z8 |
+%en: V:PNC
+%en: [A,CE]4 [A,CE]4 |
+%en: V:PLK
+%en: CEAE CEAE |
+%en: V:GLK
+%en: z8 |
+%en: V:BAS
+%en: A,,4 A,,4 |
+%en: V:DRM
+%en: C,,4 ^D,,4 |
+%en: V:SHK
+%en: ^A^A^A^A ^A^A^A^A |
+V:PNM
+z8 | z8 | !mf! !crescendo(! A B c d e f g a !crescendo)! |
+V:PNC
+!mf! [A,DF]3 [A,DF] z[A,DF] [A,DF]2 | [B,DG]3 [B,DG] z[B,DG] [B,DG]2 | [A,CE]8 |
+V:PLK
+DFAF DFAF | DGBG DGBG | CEAE ceae |
+V:GLK
+z8 | z8 | z8 |
+V:BAS
+!mf! D,,3 D,, z D,, A,,2 | G,,3 G,, z G,, D,2 | A,,3 A,, z A,, E,2 |
+V:DRM
+!mf! C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 C,,2 D,,/D,,/D,,/D,,/ D,,D,, |
+V:SHK
+!mp! ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A |
+% ---- the reveal (the mark lands): the tune, the full band; then why an OS. zh 16 bars, en 17
+V:PNM
+!f! z [Aa] [dd'] [ee'] [ff']3 z | !mf! z A c e/z/ e2 c z | z B d f/z/ f2 e z | d2 B G- G4 | z A d e f3 z | z a g f e2 c z | z B d g/z/ f2 e z | d6 z2 |
+V:PNC
+!f! [A,DF]3 [A,DF] z[A,DF] [A,DF]2 | [A,CE]3 [A,CE] z[A,CE] [A,CE]2 | [B,DF]3 [B,DF] z[B,DF] [B,DF]2 | [B,DG]3 [B,DG] z[B,DG] [B,DG]2 | [A,DF]3 [A,DF] z[A,DF] [A,DF]2 | [A,CE]3 [A,CE] z[A,CE] [A,CE]2 | [B,DG]3 [B,DG] z[B,DG] [B,DG]2 | [A,DF]3 [A,DF] z[A,DF] [A,DF]2 |
+V:PLK
+dfaf dfaf | ceae ceae | dfbf dfbf | dgbg dgbg | dfaf dfaf | ceae ceae | dgbg dgbg | dfaf dfaf |
+V:GLK
+!mf! z a d' e' f'3 z | z8 | z8 | z8 | z a d' e' f'3 z | z8 | z8 | f'4 z4 |
+V:BAS
+!mark:hero! !f! D,,3 D,, z D,, A,,2 | A,,3 A,, z A,, E,2 | B,,3 B,, z B,, F,2 | G,,3 G,, z G,, D,2 | D,,3 D,, z D,, A,,2 | A,,3 A,, z A,, E,2 | G,,3 G,, z G,, D,2 | D,,3 D,, z D,, A,,2 |
+V:DRM
+!f! [C,,^C,]2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | [C,,^C,]2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,, =D,,/=D,,/ =D,,=D,, |
+V:SHK
+!mf! ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A |
+V:PNM
+z8 | z8 | z8 | z8 | z8 | z8 | z8 |
+V:PNC
+!mf! [B,DF]4 [B,DF]4 | [B,DG]4 [B,DG]4 | [A,DF]4 [A,DF]4 | [A,CE]4 [A,CE]4 | [B,DG]3 [B,DG] z[B,DG] [B,DG]2 | [A,CE]3 [A,CE] z[A,CE] [A,CE]2 | [B,DF]3 [B,DF] z[B,DF] [B,DF]2 |
+V:PLK
+DFBF DFBF | DGBG DGBG | DFAF DFAF | CEAE CEAE | DGBG DGBG | CEAE CEAE | DFBF DFBF |
+V:GLK
+z8 | z8 | !mp! z a d' e' f'3 z | z8 | z8 | z8 | f'4 e'4 |
+V:BAS
+!mf! B,,3 B,, z B,, F,2 | G,,3 G,, z G,, D,2 | D,,3 D,, z D,, A,,2 | A,,3 A,, z A,, E,2 | G,,3 G,, z G,, D,2 | A,,3 A,, z A,, E,2 | B,,3 B,, z B,, F,2 |
+V:DRM
+!mf! C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 |
+V:SHK
+^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A |
+%en: V:PNM
+%en: z8 |
+%en: V:PNC
+%en: [B,DG]3 [B,DG] z[B,DG] [B,DG]2 |
+%en: V:PLK
+%en: DGBG DGBG |
+%en: V:GLK
+%en: z8 |
+%en: V:BAS
+%en: G,,3 G,, z G,, D,2 |
+%en: V:DRM
+%en: C,,2 ^D,,2 C,,2 ^D,,2 |
+%en: V:SHK
+%en: ^A^A^A^A ^A^A^A^A |
+V:PNM
+z8 |
+V:PNC
+[A,CE]3 [A,CE] z[A,CE] [A,CE]2 |
+V:PLK
+CEAE ceae |
+V:GLK
+z8 |
+V:BAS
+A,,3 A,, z A,, E,2 |
+V:DRM
+C,,2 ^D,,2 C,, =D,,/=D,,/ =D,,=D,, |
+V:SHK
+^A^A^A^A ^A^A^A^A |
+% ---- the personal OS, Vibe Finetuning, the workflow: the glockenspiel takes the tune. zh 13 bars, en 14
+V:PNM
+z8 | z8 | z8 | z8 | !mf! z B d g/z/ f2 e z | z A c e/z/ e2 c z | z A d e f3 z | d6 z2 | z8 | z8 | z8 | z8 |
+V:PNC
+!mf! [A,DF]4 [A,DF]4 | [A,CE]4 [A,CE]4 | [B,DF]4 [B,DF]4 | [B,DG]4 [B,DG]4 | [B,DG]3 [B,DG] z[B,DG] [B,DG]2 | [A,CE]3 [A,CE] z[A,CE] [A,CE]2 | [A,DF]3 [A,DF] z[A,DF] [A,DF]2 | [A,DF]3 [A,DF] z[A,DF] [A,DF]2 | [B,DF]3 [B,DF] z[B,DF] [B,DF]2 | [B,DG]3 [B,DG] z[B,DG] [B,DG]2 | [A,DF]3 [A,DF] z[A,DF] [A,DF]2 | [B,DG]3 [B,DG] z[B,DG] [B,DG]2 |
+V:PLK
+dfaf dfaf | ceae ceae | dfbf dfbf | dgbg dgbg | dgbg dgbg | ceae ceae | dfaf dfaf | dfaf dfaf | DFBF DFBF | DGBG DGBG | DFAF DFAF | DGBG DGBG |
+V:GLK
+!mf! f'2 e'2 d'2 a2 | c'2 e'2 a4 | d'2 f'2 b4 | b2 a2 g4 | z8 | z8 | z a d' e' f'3 z | z8 | f'2 e'2 d'2 b2 | d'2 b2 g4 | f'2 a'2 f'4 | z8 |
+V:BAS
+!mark:personal-os! D,,3 D,, z D,, A,,2 | A,,3 A,, z A,, E,2 | B,,3 B,, z B,, F,2 | G,,3 G,, z G,, D,2 | G,,3 G,, z G,, D,2 | A,,3 A,, z A,, E,2 | D,,3 D,, z D,, A,,2 | D,,3 D,, z D,, A,,2 | B,,3 B,, z B,, F,2 | G,,3 G,, z G,, D,2 | D,,3 D,, z D,, A,,2 | G,,3 G,, z G,, D,2 |
+V:DRM
+[C,,^C,]2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,, =D,,/=D,,/ =D,,=D,, | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 |
+V:SHK
+^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A |
+%en: V:PNM
+%en: z8 |
+%en: V:PNC
+%en: [B,EG]3 [B,EG] z[B,EG] [B,EG]2 |
+%en: V:PLK
+%en: EGBG EGBG |
+%en: V:GLK
+%en: z8 |
+%en: V:BAS
+%en: E,,3 E,, z E,, B,,2 |
+%en: V:DRM
+%en: C,,2 ^D,,2 C,,2 ^D,,2 |
+%en: V:SHK
+%en: ^A^A^A^A ^A^A^A^A |
+V:PNM
+z8 |
+V:PNC
+[A,CE]8 |
+V:PLK
+CEAE CEAE |
+V:GLK
+z8 |
+V:BAS
+A,,8 |
+V:DRM
+C,,2 ^D,,2 C,,2 z2 |
+V:SHK
+^A^A^A^A ^A^A z2 |
+% ---- the three principles: a breakdown, no drums at first, then building to the market. zh 11 bars, en 13
+V:PNM
+!mp! f4 e2 d2 | d4 B2 G2 | A4 d2 f2 | e6 z2 | z8 | z8 | z8 | z8 |
+V:PNC
+!mp! [B,DF]4 [B,DF]4 | [B,DG]4 [B,DG]4 | [A,DF]4 [A,DF]4 | [A,CE]4 [A,CE]4 | [B,DF]4 [B,DF]4 | [B,DG]4 [B,DG]4 | [A,DF]4 [A,DF]4 | [A,CE]4 [A,CE]4 |
+V:PLK
+!mark:principles! !mp! DFBF DFBF | DGBG DGBG | DFAF DFAF | CEAE CEAE | DFBF DFBF | DGBG DGBG | DFAF DFAF | CEAE CEAE |
+V:GLK
+z8 | z8 | z8 | z8 | !p! f'4 z4 | z8 | a4 z4 | z8 |
+V:BAS
+z8 | z8 | z8 | z8 | !mp! B,,4 B,,4 | G,,4 G,,4 | D,,4 D,,4 | A,,4 A,,4 |
+V:DRM
+z8 | z8 | z8 | z8 | !mp! C,,4 ^D,,4 | C,,4 ^D,,4 | C,,4 ^D,,4 | C,,4 ^D,,4 |
+V:SHK
+!p! z^A z^A z^A z^A | z^A z^A z^A z^A | z^A z^A z^A z^A | z^A z^A z^A z^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A |
+%en: V:PNM
+%en: z8 | z8 |
+%en: V:PNC
+%en: [B,DF]4 [B,DF]4 | [B,DG]4 [B,DG]4 |
+%en: V:PLK
+%en: DFBF DFBF | DGBG DGBG |
+%en: V:GLK
+%en: z8 | z8 |
+%en: V:BAS
+%en: B,,4 B,,4 | G,,4 G,,4 |
+%en: V:DRM
+%en: C,,4 ^D,,4 | C,,4 ^D,,4 |
+%en: V:SHK
+%en: ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A |
+V:PNM
+z8 | z8 | !mf! !crescendo(! A B c d e f g a !crescendo)! |
+V:PNC
+!mf! [B,EG]3 [B,EG] z[B,EG] [B,EG]2 | [B,DG]3 [B,DG] z[B,DG] [B,DG]2 | [A,CE]8 |
+V:PLK
+EGBG EGBG | DGBG DGBG | CEAE ceae |
+V:GLK
+z8 | z8 | z8 |
+V:BAS
+!mf! E,,3 E,, z E,, B,,2 | G,,3 G,, z G,, D,2 | A,,3 A,, z A,, E,2 |
+V:DRM
+!mf! C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 C,,2 D,,/D,,/D,,/D,,/ D,,D,, |
+V:SHK
+!mp! ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A |
+% ---- the market, the local OS, GitHub, the site: the tune again, the full band, into the end card. 11 bars
+V:PNM
+!f! z [Aa] [dd'] [ee'] [ff']3 z | !mf! z A c e/z/ e2 c z | z B d f/z/ f2 e z | d2 B G- G4 | z A d e f3 z | z a g f e2 c z | z B d g/z/ f2 e z | d6 z2 | z8 | z8 | !crescendo(! A B c d e f g a !crescendo)! |
+V:PNC
+!f! [A,DF]3 [A,DF] z[A,DF] [A,DF]2 | [A,CE]3 [A,CE] z[A,CE] [A,CE]2 | [B,DF]3 [B,DF] z[B,DF] [B,DF]2 | [B,DG]3 [B,DG] z[B,DG] [B,DG]2 | [A,DF]3 [A,DF] z[A,DF] [A,DF]2 | [A,CE]3 [A,CE] z[A,CE] [A,CE]2 | [B,DG]3 [B,DG] z[B,DG] [B,DG]2 | [A,DF]3 [A,DF] z[A,DF] [A,DF]2 | [B,DF]3 [B,DF] z[B,DF] [B,DF]2 | [B,DG]3 [B,DG] z[B,DG] [B,DG]2 | [A,CE]8 |
+V:PLK
+dfaf dfaf | ceae ceae | dfbf dfbf | dgbg dgbg | dfaf dfaf | ceae ceae | dgbg dgbg | dfaf dfaf | dfbf dfbf | dgbg dgbg | ceae ceae |
+V:GLK
+!mf! z a d' e' f'3 z | z8 | z8 | z8 | z a d' e' f'3 z | z8 | z8 | f'4 z4 | z8 | z8 | z8 |
+V:BAS
+!mark:market! !f! D,,3 D,, z D,, A,,2 | A,,3 A,, z A,, E,2 | B,,3 B,, z B,, F,2 | G,,3 G,, z G,, D,2 | D,,3 D,, z D,, A,,2 | A,,3 A,, z A,, E,2 | G,,3 G,, z G,, D,2 | D,,3 D,, z D,, A,,2 | B,,3 B,, z B,, F,2 | G,,3 G,, z G,, D,2 | A,,3 A,, z A,, E,2 |
+V:DRM
+!f! [C,,^C,]2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | [C,,^C,]2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,, =D,,/=D,,/ =D,,=D,, | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 C,,2 D,,/D,,/D,,/D,,/ D,,D,, |
+V:SHK
+!mf! ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A |
+% ---- the end card: D, rung out
+V:PNM
+!f! [d'f']8- | [d'f']8 |
+V:PNC
+[DFAd]8- | [DFAd]8 |
+V:PLK
+DFAd f3z | z8 |
+V:GLK
+f'4 z4 | z8 |
+V:BAS
+!mark:land! D,,8- | D,,8 |
+V:DRM
+[C,,^C,]2 z6 | z8 |
+V:SHK
+^A2 z6 | z8 |
+</script>
+
 <script>
 (() => {
   const V = Object.assign({ githubUrl: 'github.com/Prism-Shadow/penguin-harness', siteUrl: 'penguin.ooo' }, OM.vars());
@@ -767,9 +998,9 @@
   const EN = window.LANG === 'en';
   const L = (zh, en) => (EN ? en : zh);
   if (EN) $('#film').classList.add('en');
-  // one source, two themes: lang.js sets window.THEME = 'light' for a light build, dark otherwise; the stylesheet does
+  // one source, two themes: light, the cut, unless lang.js sets window.THEME = 'dark' (THEME=dark); the stylesheet does
   // the rest, apart from the few colours given as SVG attributes (var() does not reach those), which use INK and HI
-  const LIGHT = window.THEME === 'light';
+  const LIGHT = window.THEME !== 'dark';
   if (LIGHT) document.documentElement.dataset.theme = 'light';
   const INK = LIGHT ? '18,22,31' : '255,255,255', HI = LIGHT ? '47,110,246' : '156,192,255';
   const seg = (id) => N.segments.find((s) => s.id === id);
@@ -1237,7 +1468,7 @@
   }
   const T = N.duration;
   const isScene = (el) => typeof el === 'string' && /^#sc[A-Z][A-Za-z]*$/.test(el);
-  // Two shots are never on screen together. At a cut the shot going out fades to the bare graphite in OUT seconds, with
+  // Two shots are never on screen together. At a cut the shot going out fades to the bare stage in OUT seconds, with
   // the camera moving on, and only then does the next one fade in (IN seconds), with the camera settling in. The cut
   // itself (a shot's end) stays where it was: the fade out begins after the shot's resting stretch, and the next shot
   // arrives OUT seconds later, just before its line starts. tests/cuts.mjs checks every frame.
@@ -1800,21 +2031,21 @@
     } else { sub.style.opacity = '0'; subWarm.last = null; }
   }, T);
 
-  // the score, synthesized from the timeline. The cut's score: 96 BPM, cinematic, opening up with the reveal. lang.js
-  // can set window.MUSIC to one of three brighter candidates instead (scripts/make-lang.sh, MUSIC=A|B|C): all major,
-  // a clear beat between 104 and 118 BPM, no riser into the reveal. A: light piano and plucks over a soft kick and
-  // hats; B: an upbeat synth-pop pulse, warm pumping pads, synth bass and plucks; C: a gentle acoustic groove, strummed
-  // guitar, claps and shaker, with marimba and glockenspiel on the tune.
-  const LEADS = (...v) => [...Array(40)].map((_, i) => v[i % v.length]);
+  // the score: the om-score block above, which om plays, fitted to the picture by its marks: the start, the reveal (as
+  // the mark lands) and the end card from here, the three act changes from their scene labels. bpm and key are the
+  // score's (Q:, K:), so the effects with a pitch sit in D: the chime is the tonic and the fifth. The clean effects kit,
+  // as in the teaser. A variant can set window.MUSIC to one of the two other candidates instead (MUSIC=B|C,
+  // scripts/make-lang.sh, which takes the score out of those builds), synthesized from the timeline: B an upbeat
+  // synth-pop pulse with warm pumping pads, C a gentle acoustic groove with marimba and glockenspiel on the tune.
   const SCORES = {
-    A: { style: 'mallet', bpm: 104, key: 62, voices: LEADS('piano', 'pluck', 'piano', 'harp') },
     B: { style: 'pulse', bpm: 118, key: 60 },
-    C: { style: 'acoustic', bpm: 108, key: 67, voices: LEADS('marimba', 'glock') },
+    C: { style: 'acoustic', bpm: 108, key: 67, voices: [...Array(40)].map((_, i) => ['marimba', 'glock'][i % 2]) },
   };
   const ALT = SCORES[window.MUSIC];
-  OM.music({ style: 'cinematic', bpm: 96, drop: 'hero', ending: 'ring', brand: 'PenguinHarness', energy: { 'one-harness': 0.7, subscriptions: 0.75, rsi: 0.95, 'end-card': 0.95 }, ...ALT });
-  if (!ALT) OM.sfx('riser', hero - 1.6, { dur: 1.8, gain: 0.45 });
+  if (ALT) OM.music({ drop: 'hero', ending: 'ring', brand: 'PenguinHarness', energy: { 'one-harness': 0.7, subscriptions: 0.75, rsi: 0.95, 'end-card': 0.95 }, ...ALT });
+  else OM.music({ bpm: 101, key: 62, kit: 'clean', marks: { start: 0.3, hero, land: end0 + 0.1 } });
   OM.sfx('impact', hero, { gain: 0.6 });
+  OM.sfx('chime', hero + 0.05, { gain: 0.28 });
   OM.sfx('whoosh', wipe0, { gain: 0.3 });
   OM.sfx('click', fkPress, { gain: 0.25 });
   OM.sfx('whoosh', fly0 + 0.45, { gain: 0.22 });
@@ -1823,6 +2054,7 @@
   OM.sfx('count', st0, { dur: st1 - st0, gain: 0.2 });
   OM.sfx('click', dlT, { gain: 0.25 });
   OM.sfx('impact', end0 + 0.1, { gain: 0.5 });
+  OM.sfx('chime', end0 + 0.15, { gain: 0.28 });
   window.__timelines['penguin'] = tl;
 })();
 </script>

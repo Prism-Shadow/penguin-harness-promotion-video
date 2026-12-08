@@ -1,9 +1,9 @@
 #!/bin/bash
-# usage: [THEME=light] [MUSIC=A|B|C] scripts/finalize.sh zh|en [render.mp4]
+# usage: [THEME=dark] [MUSIC=B|C] scripts/finalize.sh zh|en [render.mp4]
 # Mixes the voiceover over the film's music (ducked under the voice), normalises the mix to -16 LUFS / -1.5 dBTP,
 # and writes dist/penguinharness-promo-$lang.mp4 (1080p, H.264 + AAC, yuv420p, faststart) and a 720p preview.
-# For a variant (scripts/variant.sh) the music is its folder's and the files are named after it; MUSIC=A over the
-# dark cut's picture is  MUSIC=A scripts/finalize.sh zh build/zh/out/<render>.mp4  (dist/penguinharness-promo-zh-music-A.mp4).
+# For a variant (scripts/variant.sh) the music is its folder's and the files are named after it; MUSIC=B over the
+# cut's picture is  MUSIC=B scripts/finalize.sh zh build/zh/out/<render>.mp4  (dist/penguinharness-promo-zh-music-B.mp4).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 . scripts/variant.sh

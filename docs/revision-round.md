@@ -54,18 +54,17 @@ Everything these write goes to `build/review/`, which is not committed.
 
 ## Compare a variant
 
-The light theme and the candidate scores (`docs/architecture.md`, "From source to film") are rendered beside the cut,
-never over it: their folders and files carry the variant's name.
+The dark theme and the two other candidate scores (`docs/architecture.md`, "From source to film") are rendered beside
+the cut, never over it: their folders and files carry the variant's name.
 
 ```sh
-THEME=light scripts/render.sh zh                          # the light cut: dist/penguinharness-promo-zh-light.mp4
-FILM=build/zh-light scripts/stills.sh zh-light 6,45,56    # stills of the light theme
-MUSIC=B scripts/build.sh zh && MUSIC=B scripts/finalize.sh zh build/zh/out/<render>.mp4   # score B over the dark picture
+THEME=dark scripts/render.sh zh                           # the dark cut: dist/penguinharness-promo-zh-dark.mp4
+FILM=build/zh-dark scripts/stills.sh zh-dark 6,45,56      # stills of the dark theme
+MUSIC=B scripts/build.sh zh && MUSIC=B scripts/finalize.sh zh build/zh/out/<render>.mp4   # score B over the cut's picture
 ```
 
-`make test` checks the dark cut. Look at a variant by eye before showing it. Once one is chosen, it becomes the cut by
-changing the default in `src/index.html`: the light palette moves to `:root`, or the chosen entry of `SCORES` becomes
-the `OM.music` call.
+`make test` checks the cut (light, with the written score). Look at a variant by eye before showing it. The defaults are
+in `scripts/variant.sh` and `src/index.html` (`LIGHT`, and the `OM.music` call for the written score).
 
 ## Publish
 

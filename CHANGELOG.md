@@ -7,14 +7,14 @@ One entry per version, newest first. The heading links to the films; the notes a
 
 2026-12-07 · 中文 2:34.1、English 2:44.6 · [说明 / notes](docs/releases/v9.md)
 
-- 正片按新的定稿旁白重做，一句一个镜头：一套 Harness 不够用、订阅太贵，PenguinHarness 开源；为什么要做 Harness 的操作系统；个人 OS 的时代、许愿式调优与群体自进化；三条经典 OS 原则；应用市场、GitHub 与下载地址。三代演进一幕删去。画面换成石墨灰背景、一束蓝色主光和细颗粒，蓝色是唯一的强调色，停住的画面逐帧不变。
-- The main film is rebuilt on the new final narration, one shot per line: one Harness isn't enough and subscriptions cost too much, so PenguinHarness goes open source; why Harnesses need an operating system; the personal OS, Vibe Finetuning and swarm evolution; three classic-OS principles; the app market, GitHub and the address. The three generations are gone. The new look is a graphite background with one blue key light and a fine grain, blue as the only accent, and resting frames that hold still.
+- 正片按新的定稿旁白重做，一句一个镜头：一套 Harness 不够用、订阅太贵，PenguinHarness 开源；为什么要做 Harness 的操作系统；个人 OS 的时代、许愿式调优与群体自进化；三条经典 OS 原则；应用市场、GitHub 与下载地址。三代演进一幕删去。画面换成浅色：暖调的浅灰背景、一束很淡的冷色主光和细颗粒，白色的产品窗口，深色文字，蓝色是唯一的强调色，停住的画面逐帧不变。
+- The main film is rebuilt on the new final narration, one shot per line: one Harness isn't enough and subscriptions cost too much, so PenguinHarness goes open source; why Harnesses need an operating system; the personal OS, Vibe Finetuning and swarm evolution; three classic-OS principles; the app market, GitHub and the address. The three generations are gone. The new look is light: a warm off-white stage under one faint cool key light and a fine grain, white product windows and dark text, blue as the only accent, and resting frames that hold still.
 - 每个镜头先给出满亮度的整幅画面，不再压暗还没讲到的部分；旁白讲到哪里，就用蓝色描边、柔和的蓝光和强调色标出哪里；只有出现本身就是内容的地方才随旁白出现。镜头进场和推进时文字平滑移动，`make test` 新增一项检查来量它。
 - Every shot shows its whole picture first, at full strength, and marks each part as the narration reaches it with a blue edge, a soft blue glow and the accent colour, instead of darkening the rest; things arrive on their cue only where the arriving is the content. Text now moves smoothly while the camera enters and pushes in, and `make test` has a new check that measures it.
 - 镜头之间不再叠化：上一个镜头淡出到背景，下一个才淡入，`make test` 逐帧检查没有一帧同时出现两个镜头。一套 Harness 被越压越多的任务压垮；十几个散装 Harness 各不相同、散乱地抢同一份算力；三条原则各有一个标题。
 - Shots no longer dissolve into each other: one fades out to the background before the next fades in, and `make test` checks every frame for two shots at once. One Harness buckles under a flood of tasks; a dozen unlike Harnesses lie scattered, fighting over one machine's compute; each of the three principles carries a title.
-- 浅色主题和三种更明亮的配乐候选可以从同一份源文件构建出来（`THEME=light`、`MUSIC=A|B|C`），供比较；正式成片仍是深色画面和原来的配乐。
-- A light theme and three brighter candidate scores build from the same source (`THEME=light`, `MUSIC=A|B|C`) for comparison; the cut keeps its dark look and its score.
+- 配乐换成为这部片子写定的明亮钢琴曲：D 大调、约 100 BPM，和预告片同一套乐器、同一句旋律；整首一次连续演奏，节拍跨过每个切点都不断开。深色主题和另外两种候选配乐仍可从同一份源文件构建（`THEME=dark`、`MUSIC=B|C`）。
+- The score is new, written for the film: bright piano in D major at about 100 BPM, on the teaser's instruments and with its tune, played as one performance, so the beat carries on through every cut. The dark theme and the two other candidate scores still build from the same source (`THEME=dark`, `MUSIC=B|C`).
 - 预告片按新文案另行重做，见单独的 PR「feat: the teaser, rebuilt for v9」。
 - The teaser is rebuilt for the new lines in its own pull request, "feat: the teaser, rebuilt for v9".
 
