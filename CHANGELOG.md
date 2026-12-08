@@ -15,8 +15,8 @@ One entry per version, newest first. The heading links to the films; the notes a
 - Shots no longer dissolve into each other: one fades out to the background before the next fades in, and `make test` checks every frame for two shots at once. One Harness buckles under a flood of tasks; a dozen unlike Harnesses lie scattered, fighting over one machine's compute; each of the three principles carries a title.
 - 开场的鹈鹕画完后骑起车来：曲柄转动，脚踩着踏板，辐条转动，身子随踩踏起伏，一直骑到被光带扫走。DeepSeek Harness 的 16 个改造版各按自己的方式改过，窗口样式、大小、图标、名字和强调色各不相同，端正地排成三行，各有一条细线连回 DeepSeek Harness。
 - The opening pelican rides once it is drawn: the crank turns, its feet push the pedals, the spokes spin and it bobs in the saddle until the wipe takes it. The sixteen forks of DeepSeek Harness are each reworked their own way, in their own make, size, icon, name and accent, standing upright in rows with a fine line back to it.
-- 两处前后对比的读数（Token 成本、完成一项任务的用时）旁各加一张小条形图：灰色是之前，蓝色是之后，从 0 起按真实比例，随读数变化长出，标的就是读数本身的数字。
-- The two before-and-after readouts, the token cost and the time per task, each gain a small bar chart beside them: grey for before and blue for after, true to scale from zero, growing as the readout counts and labelled with the readout's own figures.
+- 两处前后对比的读数（Token 成本、完成一项任务的用时）旁各加一张条形图：灰色是之前，蓝色是之后，从 0 起按真实比例；切入时两根条一样长，读数往下数时蓝色的条随之缩短，标的就是读数本身的数字。
+- The two before-and-after readouts, the token cost and the time per task, each gain a bar chart beside them: grey for before and blue for after, true to scale from zero; both bars start full and the blue one shrinks as the readout counts down, labelled with the readout's own figures.
 - 配乐换成为这部片子写定的明亮钢琴曲：D 大调、约 100 BPM，和预告片同一套乐器、同一句旋律；整首一次连续演奏，节拍跨过每个切点都不断开。深色主题和另外两种候选配乐仍可从同一份源文件构建（`THEME=dark`、`MUSIC=B|C`）。
 - The score is new, written for the film: bright piano in D major at about 100 BPM, on the teaser's instruments and with its tune, played as one performance, so the beat carries on through every cut. The dark theme and the two other candidate scores still build from the same source (`THEME=dark`, `MUSIC=B|C`).
 - 预告片按新文案另行重做，见单独的 PR「feat: the teaser, rebuilt for v9」。

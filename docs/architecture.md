@@ -128,10 +128,10 @@ For stills, `scripts/teaser.sh --build zh`, then `FILM=build/teaser-zh scripts/s
   no rest, so the stillness check never meets the ride, and the motion check leaves the moving parts out, as it does
   anything the page moves apart from the camera. The s05 forks each have their own make, size, icon, name and muted
   accent, like the s09 dozen, but stand upright in rows with a fine line back to DeepSeek Harness. Where the film sets
-  a number against an earlier one (the s12 token cost, the s16 time per task), a small bar chart from `cmpHTML` sits
-  beside the readout: its axis at 0 and two faint tracks are there from the cut, and `cmpGrow` grows a grey before
-  bar and a blue after bar, true to scale, over the readout's own count, each labelled with a figure the readout
-  shows.
+  a number against an earlier one (the s12 token cost, the s16 time per task), a bar chart from `cmpHTML` sits beside
+  the readout, whole from the cut: a grey before bar and a blue after bar from one axis at 0, both full, each under
+  its label and value. Over the readout's count `cmpShrink` shrinks the after bar to its true length while its value
+  follows the readout, so the bar and the number move together.
 - Two themes come from this one page, light (the cut: `data-theme="light"` on `<html>`) and dark (`window.THEME =
   'dark'`, from `THEME=dark`). Lines, faint fills and greys are drawn in `--ink`, the theme's text colour as an r,g,b
   triplet, and shadows in `--shade` scaled by `--shk`; the light theme redefines these and the palette, and one block

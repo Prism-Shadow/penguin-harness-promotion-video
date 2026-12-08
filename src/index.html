@@ -467,23 +467,27 @@
   #expW { position: absolute; left: 434px; top: 520px; width: 0; height: 0; }
   #exp { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); }
   .pdot { position: absolute; left: 0; top: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #cfe0ff; box-shadow: 0 0 10px 3px rgba(59,124,255,.9); opacity: 0; }
-  #save { position: absolute; left: 1380px; top: 380px; padding-left: 22px; border-left: 2px solid rgba(59,124,255,.6); white-space: nowrap; }
+  #save { position: absolute; left: 1300px; top: 330px; padding-left: 22px; border-left: 2px solid rgba(59,124,255,.6); white-space: nowrap; }
   #save .k { font-size: 22px; color: var(--t3); }
   #save .v { margin-top: 2px; font-weight: 600; font-size: 64px; line-height: 1.1; letter-spacing: -.02em; color: var(--t1); }
   #save .d { margin-top: 10px; }
-  /* a before/after pair as two bars from one axis at 0, beside its readout (s12 the token cost, s16 the time per task):
-     the axis, each bar's faint track and the labels are there from the cut; the bars grow on the readout's cue, grey
-     for before and blue for after, and their values (the readout's own numbers) come in as they land */
-  .cmp { display: inline-grid; grid-template-columns: auto var(--cw, 200px) auto; gap: 6px 12px; align-items: center; font-size: 18px; white-space: nowrap; }
-  .cmp .cl { color: var(--t3); text-align: right; }
-  .cmp .ct { position: relative; height: 22px; border-left: 1.5px solid rgba(var(--ink),.3); }
-  .cmp .ct::before { content: ''; position: absolute; left: 0; right: 0; top: 5px; height: 12px; border-radius: 0 3px 3px 0; background: rgba(var(--ink),.045); }
-  .cmp .cb { position: absolute; left: 0; top: 5px; height: 12px; border-radius: 0 3px 3px 0; background: rgba(var(--ink),.24); transform-origin: 0 50%; }
-  .cmp .cb.on { background: var(--blue-hi); }
-  .cmp .cv { color: var(--t2); }
+  /* a before/after pair as two bars from one axis at 0, beside its readout (s12 the token cost, s16 the time per task),
+     each under its label and value: the whole chart is there from the cut with both bars full, grey for before and
+     blue for after; as the readout counts down, the after bar shrinks with it to its true length, and its value is
+     the readout's own number */
+  .cmp { width: var(--cw, 460px); font-size: 24px; white-space: nowrap; }
+  .cmp .ch { display: flex; align-items: baseline; gap: 14px; height: 30px; }
+  .cmp .cl { color: var(--t2); }
+  .cmp .cv { font-weight: 600; color: var(--t1); }
   .cmp .cv.on { color: var(--blue-tx); }
-  #saveCmp { display: grid; width: max-content; margin-top: 20px; }
-  #effCmp { --cw: 160px; margin-left: 28px; align-self: center; }
+  .cmp .ct { position: relative; height: 22px; margin: 6px 0 16px; border-left: 2px solid rgba(var(--ink),.4); }
+  .cmp .ct:last-child { margin-bottom: 0; }
+  .cmp .ct::before { content: ''; position: absolute; inset: 0; border-radius: 0 4px 4px 0; background: rgba(var(--ink),.05); }
+  .cmp .cb { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 0 4px 4px 0; background: rgba(var(--ink),.26); }
+  .cmp .cb.on { background: var(--blue-hi); }
+  #saveCmp { margin-top: 32px; }
+  #eff .rd { display: inline-flex; align-items: baseline; gap: 16px; }
+  #effCmp { --cw: 520px; margin-left: 40px; }
 
   /* ===== s13–s14 · a personal OS for everyone, and a wish that becomes an app ===== */
   #wallD { position: absolute; left: 192px; top: 186px; width: 1536px; height: 588px; }
@@ -515,7 +519,7 @@
   .fnode .fv { margin-left: auto; font-weight: 600; font-size: 18px; color: var(--t3); }
   .fnode .fv.up { color: var(--blue-tx); }
   .fnode .fring { position: absolute; inset: 0; border-radius: inherit; opacity: 0; box-shadow: inset 0 0 0 1px rgba(59,124,255,.8), 0 0 30px -6px rgba(1,93,252,.85); }
-  #eff { position: absolute; left: 0; right: 0; top: 724px; display: flex; justify-content: center; align-items: baseline; gap: 16px; white-space: nowrap; }
+  #eff { position: absolute; left: 0; right: 0; top: 690px; display: flex; justify-content: center; align-items: center; white-space: nowrap; }
   #eff .k { font-size: 24px; color: var(--t3); }
   #eff .v { font-weight: 600; font-size: 56px; letter-spacing: -.02em; color: var(--t1); }
   #eff .u { font-size: 24px; color: var(--t2); }
@@ -1392,11 +1396,12 @@ V:SHK
     + `<div class="ck">Agent Memory</div><div class="chips"><span>${L('客户偏好', 'Preferences')}</span><span>${L('合同条款', 'Terms')}</span><span>${L('历史工单', 'Tickets')}</span><span class="new" id="chipNew">${L('退款前先核对订单', 'Refunds: check the order first')}</span></div>`;
   $('#exp').innerHTML = `${G('lightbulb', 20, 1.8)}<span>${L('退款前先核对订单', 'Refunds: check the order first')}</span>`;
   const SAVE = [L(12480, 1760), L(7240, 1020)];
-  // [label, value as on screen, length (the before value is 1), after?]: two bars from one axis, beside a readout
-  const cmpHTML = (id, rows) => `<div class="cmp" id="${id}">${rows.map(([lab, val, w, on], k) => `<span class="cl">${lab}</span><span class="ct"><i class="cb${on ? ' on' : ''}" id="${id}B${k}" style="width:${(w * 100).toFixed(1)}%"></i></span><span class="cv num${on ? ' on' : ''}" id="${id}V${k}">${val}</span>`).join('')}</div>`;
-  const money = (v) => L('¥', '$') + v.toLocaleString('en-US');
+  // [label, after?] per bar, before first: two full bars from one axis, each under its label and value; the values
+  // start as the readout does (the after one then follows the readout in the clock, its bar in cmpShrink)
+  const cmpHTML = (id, val, rows) => `<div class="cmp" id="${id}">${rows.map(([lab, on], k) => `<div class="ch"><span class="cl">${lab}</span><span class="cv num${on ? ' on' : ''}" id="${id}V${k}">${val}</span></div><div class="ct"><i class="cb${on ? ' on' : ''}" id="${id}B${k}"></i></div>`).join('')}</div>`;
+  const money = (v) => L('¥', '$') + Math.round(v).toLocaleString('en-US');
   $('#save').innerHTML = `<div class="k">${L('每月 Token 成本', 'Token cost per month')}</div><div class="v num" id="saveV"></div><div class="d"><span class="pill blue num" style="height:40px">−42%</span></div>`
-    + cmpHTML('saveCmp', [[L('之前', 'Before'), money(SAVE[0]), 1, 0], [L('共享后', 'Shared'), money(SAVE[1]), SAVE[1] / SAVE[0], 1]]);
+    + cmpHTML('saveCmp', money(SAVE[0]), [[L('之前', 'Before'), 0], [L('共享后', 'Shared'), 1]]);
 
   // ---------- s13–s14 · personal desktops for everyone; then yours, and a wish that becomes an app ----------
   {
@@ -1501,8 +1506,8 @@ V:SHK
   $('#fnodes').innerHTML = FLOW.map(([g, n], i) => { const [x, y] = fxy(i); return `<div class="card fnode" id="fn${i}" style="left:${x - 120}px;top:${y - 40}px"><i class="fring" id="fr${i}"></i>${icon(g, 44)}<span>${n}</span><b class="fv num" id="fv${i}">v1</b></div>`; }).join('');
   const fEls = FEDGE.map((_, k) => $('#fe' + k)), fLen = fEls.map((p) => p.getTotalLength());
   const EFF = [38, 11];
-  $('#eff').innerHTML = `<span class="k">${L('完成一项任务', 'Time per task')}</span><span class="v num" id="effV"></span><span class="u">${L('分钟', 'min')}</span>`
-    + cmpHTML('effCmp', [[L('之前', 'Before'), String(EFF[0]), 1, 0], [L('进化后', 'Evolved'), String(EFF[1]), EFF[1] / EFF[0], 1]]);
+  $('#eff').innerHTML = `<span class="rd"><span class="k">${L('完成一项任务', 'Time per task')}</span><span class="v num" id="effV"></span><span class="u">${L('分钟', 'min')}</span></span>`
+    + cmpHTML('effCmp', String(EFF[0]), [[L('之前', 'Before'), 0], [L('进化后', 'Evolved'), 1]]);
 
   // ---------- s17 · three principles, three cards ----------
   const PCS = [['folder', L('以文件为中心', 'Files at the core'), L('Unix：一切皆文件', 'Unix: everything is a file')],
@@ -1668,15 +1673,10 @@ V:SHK
   const HL = (v) => ({ '--hl': v, '--hlo': v });
   const lit = (el, at, d = 0.5) => tl.fromTo(el, HL(0), { ...HL(1), duration: d, ease: 'power2.out', autoRound: false }, at);
   const unlit = (el, at, d = 0.6) => tl.fromTo(el, HL(1), { ...HL(0), duration: d, ease: 'power2.inOut', autoRound: false }, at);
-  // a before/after chart (cmpHTML) grows on its readout's count, [at, at + d]: the before bar first, to the value the
-  // readout starts from, then the after bar with the count's own easing (out3), landing as the readout does; each
-  // value comes in as its bar lands
-  const cmpGrow = (id, at, d) => {
-    tl.fromTo(`#${id}B0`, { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: 'power2.out' }, at - 0.2);
-    tl.fromTo(`#${id}V0`, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' }, at + 0.1);
-    tl.fromTo(`#${id}B1`, { scaleX: 0 }, { scaleX: 1, duration: d, ease: 'power2.out' }, at);
-    tl.fromTo(`#${id}V1`, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' }, at + d - 0.3);
-  };
+  // a before/after chart (cmpHTML) is whole from the cut, both bars full; over its readout's count, [at, at + d], the
+  // after bar shrinks to w of the before bar, its true length, with the count's own easing (out3), so the bar and the
+  // number move together and land together
+  const cmpShrink = (id, at, d, w) => tl.fromTo(`#${id}B1`, { width: '100%' }, { width: `${(w * 100).toFixed(1)}%`, duration: d, ease: 'power2.out', autoRound: false }, at);
   const pass = (el, at, hold = 0.3, out = 0.7) => { lit(el, at, 0.3); unlit(el, at + 0.3 + hold, out); };
 
   // ===== Act 1 =====
@@ -1827,7 +1827,7 @@ V:SHK
   $('#chipNew').style.opacity = 0;
   const saveT = Math.min(C('不仅节省') - 0.1, sh1 - REST - 3.2);
   lit('#save', saveT);
-  cmpGrow('saveCmp', saveT + 0.2, 1.0);   // the readout's count below
+  cmpShrink('saveCmp', saveT + 0.2, 1.0, SAVE[1] / SAVE[0]);   // over the readout's count (in the clock)
   const expT = Math.min(C('还能复用') - 0.2, sh1 - REST - 1.65), pulseT = expT + 0.9;
   lit('#core, #rapps, #shLines', expT - 0.1);
   unlit('#save', expT - 0.1);
@@ -1901,7 +1901,7 @@ V:SHK
     tl.fromTo('#fr' + i, { opacity: 1 }, { opacity: 0, duration: 0.45, ease: 'power2.inOut' }, r + c * 0.1 + 0.2);
   }));
   lit('#eff', effT);
-  cmpGrow('effCmp', effT + 0.2, 0.8);   // the readout's count below
+  cmpShrink('effCmp', effT + 0.2, 0.8, EFF[1] / EFF[0]);   // over the readout's count (in the clock)
 
   // ===== Act 4 =====
   // s17: the three principles, three cards, there from the cut; the mark passes over them as the line says the
@@ -2148,7 +2148,8 @@ V:SHK
     // s12: the monthly token cost counts down; the lesson travels from the core out to every other app
     if (t > sh0 - 0.5 && t < sh1 + 0.6) {
       const u = ease.out3(clamp((t - saveT - 0.2) / 1.0));
-      setText($('#saveV'), L('¥', '$') + Math.round(SAVE[0] + (SAVE[1] - SAVE[0]) * u).toLocaleString('en-US'));
+      const sv = money(SAVE[0] + (SAVE[1] - SAVE[0]) * u);
+      setText($('#saveV'), sv); setText($('#saveCmpV1'), sv);   // the chart's after value is the readout's number
       PULSE.forEach((k) => {
         const p = clamp((t - pulseT) / 0.45), [x, y] = rxy(k), el = $('#pd' + k), on = t >= pulseT && p < 1, e = ease.inOut(p);
         el.style.opacity = on ? '1' : '0';
@@ -2167,7 +2168,8 @@ V:SHK
         if (on) { const pt = fEls[k].getPointAtLength(fLen[k] * ease.inOut(p)); fdEls[k].style.transform = `translate(${pt.x.toFixed(1)}px, ${pt.y.toFixed(1)}px)`; }
       });
       FLOW.forEach(([, , c], i) => { const v = 1 + EVO_R.filter((r) => t >= r + c * 0.1 + 0.1).length; setText(fvEls[i], 'v' + v); fvEls[i].classList.toggle('up', v > 1); });
-      setText($('#effV'), String(Math.round(EFF[0] + (EFF[1] - EFF[0]) * ease.out3(clamp((t - effT - 0.2) / 0.8)))));
+      const ev = String(Math.round(EFF[0] + (EFF[1] - EFF[0]) * ease.out3(clamp((t - effT - 0.2) / 0.8))));
+      setText($('#effV'), ev); setText($('#effCmpV1'), ev);   // the chart's after value is the readout's number
     }
     // s19: the commands are typed and their output appears; the tool schema keeps scrolling until it goes
     if (t > cl0 - 0.5 && t < cl1 + 0.6) {
