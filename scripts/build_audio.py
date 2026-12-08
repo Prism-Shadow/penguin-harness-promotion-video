@@ -8,7 +8,8 @@ Reads src/narration-<lang>.json and assets/voice/<lang>/<id>.wav; writes
   build/<lang>/timeline.js          window.NARRATION = {segments, acts, cues, duration} for the film's timing
   dist/penguinharness-promo-<lang>.srt
 Gaps: LEAD before the first line, GAP_SOFT after a line ending in ；, GAP after other lines,
-GAP_ACT between acts, TAIL after the last line (the end card's hold). Inside a line, the pause at each
+GAP_ACT between acts, TAIL after the last line (the end card's hold); a line's optional "hold" adds that many
+seconds to the pause after it, so its picture rests longer. Inside a line, the pause at each
 comma, colon or semicolon is lengthened to at least BEAT where the voice ran the clauses together.
 --draft lays the picture out before the voice exists: every line's length is estimated from its text (DRAFT_RATE,
 fitted to the v7 recordings) and only build/<lang>/timeline.js is written, marked "draft": true; no clip is read.
@@ -108,6 +109,7 @@ for i, s in enumerate(segs):
         t = s["end"] + GAP_ACT
     else:
         t = s["end"] + (GAP_SOFT if s["sub"].rstrip().endswith("；") else GAP)
+    t += s.get("hold", 0)
 total = round(t, 3)
 
 # 3. one voice track: clips and silences through the concat demuxer (sample-exact for PCM)

@@ -5,7 +5,7 @@ One entry per version, newest first. The heading links to the films; the notes a
 
 ## [v9](https://github.com/Prism-Shadow/penguin-harness-promotion-video/releases/tag/v9) — 新的故事，新的画面 / a new story, a new look
 
-2026-12-07 · 中文 2:33.3、English 2:44.6 · [说明 / notes](docs/releases/v9.md)
+2026-12-07 · 中文 2:34.1、English 2:44.6 · [说明 / notes](docs/releases/v9.md)
 
 - 正片按新的定稿旁白重做，一句一个镜头：一套 Harness 不够用、订阅太贵，PenguinHarness 开源；为什么要做 Harness 的操作系统；个人 OS 的时代、许愿式调优与群体自进化；三条经典 OS 原则；应用市场、GitHub 与下载地址。三代演进一幕删去。画面换成石墨灰背景、一束蓝色主光和细颗粒，蓝色是唯一的强调色，停住的画面逐帧不变。
 - The main film is rebuilt on the new final narration, one shot per line: one Harness isn't enough and subscriptions cost too much, so PenguinHarness goes open source; why Harnesses need an operating system; the personal OS, Vibe Finetuning and swarm evolution; three classic-OS principles; the app market, GitHub and the address. The three generations are gone. The new look is a graphite background with one blue key light and a fine grain, blue as the only accent, and resting frames that hold still.

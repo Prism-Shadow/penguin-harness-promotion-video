@@ -10,7 +10,8 @@ the picture is timed to the voice, never the other way round. One source makes b
 src/index.html            the composition: every scene, both languages, the timing anchors
 src/glyphs.js             PenguinHarness line icons (path data)
 src/narration-zh.json     the narration lines: "sub" = subtitle text ("|" forces a subtitle break),
-src/narration-en.json     "tts" = what the voice reads, "act" = the act the line belongs to
+src/narration-en.json     "tts" = what the voice reads, "act" = the act the line belongs to,
+                          "hold" = extra seconds of pause after the line (optional)
 assets/brand|icons|market logo, workbench icons, plugin-market covers
 assets/voice/<lang>/      one WAV per narration line, the take the film uses (source material: TTS is not repeatable)
 third_party/huashu-motion the om CLI and runtime, a submodule pinned to v0.6.1
@@ -107,4 +108,6 @@ For stills, `scripts/teaser.sh --build zh`, then `FILM=build/teaser-zh scripts/s
 - The GitHub address and the download address are composition variables: `scripts/om vars src`,
   `scripts/om set siteUrl="…" src`.
 - The "Made with huashu-motion" signature stays off (`data-om-signature="off"` on `<html>`).
-- Pauses between lines are constants at the top of `scripts/build_audio.py` (`LEAD`, `GAP`, `GAP_SOFT`, `GAP_ACT`, `TAIL`).
+- Pauses between lines are constants at the top of `scripts/build_audio.py` (`LEAD`, `GAP`, `GAP_SOFT`, `GAP_ACT`, `TAIL`);
+  a line that needs a longer rest after it carries `"hold"` in its narration file (zh s03: 0.5 s, so the settled
+  email card holds about as long as in English).
