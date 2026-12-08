@@ -1,5 +1,5 @@
 #!/bin/bash
-# usage: [THEME=dark] [MUSIC=B|C] scripts/make-lang.sh [zh] [en]
+# usage: [THEME=dark] [MUSIC=B|C] scripts/make-lang.sh [en] [zh]
 # src/ and assets/ are the one source. Each language gets a project folder
 # build/<lang>/ that om renders: a copy of index.html, lang.js, its own timeline.js (scripts/build_audio.py)
 # and its own assets/sound.wav (om sound); everything else is linked back to the source and to
@@ -15,7 +15,7 @@ cd "$(dirname "$0")/.."
 for f in build/vendor/gsap.min.js build/vendor/om.js build/fonts/Inter-var.woff build/fonts/misans/misans.css; do
   [ -f "$f" ] || { echo "make-lang: $f is missing — run scripts/setup.sh first (see README)" >&2; exit 1; }
 done
-for lang in "${@:-zh en}"; do
+for lang in "${@:-en zh}"; do
   for l in $lang; do
     d=build/$l$VARIANT
     mkdir -p $d/assets

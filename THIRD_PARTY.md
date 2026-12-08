@@ -1,5 +1,7 @@
 # Third-party material
 
+English | <a href="THIRD_PARTY.zh.md">简体中文</a>
+
 This repository's own files are under the Apache License 2.0 (`LICENSE`). The film also uses the material below,
 which keeps its own terms. What may not be redistributed here is not committed: `scripts/setup.sh` fetches it at
 render time and checks it against `scripts/assets.sha256`.

@@ -1,0 +1,88 @@
+# 影片是怎么构成的
+
+<a href="architecture.md">English</a> | 简体中文
+
+影片是用代码写成的。`src/index.html` 是一个 [huashu-motion](https://github.com/alchaincyf/huashu-motion) 场景（HTML、CSS 和 GSAP），由无头 Chrome 逐帧渲染。配音是每句旁白一个 TTS 片段，画面按配音定时，从不反过来。一份源文件做出两个语言版本。
+
+## 源文件
+
+```
+src/index.html            场景：所有镜头、两种语言、定时锚点
+src/glyphs.js             PenguinHarness 线条图标（路径数据）
+src/narration-zh.json     旁白："sub" 是字幕文字（"|" 强制断开字幕），
+src/narration-en.json     "tts" 是配音朗读的文字，"act" 是这句所属的幕，
+                          "hold" 是这句之后额外停顿的秒数（可选）
+assets/brand|icons|market logo、工作台图标、插件市场封面
+assets/voice/<lang>/      每句旁白一个 WAV，即影片所用的那一条录音（属于源素材：TTS 无法重复生成同样的结果）
+third_party/huashu-motion om 命令行工具和运行时，子模块，固定在 v0.6.1
+```
+
+## 从源文件到成片
+
+`make setup` 恢复仓库不带的文件（`scripts/setup.sh`）：GSAP 和 om 运行时放进 `build/vendor/`，Inter 和 MiSans 放进 `build/fonts/`，每个文件都按 `scripts/assets.sha256` 校验；运动检查所需的 numpy 和 OpenCV 装进 `.venv/`。缺了任何东西，它都会停下并给出提示。Chrome、Chromium、Edge 和 Playwright 的 Chromium 会被自动找到；否则把 `OM_CHROME` 设为可执行文件的路径。
+
+`make render` 对每种语言运行下面这些步骤；只需要其中一部分时，可以逐条运行。`make build` 在画面之前停下。
+
+```sh
+python3 scripts/build_audio.py --lang zh   # build/audio/zh/voice.wav、build/zh/timeline.js、dist/penguinharness-promo-zh.srt
+scripts/make-lang.sh zh                    # build/zh/：index.html、lang.js，以及指回 src/ 和 assets/ 的链接
+scripts/om sound build/zh                  # build/zh/assets/sound.wav，演奏出的配乐
+scripts/om render build/zh                 # build/zh/out/*.mp4，画面和配乐，没有人声
+scripts/finalize.sh zh                     # 人声叠在避让过的配乐上，-16 LUFS，然后输出两个 MP4
+```
+
+只改画面时只需要后四步；片段或旁白的时间变了，以及每个全新的克隆里第一次，需要再运行 `build_audio.py`。
+
+`build_audio.py --draft` 在还没有配音时先排出画面：它按文字估算每句的长度，只写出 `build/<lang>/timeline.js`，标记为 `"draft": true`，没有人声，也没有字幕文件。用它给新写或改写的句子排出大致的画面，录好片段后去掉这个参数再构建一次，并在渲染之前按真实的配音检查时间。
+
+结果是 `dist/penguinharness-promo-<lang>.mp4`（1080p，H.264 + AAC）、`-<lang>-720p.mp4` 和 `.srt`。`build/` 和 `dist/` 里的一切都可以删掉，脚本会重新生成。
+
+两个开关可以从同一份源文件构建正式版本的变体（`scripts/variant.sh`）：`THEME=dark` 是深色主题，`MUSIC=B|C` 是另外两种候选配乐之一。设置了任何一个，`make-lang.sh`、`build.sh`、`render.sh` 和 `finalize.sh` 就在 `build/<lang>-dark/`（或 `-music-B` 等）里工作，并写出 `dist/penguinharness-promo-<lang>-dark.mp4`；变体与它的语言共用人声和时间轴。候选配乐不需要单独的画面：
+
+```sh
+THEME=dark scripts/render.sh zh                         # dist/penguinharness-promo-zh-dark.mp4 和 -720p
+MUSIC=B scripts/build.sh zh                             # build/zh-music-B/assets/sound.wav
+MUSIC=B scripts/finalize.sh zh build/zh/out/<render>.mp4   # 正式版本的画面配上配乐 B：dist/penguinharness-promo-zh-music-B.mp4
+```
+
+## 预告片
+
+`make teaser` 把 15 秒预告片渲染到 `dist/penguinharness-teaser-<lang>.mp4`（`scripts/teaser.sh`）。它是一个独立的场景，与正片只共用 logo、字体和工具：
+
+```
+src/teaser/scene.js       画面：DOM 里的产品级元素，每个样式都是时间的函数
+src/teaser/index.html     它们在两种主题下的样式、标识、片尾和音效，排在 96 BPM、24 拍的网格上
+src/teaser/music/         配乐：A.abc 是预告片的配乐；v8.abc 是它在 v9 之前用的管弦配乐；B.abc 和 C.abc 是另外两种候选
+src/teaser/narration.json 每种语言的五句配音，以及每句开始的时间
+assets/voice/teaser/      它的录音
+```
+
+它用产品本身做成的画面来讲。一个仿照真实聊天页面的 Harness 窗口接下代码、运营和邮件：代码写好了，看板安静地出了错，邮件在侧栏里失败，窗口其余部分略微退后，让失败的卡片成为唯一要看的东西。垂域 AI 订阅落在它周围，每张带月费，每月合计涨过预算。PenguinHarness 淡入，在配乐的重拍上落在正中，一次下载在开源的提示旁完成。订阅收缩成统一的应用方块，排进标识下方的同一个平台，平台变成底栏。一张 Token 账单：同样的每月合计回落到预算线以下，由红变蓝。一个应用离开底栏，落成评测中心里它那张评测卡片的标题，卡片在账单的框里成形：v1 到 v4 四根版本柱依次升起，得分一个比一个高（62、74、85、93），最新的一根亮成蓝色。卡片和底栏淡去，标识从底栏升起，成为片尾。
+
+节奏平稳：每个动作都缓入缓出、不回弹，同时动的东西很少，每个焦点状态（失败的卡片、合计、标识、下载、平台、账单、图表、片尾）在下一个动作之前停住约 0.6 秒。画面风格是正片的浅色主题：暖调米白的房间，一束很淡的蓝色主光跟着焦点物体，固定的颗粒，带细描边和柔和层叠阴影的白色窗口，近黑色的文字，其中的灰色对比度保持在 WCAG AA 或以上。每个镜头里 1.5% 的缓慢推进在下一个大动作之下缓缓退回（底栏不动），一道缓慢的光扫过片尾的名字。退后的部分只轻微压暗到约 90% 并加模糊，所以画面保持明亮。蓝色是唯一的强调色，红色只标失败和超出预算的合计。`THEME=dark` 用它的深色主题渲染同一个场景：石墨灰的房间，一束品牌蓝的柔和主光。深色的取值是 index.html 的基础样式；浅色的取值是其后的一个 `#film.light` 块，它取用正片的浅色 token（房间、文字的灰色、细线、阴影、蓝色和红色），scene.js 为每种主题各存一套配色，所以两种主题之间、两部片子之间都不会走样。除填充和光以外，一切都留在 x 120–1800、y 90–990 之内，运动中和推进下也一样。方块只有四种尺寸：64、96、144 和 208 px。标识（方块加名字）是同一个元素（`#mark`），只移动和缩放，所以它落下时、在平台头部、在底栏上和在片尾看起来都一样。缓慢移动或缩放的卡片和文字放在各自的合成层上（`will-change: transform`），所以它们平滑滑动，不会跳到整像素。标识是例外：它从底栏缩放到片尾，按某一尺寸绘制的层会变虚。
+
+配乐是 `src/teaser/music/A.abc`：D 大调、100 BPM 的轻快钢琴与拨弦，没有持续低音铺底和上升音效。它是人声下的铺底：一句旁白播放时只有轻柔的和弦、贝斯和轻拍，旋律只在没人说话的地方进来，作为进入重拍的弱起，以及最后一个词之后的片尾。构建时把它放进 index.html 的配乐块；`MUSIC=v8`、`B` 或 `C` 则放入对应的配乐。A、B 和 C 标出重拍和片尾（`!mark:hit!`、`!mark:land!`），om 据此调整速度，让它们的强拍落在那里；音效从正在播放的配乐取调性和速度（它的 `K:` 和 `Q:`），所以有音高的音效留在它的和弦里。非默认的主题或配乐会给构建和成片加一个标签：`THEME=dark MUSIC=v8 scripts/teaser.sh zh` 生成 `dist/penguinharness-teaser-zh-dark-music-v8.mp4`。
+
+构建把配乐和音效渲染成两条分轨（`window.STEM = 'music'` 只播放配乐，`--music off` 只播放音效），再自己把它们混在人声下面。一句旁白播放时，从它第一个词之前一点到最后一个词之后一点，以及跨过不足 0.45 秒的间隙，音乐再降 11 dB 并挖掉 1–4 kHz，音效降 9 dB，各自在 50 毫秒内完成，并一直保持到这句结束；所以每句旁白都比音乐高约 25 dB 或更多（按这句的 LUFS 计）。没人说话的地方，音乐仍然远低于人声的电平，重拍、提示音和钟声在它下面起衬托作用。然后整个混音拉到 -16 LUFS，让人声承担响度。
+
+要截静帧，先运行 `scripts/teaser.sh --build zh`，再运行 `FILM=build/teaser-zh scripts/stills.sh <tag> 0,2.5,5`。
+
+## 修改场景
+
+- `src/index.html` 是唯一编辑场景的地方。`scripts/make-lang.sh` 把它复制到 `build/<lang>/`，并附上设置 `window.LANG` 的 `lang.js`。在 `index.html` 里，每一处画面文字都写成 `L(zh, en)`，`CMAP` 把每个中文定时锚点映射到在同一时刻出现的英文短语。英文版去掉 50 元 Token 那一句（`#note`）。
+- 每个场景是一个 `<section class="scene">`，一拍一个，按影片顺序排列：`#scPelican` 幽灵年份和鹈鹕，先画出来再骑起来，`#scOne` 一个 Harness 接下越来越多的事、把运营和邮件做错，`#scSubs` 一堆 AI 订阅，`#scWave` 改造 Harness 的浪潮，`#scHero` 揭晓，`#scAsk` 提问，`#scApps` Harness 应用，`#scUnify` 许多 Harness 争抢机器、一个 OS 来构建和进化它们，`#scSched` OS 调度的东西（模型 Token 和 Agent Memory），`#scShare` 应用共享资源和知识，`#scPersonal` 每个人自己的 OS 和许愿式编程，`#scRSI` 许愿式调优，从茅草小屋到摩天大厦，`#scFlow` 应用连成一条群体自进化的工作流，`#scCore` 三条原则，`#scArch` 文件与存算分离，`#scCli` CLI 对比一堆工具定义，`#scLoop` RSI 循环和它的算法，`#scMarket` 应用市场，`#scLocal` 本地 Harness OS，`#scStars` GitHub Star，`#scSite` 下载页，`#scEnd` 片尾。`shot()` 给每个场景加一个 `scene:<name>` 时间轴标签，studio（`scripts/om studio build/zh`）用它给场景命名；studio 编辑的是 `build/zh/index.html`，所以要在 `scripts/make-lang.sh` 覆盖它之前，把改动搬回 `src/index.html`。
+- 页面加载后，`window.SHOTS` 以 `{name, start, end, move}` 列出每个镜头，供审阅工具使用：每个镜头中间和停住段的静帧，静止检查的段落（`tests/jitter-<lang>.txt`），以及运动检查所测的镜头运动（`move`，从镜头开始出现到推进结束）。
+- 两个镜头从不同时出现在画面上。在切点，镜头在 `OUT`（0.3 秒，带轻微的推进和模糊）内淡出到空舞台，下一个镜头这时（`gone`）才开始出现，在 `IN`（0.45 秒）内淡入；切点的位置不变，所以它之前的停住段、人声和字幕都不变。鹈鹕的退场是它的光带扫走。`tests/cuts.sh`（`make test` 的一部分）逐帧走过，只要有一帧出现两个场景就报错。
+- 先有画面，再标出旁白讲到的部分。镜头的每一部分从切点起就以满亮度在画面上，镜头的进场就是它的出现；没有任何东西被压暗来强调重点。旁白讲到某一部分时，`lit(el, t)` 标出它，旁白转到别处时 `unlit(el, t)` 移走标记，所以同一时刻只有一部分带着标记；`pass(el, t)` 短暂地标出一部分，用于一起讲到的一串部分（十几个 Harness、各种算法、工作流的各列、文件）。标记是时间轴在 0 和 1 之间移动、样式表读取的两个数：`--hlo` 用在表面上（窗口、卡片、方块、模块或封面），画出一圈蓝色描边和略向下的柔和蓝光，像这部分被托起，用在面板上则是一层很淡的蓝色；`--hl` 会继承，它把这部分的标签、读数或连线变成强调色，并在这部分只是一层包装时（应用的方块、市场封面、笔记本屏幕的光）把标记传给里面的表面。标记只改变颜色：它既不移动也不缩放文字，而且每个标记都在它所在镜头的停住段之前就位。只有出现本身就是内容的地方，东西才随旁白出现：鹈鹕被画出来、订阅堆起来、改造版散开、标识落下、小屋长成高楼、Star 数，以及镜头内部十几个 Harness 飞进的那扇 Harness OS 窗口和一句愿望装好的应用。运动本身就是重点的地方，画面是完整的，增长的是一种状态：s02 里队列被淹没，负载冲进红色，正在处理的工作停滞；s09 里十几个各不相同的 Harness 以不同角度散落，争抢同一条共用的算力条。s01 的鹈鹕画完就骑起来（曲柄、腿、辐条、车座上的起伏和轻微的前移，全部由 `OM.clock` 里的时间驱动），一直骑进光带扫走；这个镜头没有停住段，所以静止检查碰不到这段骑行，运动检查也把运动的部件排除在外，就像它排除页面在镜头运动之外移动的任何东西一样。s05 的改造版各有自己的样式、大小、图标、名字和低饱和的强调色，与 s09 的那十几个一样，但端正地排成几行，各有一条细线连回 DeepSeek Harness。影片把一个数字与早先的数字对比的地方（s12 的 Token 成本、s16 完成一项任务的用时），读数旁有一张由 `cmpHTML` 生成的条形图，从切点起就完整在画面上：灰色的之前条和蓝色的之后条从同一条 0 坐标轴出发，都是满的，各自在标签和数值下方。读数往下数的过程中，`cmpShrink` 把之后条缩到它的真实长度，数值跟着读数走，所以条和数字一起变化。
+- 这一个页面做出两种主题：浅色（正式版本：`<html>` 上的 `data-theme="light"`）和深色（`window.THEME = 'dark'`，来自 `THEME=dark`）。线条、淡的填充和灰色用 `--ink` 绘制，它是主题的文字颜色，写成 r,g,b 三元组；阴影用 `--shade`，按 `--shk` 缩放；浅色主题重新定义这些变量和配色，样式表末尾的一个块覆盖那些自带颜色的规则（窗口和方块的填充、笔记本、桌面、发送按钮）。脚本里以 SVG 属性给出的颜色使用 `INK` 和 `HI`，主光在浅色舞台上只有 30% 的强度。终端（`.keep-dark`）在浅色主题里保留深色配色。浅色主题里的文字对白色的对比度至少 4.5:1；`--t3` 是最淡的一档。
+- 配乐是为这部影片用 ABC 写定的，放在脚本之前的 `om-score` 块里；由 huashu-motion 演奏（`om sound`）。D 大调、约 100 BPM 的明亮钢琴曲，与预告片同一个调、同一套乐器（钢琴的旋律与和弦、拨弦琶音、钟琴、贝斯、流行鼓组的底鼓、拍手和镲，加一把沙锤），用的是它的旋律。整首是一次演奏，所以节拍跨过每个切点都不断开：它的 `!mark:name!` 落在画面上（开场、揭晓和片尾来自 `OM.music` 的 `marks`，幕的转换 `personal-os`、`principles` 和 `market` 来自它们的场景标签），om 在两个标记之间弯曲速度来对齐，两个版本里都最多 3%（`om sound` 打印每一段的拉伸）。英文版中段更长：以 `%en: ` 开头的配乐行带着它多出的五个小节，`make-lang.sh` 在英文副本里保留这些行，在中文副本里把它们变成注释。`OM.music` 把配乐的速度和调性告诉 om，所以有音高的音效（揭晓和片尾的钟声）落在 D 调上；音效用干净的音色组，与预告片一样。`window.MUSIC`（`MUSIC=B|C`）改为播放 `SCORES` 里另外两种候选之一，按时间轴合成（`make-lang.sh` 从这些副本里去掉写定的配乐）：B 是合成器流行律动（118 BPM，C 大调），C 是以马林巴和钟琴领奏的原声风格（108 BPM，G 大调）。合成的配乐让每个场景的小节从它的切点开始，所以节拍在切点处会弯曲，最多 0.12–0.15 秒。
+- s18–s20 各有一个标题（`.kick`，位于左上角 220, 84，40 px），用这句旁白自己的说法写出这条原则，编号与 s17 的卡片一致。
+- 画面上进化的是应用，每个应用是一个 Harness，有自己的版本号。OS 是它们运行、共享和被调度的地方；它自己没有版本。
+- 时间锚定在人声上：`S('s07')` 是 s07 这句开始的时刻，`F('s09', 0.45)` 是这句进行到某个比例的时刻，`C('统一所有')` 是包含这个短语的那条字幕开始的时刻。重录一句，它的画面会在两种语言里跟着它移动。
+- 背景是静止的：暖调米白（深色主题里是石墨灰），每个场景一束蓝色主光（`#<scene>-key`），以及一块只绘制一次的固定颗粒图块，所以停住的镜头逐帧像素一致。随时间变化的东西（打字、计数器、仪表、移动的圆点和字幕）在文件末尾附近的 `OM.clock(...)` 里绘制，它只在数值真正变化时才改动页面。`tests/jitter.sh` 仍然设置 `window.FREEZE_BG` 和 `window.NO_TWINKLE`；影片已经不再读取它们。
+- 每个镜头都缓慢推进，并在切点之前至少 `REST`（1.2 秒）停住，镜头里的每个动作也在那之前落定，所以每个镜头的最后一段是静止的。
+- 镜头运动是每个场景里的两层包装：`#<scene>-cam`（进场：缩放 0.965 → 1，y 18 → 0）和 `#<scene>-push`（缓慢推进）。两层都是合成层（`will-change: transform`）：它们的文字只绘制一次，由合成器缩放，所以平滑滑动，而不是在每个新的比例上对齐到像素网格；进场的 y 也不取整到整像素。推进从 1/1.03 推到缩放 1，所以停住的画面就是这一层自己的位图，从不是放大过的。`tests/motion.sh` 测量它（`make test` 的一部分）：它无损截取每个镜头运动的每一帧，逐帧跟踪文字（OpenCV，在 `make setup` 建好的 `.venv/` 里），偏离平滑路径局部超过 0.1 px 或整帧超过 0.4 px 就报错。
+- 版式在同一套网格上：外边距 120 px，12 列、每列 118 px、栏间距 24 px，标题行在 84 和 124，内容底线在 880，字幕线在 966（`scripts/guides.sh` 把它画在静帧上）。
+- GitHub 地址和下载地址是场景变量：`scripts/om vars src`、`scripts/om set siteUrl="…" src`。
+- "Made with huashu-motion" 署名保持关闭（`<html>` 上的 `data-om-signature="off"`）。
+- 句与句之间的停顿是 `scripts/build_audio.py` 开头的常量（`LEAD`、`GAP`、`GAP_SOFT`、`GAP_ACT`、`TAIL`）；需要在之后停得更久的句子，在它的旁白文件里写 `"hold"`（中文 s03：0.5 秒，让落定的邮件卡片停留的时间与英文版差不多）。

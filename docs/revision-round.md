@@ -1,5 +1,7 @@
 # A revision round in detail
 
+English | <a href="revision-round.zh.md">简体中文</a>
+
 The steps of a round are in [CONTRIBUTING.md](../CONTRIBUTING.md). This page has the commands behind three of them.
 
 ## Re-record a line
@@ -44,7 +46,7 @@ tests/sync.sh build/audio/zh/voice.wav 49.9 122.8   # voice onset against subtit
 python3 tests/offset.py dist/penguinharness-promo-zh.mp4 build/audio/zh/voice.wav 49.9   # final mix vs voice track, in ms
 
 FILM=build/zh scripts/guides.sh zh-guides 2.5,18.5,42   # stills with the layout grid drawn over them
-FILM=build/en scripts/stills.sh en-check 12,30.5   # stills straight from a language folder (default build/zh)
+FILM=build/zh scripts/stills.sh zh-check 12,30.5   # stills straight from a language folder (default build/en)
 scripts/sheet.sh dist/penguinharness-promo-zh.mp4 build/review/sheet-zh 2.5 6 320   # contact sheets of a render
 scripts/review-shots.sh r5 zh "41.5 88" 60     # frames of changed shots from the render
 scripts/strip.sh dist/penguinharness-promo-zh.mp4 88 2 10 build/review/strip.png   # a strip of frames from 88 s, 2 s at 10 fps
@@ -74,7 +76,9 @@ in `scripts/variant.sh` and `src/index.html` (`LIGHT`, and the `OM.music` call f
    <merge commit>` prints nothing.
 3. Tag the merge commit and publish the release. `make release` gives the films in `dist/` their release names and
    prints the `gh release create` command, which uploads them with `docs/releases/vN.md` as the release notes; run it with
-   a short title filled in.
+   a short title filled in. The notes are the English `vN.md`; the line at their top links to the Chinese twin
+   `docs/releases/vN.zh.md` on `main`, so the release page stays bilingual through that link, and `make release` stops
+   if either file is missing.
 
 ```sh
 git switch main && git pull

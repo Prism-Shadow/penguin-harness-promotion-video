@@ -1,5 +1,5 @@
 #!/bin/bash
-# usage: [THEME=dark] [MUSIC=B|C] scripts/finalize.sh zh|en [render.mp4]
+# usage: [THEME=dark] [MUSIC=B|C] scripts/finalize.sh en|zh [render.mp4]
 # Mixes the voiceover over the film's music (ducked under the voice), normalises the mix to -16 LUFS / -1.5 dBTP,
 # and writes dist/penguinharness-promo-$lang.mp4 (1080p, H.264 + AAC, yuv420p, faststart) and a 720p preview.
 # For a variant (scripts/variant.sh) the music is its folder's and the files are named after it; MUSIC=B over the
@@ -7,7 +7,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 . scripts/variant.sh
-lang=${1:-zh}; v=$VARIANT; render=${2:-$(ls -t build/$lang$v/out/*.mp4 | head -1)}
+lang=${1:-en}; v=$VARIANT; render=${2:-$(ls -t build/$lang$v/out/*.mp4 | head -1)}
 mkdir -p dist build/audio/$lang/tmp
 echo "picture  $render"
 # 1. voice over a ducked bed: the bed sits ~15 dB under the voice and dips further while a line is spoken.
