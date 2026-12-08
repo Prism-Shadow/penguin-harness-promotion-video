@@ -378,17 +378,19 @@ window.TeaserScene = function (world, lockup, B, EN) {
 
     // ---- the app leaves the dock and climbs, better twice, and keeps rising ----
     {
-      const up = at(t, START - 0.1, 0.24) * (1 - at(t, IN, 0.22));
+      const up = at(t, GO + 0.05, 0.3) * (1 - at(t, IN, 0.22));      // the scene forms while the app is still in the air
       put(E.evo, 960, 540, { o: up });
-      const x = climb(t);
+      const x = climb(t), xe = Math.max(x, X0 + 260 * at(t, GO + 0.1, 0.45, quint));   // the first stretch is drawn before the app lands on it
       if (up > 0) {
-        const d = curvePath(x); E.eline.setAttribute('d', d); E.eglow.setAttribute('d', d);
-        E.efill.setAttribute('d', `${d}L${x.toFixed(1)} 850L${X0} 850Z`); E.emg.setAttribute('x1', (x - 420).toFixed(1)); E.emg.setAttribute('x2', x.toFixed(1));   // the fill fades out toward the app
+        const d = xe - X0 < 1 ? '' : curvePath(xe); E.eline.setAttribute('d', d); E.eglow.setAttribute('d', d);
+        E.efill.setAttribute('d', d && `${d}L${xe.toFixed(1)} 850L${X0} 850Z`); E.emg.setAttribute('x1', (xe - 420).toFixed(1)); E.emg.setAttribute('x2', xe.toFixed(1));   // the fill fades out toward its end
         // where it is heading: a short dotted line on from the app, kept inside the safe area
         const sl = (rise(x + 1) - rise(x - 1)) / 2, n = Math.hypot(1, sl), r0 = 0.62 * appSize(t), sx = x + r0 / n, sy = rise(x) + (r0 * sl) / n;
         const room = Math.min((SAFE.r - 10 - sx) * n, ((sy - SAFE.t - 10) * n) / -sl), len = Math.max(0, Math.min(110, room)) * at(t, TOP - 0.2, 0.5, quint);
         E.enext.setAttribute('d', len < 2 ? '' : `M${sx.toFixed(1)} ${sy.toFixed(1)}l${(len / n).toFixed(1)} ${((len * sl) / n).toFixed(1)}`);
-        E.egrid.style.opacity = (0.9 * at(t, START, 0.4)).toFixed(3);
+        // the grid draws in from the left while the app flies, bottom line first, a little brighter until the climb is under way
+        E.egrid.setAttribute('d', [780, 630, 480, 330].map((y, k) => `M200 ${y}H${(200 + 1520 * at(t, GO + 0.05 + 0.06 * k, 0.5, quint)).toFixed(1)}`).join(''));
+        E.egrid.style.stroke = `rgba(255,255,255,${(0.054 + 0.05 * (1 - at(t, START + 0.1, 0.5))).toFixed(3)})`;
       }
       const lv = BETTER.filter((b) => t >= b).length, gather = at(t, IN, 0.3);
       BETTER.forEach((b, k) => {                                     // the version it has left behind
@@ -400,7 +402,7 @@ window.TeaserScene = function (world, lockup, B, EN) {
         const out = at(t, GO, START - GO + 0.04), slot = ORDER[EVOLVES], fx = D.slot(slot);
         const from = lv ? BETTER[lv - 1] : START, pop = lv ? Math.sin(Math.PI * clamp((t - from) / 0.3)) * 0.1 : 0;
         const size = appSize(t);
-        const sz = lerp(SIZE.s, size, quint(out)) * (1 + pop), ax = lerp(fx, x, inOut(out)), ay = lerp(DOCK.y, rise(x), inOut(out)) - 120 * Math.sin(Math.PI * out);
+        const sz = lerp(SIZE.s, size, inOut(out)) * (1 + pop), ax = lerp(fx, x, inOut(out)), ay = lerp(DOCK.y, rise(x), inOut(out)) - 120 * Math.sin(Math.PI * out);
         const gx = lerp(ax, D.tile, gather), gy = lerp(ay, DOCK.y, gather), gs = sz * lerp(1, 0.25, gather);
         put(E.app, gx, gy, { s: gs / SIZE.xl, o: 1 - at(t, IN + 0.18, 0.12), depth: 1 - gather });
         E.faces.forEach((f, k) => show(f, k === lv ? 1 : k === lv - 1 ? 1 - at(t, from, 0.08) : 0));
@@ -415,7 +417,7 @@ window.TeaserScene = function (world, lockup, B, EN) {
 
     // ---- the key light follows the focal object; the end card ----
     {
-      const evo = at(t, START, 0.6) * (1 - at(t, IN, 0.4)), ax = climb(t), ay = rise(ax);
+      const evo = at(t, GO + 0.1, 0.7) * (1 - at(t, IN, 0.4)), ax = climb(t), ay = rise(ax);   // the light goes with the app as it flies
       const kx = lerp(960, lerp(960, ax, 0.6), evo), ky = lerp(lerp(lerp(540, 470, at(t, DIM, 0.4)), 520, at(t, LIFT, 0.4)), lerp(540, ay, 0.6), evo);
       const flare = t >= HIT ? 0.45 * Math.exp(-(t - HIT) / 0.6) : 0, ko = 0.5 + 0.15 * at(t, DIM, 0.3) + flare + 0.1 * at(t, GROW, 0.4);
       const kyy = lerp(ky, END[1] + 20, at(t, GROW, LAND - GROW));
