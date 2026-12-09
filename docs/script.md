@@ -35,7 +35,7 @@ Twenty lines, one shot each, in five sections. The voice is DeepSeek TTS `stella
 | id | Line |
 |---|---|
 | s10 | Not good enough yet? How do you tune it? In the spirit of LlamaFactory, PenguinHarness makes dozens of evolution algorithms work out of the box. |
-| s11 | That brings you Vibe Finetuning: say what you want, and for under two dollars, your agent keeps getting better. |
+| s11 | This opens the age of Vibe Finetuning: name your goal, and for under two dollars, an evolved DeepSeek outperforms GPT. |
 | s12 | Better still, agents in the OS combine into workflows and evolve together as a swarm. |
 
 ### 03 Customise (s13–s16)
@@ -43,8 +43,8 @@ Twenty lines, one shot each, in five sections. The voice is DeepSeek TTS `stella
 | id | Line |
 |---|---|
 | s13 | Want an app of your own? How do you build it? PenguinHarness takes everyone into the age of the personal OS. |
-| s14 | Here, anyone can become the Tim Cook of their own OS: Vibe Coding turns any idea into a small app. |
-| s15 | Add one small app after another, and build a personal OS that's all yours, from a shed to a skyscraper. |
+| s14 | Here, anyone can become the Tim Cook of their own OS: Vibe Coding turns any idea into a mini app. |
+| s15 | Add one mini app after another, and build a personal OS that's all yours, from a shed to a skyscraper. |
 | s16 | And just like iOS has the App Store, your apps go to the official app market in one click. |
 
 ### Close (s17–s20)
@@ -65,16 +65,15 @@ not read as the letters I-T; the subtitle is the line above. The English cut has
 |---|---|---|
 | s03 question cards, s05 / s10 / s13 title cards | 怎么管理？ / 怎么调优？ / 怎么定制？ | How do you manage it? / How do you tune it? / How do you make it your own? |
 | Section label, s05–s16 | 01 怎么管理？ / 02 怎么调优？ / 03 怎么定制？ | 01 Manage / 02 Tune / 03 Customise |
+| s11 wish bar and chart | 许愿式调优: 目标：合同到期提醒一条不漏; bars DeepSeek v1–v4, a grey GPT reference line, < $2; no scores printed | Vibe Finetuning: Goal: never miss a contract renewal; the same chart |
 | s17 answer cards | 统一管理 更省钱 / 自我进化 调优更轻松 / 应用定制 想象力无限 | Unified management: Cheaper / Self-evolution: Easy tuning / Custom apps: Limitless imagination |
 
 ## Teasers
 
-Three teasers, one per question, each opening on the same hook and closing on the name. The voice is `stella`.
-
-Hook: DeepSeek Harness set off a wave. Every piece of software is becoming agent software.
+Three teasers, one per question, each opening straight on its question and closing on the name. The voice is `stella`.
 
 | Teaser | Question | Answer | Close |
 |---|---|---|---|
 | T1 Manage | More and more agents. How do you manage them? | One Harness OS runs them all, sharing resources and memory, for less. | This is PenguinHarness. |
 | T2 Tune | Agent not good enough? How do you tune it? | Say what you want, and it evolves on its own: under two dollars, better every run. | This is PenguinHarness. |
-| T3 Customise | Want an app of your own? How do you build it? | Vibe Coding makes your own small apps: imagination without limits. | This is PenguinHarness. |
+| T3 Customise | Want an app of your own? How do you build it? | Vibe Coding makes your own mini apps: imagination without limits. | This is PenguinHarness. |

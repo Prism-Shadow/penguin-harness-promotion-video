@@ -41,6 +41,9 @@ scripts/finalize.sh zh                     # voice over the ducked score, -16 LU
 A picture-only change needs only the last four steps; `build_audio.py` is needed again when a clip or the
 narration's timing changes, and once in every fresh clone.
 
+`finalize.sh` brings the score and the effects in 15 dB down and ducks them further while a line is spoken, so each
+line stands about 28 dB above them (median per line, LUFS; at least about 20 dB), then levels the mix to -16 LUFS.
+
 `build_audio.py --draft` lays the picture out before the voice exists: it estimates every line's length from its text
 and writes only `build/<lang>/timeline.js`, marked `"draft": true`, with no voice and no subtitles file. Use it to block
 out new or rewritten lines, then build again without it once the clips are recorded, and check the timing on the real
@@ -133,9 +136,9 @@ For stills, `scripts/teaser.sh --build zh`, then `FILM=build/teaser-zh scripts/s
   card of 01, `#scOne` one Harness getting the operations and the email wrong, `#scUnify` a dozen Harnesses fighting
   over the machine and running up the bill, then one Harness OS to manage them, `#scSched` what the OS schedules
   (model Token and Agent memory), `#scShare` apps sharing resources and knowledge, `#scSec2` the title card of 02,
-  `#scRSI` dozens of evolution algorithms in the spirit of LlamaFactory, `#scWish` wish-style tuning and the eval scores
-  of four versions, `#scFlow` apps joined into a workflow that evolves as a swarm, `#scSec3` the title card of 03,
-  `#scPersonal` everyone's own OS and wish-style programming, `#scBuild` small apps installed one after another while
+  `#scRSI` dozens of evolution algorithms in the spirit of LlamaFactory, `#scWish` wish-style tuning and DeepSeek
+  versions rising past a GPT line, `#scFlow` apps joined into a workflow that evolves as a swarm, `#scSec3` the title card of 03,
+  `#scPersonal` everyone's own OS and wish-style programming, `#scBuild` mini apps installed one after another while
   a hut grows into a skyscraper, `#scMarket` the app market, `#scAnswers` the three cards turning to their answers,
   `#scStars` the GitHub stars, `#scSite` the download page, `#scEnd` the end card. `shot()` puts a `scene:<name>` timeline label on each, which names it in the
   studio (`scripts/om studio build/zh`); the studio edits `build/zh/index.html`, so carry its changes back to
@@ -151,14 +154,14 @@ For stills, `scripts/teaser.sh --build zh`, then `FILM=build/teaser-zh scripts/s
   cut, and the camera's entrance is its arrival; nothing is darkened to make a point. As the narration reaches a part,
   `lit(el, t)` marks it and `unlit(el, t)` takes the mark away when the narration moves on, so one part carries it at a
   time; `pass(el, t)` marks a part for a moment, for a run of parts named together (the dozen Harnesses, the
-  algorithms, the workflow's columns, the small apps). The mark is two numbers the timeline moves between 0 and 1 and the
+  algorithms, the workflow's columns, the mini apps). The mark is two numbers the timeline moves between 0 and 1 and the
   stylesheet reads: `--hlo`, on a surface (a window, card, tile, module or cover), draws a blue edge and a soft blue
   glow dropped a little below it, as if the part were lifted, and on a pane a faint blue wash; `--hl`, which inherits,
   turns the part's label, readout or line to the accent and passes the mark to a child surface where the part is a
   wrapper (an app's tile, a market cover, a question card's face). The mark only colours: it neither moves nor
   scales text, and every one is in place before its shot's resting stretch. Things still arrive on their cue only
   where the arriving is the content: the pelican drawn, the forks spreading, the question cards landing, the mark
-  landing, the algorithm modules clicking in, the version bars rising, the small apps and the buildings going up, the
+  landing, the algorithm modules clicking in, the version bars rising, the mini apps and the buildings going up, the
   star count, and inside a shot the Harness OS window the dozen Harnesses fly into and the app a wish assembles. Where
   the motion is the point, the picture is whole and what grows is a state: in s05 the queue floods, the load runs into
   the red and the work in progress stalls; in s06 a dozen unlike Harnesses, scattered at odd angles, fight over one
@@ -186,7 +189,7 @@ For stills, `scripts/teaser.sh --build zh`, then `FILM=build/teaser-zh scripts/s
   and om bends the tempo between two marks to fit, by at most 3 % in either cut (`om sound` prints each stretch). The
   section-03 title card has no mark of its own: no tempo fits both cuts within 3 % with one there, so the breakdown
   simply starts on the bar after it. The English cut is longer in the middle: score lines that start `%en: ` carry its
-  five extra bars, kept by `make-lang.sh` in the English copy and comments in the Chinese one (`%zh: ` would do the
+  four extra bars, kept by `make-lang.sh` in the English copy and comments in the Chinese one (`%zh: ` would do the
   same for Chinese-only bars). `OM.music` gives om the score's tempo and key,
   so the effects with a pitch (the chime on the reveal and the end card) sit in D; the effects use the clean kit, as in
   the teaser. `window.MUSIC` (`MUSIC=B|C`) plays one of the two other candidates from `SCORES` instead, synthesized from
@@ -230,5 +233,6 @@ For stills, `scripts/teaser.sh --build zh`, then `FILM=build/teaser-zh scripts/s
 - The "Made with huashu-motion" signature stays off (`data-om-signature="off"` on `<html>`).
 - Pauses between lines are constants at the top of `scripts/build_audio.py` (`LEAD`, `GAP`, `GAP_SOFT`, `GAP_ACT`, `TAIL`);
   a line that needs a longer rest after it carries `"hold"` in its narration file (s03: 0.3 s in both languages, so the
-  last question card settles before the cut; en s19: 1.0 s, so the English close fills as many bars of the score as
+  last question card settles before the cut; zh s11: 0.4 s, so DeepSeek v4, which rises past the GPT line on 超过 GPT,
+  settles before the shot's still last second; en s19: 1.0 s, so the English close fills as many bars of the score as
   the Chinese one, which has the longer s19).

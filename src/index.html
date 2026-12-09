@@ -289,7 +289,7 @@
   #rack .mod.on { background-color: color-mix(in srgb, var(--blue) 16%, var(--surface)); }
   .slot { position: absolute; width: 160px; height: 72px; border-radius: 14px; box-shadow: inset 0 0 0 1.5px rgba(var(--ink),.07); background-image: repeating-linear-gradient(135deg, rgba(var(--ink),.025) 0 6px, transparent 6px 12px); }
 
-  /* ===== s11 · a wish, and the agent scoring higher with every version ===== */
+  /* ===== s11 · a goal, and DeepSeek evolving version by version past GPT ===== */
   #wishBar { left: 430px; top: 120px; width: 1060px; height: 84px; border-radius: 42px; display: flex; align-items: center; gap: 18px; padding: 0 14px 0 18px; }
   #evalWin { left: 300px; top: 262px; width: 960px; height: 560px; }
   #evalWin > .bar { color: var(--t1); }
@@ -299,10 +299,11 @@
   .evc { position: absolute; bottom: 96px; width: 120px; margin-left: -60px; }
   .evc .bx { position: absolute; left: 0; right: 0; bottom: 0; height: 100%; border-radius: 12px 12px 3px 3px; background-color: rgba(var(--ink),.12); transform-origin: 50% 100%; }
   .evc.on .bx { background-image: linear-gradient(180deg, #4a86ff, #1662ff); box-shadow: 0 16px 36px -14px rgba(1,93,252,.6); }
-  .evc .sc { position: absolute; left: -30px; right: -30px; bottom: calc(100% + 12px); text-align: center; font-weight: 600; font-size: 32px; color: var(--t1); }
-  .evc.on .sc { color: var(--blue-tx); }
   .evc .vl { position: absolute; left: -30px; right: -30px; top: calc(100% + 16px); text-align: center; font-weight: 500; font-size: 22px; color: var(--t3); }
   .evc.on .vl { color: var(--blue-tx); }
+  /* the GPT reference: a grey dashed line across the chart, named at its right end; compared by height only, no scores */
+  .evref { position: absolute; left: 70px; right: 120px; height: 0; border-top: 2px dashed rgba(var(--ink),.38); }
+  .evrl { position: absolute; right: 52px; transform: translateY(50%); font-weight: 600; font-size: 24px; color: var(--t2); }
   #wishBar .txt { font-size: 28px; color: var(--t1); white-space: nowrap; }
   #wishBar .go { margin-left: auto; width: 56px; height: 56px; border-radius: 50%; background: #fff; color: #0b0c10; display: grid; place-items: center; flex: none; }
   #town { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
@@ -314,7 +315,7 @@
   #cost .k { font-size: 22px; color: var(--t3); }
   #cost .v { margin-top: 2px; font-weight: 600; font-size: 64px; line-height: 1.1; letter-spacing: -.02em; color: var(--t1); }
 
-  /* ===== s15 · small apps installed one after another, and a hut that grows into a tower beside them ===== */
+  /* ===== s15 · mini apps installed one after another, and a hut that grows into a tower beside them ===== */
   .menubar { position: absolute; left: 0; right: 0; top: 0; height: 38px; display: flex; align-items: center; gap: 10px; padding: 0 18px; background: rgba(var(--ink),.04); border-bottom: 1px solid var(--hair2); font-size: 16px; color: var(--t2); white-space: nowrap; }
   .menubar .lockup { --s: 20px; } .menubar .lockup .word { font-size: 16px; letter-spacing: -.01em; }
   .menubar .clock { margin-left: auto; }
@@ -707,7 +708,7 @@
     <div id="rack"></div>
   </section>
 
-  <!-- 02 Tune · s11 a wish, and the agent scoring higher with every version -->
+  <!-- 02 Tune · s11 a goal, and DeepSeek evolving version by version past GPT -->
   <section class="scene" id="scWish" data-key="800,500,950,.18">
     <div class="win" id="wishBar"></div>
     <div class="win" id="evalWin"></div>
@@ -723,14 +724,14 @@
     <div id="eff"></div>
   </section>
 
-  <!-- 03 Customise · s13 the title card, then a personal OS for everyone; s14 a wish becomes a small app -->
+  <!-- 03 Customise · s13 the title card, then a personal OS for everyone; s14 a wish becomes a mini app -->
   <section class="scene" id="scSec3" data-key="960,520,1000,.16"></section>
   <section class="scene" id="scPersonal" data-key="960,480,1050,.16">
     <div id="wallD"></div>
     <div class="win" id="myOS"></div>
   </section>
 
-  <!-- 03 Customise · s15 small apps one after another, and a hut that grows into a tower -->
+  <!-- 03 Customise · s15 mini apps one after another, and a hut that grows into a tower -->
   <section class="scene" id="scBuild" data-key="1000,500,1050,.18">
     <div class="win" id="buildOS"></div>
     <svg id="town" viewBox="0 0 1920 1080"></svg>
@@ -886,7 +887,7 @@ V:DRM
 C,,2 ^D,,2 C,, =D,,/=D,,/ =D,,=D,, |
 V:SHK
 ^A^A^A^A ^A^A^A^A |
-% ---- 02 tune and 03 customise: the glockenspiel takes the tune, a breakdown for the personal OS, building to the market. zh 17 bars, en 19
+% ---- 02 tune and 03 customise: the glockenspiel takes the tune, a breakdown for the personal OS, building to the market. zh 18 bars, en 19
 V:PNM
 z8 | z8 | z8 | z8 | !mf! z B d g/z/ f2 e z | z A c e/z/ e2 c z | z A d e f3 z | d6 z2 |
 V:PNC
@@ -916,33 +917,33 @@ C,,2 ^D,,2 C,,2 z2 |
 V:SHK
 ^A^A^A^A ^A^A z2 |
 V:PNM
-!mp! f4 e2 d2 | d4 B2 G2 | A4 d2 f2 | e6 z2 | z8 |
+!mp! f4 e2 d2 | d4 B2 G2 | A4 d2 f2 | e6 z2 | z8 | z8 |
 V:PNC
-!mp! [B,DF]4 [B,DF]4 | [B,DG]4 [B,DG]4 | [A,DF]4 [A,DF]4 | [A,CE]4 [A,CE]4 | [B,DF]4 [B,DF]4 |
+!mp! [B,DF]4 [B,DF]4 | [B,DG]4 [B,DG]4 | [A,DF]4 [A,DF]4 | [A,CE]4 [A,CE]4 | [B,DF]4 [B,DF]4 | [B,DG]4 [B,DG]4 |
 V:PLK
-!mp! DFBF DFBF | DGBG DGBG | DFAF DFAF | CEAE CEAE | DFBF DFBF |
+!mp! DFBF DFBF | DGBG DGBG | DFAF DFAF | CEAE CEAE | DFBF DFBF | DGBG DGBG |
 V:GLK
-z8 | z8 | z8 | z8 | !p! f'4 z4 |
+z8 | z8 | z8 | z8 | !p! f'4 z4 | z8 |
 V:BAS
-z8 | z8 | z8 | z8 | !mp! B,,4 B,,4 |
+z8 | z8 | z8 | z8 | !mp! B,,4 B,,4 | G,,4 G,,4 |
 V:DRM
-z8 | z8 | z8 | z8 | !mp! C,,4 ^D,,4 |
+z8 | z8 | z8 | z8 | !mp! C,,4 ^D,,4 | C,,4 ^D,,4 |
 V:SHK
-!p! z^A z^A z^A z^A | z^A z^A z^A z^A | z^A z^A z^A z^A | z^A z^A z^A z^A | ^A^A^A^A ^A^A^A^A |
+!p! z^A z^A z^A z^A | z^A z^A z^A z^A | z^A z^A z^A z^A | z^A z^A z^A z^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A |
 %en: V:PNM
-%en: z8 | z8 |
+%en: z8 |
 %en: V:PNC
-%en: [B,DG]4 [B,DG]4 | [A,DF]4 [A,DF]4 |
+%en: [A,DF]4 [A,DF]4 |
 %en: V:PLK
-%en: DGBG DGBG | DFAF DFAF |
+%en: DFAF DFAF |
 %en: V:GLK
-%en: z8 | a4 z4 |
+%en: a4 z4 |
 %en: V:BAS
-%en: G,,4 G,,4 | D,,4 D,,4 |
+%en: D,,4 D,,4 |
 %en: V:DRM
-%en: C,,4 ^D,,4 | C,,4 ^D,,4 |
+%en: C,,4 ^D,,4 |
 %en: V:SHK
-%en: ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A |
+%en: ^A^A^A^A ^A^A^A^A |
 V:PNM
 z8 | z8 | !mf! !crescendo(! A B c d e f g a !crescendo)! |
 V:PNC
@@ -1014,7 +1015,7 @@ V:SHK
   const CMAP = { '每一个软件': ['Every piece of software', 0], '怎么管理？': ['How do you manage it?', 0], '怎么调优？': ['How do you tune it?', 0], '怎么定制？': ['make it your own', 0],
     '写代码的': ['The one that writes code', 0], '统一管理所有': ['So we use one Harness OS', 1.6], '而 Harness OS': ['A Harness OS schedules', 0], '成倍节省': ['token costs drop', 0], '还能复用': ['and hard-won', 0],
     'PenguinHarness 延续': ['In the spirit', 0], '把几十种': ['dozens of evolution', 0], '仅需不到': ['and for under two dollars', 0], '实现群体自进化': ['and evolve together', 0],
-    'PenguinHarness 带': ['PenguinHarness takes', 0], '从茅草小屋': ['from a shed', 0], '做好的小应用': ['your apps go to', 1.2],
+    'PenguinHarness 带': ['PenguinHarness takes', 0], '从茅草小屋': ['from a shed', 0], '做好的迷你应用': ['your apps go to', 1.2],
     '统一管理，让': ['Unified management', 0], '自我进化': ['Self-evolution', 0], '应用定制': ['Custom apps', 0], 'Star 数量': ['with more than', 0], '下载体验': ['Get it at', 0.5],
     // en says "It's almost 2027." at the head of a longer cue. Measured on the recorded clip: "2027" ends 1.46 s in and
     // "Are" starts at 1.98 s, so the year fades in that pause and is gone as "Are" starts, as it is at 总不能 in zh
@@ -1377,7 +1378,7 @@ V:SHK
   }
   const MYAPPS = [['rectangleCheck', L('合同台账', 'Ledger')], ['penLine', L('周报生成', 'Weekly')], ['bubbleLines', L('客服工作台', 'Support')], ['barChart', L('数据分析', 'Analytics')],
     ['calendar', L('日程规划', 'Planner')], ['bookOpen', L('知识库', 'Knowledge')], ['microphone', L('会议纪要', 'Notes')], ['coin', L('报销登记', 'Expenses')], ['eye', L('竞品简报', 'Rival Brief')]];
-  const VIBE = L('做一个盯竞品价格、每天早上给我发简报的小应用', 'Track rival prices and brief me every morning');
+  const VIBE = L('做一个盯竞品价格、每天早上给我发简报的迷你应用', 'Track rival prices and brief me every morning');
   const NROWS = [[L('竞品 A', 'Rival A'), L('¥299', '$39'), '−8%'], [L('竞品 B', 'Rival B'), L('¥349', '$45'), '+3%'], [L('竞品 C', 'Rival C'), L('¥259', '$35'), '−12%']];
   const NPTS = [[0, 104], [60, 96], [120, 110], [180, 78], [240, 86], [300, 52], [360, 60], [422, 30]];
   const nLine = 'M' + NPTS.map(([x, y]) => `${x} ${y}`).join(' L');
@@ -1417,22 +1418,25 @@ V:SHK
     $('#rsiLines').innerHTML = appLines + stubs + `<path id="lnBus" d="M${hubR[0]} ${hubR[1]} H860" stroke="rgba(59,124,255,.85)" stroke-width="2.5" fill="none" pathLength="1"/>`;
   }
 
-  // ---------- s11 · a wish, and the agent's eval card: one version after another, each scoring higher ----------
+  // ---------- s11 · a goal, and DeepSeek evolving version by version until it passes GPT ----------
   $('#wishBar').innerHTML = `<span class="pill blue">${G('sparkles', 20, 1.8)}${L('许愿式调优', 'Vibe Finetuning')}</span><span class="txt" id="wishT"></span><span class="go" id="wishGo">${G('arrowUp', 26, 2.2)}</span>`;
-  const WISH = L('让「合同台账」的到期提醒更准一点', 'Make Contract Ledger’s renewal reminders sharper');
-  const EVS = [62, 74, 85, 93], EV_BASE = 96, EV_H = 320;   // scores of v1–v4; the baseline above the card's foot; 100 points tall
+  const WISH = L('目标：合同到期提醒一条不漏', 'Goal: never miss a contract renewal');
+  // Heights only, in points of the chart (100 = EV_H tall): GPT is a real model, so neither it nor the versions carry a
+  // printed score. v1–v3 sit under the GPT line and the evolved v4 rises clearly above it.
+  const EVS = [46, 55, 64, 95], EV_GPT = 74, EV_BASE = 96, EV_H = 320;
   $('#evalWin').innerHTML = `<div class="bar">${icon('rectangleCheck', 30, { on: true })}<span>${L('合同台账 · 评测', 'Contract Ledger · Evaluation')}</span><span class="br">${L('评测得分', 'Eval score')}</span></div>`
-    + [0, 25, 50, 75].map((v) => `<i class="evg${v ? '' : ' base'}" style="bottom:${EV_BASE + (v * EV_H) / 100}px"></i>`).join('')
-    + EVS.map((s, k) => `<div class="evc" id="ev${k}" style="left:${180 + k * 200}px;height:${(s * EV_H) / 100}px"><i class="bx"></i><span class="sc num">${s}</span><span class="vl num">v${k + 1}</span></div>`).join('');
+    + `<i class="evg base" style="bottom:${EV_BASE}px"></i>`
+    + `<i class="evref" style="bottom:${EV_BASE + (EV_GPT * EV_H) / 100}px"></i><span class="evrl" style="bottom:${EV_BASE + (EV_GPT * EV_H) / 100}px">GPT</span>`
+    + EVS.map((s, k) => `<div class="evc" id="ev${k}" style="left:${180 + k * 200}px;height:${(s * EV_H) / 100}px"><i class="bx"></i><span class="vl">DeepSeek v${k + 1}</span></div>`).join('');
   $('#cost').innerHTML = `<div class="k">${L('调优成本', 'Tuning cost')}</div><div class="v num">&lt; $2</div>`;
 
-  // ---------- s15 · small apps installed one after another; a hut that grows into a tower beside them ----------
+  // ---------- s15 · mini apps installed one after another; a hut that grows into a tower beside them ----------
   const BAPPS = [['coin', L('记账', 'Bookkeeping')], ['calendar', L('排班', 'Rota')], ['textLines', L('周报', 'Weekly')], ['users', L('客户跟进', 'Follow-ups')],
     ['database', L('库存', 'Stock')], ['clipboard', L('报销', 'Expenses')], ['clock', L('日程', 'Schedule')], ['userPlus', L('招聘', 'Hiring')],
     ['rectangleCheck', L('合同', 'Contracts')], ['bubbleLines', L('客服', 'Support')], ['microphone', L('会议纪要', 'Minutes')], ['eye', L('竞品简报', 'Rival Brief')]];
   const BUILD_AT = [0, 3, 7, 11];   // the app that puts up the hut, the house, the block and the tower
   const TOWN = [682, 249, 0.66];   // the town is drawn on the 1920 × 1080 grid and set beside the OS window: x, y, scale
-  const BUILD_N = (n) => L(`已安装 ${n} 个小应用`, `${n} small app${n === 1 ? '' : 's'} installed`);
+  const BUILD_N = (n) => L(`已安装 ${n} 个迷你应用`, `${n} mini app${n === 1 ? '' : 's'} installed`);
   const baXY = (i) => [140 + (i % 4) * 120, 96 + Math.floor(i / 4) * 150];
   $('#buildOS').innerHTML = `<div class="wall"></div><div class="menubar">${lockup(20)}<span style="margin-left:8px">${L('我的 OS', 'My OS')}</span><span class="clock" id="buildN"></span></div>`
     + BAPPS.map((_, i) => { const [x, y] = baXY(i); return `<i class="slt" style="left:${x}px;top:${y}px"></i>`; }).join('')
@@ -1473,8 +1477,8 @@ V:SHK
       + `${line(`M1220 ${g} V${g - 488} M1320 ${g} V${g - 488} M1270 ${g} V${g - 520}`, `rgba(${HI},.35)`, 1.2)}${win(1194, g - 452, 6, 21, 27, 20, 14, 9, `rgba(${HI},.55)`)}</g>`;
     $('#town').innerHTML = `<defs><linearGradient id="twrG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b7cff" stop-opacity=".30"/><stop offset="1" stop-color="#3b7cff" stop-opacity=".04"/></linearGradient></defs>`
       + `<g transform="translate(${TOWN[0]} ${TOWN[1]}) scale(${TOWN[2]})"><path id="ground" d="M300 ${g} H1620" stroke="rgba(${INK},.18)" stroke-width="1.5"/><g transform="translate(90 0)">` + hut + house + mid8 + tower + '</g></g>';
-    // under each building, how many small apps it took
-    $('#bcounts').innerHTML = [420, 680, 950, 1270].map((x, i) => `<div class="bcount${i === 3 ? ' on' : ''}" id="bc${i}" style="left:${Math.round((x + 90) * TOWN[2] + TOWN[0])}px">${L(`${BUILD_AT[i] + 1} 个小应用`, `${BUILD_AT[i] + 1} app${i ? 's' : ''}`)}</div>`).join('');
+    // under each building, how many mini apps it took
+    $('#bcounts').innerHTML = [420, 680, 950, 1270].map((x, i) => `<div class="bcount${i === 3 ? ' on' : ''}" id="bc${i}" style="left:${Math.round((x + 90) * TOWN[2] + TOWN[0])}px">${L(`${BUILD_AT[i] + 1} 个迷你应用`, `${BUILD_AT[i] + 1} mini app${i ? 's' : ''}`)}</div>`).join('');
   }
 
   // ---------- s12 · a workflow that branches and merges, then evolves as one swarm ----------
@@ -1493,7 +1497,7 @@ V:SHK
   $('#eff').innerHTML = `<span class="rd"><span class="k">${L('完成一项任务', 'Time per task')}</span><span class="v num" id="effV"></span><span class="u">${L('分钟', 'min')}</span></span>`
     + cmpHTML('effCmp', String(EFF[0]), [[L('之前', 'Before'), 0], [L('进化后', 'Evolved'), 1]]);
 
-  // ---------- s16 · the app market, the small app made in s14 among the others, published in one click ----------
+  // ---------- s16 · the app market, the mini app made in s14 among the others, published in one click ----------
   const MKT = [['use-bento-slides', L('AI PPT', 'AI Slides')], ['data-analysis', L('数据分析', 'Data Analyst')], ['penguin-support', L('客服工作台', 'Support Desk')], ['agent-evaluation', L('Agent 评测', 'Agent Evaluation')],
     ['browser-automation', L('浏览器自动化', 'Browser Automation')], ['agent-company', L('Agent 公司', 'Agent Company')], ['continual-learning', L('持续学习', 'Continual Learning')]];
   const MK_SLOT = [0, 1, 2, 3, 5, 6, 7];   // slot 4 (second row, first column) is your own app
@@ -1784,20 +1788,26 @@ V:SHK
   [...Array(MODS)].forEach((_, i) => tl.fromTo('#md' + i, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2)' }, modT(i)));
   lit('#rackH', clickA);
 
-  // s11: the wish is typed into the Vibe Finetuning bar and sent; on the agent's eval card the versions rise one after
-  // another, each scoring higher, the newest in blue (their rising is the content); the cost beside it is marked as
-  // the line says under two dollars
-  const wi0 = S('s11') - 0.4, wi1 = S('s12') - 0.4, sendT = C('仅需不到') - 0.3;
+  // s11: the goal is typed into the Vibe Finetuning bar and sent; on the eval card DeepSeek's versions rise one after
+  // another, each higher, the newest in blue (their rising is the content). v2 and v3 stay under the GPT line; v4 rises
+  // past it as the line says 超过 GPT (it crosses the line on that word and turns blue there). The cost beside it is
+  // marked as the line says under two dollars. v4 settles about 0.4 s after the word; the Chinese s11 holds 0.4 s so
+  // that the shot's still last second comes after it.
+  const wi0 = S('s11') - 0.4, wi1 = S('s12') - 0.4, sendT = C('仅需不到') - 0.3, passT = S('s11') + L(6.18, 6.16);   // 超过 / outperforms, measured on the trimmed clips
   shot('#scWish', wi0, wi1, 'wish');
   lit('#wishBar', S('s11') + 0.1);
   tl.fromTo('#wishGo', { scale: 1 }, { scale: 0.88, duration: 0.1, ease: 'power2.in' }, sendT);
   tl.fromTo('#wishGo', { scale: 0.88 }, { scale: 1, duration: 0.35, ease: 'back.out(2)' }, sendT + 0.1);
   unlit('#wishBar', sendT + 0.2);
-  const evT = EVS.map((_, k) => sendT + 0.3 + (k - 1) * 0.5);   // v1 is there from the cut
+  // v4's rise (power2.inOut over V4_D) reaches the GPT line, EV_GPT / EVS[3] of its height (over half), V4_X in
+  const V4_D = 1.1, V4_X = V4_D * (1 - Math.sqrt((1 - EV_GPT / EVS[3]) / 2)), v4T = Math.min(passT - V4_X, wi1 - REST - V4_D - 0.05);
+  const evT = [0, sendT + 0.3, sendT + 0.8, v4T];   // v1 is there from the cut
+  const evOn = [0, evT[1] + 0.1, evT[2] + 0.1, v4T + V4_X];   // when each becomes the newest, blue
   EVS.forEach((_, k) => {
     if (!k) return;
-    tl.fromTo(`#ev${k} .bx`, { scaleY: 0 }, { scaleY: 1, duration: 0.7, ease: 'expo.out' }, evT[k]);
-    tl.fromTo(`#ev${k} .sc, #ev${k} .vl`, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' }, evT[k] + 0.2);
+    const last = k === EVS.length - 1;
+    tl.fromTo(`#ev${k} .bx`, { scaleY: 0 }, { scaleY: 1, duration: last ? V4_D : 0.7, ease: last ? 'power2.inOut' : 'expo.out' }, evT[k]);
+    tl.fromTo(`#ev${k} .vl`, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' }, evT[k] + 0.2);
   });
   lit('#cost', C('仅需不到', 0.3));
 
@@ -1822,8 +1832,8 @@ V:SHK
   // ===== 03 Customise =====
   // s13: the title card; then a wall of personal desktops, everyone's own, there from the cut; one comes forward and
   // opens up as yours, its apps and its Vibe Coding bar already on it.
-  // s14: the bar is marked; a wish is typed into it, and the small app assembles itself on your desktop, which is the
-  // line's content ("把任何 idea 变成小应用"), so it still arrives on its cue while the mark leaves the bar
+  // s14: the bar is marked; a wish is typed into it, and the mini app assembles itself on your desktop, which is the
+  // line's content ("把任何 idea 变成迷你应用"), so it still arrives on its cue while the mark leaves the bar
   const cut3 = C('PenguinHarness 带') - 0.35;
   title(2, cut3);
   const po0 = cut3, po1 = S('s15') - 0.4;
@@ -1846,7 +1856,7 @@ V:SHK
   tl.fromTo('#nFill', { opacity: 0 }, { opacity: 1, duration: 0.45, ease: 'power2.out' }, asm0 + 0.8);
   tl.fromTo('#my8', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.8)' }, asm0 + 0.8);
 
-  // s15: your OS with twelve empty places; small apps land in them one after another, and beside it a hut goes up on
+  // s15: your OS with twelve empty places; mini apps land in them one after another, and beside it a hut goes up on
   // the first, a house on the fourth, a block on the eighth and a tower on the twelfth (the installing and the growing
   // are the content). The menu bar counts the apps.
   const bu0 = S('s15') - 0.4, bu1 = S('s16') - 0.4;
@@ -1863,7 +1873,7 @@ V:SHK
   // one click
   const mk0 = S('s16') - 0.4, mk1 = S('s17') - 0.4;
   shot('#scMarket', mk0, mk1, 'market');
-  const pubT = Math.min(C('做好的小应用', 1.4), mk1 - REST - 0.9);
+  const pubT = Math.min(C('做好的迷你应用', 1.4), mk1 - REST - 0.9);
   lit('#mine', pubT - 0.4);
   tl.fromTo('#pub', { scale: 1 }, { scale: 0.92, duration: 0.1, ease: 'power2.in' }, pubT);
   tl.fromTo('#pub', { scale: 0.92 }, { scale: 1, duration: 0.4, ease: 'back.out(2)' }, pubT + 0.1);
@@ -2061,15 +2071,15 @@ V:SHK
     }
     // s10: the count of algorithms in the rack climbs as they click in
     if (t > alg0 - 0.5 && t < alg1 + 0.6) setText($('#modN'), String([...Array(MODS)].filter((_, i) => t >= modT(i) + 0.1).length));
-    // s11: the wish is typed and sent; the newest version that has risen is the blue one
+    // s11: the goal is typed and sent; the newest version that has risen is the blue one
     if (t > wi0 - 0.5 && t < wi1 + 0.6) {
       typeTo($('#wishT'), WISH, t, S('s11') + 0.4, sendT - 0.25);
-      const top = EVS.reduce((n, _, k) => (!k || t >= evT[k] + 0.1 ? k : n), 0);
+      const top = EVS.reduce((n, _, k) => (!k || t >= evOn[k] ? k : n), 0);
       EVS.forEach((_, k) => $('#ev' + k).classList.toggle('on', k === top));
     }
     // s13–s14: the wish is typed into the Vibe Coding bar
     if (t > po0 - 0.5 && t < po1 + 0.6) typeTo($('#vibeT'), VIBE, t, ty0, ty1);
-    // s15: the menu bar counts the small apps as they land
+    // s15: the menu bar counts the mini apps as they land
     if (t > bu0 - 0.5 && t < bu1 + 0.6) setText($('#buildN'), BUILD_N(appT.filter((a) => t >= a + 0.1).length));
     // s12: work flows along the edges in two waves; versions tick up with each round of evolution; the task time falls
     if (t > wf0 - 0.5 && t < wf1 + 0.6) {

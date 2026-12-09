@@ -6,12 +6,15 @@
 
 ## [v10](https://github.com/Prism-Shadow/penguin-harness-promotion-video/releases/tag/v10) — 三个问题
 
-2026-12-09 · 中文 2:09.2、English 2:18.8 · [说明](docs/releases/v10.zh.md)
+2026-12-09 · 中文 2:10.1、English 2:18.8 · [说明](docs/releases/v10.zh.md)
 
 - 正片按新的定稿旁白重做，20 句、一句一个镜头，用三个问题来讲：这么多 Agent 怎么管理、怎么调优、怎么定制？s03 落下三张问题卡片；到 s05、s10 和 s13，对应的卡片长成这一段的标题卡，并作为小标签留在角落；s17 里三张卡片翻开，露出答案（更省钱 / 调优更轻松 / 想象力无限）。v9 的三条原则、订阅和笔记本都已删去；画面上的说法都很平实，s10 的算法架写的是调优插件做的事，s09 的 Token 成本降到约三分之一，不写具体倍数。
 - 中文问号看起来是全角的了：MiSans 把 ？ 画在字框左半边，现在把它移到字框中间（`fw()`）。
+- s11 换了新旁白（仅需不到 2 美元，进化后的 DeepSeek 超过 GPT）；画面上 DeepSeek v1 到 v4 依次升高，越过一条灰色的 GPT 参考线，只比高度，不印分数。03 里的“小应用”在旁白和画面上都改称“迷你应用”。
+- 中文 s04 的名字读得干净了：tts 把“PenguinHarness”写成不带空格，配音就不再在末尾的 /s/ 之后多出一个短促的除阻音（“PenguinHarnessed”）。
+- 配乐和音效在人声下方再压低 5 dB：每句人声现在比它们高约 28 dB（中位数；原先中文 23 dB、英文 24 dB），混音仍统一到 -16 LUFS。
 - 文字有变的每一句都重新录音；段与段之间的停顿缩短；配乐 A 按新的时间轴重新对齐，仍是一次演奏，102 BPM；静止检查的段落按新镜头重写。
-- 影片、预告片和画面上的文字收在新增的 [docs/script.zh.md](docs/script.zh.md) 及其英文版里。三支预告片在它们自己的 PR 里。
+- 影片、预告片和画面上的文字收在新增的 [docs/script.zh.md](docs/script.zh.md) 及其英文版里。另有三支约 15 秒的预告片，一个问题一支，开头直接提出问题。
 
 ## [v9](https://github.com/Prism-Shadow/penguin-harness-promotion-video/releases/tag/v9) — 新的故事，新的画面
 

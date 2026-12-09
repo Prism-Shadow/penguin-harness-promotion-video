@@ -6,12 +6,15 @@ One entry per version, newest first. The heading links to the films; the notes a
 
 ## [v10](https://github.com/Prism-Shadow/penguin-harness-promotion-video/releases/tag/v10) — three questions
 
-2026-12-09 · Chinese 2:09.2, English 2:18.8 · [notes](docs/releases/v10.md)
+2026-12-09 · Chinese 2:10.1, English 2:18.8 · [notes](docs/releases/v10.md)
 
 - The main film is rebuilt on the new final narration, 20 lines and one shot each, as three questions: how do you manage, tune and customise all your agents? Three question cards land in s03; at s05, s10 and s13 the matching card grows into the section's title card and stays as a small label in the corner; in s17 the cards turn over to their answers (更省钱 / 调优更轻松 / 想象力无限). v9's principles, subscriptions and laptop are gone; the words on screen are plain, the s10 algorithm rack names what the tuning plugins do, and the s09 Token cost falls to about a third with no multiplier printed.
 - Chinese question marks read as full-width: MiSans draws ？ in the left half of its box, so the mark is now moved to the middle (`fw()`).
+- s11 has new words (an evolved DeepSeek outperforms GPT for under two dollars); its chart shows DeepSeek v1 to v4 rising past a grey GPT reference line, by height only, with no scores printed. The 小应用 of 03 are 迷你应用 (mini apps) in words and on screen.
+- The Chinese s04 says the name cleanly: its tts writes "PenguinHarness" without the space, which stops the voice adding a short release after the final /s/ ("PenguinHarnessed").
+- The music and the effects sit 5 dB lower under the voice: each line now stands about 28 dB above them (median; it was 23 dB in Chinese and 24 dB in English), and the mix is still levelled to -16 LUFS.
 - New recordings for every line whose words changed; shorter pauses between sections; score A re-fitted to the new timeline as one performance at 102 BPM; the stillness passages rewritten for the new shots.
-- The words of the films, the teasers and the screen are in a new [docs/script.md](docs/script.md) and its Chinese twin. The three teasers come in their own pull request.
+- The words of the films, the teasers and the screen are in a new [docs/script.md](docs/script.md) and its Chinese twin. Three teasers of about 15 seconds, one per question, open straight on their questions.
 
 ## [v9](https://github.com/Prism-Shadow/penguin-harness-promotion-video/releases/tag/v9) — a new story, a new look
 
