@@ -7,11 +7,13 @@
 #   make test                                the film checks on a finished render (stillness at rest, one shot at a
 #                                            time, smooth camera moves, wording, loudness, sync); read what they print
 #   make release VERSION=vN                  name the finished films for the release and print the publish command
+#   make readme-cut [FILM=<film.mp4>]        each finished film re-encoded under 10 MB for a README, into dist/;
+#                                            FILM names the film to cut instead (with one language in LANGS)
 #
 # e.g. make render LANGS=en
 LANGS ?= en zh
 
-.PHONY: help setup build render teaser test release
+.PHONY: help setup build render teaser test release readme-cut
 help:
 	@sed -n 's/^#   //p' Makefile
 
@@ -33,3 +35,6 @@ test:
 
 release:
 	scripts/stage-release.sh $(VERSION) $(if $(VERSION),$(LANGS))
+
+readme-cut:
+	set -e; for l in $(LANGS); do scripts/readme-cut.sh $$l $(FILM); done

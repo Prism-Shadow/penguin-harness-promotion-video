@@ -15,6 +15,7 @@
 - 配乐和音效在人声下方再压低 5 dB：每句人声现在比它们高约 28 dB（中位数；原先中文 23 dB、英文 24 dB），混音仍统一到 -16 LUFS。
 - 文字有变的每一句都重新录音；段与段之间的停顿缩短；配乐 A 按新的时间轴重新对齐，仍是一次演奏，102 BPM；静止检查的段落按新镜头重写。
 - 影片、预告片和画面上的文字收在新增的 [docs/script.zh.md](docs/script.zh.md) 及其英文版里。另有三支约 15 秒的预告片，一个问题一支，开头直接提出问题。
+- 给 PenguinHarness README 用的 10 MB 以内版本单独发布为 [v10-readme](https://github.com/Prism-Shadow/penguin-harness-promotion-video/releases/tag/v10-readme)，由新增的 `make readme-cut` 生成；GitHub 只在视频不超过这个大小时才能在 README 里直接播放。
 
 ## [v9](https://github.com/Prism-Shadow/penguin-harness-promotion-video/releases/tag/v9) — 新的故事，新的画面
 

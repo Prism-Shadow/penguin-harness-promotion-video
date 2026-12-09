@@ -70,3 +70,7 @@ make release VERSION=vN
 ```
 
 Release 附件命名为 `penguinharness-promo-<lang>-vN.mp4`、`penguinharness-promo-<lang>-vN-720p.mp4` 和 `penguinharness-promo-<lang>-vN.srt`。还可以附上正式版本的联系表，命名为 `contact-sheet-<lang>-vN.png`。每个 `vN` tag 都指向渲染出这一版的提交；tag 从不移动。`archive-v1` 到 `archive-v3` 是例外，见 [archive/README.zh.md](../archive/README.zh.md)。
+
+### README 版本
+
+GitHub 只有在视频来自 `user-attachments` 链接时才会在 README 里直接播放；把文件拖进评论框就能得到这种链接，但超过 10 MB 的文件会被拒绝。`make readme-cut` 把 `dist/` 里的每部成片重新编码到约 9.5 MB（720p、两遍 H.264、AAC 64 kbps），输出为 `dist/penguinharness-promo-<lang>-readme.mp4`。要给已发布的版本做 README 版本，先下载它的全分辨率附件，再指明它：`make readme-cut LANGS=en FILM=<path>/penguinharness-promo-en-vN.mp4`。已发布的 Release 不能再添加附件，所以已发布 `vN` 的 README 版本单独发布为 `vN-readme`，tag 打在同一个提交上，文件名为 `penguinharness-promo-<lang>-vN-readme.mp4`。
