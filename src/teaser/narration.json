@@ -1,12 +1,18 @@
 [
- {"id": "zh-1", "voice": "tide", "at": 0.35, "tts": "一套 Harness 不够用，订阅一堆又太贵？"},
- {"id": "zh-2", "voice": "tide", "at": 5.1, "tts": "下载这个开源的 Harness OS。"},
- {"id": "zh-3", "voice": "tide", "at": 7.65, "tts": "帮你节省 Token，"},
- {"id": "zh-4", "voice": "tide", "at": 9.1, "tts": "还能不断自我进化。"},
- {"id": "zh-5", "voice": "tide", "at": 12, "tts": "这就是 Penguin Harness。"},
- {"id": "en-1", "voice": "stella", "at": 0.35, "tts": "One Harness isn't enough. Ten subscriptions cost too much."},
- {"id": "en-2", "voice": "stella", "at": 5.1, "tts": "Download this open-source Harness OS."},
- {"id": "en-3", "voice": "stella", "at": 7.6, "tts": "It saves you tokens,"},
- {"id": "en-4", "voice": "stella", "at": 9.15, "tts": "and keeps evolving on its own."},
- {"id": "en-5", "voice": "stella", "at": 12, "tts": "This is Penguin Harness."}
+ {"id": "zh-hook", "voice": "tide", "at": 0.3, "est": 3.9, "marks": [0.47, 0.8], "tts": "DeepSeek Harness 掀起浪潮，每个软件都将成为 Agent 软件。"},
+ {"id": "zh-manage-q", "voice": "tide", "at": 5.0, "est": 2.0, "marks": [0.55], "tts": "Agent 越来越多，怎么管？"},
+ {"id": "zh-manage-a", "voice": "tide", "at": 7.6, "est": 3.9, "marks": [0.42, 0.8], "tts": "一套 Harness OS 统一管理，共享资源与记忆，更省钱。"},
+ {"id": "zh-tune-q", "voice": "tide", "at": 5.0, "est": 2.1, "marks": [0.55], "tts": "Agent 效果不好，怎么调优？"},
+ {"id": "zh-tune-a", "voice": "tide", "at": 7.6, "est": 4.6, "marks": [0.33, 0.6, 0.8], "tts": "说出想要的效果，它就自我进化，不到 2 美元，越用越强。"},
+ {"id": "zh-customise-q", "voice": "tide", "at": 5.0, "est": 2.2, "marks": [0.6], "tts": "想要自己的应用，怎么定制？"},
+ {"id": "zh-customise-a", "voice": "tide", "at": 7.6, "est": 4.1, "marks": [0.3, 0.62], "tts": "许愿式编程，做出专属小应用，想象力不再有界限。"},
+ {"id": "zh-name", "voice": "tide", "at": 12.8, "est": 2.1, "marks": [], "tts": "这就是 Penguin Harness。"},
+ {"id": "en-hook", "voice": "stella", "at": 0.3, "est": 4.7, "marks": [0.4, 0.8], "tts": "DeepSeek Harness set off a wave. Every piece of software is becoming agent software."},
+ {"id": "en-manage-q", "voice": "stella", "at": 5.4, "est": 2.8, "marks": [0.45], "tts": "More and more agents. How do you manage them?"},
+ {"id": "en-manage-a", "voice": "stella", "at": 8.6, "est": 3.9, "marks": [0.42, 0.84], "tts": "One Harness OS runs them all, sharing resources and memory, for less."},
+ {"id": "en-tune-q", "voice": "stella", "at": 5.4, "est": 2.6, "marks": [0.5], "tts": "Agent not good enough? How do you tune it?"},
+ {"id": "en-tune-a", "voice": "stella", "at": 8.4, "est": 4.7, "marks": [0.3, 0.62, 0.8], "tts": "Say what you want, and it evolves on its own: under two dollars, better every run."},
+ {"id": "en-customise-q", "voice": "stella", "at": 5.4, "est": 2.7, "marks": [0.5], "tts": "Want an app of your own? How do you build it?"},
+ {"id": "en-customise-a", "voice": "stella", "at": 8.5, "est": 3.7, "marks": [0.38, 0.6], "tts": "Vibe Coding makes your own small apps: imagination without limits."},
+ {"id": "en-name", "voice": "stella", "at": 13.6, "est": 1.5, "marks": [], "tts": "This is Penguin Harness."}
 ]
