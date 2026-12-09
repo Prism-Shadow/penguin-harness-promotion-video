@@ -301,9 +301,10 @@
   .evc.on .bx { background-image: linear-gradient(180deg, #4a86ff, #1662ff); box-shadow: 0 16px 36px -14px rgba(1,93,252,.6); }
   .evc .vl { position: absolute; left: -30px; right: -30px; top: calc(100% + 16px); text-align: center; font-weight: 500; font-size: 22px; color: var(--t3); }
   .evc.on .vl { color: var(--blue-tx); }
-  /* the GPT reference: a grey dashed line across the chart, named at its right end; compared by height only, no scores */
-  .evref { position: absolute; left: 70px; right: 120px; height: 0; border-top: 2px dashed rgba(var(--ink),.38); }
-  .evrl { position: absolute; right: 52px; transform: translateY(50%); font-weight: 600; font-size: 24px; color: var(--t2); }
+  /* the GPT reference: a grey dashed line across the chart, named at its left end, clear of the v4 bar that rises past
+     it on the right; compared by height only, no scores */
+  .evref { position: absolute; left: 112px; right: 120px; height: 0; border-top: 2px dashed rgba(var(--ink),.38); }
+  .evrl { position: absolute; right: calc(100% - 100px); transform: translateY(50%); font-weight: 600; font-size: 24px; color: var(--t2); }
   #wishBar .txt { font-size: 28px; color: var(--t1); white-space: nowrap; }
   #wishBar .go { margin-left: auto; width: 56px; height: 56px; border-radius: 50%; background: #fff; color: #0b0c10; display: grid; place-items: center; flex: none; }
   #town { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }

@@ -11,7 +11,7 @@
  {"id": "s10", "act": 3, "sub": "效果不够好，该怎么调优？|PenguinHarness 延续 LlamaFactory 的思路，|把几十种进化算法做成开箱即用。", "tts": "效果不够好，该怎么调优？Penguin Harness 延续 Llama Factory 的思路，把几十种进化算法做成开箱即用。", "from": null},
  {"id": "s11", "act": 3, "sub": "开启“许愿式调优”的时代：说出你的目标，|仅需不到 2 美元，就能让进化后的 DeepSeek 超过 GPT。", "tts": "开启许愿式调优的时代：说出你的目标，仅需不到两美元，就能让进化后的 DeepSeek 超过 GPT。", "from": null, "hold": 0.4},
  {"id": "s12", "act": 3, "sub": "更神奇的是，OS 里的 Agent 还能组成工作流，|实现群体自进化。", "tts": "更神奇的是，OS 里的 Agent 还能组成工作流，实现群体自进化。", "from": null},
- {"id": "s13", "act": 4, "sub": "想要自己的应用，该怎么定制？|PenguinHarness 带所有人进入个人 OS 的时代。", "tts": "想要自己的应用，该怎么定制？Penguin Harness 带所有人进入个人 OS 的时代。", "from": null},
+ {"id": "s13", "act": 4, "sub": "想要自己的 Agent 应用，该怎么定制？|PenguinHarness 带所有人进入个人 OS 的时代。", "tts": "想要自己的 Agent 应用，该怎么定制？Penguin Harness 带所有人进入个人 OS 的时代。", "from": null},
  {"id": "s14", "act": 4, "sub": "在这里，每个人都能成为蒂姆·库克，|用“许愿式编程”把任何 idea 变成迷你应用。", "tts": "在这里，每个人都能成为蒂姆库克，用许愿式编程把任何 idea 变成迷你应用。", "from": null},
  {"id": "s15", "act": 4, "sub": "一个个迷你应用装上去，打造你专属的个人 OS，|从茅草小屋变成摩天大厦。", "tts": "一个个迷你应用装上去，打造你专属的个人 OS，从茅草小屋变成摩天大厦。", "from": null},
  {"id": "s16", "act": 4, "sub": "就像 iOS 有 App Store，|做好的迷你应用都能一键上架官方应用市场。", "tts": "就像 iOS 有 App Store，做好的迷你应用都能一键上架官方应用市场。", "from": null},

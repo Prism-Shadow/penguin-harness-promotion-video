@@ -6,7 +6,7 @@ One entry per version, newest first. The heading links to the films; the notes a
 
 ## [v10](https://github.com/Prism-Shadow/penguin-harness-promotion-video/releases/tag/v10) — three questions
 
-2026-12-09 · Chinese 2:10.1, English 2:18.8 · [notes](docs/releases/v10.md)
+2026-12-09 · Chinese 2:10.3, English 2:20.0 · [notes](docs/releases/v10.md)
 
 - The main film is rebuilt on the new final narration, 20 lines and one shot each, as three questions: how do you manage, tune and customise all your agents? Three question cards land in s03; at s05, s10 and s13 the matching card grows into the section's title card and stays as a small label in the corner; in s17 the cards turn over to their answers (更省钱 / 调优更轻松 / 想象力无限). v9's principles, subscriptions and laptop are gone; the words on screen are plain, the s10 algorithm rack names what the tuning plugins do, and the s09 Token cost falls to about a third with no multiplier printed.
 - Chinese question marks read as full-width: MiSans draws ？ in the left half of its box, so the mark is now moved to the middle (`fw()`).

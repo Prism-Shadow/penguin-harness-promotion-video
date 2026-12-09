@@ -42,7 +42,7 @@ Twenty lines, one shot each, in five sections. The voice is DeepSeek TTS `stella
 
 | id | Line |
 |---|---|
-| s13 | Want an app of your own? How do you build it? PenguinHarness takes everyone into the age of the personal OS. |
+| s13 | Want an agent app of your own? How do you build it? PenguinHarness takes everyone into the age of the personal OS. |
 | s14 | Here, anyone can become the Tim Cook of their own OS: Vibe Coding turns any idea into a mini app. |
 | s15 | Add one mini app after another, and build a personal OS that's all yours, from a shed to a skyscraper. |
 | s16 | And just like iOS has the App Store, your apps go to the official app market in one click. |
@@ -76,4 +76,4 @@ Three teasers, one per question, each opening straight on its question and closi
 |---|---|---|---|
 | T1 Manage | More and more agents. How do you manage them? | One Harness OS runs them all, sharing resources and memory, for less. | This is PenguinHarness. |
 | T2 Tune | Agent not good enough? How do you tune it? | Say what you want, and it evolves on its own: under two dollars, better every run. | This is PenguinHarness. |
-| T3 Customise | Want an app of your own? How do you build it? | Vibe Coding makes your own mini apps: imagination without limits. | This is PenguinHarness. |
+| T3 Customise | Want an agent app of your own? How do you build it? | Vibe Coding makes your own mini apps: imagination without limits. | This is PenguinHarness. |
