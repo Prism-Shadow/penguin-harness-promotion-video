@@ -5,16 +5,16 @@ L:1/8
 Q:1/4=100
 K:D
 V:PNM inst=piano role=melody gain=0.9
-[M:4/4] z8 | z8 | z8 | z8 | z8 | [M:2/4] z2 !mp! A/d/e/f/ | [M:3/4] z6 | [M:4/4] !mf! a3 f e2 d f | d8 |
+[M:4/4] z8 | z8 | z8 | [M:3/4] z4 !mp! A/d/e/f/ | [M:3/4] z6 | [M:4/4] !mf! a3 f e2 d f | d8 |
 V:PNC inst=piano gain=0.7
-[M:4/4] !p! !ped! [D,A,DF]8 | !ped-up! !ped! [G,B,D]4 !ped-up! !ped! [A,CE]4 | !ped-up! !ped! [B,DF]4 !ped-up! !ped! [G,B,D]4 | !ped-up! !ped! [A,DF]4 !ped-up! !ped! [A,CE]4 | !ped-up! !ped! [G,B,D]4 !ped-up! !ped! [A,CE]4 | [M:2/4] !ped-up! !ped! [A,CEG]4 | [M:3/4] !ped-up! !ped! [D,A,DF]6 | [M:4/4] !ped-up! !mf! !ped! [G,B,D]4 !ped-up! !ped! [A,CE]4 | !ped-up! !ped! [DFAd]8 |
+[M:4/4] !p! !ped! [D,A,DF]8 | !ped-up! !ped! [G,B,D]4 !ped-up! !ped! [A,CE]4 | !ped-up! !ped! [B,DF]4 !ped-up! !ped! [G,B,D]4 | [M:3/4] !ped-up! !ped! [A,CEG]6 | [M:3/4] !ped-up! !ped! [D,A,DF]6 | [M:4/4] !ped-up! !mf! !ped! [G,B,D]4 !ped-up! !ped! [A,CE]4 | !ped-up! !ped! [DFAd]8 |
 V:PLK inst=pluck gain=0.8
-[M:4/4] z8 | z8 | z8 | z8 | z8 | [M:2/4] z4 | [M:3/4] z6 | [M:4/4] !mf! D/F/A/d/ f/d/A/F/ G/B/d/g/ A/c/e/a/ | z D/F/ A/d/ f5 |
+[M:4/4] z8 | z8 | z8 | [M:3/4] z6 | [M:3/4] z6 | [M:4/4] !mf! D/F/A/d/ f/d/A/F/ G/B/d/g/ A/c/e/a/ | z D/F/ A/d/ f5 |
 V:GLK inst=glock gain=0.5
-[M:4/4] z8 | z8 | z8 | z8 | z8 | [M:2/4] z4 | [M:3/4] z6 | [M:4/4] z8 | !mf! z2 z/ f'3/2 a'4 |
+[M:4/4] z8 | z8 | z8 | [M:3/4] z6 | [M:3/4] z6 | [M:4/4] z8 | !mf! z2 z/ f'3/2 a'4 |
 V:BAS inst=bass gain=0.8
-[M:4/4] !mark:start! !p! D,,8 | G,,4 A,,3 z | B,,4 G,,4 | D,,4 A,,4 | G,,4 A,,3 z | [M:2/4] A,,4 | [M:3/4] !mark:hit! !mp! D,,3 D,, A,,2 | [M:4/4] !mark:land! !mf! G,,4 A,,4 | D,,8 |
+[M:4/4] !mark:start! !p! D,,8 | G,,4 A,,3 z | B,,4 G,,4 | [M:3/4] A,,6 | [M:3/4] !mark:hit! !mp! D,,3 D,, A,,2 | [M:4/4] !mark:land! !mf! G,,4 A,,4 | D,,8 |
 V:DRM inst=drums kit=pop gain=0.7
-[M:4/4] z8 | z8 | !p! C,,2 z2 C,,2 z2 | C,,2 z2 C,,2 z2 | C,,2 z2 C,,2 z2 | [M:2/4] z2 !mp! D,,/D,,/D,, | [M:3/4] [C,,^C,]2 !p! z2 C,,2 | [M:4/4] !mf! [C,,^C,]2 z2 C,,2 z2 | C,,2 z6 |
+[M:4/4] z8 | z8 | !p! C,,2 z2 C,,2 z2 | [M:3/4] z4 !mp! D,,/D,,/D,, | [M:3/4] [C,,^C,]2 !p! z2 C,,2 | [M:4/4] !mf! [C,,^C,]2 z2 C,,2 z2 | C,,2 z6 |
 V:SHK inst=drums kit=pop gain=0.5
-[M:4/4] z8 | !pp! ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | [M:2/4] ^A^A^A^A | [M:3/4] ^A^A^A^A^A^A | [M:4/4] !p! ^A^A^A^A ^A^A^A^A | ^A2 z6 |
+[M:4/4] z8 | !pp! ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | [M:3/4] ^A^A^A^A^A^A | [M:3/4] ^A^A^A^A^A^A | [M:4/4] !p! ^A^A^A^A ^A^A^A^A | ^A2 z6 |

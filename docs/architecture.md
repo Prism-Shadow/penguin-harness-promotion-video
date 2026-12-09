@@ -63,29 +63,26 @@ MUSIC=B scripts/finalize.sh zh build/zh/out/<render>.mp4   # the cut's picture w
 ## The teasers
 
 `make teaser` renders the three teasers into `dist/penguinharness-teaser-<teaser>-<lang>.mp4` (`scripts/teaser.sh`):
-`manage`, `tune` and `customise`, one question each. `TEASER=tune scripts/teaser.sh zh` makes one. All three are the
-same length in a language, on whole frames: 18 s in Chinese and 19 s in English, whose lines run about a second longer.
-They are a composition of their own and share only the logo, the fonts and the tools with the film:
+`manage`, `tune` and `customise`, one question each. `TEASER=tune scripts/teaser.sh zh` makes one. Each is 15 s
+(450 frames) in both languages. They are a composition of their own and share only the logo, the fonts and the tools
+with the film:
 
 ```
 src/teaser/index.html     the stage: the colour tokens of both themes, the shared parts (windows, cards, tiles, pills,
                           the question card, the wish bar), the end card, and the score and the sound effects
 src/teaser/scene.js       the shared tools, the cuts from the lines' timing, the key light, the camera and the end card
-src/teaser/hook.js        the spoken hook, the same in all three
 src/teaser/manage.js      teaser 1, how to manage;  tune.js: teaser 2, how to tune;  customise.js: teaser 3, how to make it your own
 src/teaser/music/A.abc    the score
-src/teaser/narration.json the lines per language (the hook, each teaser's question and answer, the name), when each
-                          starts, and where its clauses begin (marks, as fractions of the line)
+src/teaser/narration.json the lines per language (each teaser's question and answer, the name), when each starts,
+                          and where its clauses begin (marks, as fractions of the line)
 assets/voice/teaser/      their recordings, one per line
 ```
 
-Each teaser is four beats, each a single shot or two, and every cut follows the voice: the hook, the question, the
-answer and the end card. The hook (DeepSeek Harness set off a wave; every piece of software is becoming agent
-software): one Harness window sends out a wave of agent apps of every make across the frame, then a row of everyday app
-tiles each gains an agent badge, left to right. The question is one shot that ends on a card in the lower third with
-the question in four characters (怎么管理？, 怎么调优？, 怎么定制？). The answer is one shot built from the product. The
-name is said over the end card: the mark lands in the middle on the score's hit and rises, and the claim (the first
-open-source, self-evolving Harness OS) and the repository's address come in under it.
+Each teaser is three beats, and every cut follows the voice: the question, the answer and the end card. There is
+no hook: the film opens straight on its problem and question. The question is one shot that ends on a card in the
+lower third with the question in four characters (怎么管理？, 怎么调优？, 怎么定制？). The answer is one shot built
+from the product. The name is said over the end card: the mark lands in the middle on the score's hit and rises, and
+the claim (the first open-source, self-evolving Harness OS) and the repository's address come in under it.
 
 - **Manage.** A crowd of agents piles up across the frame, each its own make with its own meter (compute, Token, a
   monthly bill), overlapping, while the count under them climbs fast. The answer: one Harness OS window with empty
@@ -94,8 +91,8 @@ open-source, self-evolving Harness OS) and the repository's address come in unde
 - **Tune.** An agent's weekly report comes back with wrong numbers and an eval score under its target. The answer: the
   wish ("keep it short, and get every number right") is typed into a wish bar, and the agent's eval card fills with
   version bars, each scoring higher, beside a tuning cost under $2.
-- **Customise.** A desktop of everyday apps with one empty place. The answer: a wish is typed, a small app assembles
-  itself and holds whole, then folds into the empty place; small apps keep coming until they overflow the page, the
+- **Customise.** A desktop of everyday apps with one empty place. The answer: a wish is typed, a mini app assembles
+  itself and holds whole, then folds into the empty place; mini apps keep coming until they overflow the page, the
   last row cut off by the window's edge, page dots are added, and the pages slide past, every one as full.
 
 The pace is calm: every movement eases in and out without overshoot, few move at once, and each focal state holds still
@@ -120,18 +117,20 @@ downbeats where each teaser's picture puts them, and the sound effects take the 
 film: `THEME=dark TEASER=manage scripts/teaser.sh zh` makes `dist/penguinharness-teaser-manage-zh-dark.mp4`.
 
 The build renders the score and the effects as two stems (`window.STEM = 'music'` plays the score alone, `--music off`
-the effects alone) and mixes them under the voice itself. While a line plays, from just before its first word to just
+the effects alone) and mixes them under the voice itself. Both stems come in 20 dB down, everywhere, in the gaps and on
+the end card too. While a line plays, from just before its first word to just
 after its last and across gaps under 0.45 s, the music drops another 11 dB with 1–4 kHz carved out, and the effects 9 dB,
 each within 50 ms and steady to the line's end; under the name, which the score's hit lands on, the music drops 6 dB more.
-So every line stands about 25 dB or more above the music (LUFS over the line). Where nobody speaks the music still
+So every line stands about 34 dB or more above the music (LUFS over the line). Where nobody speaks the music still
 stays well under the voice's level, and the hit and the chime sit below it in support. Then the mix is levelled to
 -16 LUFS, so the voice carries the loudness.
 
 The lines are recorded with `scripts/tts.py src/teaser/narration.json assets/voice/teaser --voice tide --only <ids>`
 (`stella` for English) and checked with `tests/asr.py`; `scripts/takes.py` records more takes and keeps the one the
-recogniser hears closest to the script. Each line's `at` and `marks` are set from its recording, and the build times the
-picture from the trimmed clips. For stills, `TEASER=manage scripts/teaser.sh --build zh`, then
-`FILM=build/teaser-manage-zh scripts/stills.sh <tag> 2,7,12`.
+recogniser hears closest to the script. The Chinese name line is spelled `这就是，Penguin Harness。` for the voice:
+without the comma, tide ends the name with a short vowel after the /s/ ("Harnessed"). Each line's `at` and `marks`
+are set from its recording, and the build times the picture from the trimmed clips. For stills,
+`TEASER=manage scripts/teaser.sh --build zh`, then `FILM=build/teaser-manage-zh scripts/stills.sh <tag> 2,7,12`.
 
 ## Editing the scenes
 

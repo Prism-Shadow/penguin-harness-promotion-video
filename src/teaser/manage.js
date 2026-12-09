@@ -87,7 +87,7 @@ TEASER_PARTS.manage = function (K, X) {
   const mts = APPS.map((_, i) => sa.querySelector(`#mt${i}`)), mds = APPS.map((_, i) => sa.querySelector(`#md${i}`));
   const IN0 = X.S('a') - 0.05, ISTEP = 0.05, IFLY = 0.8;            // the agents fly in on "one Harness OS runs them all"
   const SH = X.M('a', 0), LESS = X.M('a', 1);                       // "sharing resources and memory"; "for less"
-  const FALL = LESS - 0.1, FALLD = 0.9;
+  const FALL = LESS - 0.1, FALLD = 0.7;
 
   const draw = (t) => {
     if (t >= q0 && t < q1 + X.OUT) {

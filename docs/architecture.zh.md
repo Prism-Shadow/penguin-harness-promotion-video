@@ -47,33 +47,32 @@ MUSIC=B scripts/finalize.sh zh build/zh/out/<render>.mp4   # 正式版本的画�
 
 ## 预告片
 
-`make teaser` 把三支预告片渲染到 `dist/penguinharness-teaser-<teaser>-<lang>.mp4`（`scripts/teaser.sh`）：`manage`、`tune` 和 `customise`，各讲一个问题。`TEASER=tune scripts/teaser.sh zh` 只做其中一支。同一种语言里三支一样长，都落在整帧上：中文 18 秒，英文 19 秒（英文的旁白长约一秒）。它们是独立的场景，与正片只共用 logo、字体和工具：
+`make teaser` 把三支预告片渲染到 `dist/penguinharness-teaser-<teaser>-<lang>.mp4`（`scripts/teaser.sh`）：`manage`、`tune` 和 `customise`，各讲一个问题。`TEASER=tune scripts/teaser.sh zh` 只做其中一支。两种语言里每支都是 15 秒（450 帧）。它们是独立的场景，与正片只共用 logo、字体和工具：
 
 ```
 src/teaser/index.html     舞台：两种主题的颜色 token，共用的部件（窗口、卡片、方块、标签、问题卡、许愿栏），
                           片尾，以及配乐和音效
 src/teaser/scene.js       共用的工具，由旁白时间推出的剪切点，主光、镜头和片尾
-src/teaser/hook.js        开场钩子，三支相同
 src/teaser/manage.js      第 1 支，怎么管理；tune.js：第 2 支，怎么调优；customise.js：第 3 支，怎么定制
 src/teaser/music/A.abc    配乐
-src/teaser/narration.json 每种语言的旁白（钩子、每支的问句和答句、名字），每句开始的时间，
+src/teaser/narration.json 每种语言的旁白（每支的问句和答句、名字），每句开始的时间，
                           以及各分句的起点（marks，按整句的比例）
 assets/voice/teaser/      它们的录音，一句一个
 ```
 
-每支预告片分四拍，每拍一到两个镜头，每次剪切都跟着人声：钩子、问题、回答和片尾。钩子（DeepSeek Harness 掀起浪潮，每个软件都将成为 Agent 软件）：一个 Harness 窗口向整个画面送出一波各式各样的 Agent 应用，接着一排日常应用方块从左到右各自亮起 Agent 标记。问题是一个镜头，结束在画面下三分之一处的一张卡片上，问题只有四个字（怎么管理？、怎么调优？、怎么定制？）。回答是一个用产品本身搭成的镜头。名字在片尾念出：标识在配乐的重拍上落在正中再升起，口号（首个开源的自进化 Harness OS）和仓库地址在它下面出现。
+每支预告片分三拍，每次剪切都跟着人声：问题、回答和片尾。没有开场钩子：片子直接从它的问题开场。问题是一个镜头，结束在画面下三分之一处的一张卡片上，问题只有四个字（怎么管理？、怎么调优？、怎么定制？）。回答是一个用产品本身搭成的镜头。名字在片尾念出：标识在配乐的重拍上落在正中再升起，口号（首个开源的自进化 Harness OS）和仓库地址在它下面出现。
 
 - **管理。** 一群 Agent 在画面里越堆越多，每个都是自己的样式，带自己的仪表（算力、Token、月账单），彼此交叠，下面的计数快速上涨。回答：一个带空位的 Harness OS 窗口；Agent 飞进来各就各位，共享资源与记忆的卡片被标出，统一运行的每月 Token 成本降到各自运行的三分之一左右。
 - **调优。** 一个 Agent 交回的周报数字有误，评测得分低于目标。回答：在许愿栏里写下愿望（周报要简洁，数字一个都不能错），这个 Agent 的评测卡片里版本柱一根根升起，得分一次比一次高，旁边是不到 2 美元的调优成本。
-- **定制。** 一个日常应用的桌面，留着一个空位。回答：写下愿望，一个小应用自己拼装出来并完整停留片刻，然后收进那个空位；小应用不断涌来，直到挤出这一页，最后一行被窗口边缘截断，页码圆点一个个增加，一页页滑过，每一页都同样满。
+- **定制。** 一个日常应用的桌面，留着一个空位。回答：写下愿望，一个迷你应用自己拼装出来并完整停留片刻，然后收进那个空位；迷你应用不断涌来，直到挤出这一页，最后一行被窗口边缘截断，页码圆点一个个增加，一页页滑过，每一页都同样满。
 
 节奏平稳：每个动作都缓入缓出、不回弹，同时动的东西很少，每个焦点状态在下一个动作之前都会停住。画面风格是正片的浅色主题：暖调米白的房间，一束很淡的蓝色主光滑向每个镜头的焦点，带细描边和柔和层叠阴影的白色窗口，近黑色的文字，其中的灰色对比度保持在 WCAG AA 或以上。每个镜头以 1.2% 的缓慢推进开场，然后静止。焦点物体用蓝色描边标出，而不是压暗其余部分；只有问题卡下面退后的部分会轻微压暗（到约 92%）并加模糊。蓝色是唯一的强调色，红色只标出错误。`THEME=dark` 用深色主题渲染同样的场景：index.html 的基础 token 是深色的，其后的一个 `#film.light` 块取用正片的浅色 token。除填充和光以外，一切都留在 x 120–1800、y 90–990 之内，运动中和推进下也一样。方块只有四种尺寸：64、96、144 和 208 px。同一时刻只显示一个镜头（其余为 `display: none`），所以镜头之间不会互相透出。中文用 MiSans；它的全角问号把窄的西文字形画在字身左侧，所以问题卡把它居中在字身里（`.fq`），与中文排版一致。
 
 配乐是 `src/teaser/music/A.abc`：D 大调、100 BPM 的轻快钢琴与拨弦，没有持续低音铺底和上升音效。它是人声下的铺底：一句旁白播放时只有轻柔的和弦、贝斯和轻拍，旋律只在没人说话的地方进来，作为进入重拍的弱起，以及最后一个词之后的片尾。构建时把它放进 index.html 的配乐块；`MUSIC=<name>` 则放入 `src/teaser/music/` 里的另一份配乐。配乐标出开头、重拍和片尾（`!mark:start!`、`!mark:hit!`、`!mark:land!`），om 据此调整速度，让这些强拍落在每支画面给出的位置；音效从配乐取调性和速度（它的 `K:` 和 `Q:`），所以有音高的音效留在它的和弦里。非默认的主题或配乐会给构建和成片加一个标签：`THEME=dark TEASER=manage scripts/teaser.sh zh` 生成 `dist/penguinharness-teaser-manage-zh-dark.mp4`。
 
-构建把配乐和音效渲染成两条分轨（`window.STEM = 'music'` 只播放配乐，`--music off` 只播放音效），再自己把它们混在人声下面。一句旁白播放时，从它第一个词之前一点到最后一个词之后一点，以及跨过不足 0.45 秒的间隙，音乐再降 11 dB 并挖掉 1–4 kHz，音效降 9 dB，各自在 50 毫秒内完成，并一直保持到这句结束；念名字时配乐的重拍落在上面，音乐再多降 6 dB。所以每句旁白都比音乐高约 25 dB 或更多（按这句的 LUFS 计）。没人说话的地方，音乐仍然远低于人声的电平，重拍和钟声在它下面起衬托作用。然后整个混音拉到 -16 LUFS，让人声承担响度。
+构建把配乐和音效渲染成两条分轨（`window.STEM = 'music'` 只播放配乐，`--music off` 只播放音效），再自己把它们混在人声下面。一句旁白播放时，从它第一个词之前一点到最后一个词之后一点，以及跨过不足 0.45 秒的间隙，音乐再降 11 dB 并挖掉 1–4 kHz，音效降 9 dB，各自在 50 毫秒内完成，并一直保持到这句结束；念名字时配乐的重拍落在上面，音乐再多降 6 dB。所以每句旁白都比音乐高约 34 dB 或更多（按这句的 LUFS 计）。没人说话的地方，音乐仍然远低于人声的电平，重拍和钟声在它下面起衬托作用。然后整个混音拉到 -16 LUFS，让人声承担响度。
 
-旁白用 `scripts/tts.py src/teaser/narration.json assets/voice/teaser --voice tide --only <ids>` 录制（英文用 `stella`），再用 `tests/asr.py` 检查；`scripts/takes.py` 多录几条，留下识别结果最接近脚本的那一条。每句的 `at` 和 `marks` 按它的录音来定，构建按裁掉静音后的录音给画面定时。要截静帧，先运行 `TEASER=manage scripts/teaser.sh --build zh`，再运行 `FILM=build/teaser-manage-zh scripts/stills.sh <tag> 2,7,12`。
+旁白用 `scripts/tts.py src/teaser/narration.json assets/voice/teaser --voice tide --only <ids>` 录制（英文用 `stella`），再用 `tests/asr.py` 检查；`scripts/takes.py` 多录几条，留下识别结果最接近脚本的那一条。中文的名字一句写成 `这就是，Penguin Harness。` 交给语音：没有这个逗号，tide 会在 /s/ 后面带出一个短元音（听起来像 “Harnessed”）。每句的 `at` 和 `marks` 按它的录音来定，构建按裁掉静音后的录音给画面定时。要截静帧，先运行 `TEASER=manage scripts/teaser.sh --build zh`，再运行 `FILM=build/teaser-manage-zh scripts/stills.sh <tag> 2,7,12`。
 
 ## 修改场景
 

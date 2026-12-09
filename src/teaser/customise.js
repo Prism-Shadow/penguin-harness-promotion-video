@@ -2,8 +2,8 @@
 // apps: imagination without limits."
 // The question: your own OS, a desktop of everyday apps with one empty place, whole from its cut; the empty place is
 // marked as the voice says "an app of your own", then the question lands on its card. The answer, one shot: the same
-// desktop with a wish bar. The wish is typed ("Vibe Coding"); a small app assembles itself as it is sent and holds whole
-// ("your own small apps"); on "imagination without limits" it folds into the empty place, and small apps keep coming:
+// desktop with a wish bar. The wish is typed ("Vibe Coding"); a mini app assembles itself as it is sent and holds whole
+// ("your own mini apps"); on "imagination without limits" it folds into the empty place, and mini apps keep coming:
 // they fill the page, then two cramped rows below it, the last cut off by the window's edge, while page dots are added;
 // then the pages slide past, every one as full.
 TEASER_PARTS.customise = function (K, X) {
@@ -32,9 +32,9 @@ TEASER_PARTS.customise = function (K, X) {
     + `<div class="qwrap" style="left:0;top:614px;width:1920px;height:232px"><div class="qcard hlx mv" id="cq">${K.q(L('怎么定制？', 'How do you build it?'))}</div></div>`;
   const deskQ = sq.querySelector('#cDeskQ'), empty = sq.querySelector('#cEmpty'), cq = sq.querySelector('#cq');
 
-  // ---------- the answer: a wish becomes a small app, then small apps without end ----------
-  const WISH = L('做一个记账小应用，每月自动汇总', 'Make me a budget app that totals each month');
-  const APPW = { x: 900, y: 300, w: 520, h: 400 };                   // the small app's window, in the desktop
+  // ---------- the answer: a wish becomes a mini app, then mini apps without end ----------
+  const WISH = L('做一个记账迷你应用，每月自动汇总', 'Make me a budget mini app that totals each month');
+  const APPW = { x: 900, y: 300, w: 520, h: 400 };                   // the mini app's window, in the desktop
   const CATS = [[L('餐饮', 'Food'), 46], [L('购物', 'Shopping'), 36], [L('交通', 'Travel'), 18]];
   // Page 1 is the desktop (BASE, then the wish's app, then MORE); after its three rows the apps keep coming in two
   // cramped rows below, the last of them cut off by the window's bottom edge; then the pages slide past, every one as full.
@@ -45,7 +45,7 @@ TEASER_PARTS.customise = function (K, X) {
     ['messagePlus', L('群通知', 'Notices')], ['hourglass', L('番茄钟', 'Focus')], ['wrench', L('报修', 'Repairs')], ['target', L('目标', 'Goals')], ['building', L('访客', 'Visitors')],
     ['clipboard', L('点名', 'Roll call')], ['chip', L('设备', 'Devices')], ['hash', L('编号', 'Numbers')], ['history', L('日记', 'Journal')], ['moon', L('睡眠', 'Sleep')],
     ['percent', L('折扣', 'Deals')], ['userPlus', L('通讯录', 'Contacts')], ['dashboard', L('仪表盘', 'Dashboard')], ['anvil', L('工单', 'Tickets')], ['pencil', L('练字', 'Handwriting')]].filter(([g]) => K.GL[g]);
-  const OVER = 12, PAGES = 4, PER = 30;                              // tiles in page 1's overflow rows; pages in the track; tiles per later page
+  const OVER = 12, PAGES = 5, PER = 30;                              // tiles in page 1's overflow rows; pages in the track; tiles per later page
   const pageTiles = (p) => [...Array(PER)].map((_, k) => {
     const [g, n] = POOL[((p - 1) * 11 + k) % POOL.length], [x, y] = k < 18 ? SLOT(k) : OSLOT(k - 18), px = x + DESK.w * p;
     return tile(g, SIZE.m, { style: box(px, y, SIZE.m, SIZE.m) + ';position:absolute' }) + `<div class="lbl" style="position:absolute;left:${px - 90}px;top:${y + 58}px">${n}</div>`;
@@ -75,8 +75,8 @@ TEASER_PARTS.customise = function (K, X) {
   const NEW = 10 + OVER, cms = [...Array(NEW)].map((_, k) => sa.querySelector(`#cm${k}`)), cmls = cms.map((_, k) => sa.querySelector(`#cml${k}`));
   const cores = cms.map((el) => el.querySelector('.core')), pgs = [...Array(DOTS)].map((_, k) => sa.querySelector(`#pg${k}`));
   const TYPE0 = X.S('a') + 0.05, TYPE1 = X.M('a', 0) - 0.25;
-  // the app assembles as the wish is sent, holds whole through "your own small apps", folds into its tile on "imagination"
-  const MAKE = TYPE1 + 0.1, FOLD = X.M('a', 1) - 0.05, FOLDD = 0.4;
+  // the app assembles as the wish is sent, holds whole through "your own mini apps", folds into its tile on "imagination"
+  const MAKE = TYPE1 + 0.1, FOLD = Math.max(X.M('a', 1) - 0.05, MAKE + 1.7), FOLDD = 0.4;   // the app holds whole for about 0.8 s at least
   const PILE = FOLD + 0.3, PSTEP = 0.03;                             // then the stream: MORE into page 1, then the overflow rows
   const ARR = (k) => (k ? PILE + PSTEP * (k - 1) : FOLD + FOLDD - 0.25);
   const SLIDE0 = ARR(NEW - 1), SPEED = 1.1;                         // the pages glide past, easing in, about a page a second
@@ -96,7 +96,7 @@ TEASER_PARTS.customise = function (K, X) {
       typed(wishT, caret, WISH, TYPE0, TYPE1, t);
       hl(wish, lit(t, X.S('a') - 0.1, TYPE1 + 0.3));
       mv(wish, { o: 1 - at(t, FOLD, 0.35) });                        // its work done, the wish bar leaves room for the apps
-      // the small app: its frame, then its parts one by one; it folds into its tile in the empty place
+      // the mini app: its frame, then its parts one by one; it folds into its tile in the empty place
       const f = at(t, MAKE, 0.5, out3), fold = at(t, FOLD, FOLDD);
       const [tx, ty] = SLOT(8);
       mv(app, { x: (tx - APPW.x) * fold, y: (ty - APPW.y) * fold, s: lerp(0.94, 1, f) * lerp(1, 0.18, fold), o: at(t, MAKE, 0.3) * (1 - at(t, FOLD + FOLDD - 0.2, 0.2)) });

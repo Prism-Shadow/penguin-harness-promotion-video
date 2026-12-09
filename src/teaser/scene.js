@@ -1,17 +1,16 @@
-// The three v10 teasers, one per question (TEASER = manage | tune | customise), each its own 18-second film:
-// the shared spoken hook (hook.js), the teaser's question and its answer (manage.js, tune.js, customise.js), then
-// "This is PenguinHarness" and the end card (here). One draw(t) sets every style from the time alone, so any frame can
-// be rendered on its own.
+// The three v10 teasers, one per question (TEASER = manage | tune | customise), each its own 15-second film: it
+// opens on its question, then its answer (manage.js, tune.js, customise.js), then "This is PenguinHarness" and the end
+// card (here). One draw(t) sets every style from the time alone, so any frame can be rendered on its own.
 //
 // The rules all three keep: one shot at a time (a shot fades out to the bare stage at its cut and the next fades in only
 // then); the picture comes first, whole from its cut, and the voice's subject is marked by a blue edge (--hlo), never
-// by dimming the rest; things arrive on their cue only where arriving is the content (the wave of Harnesses, the agents
-// piling up, the version bars, a wish turning into an app). Every movement eases in and out without overshoot, and the
-// camera's slow push is the shot's arrival, after which it rests. Everything but fills and light stays inside SAFE,
-// also in motion and under the push. Tiles come in four sizes only: 64, 96, 144 and 208 px.
+// by dimming the rest; things arrive on their cue only where arriving is the content (the agents piling up, the
+// version bars, a wish turning into an app). Every movement eases in and out without overshoot, and the camera's slow
+// push is the shot's arrival, after which it rests. Everything but fills and light stays inside SAFE, also in motion
+// and under the push. Tiles come in four sizes only: 64, 96, 144 and 208 px.
 //
-// Timing follows the voice: lines.js (written by scripts/teaser.sh) gives each line of this teaser, hook, q (the
-// question), a (the answer) and name, its start, its length and the shares of it where its later clauses begin.
+// Timing follows the voice: lines.js (written by scripts/teaser.sh) gives each line of this teaser, q (the question),
+// a (the answer) and name, its start, its length and the shares of it where its later clauses begin.
 
 // ---------- the toolkit every part uses ----------
 window.TeaserKit = function (EN, LIGHT) {
@@ -65,21 +64,20 @@ window.TeaserKit = function (EN, LIGHT) {
 
 window.TEASER_PARTS = window.TEASER_PARTS || {};
 
-// ---------- one teaser: the hook, its question and answer, the name and the end card ----------
+// ---------- one teaser: its question, its answer, the name and the end card ----------
 window.TeaserScene = function (world, lockup, { EN, LIGHT, TEASER, LINES, DUR }) {
   const K = TeaserKit(EN, LIGHT), { SIZE, clamp, lerp, at, out3, P } = K;
   const OUT = 0.3, IN = 0.45;                                        // a shot fades out at its cut; the next fades in after it
   // the lines of this teaser: S its start, E its end, F a share of the way through, M where its clause i + 1 begins
   const S = (k) => LINES[k].at, E = (k) => LINES[k].at + LINES[k].dur, F = (k, u) => LINES[k].at + LINES[k].dur * u, M = (k, i) => F(k, LINES[k].marks[i]);
-  // the cuts: the wave gives way just after the hook's second clause begins; the question and the answer each start just before
-  // their line; the answer gives way just before "This is PenguinHarness". No cut falls inside the line before it
-  const C1 = M('hook', 0) + 0.15, C2 = Math.max(S('q') - 0.4, E('hook') + 0.1), C3 = Math.max(S('a') - 0.4, E('q') + 0.1), C4 = Math.max(S('name') - 0.55, E('a') + 0.1);
+  // the cuts: the question opens the film; the answer starts just before its line, and gives way just before "This is
+  // PenguinHarness". No cut falls inside the line before it
+  const C3 = Math.max(S('a') - 0.4, E('q') + 0.1), C4 = Math.max(S('name') - 0.55, E('a') + 0.1);
   const HIT = C4 + OUT + IN, RISE = HIT + 1.2, LAND = HIT + 1.8;     // the mark lands; it rises to the end card, which is whole at LAND
-  const X = { S, E, F, M, OUT, IN, hookA: [0, C1], hookB: [C1 + OUT, C2], q: [C2 + OUT, C3], a: [C3 + OUT, C4] };
+  const X = { S, E, F, M, OUT, IN, q: [0, C3], a: [C3 + OUT, C4] };
 
   world.innerHTML = '';
-  const hook = TEASER_PARTS.hook(K, X), part = TEASER_PARTS[TEASER](K, X);
-  const parts = [hook, part];
+  const parts = [TEASER_PARTS[TEASER](K, X)];
   const SHOTS = parts.flatMap((p) => p.shots);
   SHOTS.forEach((s) => world.appendChild(s.el));
 

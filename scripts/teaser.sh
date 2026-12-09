@@ -1,6 +1,6 @@
 #!/bin/bash
 # usage: [TEASER=manage|tune|customise] [THEME=dark] [MUSIC=<score>] scripts/teaser.sh [--build] [en] [zh]   (default: all three, both languages)
-# The three teasers (18 s in Chinese, 19 s in English), from src/teaser/ and the voice lines in assets/voice/teaser/: for each teaser and
+# The three 15-second teasers, from src/teaser/ and the voice lines in assets/voice/teaser/: for each teaser and
 # language it builds build/teaser-<teaser>-<lang>/, scores it, renders the picture and mixes
 # dist/penguinharness-teaser-<teaser>-<lang>.mp4. TEASER names one teaser (or several, space-separated).
 # By default it is the light theme with the score src/teaser/music/A.abc. THEME=dark renders the dark theme, and MUSIC
@@ -12,8 +12,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 . scripts/env.sh
-# the length of each film, in whole frames: the English lines run about a second longer than the Chinese
-dur_of() { case $1 in en) echo 19 ;; *) echo 18 ;; esac; }
+DUR=15
 # the gain that brings a file to a loudness (LUFS)
 gain_to() { ffmpeg -hide_banner -nostats -i "$2" -af ebur128 -f null - 2>&1 | awk -v to="$1" '/I:/ {i = $2} END {print to - i}'; }
 build=; [ "${1:-}" = --build ] && { build=1; shift; }
@@ -25,14 +24,12 @@ for teaser in ${TEASER:-manage tune customise}; do
 case $teaser in manage | tune | customise) ;; *) echo "TEASER is manage, tune or customise, not $teaser" >&2; exit 1 ;; esac
 for lang in ${*:-en zh}; do
   d=build/teaser-$teaser-$lang$tag a=build/audio/teaser-$teaser-$lang$tag
-  DUR=$(dur_of $lang)
   mkdir -p $d/assets $a dist
   cp src/teaser/index.html src/teaser/*.js src/glyphs.js $d/
-  sed -i "s/data-duration=\"18\"/data-duration=\"$DUR\"/" $d/index.html
   echo "window.LANG = '$lang'; window.THEME = '$theme'; window.MUSIC = '$music'; window.TEASER = '$teaser'; window.DUR = $DUR;" > $d/lang.js
-  # this teaser's lines: the hook, its question (q) and answer (a), the name. Each recorded clip is trimmed of its
+  # this teaser's lines: its question (q) and answer (a), the name. Each recorded clip is trimmed of its
   # silence first; its length then times the picture (lines.js), else the line's estimate does
-  ids="$lang-hook $lang-$teaser-q $lang-$teaser-a $lang-name"
+  ids="$lang-$teaser-q $lang-$teaser-a $lang-name"
   trim=silenceremove=start_periods=1:start_threshold=-45dB
   for id in $ids; do
     rm -f $a/$id.wav
@@ -42,14 +39,14 @@ for lang in ${*:-en zh}; do
   python3 - $lang $teaser $a > $d/lines.js <<'EOF'
 import json, os, sys, wave
 lang, teaser, a = sys.argv[1:]
-keys = {f"{lang}-hook": "hook", f"{lang}-{teaser}-q": "q", f"{lang}-{teaser}-a": "a", f"{lang}-name": "name"}
+keys = {f"{lang}-{teaser}-q": "q", f"{lang}-{teaser}-a": "a", f"{lang}-name": "name"}
 out = {}
 for s in json.load(open("src/teaser/narration.json", encoding="utf-8")):
     if s["id"] in keys:
         p = f"{a}/{s['id']}.wav"
         dur = (lambda w: w.getnframes() / w.getframerate())(wave.open(p)) if os.path.exists(p) else s["est"]
         out[keys[s["id"]]] = {"at": s["at"], "dur": round(dur, 3), "marks": s["marks"]}
-assert len(out) == 4, f"narration.json lacks lines for {lang} {teaser}"
+assert len(out) == 3, f"narration.json lacks lines for {lang} {teaser}"
 print("window.LINES = " + json.dumps(out) + ";")
 EOF
   # the score takes the place of the om-score block's placeholder
@@ -99,7 +96,7 @@ EOF
   # The music is a bed: at music_db in the gaps, and while a line plays duck_db lower still, with 1–4 kHz (where the voice
   # is understood) carved out. Under the name, which the score's hit lands on, it goes name_db lower again, so the
   # name too stands 25 dB above it. The effects sit below the voice, fx_duck_db lower while it speaks. Then the mix at -16 LUFS.
-  music_db=-15 duck_db=-11 name_db=-6 carve_db=-9 fx_db=-15 fx_duck_db=-9
+  music_db=-20 duck_db=-11 name_db=-6 carve_db=-9 fx_db=-20 fx_duck_db=-9
   # N, 0 to 1: 1 while the name is said
   N=$(python3 - $lang-name $a <<'EOF'
 import json, sys, wave
