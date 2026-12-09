@@ -1,11 +1,12 @@
-// Teaser 3, how to make it your own: "Want an app of your own? How do you build it? / Vibe Coding makes your own small
-// apps: imagination without limits."
-// The question: your own OS, a desktop of everyday apps with one empty place, whole from its cut; the empty place is
-// marked as the voice says "an app of your own", then the question lands on its card. The answer, one shot: the same
-// desktop with a wish bar. The wish is typed ("Vibe Coding"); a mini app assembles itself as it is sent and holds whole
-// ("your own mini apps"); on "imagination without limits" it folds into the empty place, and mini apps keep coming:
-// they fill the page, then two cramped rows below it, the last cut off by the window's edge, while page dots are added;
-// then the pages slide past, every one as full.
+// Teaser 3, how to make it your own: "Want an agent app of your own? How do you build it? / Vibe Coding makes your own
+// mini apps: imagination without limits."
+// The question: your own Harness OS, a desktop of everyday apps with one empty place, whole from its cut; the empty place
+// is marked as the voice says "an agent app of your own", then the question lands on its card. The answer, one shot: the
+// same desktop with a wish bar. The wish is typed ("Vibe Coding"); a mini app assembles itself as it is sent and holds
+// whole ("your own mini apps"), an Agent app on the Harness (an Agent pill in its title bar, the Agent badge on its
+// tile); on "imagination without limits" it folds into the empty place, and mini apps keep coming, every one an Agent
+// app: they fill the page, then two cramped rows below it, the last cut off by the window's edge, while page dots are
+// added; then the pages slide past, every one as full.
 TEASER_PARTS.customise = function (K, X) {
   const { L, at, out3, lerp, clamp, ic, tile, logo, box, mv, hl, lit, typed, money, SIZE } = K;
   const [q0, q1] = X.q, [a0, a1] = X.a;
@@ -20,7 +21,7 @@ TEASER_PARTS.customise = function (K, X) {
   const MORE = [['clockCompact', L('排班', 'Shifts')], ['barChart', L('周报', 'Weekly')], ['users', L('客户跟进', 'Clients')], ['pulse', L('健身计划', 'Workouts')],
     ['bookOpen', L('菜谱', 'Recipes')], ['airplane', L('旅行', 'Trips')], ['quote', L('读书笔记', 'Reading')], ['rectangleCheck', L('待办', 'To-dos')], ['textLines', L('背单词', 'Words')]];
   const desk = (id, inner) => `<div class="win desk" id="${id}" style="${box(DESK.x, DESK.y, DESK.w, DESK.h)}"><div class="wall"></div>
-    <div class="menubar">${logo(22)}<span>${L('我的 OS', 'My OS')}</span><span class="clock num">9:41</span></div>
+    <div class="menubar">${logo(22)}<span>${L('我的 Harness OS', 'My Harness OS')}</span><span class="clock num">9:41</span></div>
     ${BASE.map(([g, n], i) => { const [x, y] = SLOT(i); return tile(g, SIZE.m, { style: box(x, y, SIZE.m, SIZE.m) + ';position:absolute' }) + `<div class="lbl" style="position:absolute;left:${x - 90}px;top:${y + 58}px">${n}</div>`; }).join('')}
     ${inner}</div>`;
 
@@ -48,17 +49,17 @@ TEASER_PARTS.customise = function (K, X) {
   const OVER = 12, PAGES = 5, PER = 30;                              // tiles in page 1's overflow rows; pages in the track; tiles per later page
   const pageTiles = (p) => [...Array(PER)].map((_, k) => {
     const [g, n] = POOL[((p - 1) * 11 + k) % POOL.length], [x, y] = k < 18 ? SLOT(k) : OSLOT(k - 18), px = x + DESK.w * p;
-    return tile(g, SIZE.m, { style: box(px, y, SIZE.m, SIZE.m) + ';position:absolute' }) + `<div class="lbl" style="position:absolute;left:${px - 90}px;top:${y + 58}px">${n}</div>`;
+    return tile(g, SIZE.m, { withCore: true, style: box(px, y, SIZE.m, SIZE.m) + ';position:absolute' }) + `<div class="lbl" style="position:absolute;left:${px - 90}px;top:${y + 58}px">${n}</div>`;
   }).join('');
   const sa = document.createElement('div');
   sa.className = 'shot'; sa.id = 'shCustomiseA';
   sa.innerHTML = desk('cDeskA', `
       ${tile('plus', SIZE.m, { cls: 'dash', id: 'cEmptyA', style: box(ex, ey, SIZE.m, SIZE.m) + ';position:absolute' })}
-      ${[MINE, ...MORE, ...POOL.slice(-OVER)].map(([g, n], k) => { const [x, y] = k < 10 ? SLOT(8 + k) : OSLOT(k - 10); return tile(g, SIZE.m, { id: `cm${k}`, cls: 'mv', withCore: k < 10, style: box(x, y, SIZE.m, SIZE.m) + ';position:absolute' })
+      ${[MINE, ...MORE, ...POOL.slice(-OVER)].map(([g, n], k) => { const [x, y] = k < 10 ? SLOT(8 + k) : OSLOT(k - 10); return tile(g, SIZE.m, { id: `cm${k}`, cls: 'mv', withCore: true, style: box(x, y, SIZE.m, SIZE.m) + ';position:absolute' })
         + `<div class="lbl mv" id="cml${k}" style="position:absolute;left:${x - 90}px;top:${y + 58}px">${n}</div>`; }).join('')}
       <div class="wish hlx" id="cWish" style="position:absolute;${box(620, 646, 1000, 76)}"><span class="pill blue">${ic('sparkles')}${L('许愿式编程', 'Vibe Coding')}</span><span class="txt" id="cWishT"></span><span class="caret" id="cCaret"></span><span class="go">${ic('arrowUp')}</span></div>
       <div class="win app mv" id="cApp" style="position:absolute;${box(APPW.x, APPW.y, APPW.w, APPW.h)}">
-        <div class="tbar"><span class="ab">${ic(MINE[0])}</span><span>${MINE[1]}</span></div>
+        <div class="tbar"><span class="ab">${ic(MINE[0])}</span><span>${MINE[1]}</span><span class="pill blue ag">${ic('sparkle')}Agent</span></div>
         <div class="ap" style="left:28px;top:84px"><div class="k">${L('本月支出', 'Spent this month')}</div><div class="v num">${money(L('¥', '$'), L(3280, 468))}</div></div>
         ${CATS.map(([c, w], k) => `<div class="ap hb" style="left:28px;right:28px;top:${206 + 52 * k}px"><span class="lab">${c}</span><span class="tr"><i class="${k ? '' : 'on'}" style="width:${w * 1.8}%"></i></span><span class="v">${w}%</span></div>`).join('')}
       </div>`);
@@ -77,9 +78,9 @@ TEASER_PARTS.customise = function (K, X) {
   const TYPE0 = X.S('a') + 0.05, TYPE1 = X.M('a', 0) - 0.25;
   // the app assembles as the wish is sent, holds whole through "your own mini apps", folds into its tile on "imagination"
   const MAKE = TYPE1 + 0.1, FOLD = Math.max(X.M('a', 1) - 0.05, MAKE + 1.7), FOLDD = 0.4;   // the app holds whole for about 0.8 s at least
-  const PILE = FOLD + 0.3, PSTEP = 0.03;                             // then the stream: MORE into page 1, then the overflow rows
+  const PILE = FOLD + 0.2, PSTEP = 0.02;                             // then the stream: MORE into page 1, then the overflow rows
   const ARR = (k) => (k ? PILE + PSTEP * (k - 1) : FOLD + FOLDD - 0.25);
-  const SLIDE0 = ARR(NEW - 1), SPEED = 1.1;                         // the pages glide past, easing in, about a page a second
+  const SLIDE0 = ARR(NEW - 1), SPEED = 1.4;                         // the pages glide past, easing in, about 1.4 pages a second
   const pageAt = (t) => { const u = Math.max(0, t - SLIDE0), e = 0.4; return u < e ? SPEED * u * u / (2 * e) : SPEED * (u - e / 2); };
   const DOT = (k) => (k < 2 ? -1 : ARR(10 + 3 * (k - 2)));             // a page dot added for every few apps that do not fit
 
@@ -131,6 +132,7 @@ TEASER_PARTS.customise = function (K, X) {
   .pages i { width: 9px; height: 9px; border-radius: 50%; background: rgba(var(--ink),.22); opacity: 0; } .pages i.on { background: var(--blue); }
   #cWish .txt { font-size: 26px; } #cWish .pill { height: 44px; font-size: 21px; }
   .app { border-radius: 20px; } .app .ab { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: rgba(var(--blue-rgb),.1); color: var(--blue-tx); } .app .ab .ic { font-size: 20px; color: var(--blue-tx); }
+  .app .tbar .ag { margin-left: auto; height: 32px; padding: 0 12px; font-size: 17px; gap: 6px; } .app .tbar .ag .ic { font-size: 16px; }
   .app .ap { position: absolute; } .app .k { font-size: 20px; color: var(--t3); } .app .v.num { margin-top: 6px; font-weight: 600; font-size: 64px; line-height: 1; letter-spacing: -.025em; color: var(--t1); }
   .app .hb .tr { height: 16px; } .app .hb .v { width: 64px; font-size: 19px; }
   `;

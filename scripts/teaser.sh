@@ -13,6 +13,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 . scripts/env.sh
 DUR=15
+# the voice is played this much faster than recorded (the TTS has no speed setting), time-stretched by Rubber Band
+# without changing its pitch or formants
+tempo=${TEMPO:-1.15}
 # the gain that brings a file to a loudness (LUFS)
 gain_to() { ffmpeg -hide_banner -nostats -i "$2" -af ebur128 -f null - 2>&1 | awk -v to="$1" '/I:/ {i = $2} END {print to - i}'; }
 build=; [ "${1:-}" = --build ] && { build=1; shift; }
@@ -27,24 +30,24 @@ for lang in ${*:-en zh}; do
   mkdir -p $d/assets $a dist
   cp src/teaser/index.html src/teaser/*.js src/glyphs.js $d/
   echo "window.LANG = '$lang'; window.THEME = '$theme'; window.MUSIC = '$music'; window.TEASER = '$teaser'; window.DUR = $DUR;" > $d/lang.js
-  # this teaser's lines: its question (q) and answer (a), the name. Each recorded clip is trimmed of its
-  # silence first; its length then times the picture (lines.js), else the line's estimate does
+  # this teaser's lines: its question (q) and answer (a), the name. Each recorded clip is trimmed of its silence and
+  # sped up to the tempo first; its length then times the picture (lines.js), else the line's estimate (at that tempo)
   ids="$lang-$teaser-q $lang-$teaser-a $lang-name"
   trim=silenceremove=start_periods=1:start_threshold=-45dB
   for id in $ids; do
     rm -f $a/$id.wav
     [ -f assets/voice/teaser/$id.wav ] || continue
-    ffmpeg -nostdin -v error -y -i assets/voice/teaser/$id.wav -af "$trim:start_silence=0.03,areverse,$trim:start_silence=0.06,areverse" -ar 48000 -c:a pcm_s16le $a/$id.wav
+    ffmpeg -nostdin -v error -y -i assets/voice/teaser/$id.wav -af "$trim:start_silence=0.03,areverse,$trim:start_silence=0.06,areverse,aresample=48000,rubberband=tempo=$tempo:pitchq=quality:formant=preserved" -ar 48000 -c:a pcm_s16le $a/$id.wav
   done
-  python3 - $lang $teaser $a > $d/lines.js <<'EOF'
+  python3 - $lang $teaser $a $tempo > $d/lines.js <<'EOF'
 import json, os, sys, wave
-lang, teaser, a = sys.argv[1:]
+lang, teaser, a, tempo = sys.argv[1:]
 keys = {f"{lang}-{teaser}-q": "q", f"{lang}-{teaser}-a": "a", f"{lang}-name": "name"}
 out = {}
 for s in json.load(open("src/teaser/narration.json", encoding="utf-8")):
     if s["id"] in keys:
         p = f"{a}/{s['id']}.wav"
-        dur = (lambda w: w.getnframes() / w.getframerate())(wave.open(p)) if os.path.exists(p) else s["est"]
+        dur = (lambda w: w.getnframes() / w.getframerate())(wave.open(p)) if os.path.exists(p) else s["est"] / float(tempo)
         out[keys[s["id"]]] = {"at": s["at"], "dur": round(dur, 3), "marks": s["marks"]}
 assert len(out) == 3, f"narration.json lacks lines for {lang} {teaser}"
 print("window.LINES = " + json.dumps(out) + ";")

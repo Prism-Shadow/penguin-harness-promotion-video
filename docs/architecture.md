@@ -91,9 +91,11 @@ the claim (the first open-source, self-evolving Harness OS) and the repository's
 - **Tune.** An agent's weekly report comes back with wrong numbers and an eval score under its target. The answer: the
   wish ("keep it short, and get every number right") is typed into a wish bar, and the agent's eval card fills with
   version bars, each scoring higher, beside a tuning cost under $2.
-- **Customise.** A desktop of everyday apps with one empty place. The answer: a wish is typed, a mini app assembles
-  itself and holds whole, then folds into the empty place; mini apps keep coming until they overflow the page, the
-  last row cut off by the window's edge, page dots are added, and the pages slide past, every one as full.
+- **Customise.** The question asks for an agent app of your own: PenguinHarness is a ready Harness to build on, not a
+  blank start. A desktop of everyday apps on your Harness OS, with one empty place. The answer: a wish is typed, a mini
+  app assembles itself and holds whole, an Agent app (an Agent pill in its title bar, the blue Agent badge on its tile),
+  then folds into the empty place; mini apps keep coming, every one with the Agent badge, until they overflow the page,
+  the last row cut off by the window's edge, page dots are added, and the pages slide past, every one as full.
 
 The pace is calm: every movement eases in and out without overshoot, few move at once, and each focal state holds still
 before the next movement. The look is the main film's light theme: a warm off-white room under a faint blue key light
@@ -125,11 +127,19 @@ So every line stands about 34 dB or more above the music (LUFS over the line). W
 stays well under the voice's level, and the hit and the chime sit below it in support. Then the mix is levelled to
 -16 LUFS, so the voice carries the loudness.
 
+The voice is brisk: the build plays every line 15 % faster than it was recorded (`TEMPO`, 1.15 by default). The TTS has
+no speed setting, so each trimmed clip is time-stretched with Rubber Band, its pitch and formants kept. The lines follow
+each other closely (about 0.25 s between the question and the answer, 0.2 s in English), and the time this saves goes
+to the end card, which holds about 5 s; the score's run-up to the hit is 13 beats to match.
+
 The lines are recorded with `scripts/tts.py src/teaser/narration.json assets/voice/teaser --voice tide --only <ids>`
 (`stella` for English) and checked with `tests/asr.py`; `scripts/takes.py` records more takes and keeps the one the
 recogniser hears closest to the script. The Chinese name line is spelled `这就是，Penguin Harness。` for the voice:
-without the comma, tide ends the name with a short vowel after the /s/ ("Harnessed"). Each line's `at` and `marks`
-are set from its recording, and the build times the picture from the trimmed clips. For stills,
+without the comma, tide ends the name with a short vowel after the /s/ ("Harnessed"). The English T3 question is
+two takes joined with 0.3 s between them (`Want an agent app of your own?`, then `How do you build it?`, slowed to
+0.85 to match the first): read as one line, stella says "build I.T." after "agent app". A new recording of
+`en-customise-q` is joined the same way. Each line's `at` and `marks` are set from its recording at that tempo, and the
+build times the picture from the trimmed, stretched clips. For stills,
 `TEASER=manage scripts/teaser.sh --build zh`, then `FILM=build/teaser-manage-zh scripts/stills.sh <tag> 2,7,12`.
 
 ## Editing the scenes
