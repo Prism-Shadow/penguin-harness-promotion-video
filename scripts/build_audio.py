@@ -23,7 +23,7 @@ LANG = args[args.index("--lang") + 1] if "--lang" in args else "en"
 DRAFT = "--draft" in args
 A = os.path.join(ROOT, "build", "audio", LANG)
 MARKS = "，、：；,;:"
-LEAD, GAP_SOFT, GAP, GAP_ACT, TAIL = 0.4, 0.35, 0.4, 0.9, 3.5
+LEAD, GAP_SOFT, GAP, GAP_ACT, TAIL = 0.4, 0.35, 0.4, 0.6, 3.5
 BEAT = 0.2          # the shortest pause left at a comma inside a line; shorter ones are lengthened to this
 SR = 48000
 # --draft: seconds per unit of text (a CJK character 1, a Latin letter, digit or space 0.55) and per clause mark,
