@@ -12,7 +12,7 @@
 | `assets/` | 图标、插件市场封面、配音片段 |
 | `scripts/` | 准备环境、构建、渲染、配音、发布 |
 | `tests/` | 成片检查 |
-| `docs/` | [影片的构成](docs/architecture.zh.md)、[一轮修改怎么做](docs/revision-round.zh.md)、[各版说明](docs/releases/) |
+| `docs/` | [文案](docs/script.zh.md)、[影片的构成](docs/architecture.zh.md)、[一轮修改怎么做](docs/revision-round.zh.md)、[各版说明](docs/releases/) |
 | `archive/` | v1–v4 [留存的旧源文件](archive/README.zh.md) |
 | `third_party/` | huashu-motion 子模块（渲染引擎） |
 | `build/`、`dist/` | 生成的文件和成片，不入库 |

@@ -13,7 +13,8 @@ src/index.html            the composition: every scene, both languages, the timi
 src/glyphs.js             PenguinHarness line icons (path data)
 src/narration-zh.json     the narration lines: "sub" = subtitle text ("|" forces a subtitle break),
 src/narration-en.json     "tts" = what the voice reads, "act" = the act the line belongs to,
-                          "hold" = extra seconds of pause after the line (optional)
+                          "hold" = extra seconds of pause after the line (optional);
+                          the same words for reading, with the teasers' and the on-screen ones: docs/script.md
 assets/brand|icons|market logo, workbench icons, plugin-market covers
 assets/voice/<lang>/      one WAV per narration line, the take the film uses (source material: TTS is not repeatable)
 third_party/huashu-motion the om CLI and runtime, a submodule pinned to v0.6.1
@@ -39,6 +40,9 @@ scripts/finalize.sh zh                     # voice over the ducked score, -16 LU
 
 A picture-only change needs only the last four steps; `build_audio.py` is needed again when a clip or the
 narration's timing changes, and once in every fresh clone.
+
+`finalize.sh` brings the score and the effects in 15 dB down and ducks them further while a line is spoken, so each
+line stands about 28 dB above them (median per line, LUFS; at least about 20 dB), then levels the mix to -16 LUFS.
 
 `build_audio.py --draft` lays the picture out before the voice exists: it estimates every line's length from its text
 and writes only `build/<lang>/timeline.js`, marked `"draft": true`, with no voice and no subtitles file. Use it to block
@@ -149,16 +153,16 @@ build times the picture from the trimmed, stretched clips. For stills,
   maps each Chinese timing anchor to the English phrase that lands at the same moment. The English cut leaves out the
   50-yuan Token line (`#note`).
 - Every scene is a `<section class="scene">`, one per beat, in film order: `#scPelican` the ghost year and the pelican,
-  drawn and then riding,
-  `#scOne` one Harness taking on more and getting the operations and the email wrong, `#scSubs` the pile of AI
-  subscriptions, `#scWave` the wave of reworked Harnesses, `#scHero` the reveal, `#scAsk` the question, `#scApps` Harness
-  apps, `#scUnify` many Harnesses fighting over the machine and one OS to build and evolve them, `#scSched` what the OS
-  schedules (model Token and Agent Memory), `#scShare` apps sharing resources and knowledge, `#scPersonal` everyone's
-  own OS and wish-style programming, `#scRSI` wish-style tuning, from a straw hut to a skyscraper, `#scFlow` apps
-  joined into a workflow that evolves as a swarm, `#scCore` the three principles, `#scArch` files and the separation
-  of storage and compute, `#scCli` the CLI against a pile of tool definitions, `#scLoop` the RSI loop and its
-  algorithms, `#scMarket` the app market, `#scLocal` the local Harness OS, `#scStars` the GitHub stars, `#scSite` the
-  download page, `#scEnd` the end card. `shot()` puts a `scene:<name>` timeline label on each, which names it in the
+  drawn and then riding, `#scWave` the wave of reworked Harnesses, `#scApps` every piece of software becoming agent
+  software, `#scQs` the three question cards over a desktop of busy agents, `#scHero` the reveal, `#scSec1` the title
+  card of 01, `#scOne` one Harness getting the operations and the email wrong, `#scUnify` a dozen Harnesses fighting
+  over the machine and running up the bill, then one Harness OS to manage them, `#scSched` what the OS schedules
+  (model Token and Agent memory), `#scShare` apps sharing resources and knowledge, `#scSec2` the title card of 02,
+  `#scRSI` dozens of evolution algorithms in the spirit of LlamaFactory, `#scWish` wish-style tuning and DeepSeek
+  versions rising past a GPT line, `#scFlow` apps joined into a workflow that evolves as a swarm, `#scSec3` the title card of 03,
+  `#scPersonal` everyone's own OS and wish-style programming, `#scBuild` mini apps installed one after another while
+  a hut grows into a skyscraper, `#scMarket` the app market, `#scAnswers` the three cards turning to their answers,
+  `#scStars` the GitHub stars, `#scSite` the download page, `#scEnd` the end card. `shot()` puts a `scene:<name>` timeline label on each, which names it in the
   studio (`scripts/om studio build/zh`); the studio edits `build/zh/index.html`, so carry its changes back to
   `src/index.html` before `scripts/make-lang.sh` copies over them.
 - `window.SHOTS` lists every shot as `{name, start, end, move}` once the page has loaded, for review tools: stills at the
@@ -172,51 +176,63 @@ build times the picture from the trimmed, stretched clips. For stills,
   cut, and the camera's entrance is its arrival; nothing is darkened to make a point. As the narration reaches a part,
   `lit(el, t)` marks it and `unlit(el, t)` takes the mark away when the narration moves on, so one part carries it at a
   time; `pass(el, t)` marks a part for a moment, for a run of parts named together (the dozen Harnesses, the
-  algorithms, the workflow's columns, the files). The mark is two numbers the timeline moves between 0 and 1 and the
+  algorithms, the workflow's columns, the mini apps). The mark is two numbers the timeline moves between 0 and 1 and the
   stylesheet reads: `--hlo`, on a surface (a window, card, tile, module or cover), draws a blue edge and a soft blue
   glow dropped a little below it, as if the part were lifted, and on a pane a faint blue wash; `--hl`, which inherits,
   turns the part's label, readout or line to the accent and passes the mark to a child surface where the part is a
-  wrapper (an app's tile, a market cover, the laptop's screen glow). The mark only colours: it neither moves nor
+  wrapper (an app's tile, a market cover, a question card's face). The mark only colours: it neither moves nor
   scales text, and every one is in place before its shot's resting stretch. Things still arrive on their cue only
-  where the arriving is the content: the pelican drawn, the subscriptions piling up, the forks spreading, the mark
-  landing, the hut growing into a tower, the star count, and inside a shot the Harness OS window the dozen Harnesses
-  fly into and the app a wish assembles. Where the motion is the point, the picture is whole and what grows is a
-  state: in s02 the queue floods, the load runs into the red and the work in progress stalls; in s09 a dozen unlike
-  Harnesses, scattered at odd angles, fight over one shared compute bar. The s01 pelican rides once drawn (its crank,
+  where the arriving is the content: the pelican drawn, the forks spreading, the question cards landing, the mark
+  landing, the algorithm modules clicking in, the version bars rising, the mini apps and the buildings going up, the
+  star count, and inside a shot the Harness OS window the dozen Harnesses fly into and the app a wish assembles. Where
+  the motion is the point, the picture is whole and what grows is a state: in s05 the queue floods, the load runs into
+  the red and the work in progress stalls; in s06 a dozen unlike Harnesses, scattered at odd angles, fight over one
+  shared compute bar while the wasted Token and the monthly bill climb. The s01 pelican rides once drawn (its crank,
   legs, spokes, a bob in the saddle and a little drift, all from the time in `OM.clock`) on into the wipe; the shot has
   no rest, so the stillness check never meets the ride, and the motion check leaves the moving parts out, as it does
-  anything the page moves apart from the camera. The s05 forks each have their own make, size, icon, name and muted
-  accent, like the s09 dozen, but stand upright in rows with a fine line back to DeepSeek Harness. Where the film sets
-  a number against an earlier one (the s12 token cost, the s16 time per task), a bar chart from `cmpHTML` sits beside
+  anything the page moves apart from the camera. The s02 forks each have their own make, size, icon, name and muted
+  accent, like the s06 dozen, but stand upright in rows with a fine line back to DeepSeek Harness. Where the film sets
+  a number against an earlier one (the s09 token cost, about a third of before, the s12 time per task), a bar chart from `cmpHTML` sits beside
   the readout, whole from the cut: a grey before bar and a blue after bar from one axis at 0, both full, each under
   its label and value. Over the readout's count `cmpShrink` shrinks the after bar to its true length while its value
   follows the readout, so the bar and the number move together.
 - Two themes come from this one page, light (the cut: `data-theme="light"` on `<html>`) and dark (`window.THEME =
   'dark'`, from `THEME=dark`). Lines, faint fills and greys are drawn in `--ink`, the theme's text colour as an r,g,b
   triplet, and shadows in `--shade` scaled by `--shk`; the light theme redefines these and the palette, and one block
-  at the end of the stylesheet covers the rules with colours of their own (window and tile fills, the laptop, the
+  at the end of the stylesheet covers the rules with colours of their own (window and tile fills, the personal OS and
   desktops, the send buttons). Colours given as SVG attributes in the script use `INK` and `HI`, and the key light has
   30 % of its strength on the light stage. A terminal (`.keep-dark`) keeps the dark palette inside the light theme. Text
   in the light theme keeps at least 4.5:1 against white; `--t3` is the faintest.
 - The score is written for the film, in ABC, in the `om-score` block before the script; huashu-motion plays it (`om
-  sound`). Bright piano in D major at about 100 BPM, in the teaser's key and on its instruments (piano melody and
+  sound`). Bright piano in D major at 102 BPM, in the teaser's key and on its instruments (piano melody and
   chords, plucked arpeggios, glockenspiel, bass, the pop kit's kick, clap and crash, a shaker), with its tune. It is
   one performance, so the beat runs on through every cut: its `!mark:name!`s land on the picture (the start, the
-  reveal and the end card from `OM.music`'s `marks`, the act changes `personal-os`, `principles` and `market` from
-  their scene labels) and om bends the tempo between two marks to fit, by at most 3 % in either cut (`om sound` prints
-  each stretch). The English cut is longer in the middle: score lines that start `%en: ` carry its five extra bars, kept
-  by `make-lang.sh` in the English copy and comments in the Chinese one. `OM.music` gives om the score's tempo and key,
+  reveal and the end card from `OM.music`'s `marks`, `tune` (the 02 title card) and `market` from their scene labels)
+  and om bends the tempo between two marks to fit, by at most 3 % in either cut (`om sound` prints each stretch). The
+  section-03 title card has no mark of its own: no tempo fits both cuts within 3 % with one there, so the breakdown
+  simply starts on the bar after it. The English cut is longer in the middle: score lines that start `%en: ` carry its
+  four extra bars, kept by `make-lang.sh` in the English copy and comments in the Chinese one (`%zh: ` would do the
+  same for Chinese-only bars). `OM.music` gives om the score's tempo and key,
   so the effects with a pitch (the chime on the reveal and the end card) sit in D; the effects use the clean kit, as in
   the teaser. `window.MUSIC` (`MUSIC=B|C`) plays one of the two other candidates from `SCORES` instead, synthesized from
   the timeline (`make-lang.sh` takes the written score out of those copies): B the synth-pop pulse (118 BPM, C major),
   C the acoustic style with marimba and glockenspiel leads (108 BPM, G major). A synthesized score starts each scene's
   bar on its cut, so its beat bends at the cuts, by as much as 0.12–0.15 s.
-- s18–s20 each carry a title (`.kick`, top left at 220, 84, 40 px) naming the principle in the line's own words,
-  numbered as on the s17 cards.
+- The three questions are cards (`qcard`, from `QS`: icon, question, the answer's heading and the answer). They land
+  one by one in s03 with the words; at s05, s10 and s13 the matching card grows from its place in the row into that
+  section's title card (`title()`), and a section label (`.sec`, top left at 120, 84) names the section on every shot
+  of it, inside each shot's push so it fades with the shot. In s17 the cards return side by side and turn over (a
+  rotateY of `.flip`, which holds a front and a back face) to their answers as each clause is spoken. The words on
+  screen are listed in [script.md](script.md).
+- Chinese ？ and ！ on screen and in the subtitles go through `fw()`. MiSans, like other GB-style Chinese fonts, draws
+  them in the left half of their full-width box, so at the end of a line they read as a narrow Latin ? or !; `.fwq`
+  moves the mark to the middle of its box without changing its advance.
+- The s10 algorithm rack names what the tuning plugins do in plain words (prompt tuning, scoring, benchmark design,
+  skill evolution and so on) rather than the acronyms of published methods, which PenguinHarness does not ship.
 - What evolves on screen is the apps, each a Harness with its own version number. The OS is where they run, share and
   get scheduled; it has no version of its own.
 - Timing is anchored to the voice: `S('s07')` is when line s07 starts, `F('s09', 0.45)` a share of the way through
-  it, `C('统一所有')` when the subtitle cue holding that phrase starts. A re-recorded line moves its picture
+  it, `C('统一管理所有')` when the subtitle cue holding that phrase starts. A re-recorded line moves its picture
   with it in both languages.
 - The background is still: a warm off-white (graphite in the dark theme), one blue key light per scene (`#<scene>-key`) and a fixed tile of grain drawn
   once, so a resting shot is pixel-identical from frame to frame. Whatever changes with time (typing, counters,
@@ -238,5 +254,7 @@ build times the picture from the trimmed, stretched clips. For stills,
   `scripts/om set siteUrl="…" src`.
 - The "Made with huashu-motion" signature stays off (`data-om-signature="off"` on `<html>`).
 - Pauses between lines are constants at the top of `scripts/build_audio.py` (`LEAD`, `GAP`, `GAP_SOFT`, `GAP_ACT`, `TAIL`);
-  a line that needs a longer rest after it carries `"hold"` in its narration file (zh s03: 0.5 s, so the settled
-  email card holds about as long as in English).
+  a line that needs a longer rest after it carries `"hold"` in its narration file (s03: 0.3 s in both languages, so the
+  last question card settles before the cut; zh s11: 0.4 s, so DeepSeek v4, which rises past the GPT line on 超过 GPT,
+  settles before the shot's still last second; en s19: 1.0 s, so the English close fills as many bars of the score as
+  the Chinese one, which has the longer s19).

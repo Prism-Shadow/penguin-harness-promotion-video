@@ -15,7 +15,7 @@ each is in [CHANGELOG.md](CHANGELOG.md).
 | `assets/` | logo and icons, plugin-market covers, voice clips |
 | `scripts/` | setup, build, render, voice recording, release |
 | `tests/` | the checks a finished film has to pass |
-| `docs/` | [how the film is put together](docs/architecture.md), [a revision round in detail](docs/revision-round.md), [the notes of each version](docs/releases/) |
+| `docs/` | [the script](docs/script.md), [how the film is put together](docs/architecture.md), [a revision round in detail](docs/revision-round.md), [the notes of each version](docs/releases/) |
 | `archive/` | [what survives](archive/README.md) of the sources of v1–v4 |
 | `third_party/` | the huashu-motion submodule, which renders the film |
 | `build/`, `dist/` | generated files and the finished films, not in git |

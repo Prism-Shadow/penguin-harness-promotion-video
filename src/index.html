@@ -64,6 +64,7 @@
   #grain { position: absolute; inset: 0; pointer-events: none; opacity: .028; background-size: 256px 256px; }
   .num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
   .glyph { display: inline-block; flex: none; }
+  .fwq { position: relative; left: .21em; }
   .mono { font-family: "Inter", "PH MiSans", monospace; font-feature-settings: "tnum" 1, "zero" 1; letter-spacing: 0; }
 
   /* type: three greys, one size scale (20 · 24 · 32 · 48 · 64 · 100 · 140) */
@@ -106,7 +107,7 @@
      follow it, and a part whose surface is a child (an app's tile, a cover, the laptop) passes it on below. */
   @property --hl { syntax: '<number>'; inherits: true; initial-value: 0; }
   @property --hlo { syntax: '<number>'; inherits: false; initial-value: 0; }
-  .win, .card, .icon, .mod, .md, .cov {
+  .win, .card, .icon, .mod, .md, .cov, .qf {
     --hlc: 59,124,255;   /* the edge and glow, r,g,b: the blue, or red on a failed result */
     --hlr: 0 0 0 calc(var(--hlo) * 1.5px) rgba(var(--hlc),calc(var(--hlo) * .9)), 0 calc(var(--hlo) * 16px) calc(var(--hlo) * 44px) calc(var(--hlo) * -12px) rgba(var(--hlc),calc(var(--hlo) * var(--hlg))); }
   .pane, #rail, .commits, #note { box-shadow: inset 0 0 0 calc(var(--hlo) * 1px) rgba(59,124,255,calc(var(--hlo) * .32)), inset 0 0 0 2000px rgba(59,124,255,calc(var(--hlo) * .055)); }
@@ -191,17 +192,35 @@
   .mail .ph { color: #ffb4ae; }
   .skel { height: 12px; border-radius: 6px; background: rgba(var(--ink),.08); margin-top: 16px; }
 
-  /* ===== s04 · subscriptions pile up ===== */
-  #subsWall { position: absolute; left: 204px; top: 168px; width: 1512px; height: 420px; transform-origin: 50% 100%; }
-  .sub { position: absolute; width: 360px; height: 116px; display: flex; align-items: center; gap: 18px; padding: 0 22px; }
-  .sub .icon { --s: 64px; }
-  .sub .nm { font-size: 24px; color: var(--t1); white-space: nowrap; }
-  .sub .pr { margin-top: 6px; font-size: 20px; color: var(--t2); white-space: nowrap; }
-  .sub.new { box-shadow: inset 0 0 0 1px rgba(59,124,255,.55), 0 0 40px -8px rgba(1,93,252,.5); }
-  #bill { position: absolute; left: 0; right: 0; top: 640px; text-align: center; }
-  #bill .k { font-size: 24px; color: var(--t3); }
-  #bill .v { margin-top: 2px; font-weight: 600; font-size: 140px; line-height: 1.05; letter-spacing: -.03em; color: var(--t1); }
-  #bill .v small { font-size: 48px; font-weight: 500; color: var(--t2); letter-spacing: 0; margin-left: 10px; }
+  /* ===== s03, s05/s10/s13, s17 · the three questions ===== */
+  /* One card per question. In s03 the three land side by side in their slots (--u: 1); at the head of each section the
+     matching card grows into its title card (--u: 2, drawn at that size and scaled up from the slot, so it rests
+     crisp); in s17 they come back to their slots and each flips to its answer (.flip turns, the back face is the
+     answer). Every size is a multiple of --u. */
+  .qc { position: absolute; --u: 1; width: calc(var(--u) * 440px); height: calc(var(--u) * 260px); }
+  .qc .flip { position: absolute; inset: 0; transform-style: preserve-3d; }
+  .qc .qf { position: absolute; inset: 0; border-radius: calc(var(--u) * 24px); background-color: var(--surface); -webkit-backface-visibility: hidden; backface-visibility: hidden;
+    box-shadow: var(--hlr), inset 0 0 0 1px var(--hair), 0 calc(var(--u) * 2px) calc(var(--u) * 6px) rgba(var(--shade),calc(.3 * var(--shk))), 0 calc(var(--u) * 30px) calc(var(--u) * 60px) calc(var(--u) * -24px) rgba(var(--shade),calc(.6 * var(--shk))); }
+  .qc .qf.back { transform: rotateY(180deg); }
+  .qc .qn { position: absolute; left: calc(var(--u) * 32px); top: calc(var(--u) * 30px); font-weight: 500; font-size: calc(var(--u) * 28px); line-height: 1; color: var(--blue-tx); }
+  .qc .qi { position: absolute; right: calc(var(--u) * 28px); top: calc(var(--u) * 26px); }
+  .qc .qq { position: absolute; left: calc(var(--u) * 32px); bottom: calc(var(--u) * 30px); max-width: calc(var(--u) * 376px); font-weight: 500; font-size: calc(var(--u) * 52px); line-height: 1.15; letter-spacing: -.01em; color: var(--t1); white-space: nowrap; }
+  #film.en .qc .qq { font-size: calc(var(--u) * 40px); white-space: normal; text-wrap: balance; }   /* no lone "it?" on a second line */
+  .qc .qh { position: absolute; left: calc(var(--u) * 32px); top: calc(var(--u) * 78px); font-size: calc(var(--u) * 24px); color: var(--t3); white-space: nowrap; }
+  .qc .qa { position: absolute; left: calc(var(--u) * 32px); bottom: calc(var(--u) * 30px); max-width: calc(var(--u) * 376px); font-weight: 500; font-size: calc(var(--u) * 46px); line-height: 1.15; letter-spacing: -.01em; color: var(--blue-tx); white-space: nowrap; }
+  #film.en .qc .qa { font-size: calc(var(--u) * 40px); white-space: normal; }
+  /* s03: a busy desktop of agents behind the cards, a step back in depth */
+  #qsBack { position: absolute; inset: 0; opacity: .72; filter: blur(2.5px); }
+  .ag { position: absolute; width: 300px; height: 150px; }
+  .ag > .bar { height: 48px; font-size: 19px; color: var(--t1); gap: 12px; padding: 0 16px; }
+  .ag > .bar .glyph { color: var(--t3); }
+  .ag .al { position: absolute; left: 16px; right: 16px; height: 22px; display: flex; align-items: center; gap: 10px; font-size: 16px; color: var(--t3); white-space: nowrap; }
+  .ag .al .tr { flex: 1; height: 6px; border-radius: 3px; background: rgba(var(--ink),.07); overflow: hidden; }
+  .ag .al .tr i { display: block; height: 100%; width: 100%; border-radius: 3px; background: var(--blue-hi); opacity: .7; transform-origin: 0 50%; }
+  /* the section a shot belongs to, named in the same corner through the section */
+  .sec { position: absolute; left: 120px; top: 84px; height: 44px; display: flex; align-items: center; gap: 12px; padding: 0 20px 0 16px; border-radius: 22px; font-weight: 500; font-size: 22px; color: var(--t1); white-space: nowrap;
+    background-color: var(--surface); box-shadow: inset 0 0 0 1px var(--hair), 0 8px 20px -10px rgba(var(--shade),calc(.5 * var(--shk))); }
+  .sec .n { color: var(--blue-tx); }
 
   /* ===== s06 · the reveal ===== */
   #heroLock { position: absolute; left: 0; right: 0; top: 330px; display: flex; justify-content: center; }
@@ -223,6 +242,7 @@
   .app .core b { position: absolute; left: 34px; top: -54px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px 2px rgba(150,190,255,1), 0 0 30px 6px rgba(59,124,255,.9); }
   .app .tlabel { font-size: 24px; }
   #appsHead { position: absolute; left: 0; right: 0; top: 548px; text-align: center; }
+  #film.en #appsHead { top: 520px; } #film.en #appsHead .h-xl { font-size: 84px; }
 
   /* ===== s11 · two schedulers ===== */
   .sched { top: 250px; width: 790px; height: 470px; }
@@ -259,11 +279,36 @@
   .mod.on { background-color: rgba(1,93,252,.2); box-shadow: var(--hlr), inset 0 0 0 1px rgba(59,124,255,.6), 0 0 26px -6px rgba(1,93,252,.7); }
   .mod.on .ms i { background: var(--blue-hi); }
   #bus { position: absolute; left: 860px; top: 206px; width: 2px; height: 588px; border-radius: 1px; background: linear-gradient(rgba(59,124,255,0), rgba(59,124,255,.8) 20%, rgba(59,124,255,.8) 80%, rgba(59,124,255,0)); }
-  #wishBar { left: 430px; top: 96px; width: 1060px; height: 84px; border-radius: 42px; display: flex; align-items: center; gap: 18px; padding: 0 14px 0 18px; }
+  #rackH { position: absolute; left: 910px; top: 140px; width: 880px; height: 44px; display: flex; align-items: center; gap: 14px; font-weight: 500; font-size: 24px; color: var(--t1); white-space: nowrap; }
+  #rackH .glyph { color: var(--blue-tx); }
+  #rackH .cnt { color: var(--t3); font-weight: 400; }
+  #lfPill { position: relative; margin-left: auto; height: 40px; font-size: 18px; }
+  /* the modules are opaque, so the empty slot under each one never shows through */
+  #rack .mod { background-color: var(--surface); }
+  #rack .mod.q { background-color: color-mix(in srgb, rgb(var(--ink)) 3%, var(--surface)); }
+  #rack .mod.on { background-color: color-mix(in srgb, var(--blue) 16%, var(--surface)); }
+  .slot { position: absolute; width: 160px; height: 72px; border-radius: 14px; box-shadow: inset 0 0 0 1.5px rgba(var(--ink),.07); background-image: repeating-linear-gradient(135deg, rgba(var(--ink),.025) 0 6px, transparent 6px 12px); }
+
+  /* ===== s11 · a goal, and DeepSeek evolving version by version past GPT ===== */
+  #wishBar { left: 430px; top: 120px; width: 1060px; height: 84px; border-radius: 42px; display: flex; align-items: center; gap: 18px; padding: 0 14px 0 18px; }
+  #evalWin { left: 300px; top: 262px; width: 960px; height: 560px; }
+  #evalWin > .bar { color: var(--t1); }
+  #evalWin > .bar .br { margin-left: auto; color: var(--t3); }
+  .evg { position: absolute; left: 70px; right: 70px; height: 1px; background: var(--hair2); }
+  .evg.base { background: rgba(var(--ink),.3); }
+  .evc { position: absolute; bottom: 96px; width: 120px; margin-left: -60px; }
+  .evc .bx { position: absolute; left: 0; right: 0; bottom: 0; height: 100%; border-radius: 12px 12px 3px 3px; background-color: rgba(var(--ink),.12); transform-origin: 50% 100%; }
+  .evc.on .bx { background-image: linear-gradient(180deg, #4a86ff, #1662ff); box-shadow: 0 16px 36px -14px rgba(1,93,252,.6); }
+  .evc .vl { position: absolute; left: -30px; right: -30px; top: calc(100% + 16px); text-align: center; font-weight: 500; font-size: 22px; color: var(--t3); }
+  .evc.on .vl { color: var(--blue-tx); }
+  /* the GPT reference: a grey dashed line across the chart, named at its left end, clear of the v4 bar that rises past
+     it on the right; compared by height only, no scores */
+  .evref { position: absolute; left: 112px; right: 120px; height: 0; border-top: 2px dashed rgba(var(--ink),.38); }
+  .evrl { position: absolute; right: calc(100% - 100px); transform: translateY(50%); font-weight: 600; font-size: 24px; color: var(--t2); }
   #wishBar .txt { font-size: 28px; color: var(--t1); white-space: nowrap; }
   #wishBar .go { margin-left: auto; width: 56px; height: 56px; border-radius: 50%; background: #fff; color: #0b0c10; display: grid; place-items: center; flex: none; }
   #town { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
-  #town path, #town rect, #town line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  #town path, #town rect, #town line { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }   /* drawn scaled down, kept fine */
   #town .fill { fill: url(#twrG); stroke: none; }
   .ver { position: absolute; top: 826px; width: 120px; margin-left: -60px; text-align: center; font-weight: 600; font-size: 22px; color: var(--t3); }
   .ver.on { color: var(--blue-tx); }
@@ -271,53 +316,21 @@
   #cost .k { font-size: 22px; color: var(--t3); }
   #cost .v { margin-top: 2px; font-weight: 600; font-size: 64px; line-height: 1.1; letter-spacing: -.02em; color: var(--t1); }
 
-  /* ===== s17–s20 · the three principles ===== */
-  /* s18–s20 each name their principle in the same place, from the cut */
-  .kick { position: absolute; left: 220px; top: 84px; display: flex; align-items: baseline; gap: 20px; font-weight: 500; font-size: 40px; line-height: 48px; letter-spacing: -.01em; color: var(--t1); white-space: nowrap; }
-  .kick .n { color: var(--blue-tx); }
-  #filesWin { left: 220px; top: 190px; width: 860px; height: 620px; }
-  #filesWin .bar .br { margin-left: auto; }
-  .ft2 { position: absolute; left: 0; top: 56px; bottom: 0; width: 420px; padding: 22px 0; border-right: 1px solid var(--hair2); }
-  .fr { height: 56px; display: flex; align-items: center; gap: 14px; padding: 0 28px; font-size: 22px; color: var(--t1); white-space: nowrap; }
-  .fr .glyph { color: var(--t3); }
-  .fr.dir .glyph { color: var(--blue-tx); }
-  .fr.in { padding-left: 64px; color: var(--t2); }
-  .commits { position: absolute; left: 420px; right: 0; top: 56px; bottom: 0; padding: 30px 30px 0 34px; }
-  .commits .ch { font-size: 20px; color: var(--t3); margin-bottom: 18px; }
-  .cm { position: relative; height: 82px; padding-left: 38px; white-space: nowrap; }
-  .cm::before { content: ''; position: absolute; left: 0; top: 6px; width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--blue-hi); background: var(--surface); }
-  .cm::after { content: ''; position: absolute; left: 6px; top: 24px; width: 2px; height: 62px; background: rgba(59,124,255,.35); }
-  .cm:last-child::after { display: none; }
-  .cm.tip::before { background: var(--blue-hi); box-shadow: 0 0 0 4px rgba(59,124,255,.25), 0 0 14px rgba(59,124,255,.9); }
-  .cm .m { font-size: 22px; color: var(--t1); } .cm .h { margin-top: 4px; font-size: 18px; color: var(--t3); }
-  #compute { left: 1320px; top: 330px; width: 400px; height: 320px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; }
-  #compute .icon { --s: 104px; }
-  #compute .t { font-size: 28px; color: var(--t1); font-weight: 500; } #compute .s { margin-top: -10px; font-size: 20px; color: var(--t3); }
-  .zone { position: absolute; top: 152px; font-size: 22px; letter-spacing: .08em; color: var(--t3); white-space: nowrap; }
-  #link { position: absolute; left: 1080px; top: 489px; width: 240px; height: 2px; background-image: linear-gradient(90deg, rgba(var(--ink),.3) 50%, rgba(var(--ink),0) 0); background-size: 12px 2px; }
-  #linkT { position: absolute; left: 1080px; width: 240px; top: 446px; text-align: center; font-size: 22px; color: var(--t2); white-space: nowrap; }
-
-  /* ===== s22 · your own local Harness OS ===== */
-  #laptop { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
-  #lid { position: absolute; left: 410px; top: 132px; width: 1100px; height: 686px; border-radius: 30px; background: #0b0c0f;
-    box-shadow: var(--hlr), inset 0 0 0 1px rgba(255,255,255,.12), inset 0 0 0 3px #050506, 0 40px 90px -30px rgba(var(--shade),calc(.9 * var(--shk))); }
-  #screen { position: absolute; left: 16px; top: 16px; right: 16px; bottom: 16px; border-radius: 16px; overflow: hidden; background: #07080b; }
-  #wall { position: absolute; inset: 0; background: radial-gradient(70% 60% at 50% 105%, rgba(1,93,252,.42), rgba(1,93,252,0) 70%), radial-gradient(60% 50% at 20% 0%, rgba(var(--ink),.05), rgba(var(--ink),0) 70%), linear-gradient(#0d0f14, #08090c); }
-  #menu, .menubar { position: absolute; left: 0; right: 0; top: 0; height: 38px; display: flex; align-items: center; gap: 10px; padding: 0 18px; background: rgba(var(--ink),.04); border-bottom: 1px solid var(--hair2); font-size: 16px; color: var(--t2); white-space: nowrap; }
-  #menu .lockup, .menubar .lockup { --s: 20px; } #menu .lockup .word, .menubar .lockup .word { font-size: 16px; letter-spacing: -.01em; }
-  #menu .clock, .menubar .clock { margin-left: auto; }
-  #deskGrid { position: absolute; left: 0; right: 0; top: 200px; height: 360px; }
+  /* ===== s15 · mini apps installed one after another, and a hut that grows into a tower beside them ===== */
+  .menubar { position: absolute; left: 0; right: 0; top: 0; height: 38px; display: flex; align-items: center; gap: 10px; padding: 0 18px; background: rgba(var(--ink),.04); border-bottom: 1px solid var(--hair2); font-size: 16px; color: var(--t2); white-space: nowrap; }
+  .menubar .lockup { --s: 20px; } .menubar .lockup .word { font-size: 16px; letter-spacing: -.01em; }
+  .menubar .clock { margin-left: auto; }
   .dapp { position: absolute; width: 120px; margin-left: -60px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
   .dapp .icon { --s: 76px; }
   .dapp .tlabel { font-size: 17px; line-height: 24px; }
-  #dock { position: absolute; left: 50%; bottom: 18px; height: 84px; padding: 0 14px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; border-radius: 24px;
-    background-color: rgba(var(--ink),.06); box-shadow: inset 0 0 0 1px rgba(var(--ink),.1), 0 10px 30px -10px rgba(var(--shade),calc(.7 * var(--shk))); }
-  #dock .icon { --s: 58px; }
-  #base { position: absolute; left: 300px; top: 818px; width: 1320px; height: 30px; border-radius: 2px 2px 26px 26px;
-    background: linear-gradient(#34363d, #1d1e23 40%, #111215); box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 24px 40px -12px rgba(var(--shade),calc(.9 * var(--shk))); }
-  #base::after { content: ''; position: absolute; left: 580px; top: 0; width: 160px; height: 9px; border-radius: 0 0 10px 10px; background: #15161a; box-shadow: inset 0 -1px 0 rgba(255,255,255,.06); }
-  #tool { position: absolute; left: 912px; top: 220px; }
-  #tool .icon { --s: 96px; }
+  #buildOS { left: 200px; top: 200px; width: 640px; height: 580px; border-radius: 22px; }
+  #buildOS .wall { position: absolute; inset: 0; background: radial-gradient(70% 60% at 50% 110%, rgba(1,93,252,.38), rgba(1,93,252,0) 70%), linear-gradient(#0d0f14, #08090c); }
+  #buildOS .menubar { height: 44px; font-size: 18px; }
+  #buildN { color: var(--t1); }
+  #buildOS .slt { position: absolute; width: 76px; height: 76px; margin-left: -38px; border-radius: 21px; box-shadow: inset 0 0 0 1.5px rgba(var(--ink),.08); }
+  .bcount { position: absolute; top: 806px; width: 160px; margin-left: -80px; text-align: center; font-size: 20px; color: var(--t3); white-space: nowrap; }
+  .bcount.on { color: var(--blue-tx); font-weight: 500; }
+
 
   /* ===== s25 · end card ===== */
   #endLock { position: absolute; left: 0; right: 0; top: 250px; display: flex; justify-content: center; }
@@ -397,9 +410,6 @@
   .fk .av i.a { box-shadow: 0 0 0 2px var(--ac); }
   .fk .spark { display: block; width: 100%; height: 100%; color: var(--ac); }
 
-  /* ===== s07 · the question ===== */
-  #askHead { position: absolute; left: 0; right: 0; text-align: center; }
-
   /* ===== s09–s10 · scattered Harnesses, then one Harness OS ===== */
   /* s09: a dozen standalone Harnesses, each its own make, size and (muted) accent, scattered at odd angles */
   .mini { --ac: var(--t2); }
@@ -420,7 +430,7 @@
   .mini.m-card { border-radius: 28px; background-color: var(--surface2); }
   .mini.m-card .hd { position: absolute; left: 18px; top: 18px; right: 18px; display: flex; align-items: center; gap: 14px; font-weight: 500; font-size: 21px; color: var(--t1); white-space: nowrap; }
   .mini.m-card .hd .ib { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; color: var(--ac); background: rgba(var(--ink),.05); box-shadow: inset 0 0 0 1px var(--hair); }
-  #waste .tr.seg { width: 300px; height: 12px; border-radius: 6px; display: flex; gap: 2px; }
+  #waste .tr.seg { width: 240px; height: 12px; border-radius: 6px; display: flex; gap: 2px; }
   .mini .meter .tr i { background: var(--ac); }
   #waste .tr.seg i { flex: none; height: 100%; width: auto; border-radius: 0; opacity: .8; }
   .meter { position: absolute; left: 18px; right: 18px; height: 24px; display: flex; align-items: center; gap: 12px; font-size: 16px; color: var(--t3); white-space: nowrap; }
@@ -429,7 +439,7 @@
   .meter .tr i { display: block; height: 100%; width: 100%; border-radius: 3px; background: var(--blue-hi); transform-origin: 0 50%; }
   .meter .tr i.hot { background: var(--red); }
   .meter .v { width: 44px; text-align: right; flex: none; color: var(--t2); }
-  #waste { left: 460px; top: 770px; width: 1000px; height: 84px; display: flex; align-items: center; padding: 0 30px; gap: 18px; font-size: 22px; color: var(--t3); white-space: nowrap; }
+  #waste { left: 300px; top: 796px; width: 1320px; height: 84px; display: flex; align-items: center; padding: 0 30px; gap: 18px; font-size: 22px; color: var(--t3); white-space: nowrap; }
   #waste .glyph { color: var(--red); }
   #waste .tr { width: 200px; height: 8px; border-radius: 4px; background: rgba(var(--ink),.08); overflow: hidden; }
   #waste .tr i { display: block; height: 100%; width: 100%; background: var(--red); transform-origin: 0 50%; }
@@ -524,39 +534,6 @@
   #eff .v { font-weight: 600; font-size: 56px; letter-spacing: -.02em; color: var(--t1); }
   #eff .u { font-size: 24px; color: var(--t2); }
 
-  /* ===== s17 · three principles ===== */
-  .pc { width: 440px; height: 260px; top: 310px; padding: 34px 32px; }
-  .pc .icon { --s: 72px; }
-  .pc .no { position: absolute; right: 30px; top: 34px; font-weight: 500; font-size: 22px; color: var(--t3); }
-  .pc .tt { margin-top: 36px; font-weight: 500; font-size: 36px; letter-spacing: -.01em; color: var(--t1); white-space: nowrap; }
-  .pc .ss { margin-top: 12px; font-size: 22px; color: var(--t3); white-space: nowrap; }
-
-  /* ===== s19 · the CLI is the interface ===== */
-  #term { left: 330px; top: 300px; width: 780px; height: 360px; background-image: linear-gradient(180deg, #121318, #0c0d11); }
-  #termTx { position: absolute; left: 32px; right: 32px; top: 80px; font-size: 22px; line-height: 44px; white-space: pre; color: var(--t2); }
-  #termTx .p { color: var(--blue-tx); } #termTx .c { color: var(--t1); } #termTx .ok { color: var(--blue-hi); }
-  #schema { left: 1150px; top: 180px; width: 560px; height: 620px; }
-  #schema > .bar .br { margin-left: auto; color: var(--t3); }
-  #schemaBody { position: absolute; left: 0; right: 0; top: 56px; bottom: 0; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 10%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 10%, #000 86%, transparent); }
-  #schemaTx { position: absolute; left: 26px; top: 0; font-size: 16px; line-height: 26px; white-space: pre; color: var(--t3); }
-  #schemaTx .k { color: var(--t2); }
-
-  /* ===== s20 · RSI-style self-evolution ===== */
-  #loopSvg { position: absolute; left: 0; top: 0; overflow: visible; }
-  .stg { position: absolute; width: 0; height: 0; }
-  .stg .pill { position: absolute; top: -26px; height: 52px; padding: 0 20px; justify-content: center; font-size: 22px; color: var(--t1); background-color: rgb(23,25,31); }   /* opaque: the loop line behind must not show through */
-  .stg .pill .glyph { color: var(--blue-tx); }
-  #loopC { position: absolute; left: 400px; top: 428px; width: 400px; text-align: center; white-space: nowrap; }
-  #loopC .a { font-weight: 500; font-size: 40px; line-height: 48px; color: var(--t1); }
-  #loopC .b { margin-top: 6px; font-size: 22px; color: var(--t3); }
-  #algWin { left: 1000px; top: 190px; width: 700px; height: 580px; }
-  #algWin > .bar { color: var(--t1); }
-  #lfPill { position: relative; margin-left: auto; height: 36px; font-size: 18px; }
-  .alg { position: absolute; left: 30px; right: 30px; height: 56px; display: flex; align-items: center; gap: 16px; font-weight: 500; font-size: 22px; color: var(--t1); border-bottom: 1px solid var(--hair2); white-space: nowrap; }
-  .alg .r { margin-left: auto; height: 34px; padding: 0 14px; border-radius: 17px; display: inline-flex; align-items: center; gap: 8px; font-weight: 400; font-size: 18px; color: var(--blue-soft); background-color: rgba(1,93,252,.22); box-shadow: inset 0 0 0 1px rgba(59,124,255,.5); }
-  #algFt { position: absolute; left: 30px; bottom: 26px; display: flex; align-items: center; gap: 10px; font-size: 20px; color: var(--t2); white-space: nowrap; }
-  #algFt .glyph { color: var(--blue-hi); }
-
   /* ===== s21 · the app market ===== */
   #mkt { left: 260px; top: 160px; width: 1400px; height: 640px; }
   #mkt > .bar { color: var(--t1); font-size: 22px; }
@@ -611,16 +588,13 @@
   /* ---------- the part being named (see lit() and --hl, --hlo at the top) ---------- */
   .res.bad { --hlc: 255,95,87; }
   .app .icon, .otile .icon, .rapp .icon, .mc .cov { --hlo: var(--hl); }   /* the part is the tile around them */
-  #lid { --hlo: var(--hl); --hlr: 0 0 calc(var(--hlo) * 150px) calc(var(--hlo) * -20px) rgba(1,93,252,calc(var(--hlo) * .42)); }   /* a screen's light */
-  .app .tlabel, .otile .tlabel, .rapp .tlabel, #linkT, #algFt, #endGh { color: color-mix(in srgb, var(--blue-tx) calc(var(--hl) * 100%), var(--t2)); }
-  #rail .rh, .commits .ch, .zone { color: color-mix(in srgb, var(--blue-tx) calc(var(--hl) * 100%), var(--t3)); }
-  .fr > span, .mc .meta > span:first-child, #save .v, #eff .v, #note > span { color: color-mix(in srgb, var(--blue-tx) calc(var(--hl) * 100%), var(--t1)); }
-  .fr.in > span { color: color-mix(in srgb, var(--blue-tx) calc(var(--hl) * 100%), var(--t2)); }
-  #save { border-left-color: rgba(59,124,255,calc(.6 + var(--hl) * .4)); }
+  .app .tlabel, .otile .tlabel, .rapp .tlabel, #endGh { color: color-mix(in srgb, var(--blue-tx) calc(var(--hl) * 100%), var(--t2)); }
+  #rail .rh, #rackH .cnt { color: color-mix(in srgb, var(--blue-tx) calc(var(--hl) * 100%), var(--t3)); }
+  .mc .meta > span:first-child, #save .v, #eff .v, #note > span, #cost .v, #buildN { color: color-mix(in srgb, var(--blue-tx) calc(var(--hl) * 100%), var(--t1)); }
+  #save, #cost { border-left-color: rgba(59,124,255,calc(.6 + var(--hl) * .4)); }
   #appsHead em, #endUrl { text-shadow: 0 0 calc(var(--hl) * 30px) rgba(59,124,255,calc(var(--hl) * .5)); }
   #shLines path { stroke: color-mix(in srgb, rgba(59,124,255,.7) calc(var(--hl) * 100%), rgba(var(--ink),.14)); }
   #fEdges path { stroke: color-mix(in srgb, rgba(59,124,255,.8) calc(var(--hl) * 100%), rgba(var(--ink),.18)); }
-  #link { background-image: linear-gradient(90deg, color-mix(in srgb, rgba(59,124,255,.9) calc(var(--hl) * 100%), rgba(var(--ink),.3)) 50%, rgba(var(--ink),0) 0); }
 
   /* ---------- the light theme: what is not drawn in the theme's variables ---------- */
   html[data-theme="light"] {
@@ -635,7 +609,7 @@
     #prompt { background-color: rgba(255,255,255,.94); }
     #pelican .live, #pelican #pen { stroke: var(--blue-hi); }
     #pelican #pen { fill: var(--blue-hi); }
-    #wipe, .lit .sweepline, .pdot, #loopDot { background: var(--blue-hi); fill: var(--blue-hi); }
+    #wipe, .lit .sweepline, .pdot { background: var(--blue-hi); fill: var(--blue-hi); }
     #heroWordLit { background-image: linear-gradient(105deg, rgba(47,110,246,0) 42%, #2f6ef6 50%, rgba(47,110,246,0) 58%); }
     .diff .a { color: var(--blue-tx); }
     .mail .ph { color: var(--red-tx); }
@@ -643,13 +617,9 @@
     .lit .blk { background-color: #dde8fd; }
     .lit .blk.mem { background-color: #e8eefa; color: #2a4f9c; }
     #wishBar .go, #vibe .go { background: rgb(var(--ink)); color: #fff; }
-    .md, #myOS, #screen { background-color: #eef1f6; }
+    .md, #myOS, #buildOS { background-color: #eef1f6; }
     .md .mi { background-image: linear-gradient(160deg, #ffffff, #e6e9ef); }
-    #wall, #myOS .wall { background: radial-gradient(70% 60% at 50% 108%, rgba(1,93,252,.2), rgba(1,93,252,0) 70%), linear-gradient(#f6f7fa, #e9edf3); }
-    #dock { background-color: rgba(255,255,255,.7); }
-    #base { background: linear-gradient(#e9eaed, #d3d5da 40%, #b8bbc2); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 24px 40px -14px rgba(var(--shade),.3); }
-    #base::after { background: #aeb1b8; box-shadow: none; }
-    .stg .pill { background-color: #ffffff; }
+    #myOS .wall, #buildOS .wall { background: radial-gradient(70% 60% at 50% 108%, rgba(1,93,252,.2), rgba(1,93,252,0) 70%), linear-gradient(#f6f7fa, #e9edf3); }
     .mc .cov { background-color: #eef0f3; }
     #mine .cov { background-image: radial-gradient(80% 90% at 50% 100%, rgba(1,93,252,.16), rgba(1,93,252,0) 70%), linear-gradient(#ffffff, #f1f3f7); }
   }
@@ -660,7 +630,7 @@
 <body>
 <div id="film" data-composition-id="penguin" data-start="0" data-width="1920" data-height="1080" data-fps="30">
 
-  <!-- Act 1 · s01 the pelican -->
+  <!-- Opening · s01 the pelican -->
   <section class="scene" id="scPelican" data-key="960,520,900,.16">
     <div id="year">2027</div>
     <div id="promptRow"><div id="prompt"></div></div>
@@ -668,7 +638,34 @@
     <div id="wipe"></div>
   </section>
 
-  <!-- Act 1 · s02–s03 one Harness -->
+  <!-- Opening · s02 everyone reworks a Harness -->
+  <section class="scene" id="scWave" data-key="960,475,1000,.15">
+    <div id="forks"></div>
+    <div class="win" id="dsWin"></div>
+  </section>
+
+  <!-- Opening · s02 every piece of software becomes agent software -->
+  <section class="scene" id="scApps" data-key="960,470,1000,.14">
+    <div id="appsRow"></div>
+    <div id="appsHead"></div>
+  </section>
+
+  <!-- Opening · s03 the three questions -->
+  <section class="scene" id="scQs" data-key="960,470,1050,.16">
+    <div id="qsBack"></div>
+    <div id="qsCards"></div>
+  </section>
+
+  <!-- Opening · s04 the reveal -->
+  <section class="scene" id="scHero" data-key="960,420,1100,.30">
+    <div id="flare"></div>
+    <div id="heroLock"></div>
+    <div id="heroTag"></div>
+    <div id="heroOss"></div>
+  </section>
+
+  <!-- 01 Manage · s05 the title card, then one Harness that gets the operations and the email wrong -->
+  <section class="scene" id="scSec1" data-key="960,520,1000,.16"></section>
   <section class="scene" id="scOne" data-key="960,500,1000,.13">
     <div class="win" id="oneWin">
       <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl" id="oneTtl"></span><span id="load"><span id="loadT"></span><span class="m"><i id="loadM"></i></span><span class="v num" id="loadV"></span></span></div>
@@ -677,51 +674,20 @@
     </div>
   </section>
 
-  <!-- Act 1 · s04 subscriptions -->
-  <section class="scene" id="scSubs" data-key="960,420,1000,.12">
-    <div id="subsWall"></div>
-    <div id="bill"><div class="k" id="billK"></div><div class="v"><span class="num" id="billN"></span><small id="billU"></small></div></div>
-  </section>
-
-  <!-- Act 1 · s05 everyone reworks a Harness -->
-  <section class="scene" id="scWave" data-key="960,475,1000,.15">
-    <div id="forks"></div>
-    <div class="win" id="dsWin"></div>
-  </section>
-
-  <!-- Act 1 · s06 the reveal -->
-  <section class="scene" id="scHero" data-key="960,420,1100,.30">
-    <div id="flare"></div>
-    <div id="heroLock"></div>
-    <div id="heroTag"></div>
-    <div id="heroOss"></div>
-  </section>
-
-  <!-- Act 2 · s07 the question -->
-  <section class="scene" id="scAsk" data-key="960,480,1000,.16">
-    <div id="askHead"></div>
-  </section>
-
-  <!-- Act 2 · s08 every app becomes a Harness -->
-  <section class="scene" id="scApps" data-key="960,470,1000,.14">
-    <div id="appsRow"></div>
-    <div id="appsHead"></div>
-  </section>
-
-  <!-- Act 2 · s09–s10 scattered Harnesses, then one Harness OS -->
+  <!-- 01 Manage · s06–s07 scattered Harnesses, then one Harness OS -->
   <section class="scene" id="scUnify" data-key="960,460,1050,.15">
     <div class="win" id="osWin"></div>
     <div id="minis"></div>
     <div class="card" id="waste"></div>
   </section>
 
-  <!-- Act 2 · s11 two schedulers -->
+  <!-- 01 Manage · s08 two schedulers -->
   <section class="scene" id="scSched" data-key="1380,480,900,.18">
     <div class="win sched" id="schedOld" style="left:150px"></div>
     <div class="win sched lit" id="schedNew" style="left:980px"></div>
   </section>
 
-  <!-- Act 2 · s12 shared resources and knowledge -->
+  <!-- 01 Manage · s09 shared resources and knowledge -->
   <section class="scene" id="scShare" data-key="780,470,850,.18">
     <svg class="abs" id="shLines" width="1920" height="1080" style="left:0;top:0"></svg>
     <div id="pdots"></div>
@@ -731,26 +697,26 @@
     <div id="save"></div>
   </section>
 
-  <!-- Act 3 · s13–s14 a personal OS for everyone; a wish becomes an app -->
-  <section class="scene" id="scPersonal" data-key="960,480,1050,.16">
-    <div id="wallD"></div>
-    <div class="win" id="myOS"></div>
-  </section>
-
-  <!-- Act 3 · s15 RSI hub, then a Harness that grows -->
+  <!-- 02 Tune · s10 the title card, then dozens of evolution algorithms in PenguinHarness -->
+  <section class="scene" id="scSec2" data-key="960,520,1000,.16"></section>
   <section class="scene" id="scRSI" data-key="680,470,800,.22">
     <svg class="abs" id="rsiLines" width="1920" height="1080" style="left:0;top:0"></svg>
     <div id="lApps"></div>
     <div class="win lit" id="hub"></div>
     <div id="bus"></div>
+    <div id="rackH"></div>
+    <div id="slots"></div>
     <div id="rack"></div>
+  </section>
+
+  <!-- 02 Tune · s11 a goal, and DeepSeek evolving version by version past GPT -->
+  <section class="scene" id="scWish" data-key="800,500,950,.18">
     <div class="win" id="wishBar"></div>
-    <svg id="town" viewBox="0 0 1920 1080"></svg>
-    <div id="vers"></div>
+    <div class="win" id="evalWin"></div>
     <div id="cost"></div>
   </section>
 
-  <!-- Act 3 · s16 a workflow that evolves as a swarm -->
+  <!-- 02 Tune · s12 a workflow that evolves as a swarm -->
   <section class="scene" id="scFlow" data-key="960,430,1050,.15">
     <svg id="fEdges" width="1920" height="1080"></svg>
     <svg id="fEdgesLit" width="1920" height="1080"></svg>
@@ -759,63 +725,42 @@
     <div id="eff"></div>
   </section>
 
-  <!-- Act 4 · s17 three principles -->
-  <section class="scene" id="scCore" data-key="960,440,1000,.15">
-    <div id="pcs"></div>
+  <!-- 03 Customise · s13 the title card, then a personal OS for everyone; s14 a wish becomes a mini app -->
+  <section class="scene" id="scSec3" data-key="960,520,1000,.16"></section>
+  <section class="scene" id="scPersonal" data-key="960,480,1050,.16">
+    <div id="wallD"></div>
+    <div class="win" id="myOS"></div>
   </section>
 
-  <!-- Act 4 · s17–s20 the three principles -->
-  <section class="scene" id="scArch" data-key="760,500,900,.14">
-    <div class="kick" id="kick1"></div>
-    <div class="zone" id="zoneA" style="left:222px"></div>
-    <div class="zone" id="zoneB" style="left:1330px;top:276px"></div>
-    <div class="win" id="filesWin"></div>
-    <div id="link"></div><div id="linkT"></div>
-    <div class="win" id="compute"></div>
+  <!-- 03 Customise · s15 mini apps one after another, and a hut that grows into a tower -->
+  <section class="scene" id="scBuild" data-key="1000,500,1050,.18">
+    <div class="win" id="buildOS"></div>
+    <svg id="town" viewBox="0 0 1920 1080"></svg>
+    <div id="bcounts"></div>
   </section>
 
-  <!-- Act 4 · s19 the CLI is the interface -->
-  <section class="scene" id="scCli" data-key="900,480,950,.15">
-    <div class="kick" id="kick2"></div>
-    <div class="win keep-dark" id="term"></div>
-    <div class="win" id="schema"></div>
-  </section>
-
-  <!-- Act 4 · s20 RSI-style self-evolution -->
-  <section class="scene" id="scLoop" data-key="760,470,950,.16">
-    <div class="kick" id="kick3"></div>
-    <svg id="loopSvg" width="1920" height="1080"></svg>
-    <div id="stages"></div>
-    <div id="loopC"></div>
-    <div class="win" id="algWin"></div>
-  </section>
-
-  <!-- Act 5 · s21 the app market -->
+  <!-- 03 Customise · s16 the app market -->
   <section class="scene" id="scMarket" data-key="960,470,1050,.14">
     <div class="win" id="mkt"></div>
   </section>
 
-  <!-- Act 5 · s22 your own local Harness OS -->
-  <section class="scene" id="scLocal" data-key="960,520,1100,.20">
-    <div id="laptop">
-      <div id="lid"><div id="screen"><div id="wall"></div><div id="menu"></div><div id="deskGrid"></div><div id="dock"></div></div></div>
-      <div id="base"></div>
-    </div>
-    <div id="tool"></div>
+  <!-- Close · s17 the three answers -->
+  <section class="scene" id="scAnswers" data-key="960,470,1050,.16">
+    <div id="ansCards"></div>
   </section>
 
-  <!-- Act 5 · s23 open source on GitHub -->
+  <!-- Close · s18 open source on GitHub -->
   <section class="scene" id="scStars" data-key="960,470,1000,.18">
     <div class="card" id="repo"></div>
     <div id="stars"></div>
   </section>
 
-  <!-- Act 5 · s24 penguin.ooo -->
+  <!-- Close · s19 penguin.ooo -->
   <section class="scene" id="scSite" data-key="960,420,1000,.18">
     <div class="win" id="site"></div>
   </section>
 
-  <!-- Act 5 · s25 end card -->
+  <!-- Close · s20 end card -->
   <section class="scene" id="scEnd" data-key="960,380,1100,.26">
     <div id="endLock"></div>
     <div id="endHead"></div>
@@ -833,7 +778,7 @@
 <!-- The score (om plays it: om sound). Light piano and plucks in D major, the teaser's palette and its tune: the melody
      and the chords on the piano, plucked arpeggios, a glockenspiel, a bass, the pop kit's kick, clap and crash, a
      shaker. One performance for the whole film, so the beat runs on through every cut; it changes tempo only where a
-     !mark:name! lands on the picture (the start, the reveal, the three act changes, the end card; OM.music's marks and
+     !mark:name! lands on the picture (the start, the reveal, the tune section, the market, the end card; OM.music's marks and
      the scene labels), by a few percent. The English cut is longer in the middle: lines starting "%en: " are its extra
      bars (scripts/make-lang.sh keeps them for en; elsewhere they are comments), so both cuts play at about 100 BPM. -->
 <script type="text/vnd.abc" id="om-score">
@@ -841,23 +786,23 @@ X:1
 T:PenguinHarness, the main film: light piano and plucks
 M:4/4
 L:1/8
-Q:1/4=101
+Q:1/4=102
 K:D
-% ---- the opening, to the reveal: zh 11 bars, en 12. Plucks alone, then the piano, bass and a soft kick come in
+% ---- the opening, to the reveal: zh 9 bars, en 10. Plucks alone, then the piano, bass and a soft kick come in
 V:PNM inst=piano role=melody gain=0.9
-z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 |
+z8 | z8 | z8 | z8 | z8 | z8 |
 V:PNC inst=piano gain=0.7
-z8 | z8 | !p! [B,DF]4 [B,DF]4 | [A,CE]4 [A,CE]4 | !mp! [A,DF]4 [A,DF]4 | [A,CE]4 [A,CE]4 | [B,DF]4 [B,DF]4 | [B,DG]4 [B,DG]4 |
+z8 | z8 | !mp! [A,DF]4 [A,DF]4 | [A,CE]4 [A,CE]4 | [B,DF]4 [B,DF]4 | [B,DG]4 [B,DG]4 |
 V:PLK inst=pluck gain=0.8
-!mark:start! !mp! DFAF DFAF | DGBG DGBG | DFBF DFBF | CEAE CEAE | DFAF DFAF | CEAE CEAE | DFBF DFBF | DGBG DGBG |
+!mark:start! !mp! DFAF DFAF | DGBG DGBG | DFAF DFAF | CEAE CEAE | DFBF DFBF | DGBG DGBG |
 V:GLK inst=glock gain=0.5
-z8 | z8 | z8 | z8 | !p! f'4 z4 | z8 | d'4 z4 | z8 |
+z8 | z8 | !p! f'4 z4 | z8 | d'4 z4 | z8 |
 V:BAS inst=bass gain=0.8
-z8 | z8 | z8 | z8 | !mp! D,,4 D,,4 | A,,4 A,,4 | B,,4 B,,4 | G,,4 G,,4 |
+z8 | z8 | !mp! D,,4 D,,4 | A,,4 A,,4 | B,,4 B,,4 | G,,4 G,,4 |
 V:DRM inst=drums kit=pop gain=0.7
-z8 | z8 | z8 | z8 | !mp! C,,4 ^D,,4 | C,,4 ^D,,4 | C,,4 ^D,,4 | C,,4 ^D,,4 |
+z8 | z8 | !mp! C,,4 ^D,,4 | C,,4 ^D,,4 | C,,4 ^D,,4 | C,,4 ^D,,4 |
 V:SHK inst=drums kit=pop gain=0.5
-z8 | z8 | !p! ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A |
+z8 | z8 | !p! ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A |
 %en: V:PNM
 %en: z8 |
 %en: V:PNC
@@ -886,7 +831,7 @@ V:DRM
 !mf! C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 C,,2 D,,/D,,/D,,/D,,/ D,,D,, |
 V:SHK
 !mp! ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A |
-% ---- the reveal (the mark lands): the tune, the full band; then why an OS. zh 16 bars, en 17
+% ---- the reveal (the mark lands): the tune, the full band; then 01 manage. zh 15 bars, en 17
 V:PNM
 !f! z [Aa] [dd'] [ee'] [ff']3 z | !mf! z A c e/z/ e2 c z | z B d f/z/ f2 e z | d2 B G- G4 | z A d e f3 z | z a g f e2 c z | z B d g/z/ f2 e z | d6 z2 |
 V:PNC
@@ -902,33 +847,33 @@ V:DRM
 V:SHK
 !mf! ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A |
 V:PNM
-z8 | z8 | z8 | z8 | z8 | z8 | z8 |
+z8 | z8 | z8 | z8 | z8 | z8 |
 V:PNC
-!mf! [B,DF]4 [B,DF]4 | [B,DG]4 [B,DG]4 | [A,DF]4 [A,DF]4 | [A,CE]4 [A,CE]4 | [B,DG]3 [B,DG] z[B,DG] [B,DG]2 | [A,CE]3 [A,CE] z[A,CE] [A,CE]2 | [B,DF]3 [B,DF] z[B,DF] [B,DF]2 |
+!mf! [B,DF]4 [B,DF]4 | [B,DG]4 [B,DG]4 | [A,DF]4 [A,DF]4 | [A,CE]4 [A,CE]4 | [B,DG]3 [B,DG] z[B,DG] [B,DG]2 | [B,DF]3 [B,DF] z[B,DF] [B,DF]2 |
 V:PLK
-DFBF DFBF | DGBG DGBG | DFAF DFAF | CEAE CEAE | DGBG DGBG | CEAE CEAE | DFBF DFBF |
+DFBF DFBF | DGBG DGBG | DFAF DFAF | CEAE CEAE | DGBG DGBG | DFBF DFBF |
 V:GLK
-z8 | z8 | !mp! z a d' e' f'3 z | z8 | z8 | z8 | f'4 e'4 |
+z8 | z8 | !mp! z a d' e' f'3 z | z8 | z8 | f'4 e'4 |
 V:BAS
-!mf! B,,3 B,, z B,, F,2 | G,,3 G,, z G,, D,2 | D,,3 D,, z D,, A,,2 | A,,3 A,, z A,, E,2 | G,,3 G,, z G,, D,2 | A,,3 A,, z A,, E,2 | B,,3 B,, z B,, F,2 |
+!mf! B,,3 B,, z B,, F,2 | G,,3 G,, z G,, D,2 | D,,3 D,, z D,, A,,2 | A,,3 A,, z A,, E,2 | G,,3 G,, z G,, D,2 | B,,3 B,, z B,, F,2 |
 V:DRM
-!mf! C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 |
+!mf! C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 |
 V:SHK
-^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A |
+^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A |
 %en: V:PNM
-%en: z8 |
+%en: z8 | z8 |
 %en: V:PNC
-%en: [B,DG]3 [B,DG] z[B,DG] [B,DG]2 |
+%en: [A,DF]3 [A,DF] z[A,DF] [A,DF]2 | [B,DG]3 [B,DG] z[B,DG] [B,DG]2 |
 %en: V:PLK
-%en: DGBG DGBG |
+%en: DFAF DFAF | DGBG DGBG |
 %en: V:GLK
-%en: z8 |
+%en: z8 | z8 |
 %en: V:BAS
-%en: G,,3 G,, z G,, D,2 |
+%en: D,,3 D,, z D,, A,,2 | G,,3 G,, z G,, D,2 |
 %en: V:DRM
-%en: C,,2 ^D,,2 C,,2 ^D,,2 |
+%en: C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 |
 %en: V:SHK
-%en: ^A^A^A^A ^A^A^A^A |
+%en: ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A |
 V:PNM
 z8 |
 V:PNC
@@ -943,35 +888,21 @@ V:DRM
 C,,2 ^D,,2 C,, =D,,/=D,,/ =D,,=D,, |
 V:SHK
 ^A^A^A^A ^A^A^A^A |
-% ---- the personal OS, Vibe Finetuning, the workflow: the glockenspiel takes the tune. zh 13 bars, en 14
+% ---- 02 tune and 03 customise: the glockenspiel takes the tune, a breakdown for the personal OS, building to the market. zh 18 bars, en 19
 V:PNM
-z8 | z8 | z8 | z8 | !mf! z B d g/z/ f2 e z | z A c e/z/ e2 c z | z A d e f3 z | d6 z2 | z8 | z8 | z8 | z8 |
+z8 | z8 | z8 | z8 | !mf! z B d g/z/ f2 e z | z A c e/z/ e2 c z | z A d e f3 z | d6 z2 |
 V:PNC
-!mf! [A,DF]4 [A,DF]4 | [A,CE]4 [A,CE]4 | [B,DF]4 [B,DF]4 | [B,DG]4 [B,DG]4 | [B,DG]3 [B,DG] z[B,DG] [B,DG]2 | [A,CE]3 [A,CE] z[A,CE] [A,CE]2 | [A,DF]3 [A,DF] z[A,DF] [A,DF]2 | [A,DF]3 [A,DF] z[A,DF] [A,DF]2 | [B,DF]3 [B,DF] z[B,DF] [B,DF]2 | [B,DG]3 [B,DG] z[B,DG] [B,DG]2 | [A,DF]3 [A,DF] z[A,DF] [A,DF]2 | [B,DG]3 [B,DG] z[B,DG] [B,DG]2 |
+!mf! [A,DF]4 [A,DF]4 | [A,CE]4 [A,CE]4 | [B,DF]4 [B,DF]4 | [B,DG]4 [B,DG]4 | [B,DG]3 [B,DG] z[B,DG] [B,DG]2 | [A,CE]3 [A,CE] z[A,CE] [A,CE]2 | [A,DF]3 [A,DF] z[A,DF] [A,DF]2 | [A,DF]3 [A,DF] z[A,DF] [A,DF]2 |
 V:PLK
-dfaf dfaf | ceae ceae | dfbf dfbf | dgbg dgbg | dgbg dgbg | ceae ceae | dfaf dfaf | dfaf dfaf | DFBF DFBF | DGBG DGBG | DFAF DFAF | DGBG DGBG |
+dfaf dfaf | ceae ceae | dfbf dfbf | dgbg dgbg | dgbg dgbg | ceae ceae | dfaf dfaf | dfaf dfaf |
 V:GLK
-!mf! f'2 e'2 d'2 a2 | c'2 e'2 a4 | d'2 f'2 b4 | b2 a2 g4 | z8 | z8 | z a d' e' f'3 z | z8 | f'2 e'2 d'2 b2 | d'2 b2 g4 | f'2 a'2 f'4 | z8 |
+!mf! f'2 e'2 d'2 a2 | c'2 e'2 a4 | d'2 f'2 b4 | b2 a2 g4 | z8 | z8 | z a d' e' f'3 z | z8 |
 V:BAS
-!mark:personal-os! D,,3 D,, z D,, A,,2 | A,,3 A,, z A,, E,2 | B,,3 B,, z B,, F,2 | G,,3 G,, z G,, D,2 | G,,3 G,, z G,, D,2 | A,,3 A,, z A,, E,2 | D,,3 D,, z D,, A,,2 | D,,3 D,, z D,, A,,2 | B,,3 B,, z B,, F,2 | G,,3 G,, z G,, D,2 | D,,3 D,, z D,, A,,2 | G,,3 G,, z G,, D,2 |
+!mark:tune! D,,3 D,, z D,, A,,2 | A,,3 A,, z A,, E,2 | B,,3 B,, z B,, F,2 | G,,3 G,, z G,, D,2 | G,,3 G,, z G,, D,2 | A,,3 A,, z A,, E,2 | D,,3 D,, z D,, A,,2 | D,,3 D,, z D,, A,,2 |
 V:DRM
-[C,,^C,]2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,, =D,,/=D,,/ =D,,=D,, | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 |
+[C,,^C,]2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,, =D,,/=D,,/ =D,,=D,, |
 V:SHK
-^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A |
-%en: V:PNM
-%en: z8 |
-%en: V:PNC
-%en: [B,EG]3 [B,EG] z[B,EG] [B,EG]2 |
-%en: V:PLK
-%en: EGBG EGBG |
-%en: V:GLK
-%en: z8 |
-%en: V:BAS
-%en: E,,3 E,, z E,, B,,2 |
-%en: V:DRM
-%en: C,,2 ^D,,2 C,,2 ^D,,2 |
-%en: V:SHK
-%en: ^A^A^A^A ^A^A^A^A |
+^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A |
 V:PNM
 z8 |
 V:PNC
@@ -986,35 +917,34 @@ V:DRM
 C,,2 ^D,,2 C,,2 z2 |
 V:SHK
 ^A^A^A^A ^A^A z2 |
-% ---- the three principles: a breakdown, no drums at first, then building to the market. zh 11 bars, en 13
 V:PNM
-!mp! f4 e2 d2 | d4 B2 G2 | A4 d2 f2 | e6 z2 | z8 | z8 | z8 | z8 |
+!mp! f4 e2 d2 | d4 B2 G2 | A4 d2 f2 | e6 z2 | z8 | z8 |
 V:PNC
-!mp! [B,DF]4 [B,DF]4 | [B,DG]4 [B,DG]4 | [A,DF]4 [A,DF]4 | [A,CE]4 [A,CE]4 | [B,DF]4 [B,DF]4 | [B,DG]4 [B,DG]4 | [A,DF]4 [A,DF]4 | [A,CE]4 [A,CE]4 |
+!mp! [B,DF]4 [B,DF]4 | [B,DG]4 [B,DG]4 | [A,DF]4 [A,DF]4 | [A,CE]4 [A,CE]4 | [B,DF]4 [B,DF]4 | [B,DG]4 [B,DG]4 |
 V:PLK
-!mark:principles! !mp! DFBF DFBF | DGBG DGBG | DFAF DFAF | CEAE CEAE | DFBF DFBF | DGBG DGBG | DFAF DFAF | CEAE CEAE |
+!mp! DFBF DFBF | DGBG DGBG | DFAF DFAF | CEAE CEAE | DFBF DFBF | DGBG DGBG |
 V:GLK
-z8 | z8 | z8 | z8 | !p! f'4 z4 | z8 | a4 z4 | z8 |
+z8 | z8 | z8 | z8 | !p! f'4 z4 | z8 |
 V:BAS
-z8 | z8 | z8 | z8 | !mp! B,,4 B,,4 | G,,4 G,,4 | D,,4 D,,4 | A,,4 A,,4 |
+z8 | z8 | z8 | z8 | !mp! B,,4 B,,4 | G,,4 G,,4 |
 V:DRM
-z8 | z8 | z8 | z8 | !mp! C,,4 ^D,,4 | C,,4 ^D,,4 | C,,4 ^D,,4 | C,,4 ^D,,4 |
+z8 | z8 | z8 | z8 | !mp! C,,4 ^D,,4 | C,,4 ^D,,4 |
 V:SHK
-!p! z^A z^A z^A z^A | z^A z^A z^A z^A | z^A z^A z^A z^A | z^A z^A z^A z^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A |
+!p! z^A z^A z^A z^A | z^A z^A z^A z^A | z^A z^A z^A z^A | z^A z^A z^A z^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A |
 %en: V:PNM
-%en: z8 | z8 |
+%en: z8 |
 %en: V:PNC
-%en: [B,DF]4 [B,DF]4 | [B,DG]4 [B,DG]4 |
+%en: [A,DF]4 [A,DF]4 |
 %en: V:PLK
-%en: DFBF DFBF | DGBG DGBG |
+%en: DFAF DFAF |
 %en: V:GLK
-%en: z8 | z8 |
+%en: a4 z4 |
 %en: V:BAS
-%en: B,,4 B,,4 | G,,4 G,,4 |
+%en: D,,4 D,,4 |
 %en: V:DRM
-%en: C,,4 ^D,,4 | C,,4 ^D,,4 |
+%en: C,,4 ^D,,4 |
 %en: V:SHK
-%en: ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A |
+%en: ^A^A^A^A ^A^A^A^A |
 V:PNM
 z8 | z8 | !mf! !crescendo(! A B c d e f g a !crescendo)! |
 V:PNC
@@ -1029,7 +959,7 @@ V:DRM
 !mf! C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 ^D,,2 C,,2 ^D,,2 | C,,2 C,,2 D,,/D,,/D,,/D,,/ D,,D,, |
 V:SHK
 !mp! ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A | ^A^A^A^A ^A^A^A^A |
-% ---- the market, the local OS, GitHub, the site: the tune again, the full band, into the end card. 11 bars
+% ---- the market, the answers, GitHub, the site: the tune again, the full band, into the end card. 11 bars
 V:PNM
 !f! z [Aa] [dd'] [ee'] [ff']3 z | !mf! z A c e/z/ e2 c z | z B d f/z/ f2 e z | d2 B G- G4 | z A d e f3 z | z a g f e2 c z | z B d g/z/ f2 e z | d6 z2 | z8 | z8 | !crescendo(! A B c d e f g a !crescendo)! |
 V:PNC
@@ -1070,6 +1000,9 @@ V:SHK
   // one source, two languages: lang.js sets window.LANG for each language's project folder
   const EN = window.LANG === 'en';
   const L = (zh, en) => (EN ? en : zh);
+  // MiSans, like every GB-style Chinese font, draws ？ and ！ small in the left half of their full-width box, so at the end
+  // of a line they read as a narrow Latin ? or !; .fwq moves the mark to the middle of its box (its advance is unchanged)
+  const fw = (s) => s.replace(/[<&]/g, (c) => (c === '<' ? '&lt;' : '&amp;')).replace(/[？！]/g, '<span class="fwq">$&</span>');
   if (EN) $('#film').classList.add('en');
   // one source, two themes: light, the cut, unless lang.js sets window.THEME = 'dark' (THEME=dark); the stylesheet does
   // the rest, apart from the few colours given as SVG attributes (var() does not reach those), which use INK and HI
@@ -1080,12 +1013,11 @@ V:SHK
   const S = (id) => seg(id).start, E = (id) => seg(id).end;
   const F = (id, f) => S(id) + f * (E(id) - S(id));
   // the moment a phrase is spoken: the start of the subtitle cue holding it; CMAP gives the English phrase for the same moment
-  const CMAP = { '就会发现': ['you find that', 0.7], '而 Harness OS': ['A Harness OS schedules', 0], '每一个应用都将成为一个': ['every app will become', 0], '带来了': ['bringing you Vibe', 0], '仅需不到': ['for under two dollars', 0],
-    'App 和上下文': ['Apps and their context', 0], '天然存算分离': ['which keeps storage', 0], '到一套': ['to a local Harness OS', 0],
-    '它们就会': ['and they fight', 0], '统一所有': ['to unify how', 0], '不仅节省': ['it saves tokens', 0], '还能复用': ['and hard-won', 0], '实现群体自进化': ['and evolve together', 0],
-    'Agent 办事': ['so your agents', 0], '处处延续': ['and it follows classic', 0], '无需冗余': ['with no pile', 0], '延续 LlamaFactory': ['In the spirit', 0],
-    '各类算法': ['every kind of algorithm', 0], '无需手动': ['with nothing to', 0], '一键上架': ['publish in one click', 0], '共建': ['and grow an', 0],
-    'Star 数量': ['with more than', 0], '下载体验': ['Get it at', 0.5], '底层架构': ['under the hood', 0], 'OS 里的 Harness': ['Harnesses in the OS', 0],
+  const CMAP = { '每一个软件': ['Every piece of software', 0], '怎么管理？': ['How do you manage it?', 0], '怎么调优？': ['How do you tune it?', 0], '怎么定制？': ['make it your own', 0],
+    '写代码的': ['The one that writes code', 0], '统一管理所有': ['So we use one Harness OS', 1.6], '而 Harness OS': ['A Harness OS schedules', 0], '成倍节省': ['token costs drop', 0], '还能复用': ['and hard-won', 0],
+    'PenguinHarness 延续': ['In the spirit', 0], '把几十种': ['dozens of evolution', 0], '仅需不到': ['and for under two dollars', 0], '实现群体自进化': ['and evolve together', 0],
+    'PenguinHarness 带': ['PenguinHarness takes', 0], '从茅草小屋': ['from a shed', 0], '做好的迷你应用': ['your apps go to', 1.2],
+    '统一管理，让': ['Unified management', 0], '自我进化': ['Self-evolution', 0], '应用定制': ['Custom apps', 0], 'Star 数量': ['with more than', 0], '下载体验': ['Get it at', 0.5],
     // en says "It's almost 2027." at the head of a longer cue. Measured on the recorded clip: "2027" ends 1.46 s in and
     // "Are" starts at 1.98 s, so the year fades in that pause and is gone as "Are" starts, as it is at 总不能 in zh
     '总不能': ['almost 2027', 1.9] };
@@ -1179,7 +1111,7 @@ V:SHK
   const pelSum = pelW.reduce((a, b) => a + b, 0);
   const pelAt = pelW.reduce((acc, w, i) => (acc.push((i ? acc[i - 1] : 0) + w / pelSum), acc), []);
 
-  // ---------- s02–s03 · one Harness ----------
+  // ---------- s05 · one Harness ----------
   $('#oneTtl').innerHTML = `${G('terminalPrompt', 22, 1.8)}<span>Coding Agent</span>`;
   $('#loadT').textContent = L('负载', 'Load');
   // The Harness works on three things at once (the three result cards) while its queue floods: the waiting tasks at
@@ -1222,20 +1154,49 @@ V:SHK
       <div class="rh">${icon(r.g, 34)}<span>${r.t}</span><span class="stb ${r.ok ? 'ok' : 'no'}">${r.ok ? ok(16) : no(14)}</span></div>
       <div class="body">${r.body}</div><div class="ft"><i style="background:${r.ok ? 'var(--blue-hi)' : 'var(--red)'}"></i>${r.foot}</div></div>`).join('');
 
-  // ---------- s04 · subscriptions ----------
-  const SUBS = [
-    ['penLine', L('AI 写作助手', 'AI Writer'), L(99, 14)], ['microphone', L('AI 会议纪要', 'AI Notetaker'), L(129, 19)], ['bubbleLines', L('AI 智能客服', 'AI Support'), L(399, 49)],
-    ['image', L('AI 设计工具', 'AI Design'), L(199, 29)], ['shieldCheck', L('AI 法务审查', 'AI Legal'), L(599, 79)], ['globe', L('AI 文档翻译', 'AI Translate'), L(89, 12)],
-    ['barChart', L('AI 数据分析', 'AI Analytics'), L(299, 39)], ['appWindow', L('AI PPT', 'AI Slides'), L(149, 19)], ['users', L('AI 简历筛选', 'AI Recruiter'), L(259, 35)],
-    ['sparkles', L('AI 营销文案', 'AI Copywriter'), L(169, 24)], ['dollarCircle', L('AI 财务报表', 'AI Finance'), L(349, 45)], ['play', L('AI 视频剪辑', 'AI Video'), L(229, 29)],
-  ];
-  const price = (p) => L(`¥${p} / 月`, `$${p} / mo`);
-  $('#subsWall').innerHTML = SUBS.map(([g, n, p], i) => `<div class="card sub" id="sb${i}" style="left:${(i % 4) * 384}px;top:${Math.floor(i / 4) * 140}px">${icon(g, 64)}<div><div class="nm">${n}</div><div class="pr num">${price(p)}</div></div></div>`).join('');
-  $('#billK').textContent = L('每月订阅支出', 'Subscriptions, every month');
-  $('#billU').textContent = L('/ 月', '/ mo');
-  const subT = [];   // when each subscription lands (set in the timeline)
+  // ---------- s03 · the three questions; s05, s10, s13 · each section's title card and its corner label; s17 · the answers ----------
+  // [icon, question, the answer's heading, the answer]
+  const QS = [['layoutGrid', L('怎么管理？', 'How do you manage it?'), L('统一管理', 'Unified management'), L('更省钱', 'Cheaper')],
+    ['gauge', L('怎么调优？', 'How do you tune it?'), L('自我进化', 'Self-evolution'), L('调优更轻松', 'Easy tuning')],
+    ['wand', L('怎么定制？', 'How do you make it your own?'), L('应用定制', 'Custom apps'), L('想象力无限', 'Limitless imagination')]];
+  const SEC = [L('怎么管理？', 'Manage'), L('怎么调优？', 'Tune'), L('怎么定制？', 'Customise')];
+  // the three slots side by side (s03, the title cards' start, s17), their centres, and the title card's centre
+  const SLOT = (k) => [260 + k * 480, 340], slotC = (k) => [SLOT(k)[0] + 220, SLOT(k)[1] + 130], BIG_C = [960, 530];
+  const qface = (k, u, back = false) => {
+    const [g, q, h, a] = QS[k];
+    return `<div class="qf${back ? ' back' : ''}"><span class="qn num">0${k + 1}</span><span class="qi">${icon(g, 72 * u, { on: back })}</span>`
+      + (back ? `<span class="qh">${h}</span><span class="qa">${a}</span>` : `<span class="qq">${fw(q)}</span>`) + '</div>';
+  };
+  const qcard = (k, { id = '', cls = '', u = 1, back = false, at = SLOT(k) } = {}) =>
+    `<div class="qc ${cls}" ${id ? `id="${id}"` : ''} style="--u:${u};left:${at[0]}px;top:${at[1]}px"><div class="flip">${qface(k, u)}${back ? qface(k, u, true) : ''}</div></div>`;
+  $('#qsCards').innerHTML = QS.map((_, k) => qcard(k, { id: 'qs' + k })).join('');
+  QS.forEach((_, k) => {
+    $(`#scSec${k + 1}-push`).innerHTML = QS.map((_, j) => (j === k ? '' : qcard(j, { cls: 'qslot' }))).join('')
+      + qcard(k, { cls: 'qbig', u: 2, at: [BIG_C[0] - 440, BIG_C[1] - 260] });
+  });
+  $('#ansCards').innerHTML = QS.map((_, k) => qcard(k, { id: 'an' + k, back: true })).join('');
+  // the section's label, in the same corner of every shot of its section
+  [['#scOne', '#scUnify', '#scSched', '#scShare'], ['#scRSI', '#scWish', '#scFlow'], ['#scPersonal', '#scBuild', '#scMarket']]
+    .forEach((ids, k) => ids.forEach((id) => $(id + '-push').insertAdjacentHTML('beforeend', `<div class="sec"><span class="n num">0${k + 1}</span><span>${fw(SEC[k])}</span></div>`)));
+  // behind the questions, a desktop busy with agents at work, each with its own progress (from AGP[0] to AGP[1])
+  const AGS = [['penLine', L('写作 Agent', 'Writer'), L('起草新闻稿', 'Drafting a release')], ['bubbleLines', L('客服 Agent', 'Support'), L('答复 37 个会话', '37 chats open')],
+    ['barChart', L('数据 Agent', 'Analyst'), L('汇总本周数据', 'Rolling up the week')], ['calendar', L('日程 Agent', 'Planner'), L('安排 12 场会议', 'Booking 12 meetings')],
+    ['rectangleCheck', L('合同 Agent', 'Contracts'), L('审查条款', 'Reviewing clauses')], ['angleBrackets', L('编码 Agent', 'Coder'), L('修复 3 个问题', 'Fixing 3 issues')],
+    ['paperPlane', L('邮件 Agent', 'Mail'), L('回复 58 封邮件', 'Answering 58 emails')], ['eye', L('竞品 Agent', 'Watcher'), L('监测 9 个竞品', 'Tracking 9 rivals')],
+    ['users', L('招聘 Agent', 'Recruiter'), L('筛选简历', 'Screening résumés')], ['coin', L('财务 Agent', 'Finance'), L('核对账单', 'Checking invoices')],
+    ['globe', L('翻译 Agent', 'Translator'), L('翻译用户手册', 'Translating the manual')], ['image', L('设计 Agent', 'Designer'), L('生成海报', 'Making a poster')],
+    ['microphone', L('会议 Agent', 'Minutes'), L('整理会议纪要', 'Writing up minutes')], ['database', L('库存 Agent', 'Stock'), L('盘点库存', 'Counting stock')],
+    ['bell', L('运维 Agent', 'Ops'), L('排查告警', 'Triaging an alert')], ['target', L('销售 Agent', 'Sales'), L('跟进线索', 'Following up leads')],
+    ['bookOpen', L('知识 Agent', 'Knowledge'), L('同步知识库', 'Syncing the wiki')], ['sparkles', L('营销 Agent', 'Marketing'), L('发布内容', 'Posting content')],
+    ['dashboard', L('运营 Agent', 'Operations'), L('更新看板', 'Updating the board')], ['shieldCheck', L('法务 Agent', 'Legal'), L('合规检查', 'Compliance check')]];
+  const AGP = (() => { const R = OM.random(303); return AGS.map(() => { const a = 0.1 + 0.5 * R(); return [a, Math.min(0.96, a + 0.2 + 0.3 * R())]; }); })();
+  $('#qsBack').innerHTML = AGS.map(([g, n, s], i) => `<div class="win ag" style="left:${120 + (i % 5) * 345}px;top:${150 + Math.floor(i / 5) * 190}px">`
+    + `<div class="bar">${G(g, 20, 1.8)}<span>${n}</span></div><div class="al" style="top:66px">${G('sparkle', 16, 1.8)}<span>${s}</span></div>`
+    + `<div class="al" style="top:104px"><span class="tr"><i id="agp${i}"></i></span></div></div>`).join('');
+  const agEls = AGS.map((_, i) => $('#agp' + i));
+  agEls.forEach((el, i) => { el.style.transform = `scaleX(${AGP[i][0]})`; });
 
-  // ---------- s05 · DeepSeek Harness, then a wave of Harnesses reworked from it ----------
+  // ---------- s02 · DeepSeek Harness, then a wave of Harnesses reworked from it ----------
   const skel = (ws, blue = -1) => `<div class="code">${ws.map((w, i) => `<i class="${i === blue ? 'b' : ''}" style="width:${w}%"></i>`).join('')}</div>`;
   $('#dsWin').innerHTML = `<div class="bar">${G('terminalPrompt', 22, 1.8)}<span>DeepSeek Harness</span><span class="pill" id="dsFork"><span class="on"></span>${G('gitBranch', 18, 1.8)}<span>Fork</span></span></div>` + skel([62, 84, 46, 72]);
   // Sixteen forks, each reworked its own way (unlike s09's dozen, they stand in rows, upright, apart): [make, width,
@@ -1300,25 +1261,21 @@ V:SHK
       }).join('');
   }
 
-  // ---------- s06 · the reveal ----------
+  // ---------- s04 · the reveal ----------
   $('#heroLock').innerHTML = lockup(168, 'heroLk');
   $('#heroLk .mark').insertAdjacentHTML('beforeend', '<span id="heroSheen"></span>');
   $('#heroLk .word').insertAdjacentHTML('beforeend', '<span id="heroWordLit">PenguinHarness</span>');
   $('#heroTag').innerHTML = L('持续自进化的 <em>Harness OS</em>', 'The self-evolving <em>Harness OS</em>');
   $('#heroOss').innerHTML = `<span class="pill" style="height:54px;padding:0 24px;font-size:24px;gap:12px">${GH(26)}<span>${L('开源', 'Open source')}</span><span style="color:var(--t4)">·</span><span>Apache-2.0</span></span>`;
 
-  // ---------- s07 · the question, alone ----------
-  $('#askHead').innerHTML = `<div class="h-xl">${L('为什么要做 <em>Harness</em> 的操作系统？', 'Why build an operating system<br>for <em>Harnesses</em>?')}</div>`;
-  $('#askHead').style.top = L(424, 372) + 'px';
-
-  // ---------- s08 · every app becomes a Harness ----------
+  // ---------- s02 · every piece of software becomes agent software ----------
   const APPS8 = [['paperPlane', L('邮件', 'Mail')], ['calendar', L('日历', 'Calendar')], ['file', L('文档', 'Docs')], ['layoutGrid', L('表格', 'Sheets')], ['image', L('相册', 'Photos')], ['pin', L('地图', 'Maps')], ['penLine', L('笔记', 'Notes')]];
   const appX = (i) => 960 + (i - 3) * 192;
   $('#appsRow').innerHTML = APPS8.map(([g, n], i) => `<div class="app" id="ap${i}" style="left:${appX(i)}px"><span class="core" id="apc${i}"><i></i></span>${icon(g, 132, { id: 'api' + i })}<span class="core" id="apd${i}" style="z-index:2"><b></b></span><div class="tlabel">${n}</div></div>`).join('');
   $$('#appsRow .icon').forEach((ic) => ic.insertAdjacentHTML('afterbegin', '<span class="litl"></span>'));
-  $('#appsHead').innerHTML = `<div class="h-xl">${L('每一个应用都将成为一个 <em>Harness</em>', 'Every app will become a <em>Harness</em>')}</div>`;
+  $('#appsHead').innerHTML = `<div class="h-xl">${L('每一个软件，都将成为 <em>Agent</em> 软件', 'Every piece of software is about to<br>become <em>agent</em> software')}</div>`;
 
-  // ---------- s09–s10 · a dozen standalone Harnesses, then one Harness OS that builds and evolves them ----------
+  // ---------- s06–s07 · a dozen standalone Harnesses, then one Harness OS that manages them all ----------
   const HAPPS = [['rectangleCheck', L('合同台账', 'Ledger')], ['penLine', L('周报生成', 'Weekly')], ['bubbleLines', L('客服工作台', 'Support')], ['eye', L('竞品监测', 'Watch')],
     ['barChart', L('数据分析', 'Analytics')], ['appWindow', L('AI PPT', 'Slides')], ['calendar', L('日程规划', 'Planner')], ['bookOpen', L('知识库', 'Knowledge')],
     ['microphone', L('会议纪要', 'Notes')], ['coin', L('报销登记', 'Expenses')], ['paperPlane', L('邮件助手', 'Mail')], ['users', L('简历筛选', 'Hiring')]];
@@ -1327,18 +1284,18 @@ V:SHK
   // angles, each busy with its own thing (c: a CPU meter, t: a racing Token counter, s: a spinner and its status).
   // [make, left, top, width, height, rotation, accent, name, what it shows, status]
   const MINI = [
-    ['mac', 150, 124, 330, 168, -3.0, '#8a9bbd', L('合同台账 Bot', 'LedgerBot'), 'ct'],
-    ['term', 512, 150, 300, 150, 2.2, '#93ab8c', '~/weekly-gen', 'pt'],
-    ['card', 850, 112, 360, 176, -1.2, '#7aa6a1', L('客服工作台 v2', 'Support Desk v2'), 'st', L('答复 37 个会话', '37 chats open')],
-    ['slim', 1250, 140, 280, 128, 4.0, '#bba882', L('竞品雷达', 'Rival Radar'), 'c'],
-    ['mac', 1480, 252, 300, 168, -2.4, '#a094c4', L('数据分析 Copilot', 'Analytics Copilot'), 'tc'],
-    ['card', 180, 352, 290, 160, 1.8, '#b9939b', L('AI PPT 助手', 'Slides Helper'), 'sc', L('渲染第 12 页', 'Rendering p. 12')],
-    ['slim', 478, 334, 250, 128, -4.5, '#8ab0ff', L('日程管家', 'Planner Pal'), 's', L('排队中', 'Queued')],
-    ['term', 708, 362, 380, 186, 0.8, '#8a9bbd', '~/kb-sync', 'ptc'],
-    ['mac', 1080, 330, 300, 164, -2.0, '#93ab8c', L('会议纪要', 'Notes Bot'), 'ct'],
-    ['slim', 1336, 494, 270, 128, 3.2, '#bba882', L('报销小助手', 'Expense Buddy'), 't'],
-    ['card', 300, 544, 320, 168, -1.6, '#7aa6a1', L('邮件 Agent', 'Mail Agent'), 'sc', L('发送中…', 'Sending…')],
-    ['mac', 930, 566, 340, 164, 2.6, '#a094c4', L('简历筛选器', 'Hire Filter'), 'cs', L('检索中…', 'Searching…')],
+    ['mac', 150, 168, 330, 168, -3.0, '#8a9bbd', L('合同台账 Bot', 'LedgerBot'), 'ct'],
+    ['term', 512, 194, 300, 150, 2.2, '#93ab8c', '~/weekly-gen', 'pt'],
+    ['card', 850, 156, 360, 176, -1.2, '#7aa6a1', L('客服工作台 v2', 'Support Desk v2'), 'st', L('答复 37 个会话', '37 chats open')],
+    ['slim', 1250, 184, 280, 128, 4.0, '#bba882', L('竞品雷达', 'Rival Radar'), 'c'],
+    ['mac', 1480, 296, 300, 168, -2.4, '#a094c4', L('数据分析 Copilot', 'Analytics Copilot'), 'tc'],
+    ['card', 180, 396, 290, 160, 1.8, '#b9939b', L('AI PPT 助手', 'Slides Helper'), 'sc', L('渲染第 12 页', 'Rendering p. 12')],
+    ['slim', 478, 378, 250, 128, -4.5, '#8ab0ff', L('日程管家', 'Planner Pal'), 's', L('排队中', 'Queued')],
+    ['term', 708, 406, 380, 186, 0.8, '#8a9bbd', '~/kb-sync', 'ptc'],
+    ['mac', 1080, 374, 300, 164, -2.0, '#93ab8c', L('会议纪要', 'Notes Bot'), 'ct'],
+    ['slim', 1336, 538, 270, 128, 3.2, '#bba882', L('报销小助手', 'Expense Buddy'), 't'],
+    ['card', 300, 588, 320, 168, -1.6, '#7aa6a1', L('邮件 Agent', 'Mail Agent'), 'sc', L('发送中…', 'Sending…')],
+    ['mac', 930, 610, 340, 164, 2.6, '#a094c4', L('简历筛选器', 'Hire Filter'), 'cs', L('检索中…', 'Searching…')],
   ];
   // on white windows the muted accents need more depth to read; the terminals stay dark and keep theirs
   const DEEP = LIGHT ? { '#8a9bbd': '#5a6b8f', '#93ab8c': '#5b7a52', '#7aa6a1': '#437a74', '#bba882': '#8a7444', '#a094c4': '#6e5fa3', '#b9939b': '#93606b', '#8ab0ff': '#2f6ef6' } : {};
@@ -1357,17 +1314,23 @@ V:SHK
       : `<div class="ln mono">${PROMPTS[i]}</div>`)).join('');
     return `<div class="win mini m-${mk}${mk === 'term' ? ' keep-dark' : ''}" id="hw${i}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;--ac:${mk === 'term' ? ac : DEEP[ac] || ac}">${head}<div class="mb">${body}</div></div>`;
   }).join('');
-  // the one machine they all draw on: a bar shared out among them, each segment a Harness grabbing what it can
+  // the one machine they all draw on: a bar shared out among them, each segment a Harness grabbing what it can; the
+  // tokens they waste; and the bill all of it runs up this month
+  const money = (v) => L('¥', '$') + Math.round(v).toLocaleString('en-US');
+  const BILL = L(23480, 3260);
   $('#waste').innerHTML = `${G('chip', 26, 1.6)}<span>${L('本机算力', 'Compute')}</span><span class="tr seg">${MINI.map((m, i) => `<i id="ws${i}" style="background:${DEEP[m[6]] || m[6]}"></i>`).join('')}</span><span class="v num" id="wasteCv"></span><span class="sp"></span>`
-    + `${G('coin', 26, 1.6)}<span>${L('浪费的 Token', 'Tokens wasted')}</span><span class="v num" id="wasteN"></span>`;
-  const tileXY = (i) => [440 + 140 * (i % 4), 358 + 130 * Math.floor(i / 4)];   // where each app lands in the Build pane, in scene pixels
+    + `${G('coin', 26, 1.6)}<span>${L('浪费的 Token', 'Tokens wasted')}</span><span class="v num" id="wasteN"></span><span class="sp"></span>`
+    + `${G('dollarCircle', 26, 1.6)}<span>${L('本月账单', 'This month')}</span><span class="v num" id="billV"></span>`;
+  const tileXY = (i) => [440 + 140 * (i % 4), 358 + 130 * Math.floor(i / 4)];   // where each app lands in the Apps pane, in scene pixels
+  // the scheduling pane: [icon, app, share of the bar, thousands of tokens]
+  const SCHED = [['rectangleCheck', L('合同台账', 'Ledger'), 0.62, 18], ['penLine', L('周报生成', 'Weekly'), 0.34, 9], ['bubbleLines', L('客服工作台', 'Support'), 0.84, 24], ['eye', L('竞品监测', 'Watch'), 0.44, 12]];
   $('#osWin').innerHTML = `<div class="bar"><span class="lockup" style="--s:28px"><span class="mark"><img src="${LOGO}" alt=""></span></span><span>Harness OS</span></div>`
-    + `<div class="pane" style="left:0"><div class="ph2">${G('wand', 30, 1.6)}<span>${L('构建', 'Build')}</span></div>`
+    + `<div class="pane" style="left:0"><div class="ph2">${G('layoutGrid', 30, 1.6)}<span>${L('全部应用', 'All apps')}</span></div>`
     + HAPPS.map(([g, n], i) => `<div class="otile" id="ot${i}" style="left:${40 + (i % 4) * 140}px;top:${110 + Math.floor(i / 4) * 130}px">${icon(g, 64)}<div class="tlabel">${n}</div></div>`).join('') + '</div>'
-    + `<div class="pane r" style="left:630px"><div class="ph2">${G('refresh', 30, 1.6)}<span>${L('进化', 'Evolve')}</span></div>`
-    + HAPPS.slice(0, 4).map(([g, n], i) => `<div class="evo" style="top:${110 + i * 96}px">${icon(g, 44)}<span class="nm">${n}</span><span class="tr"><i id="evb${i}"></i></span><span class="vv num" id="evv${i}">v1</span></div>`).join('') + '</div>';
+    + `<div class="pane r" style="left:630px"><div class="ph2">${G('sliders', 30, 1.6)}<span>${L('统一调度', 'One scheduler')}</span></div>`
+    + SCHED.map(([g, n], i) => `<div class="evo" style="top:${110 + i * 96}px">${icon(g, 44)}<span class="nm">${n}</span><span class="tr"><i id="evb${i}"></i></span><span class="vv num" id="evv${i}">0k</span></div>`).join('') + '</div>';
 
-  // ---------- s11 · two schedulers ----------
+  // ---------- s08 · two schedulers ----------
   const lane = (y, label, sub, blocks) => `<div class="lane" style="top:${y}px"><div class="lab"><b>${label}</b><span>${sub}</span></div><div class="track">${blocks}</div></div>`;
   const blk = (x, w, inner, cls = '') => `<div class="blk ${cls}" style="left:${x}px;width:${w}px">${inner}</div>`;
   $('#schedOld').innerHTML = `<div class="bar">${G('chip', 26, 1.6)}<span>${L('传统 OS', 'Classic OS')}</span></div>`
@@ -1379,10 +1342,10 @@ V:SHK
     + lane(99, L('模型 Token', 'Model tokens'), L('按应用分配', 'per app'), [[0, 146, 'contracts', '18k'], [154, 92, 'weekly', '9k'], [254, 166, 'support', '24k'], [428, 100, 'competitor', '12k']]
       .map(([x, w, k, n]) => blk(x, w, `${icon({ contracts: 'rectangleCheck', weekly: 'penLine', support: 'bubbleLines', competitor: 'eye' }[k], 30)}<span class="num">${n}</span>`)).join(''))
     + '<div class="sep" style="top:271px"></div>'
-    + lane(275, 'Agent Memory', L('共享的知识', 'shared knowledge'), [[0, 166, L('客户偏好', 'Customer prefs')], [174, 166, L('合同条款', 'Contract terms')], [348, 180, L('历史工单', 'Past tickets')]].map(([x, w, t]) => blk(x, w, t, 'mem')).join(''))
+    + lane(275, L('Agent 记忆', 'Agent memory'), L('共享的知识', 'shared knowledge'), [[0, 166, L('客户偏好', 'Customer prefs')], [174, 166, L('合同条款', 'Contract terms')], [348, 180, L('历史工单', 'Past tickets')]].map(([x, w, t]) => blk(x, w, t, 'mem')).join(''))
     + '<div class="sweepline" id="phNew" style="left:400px"></div>';
 
-  // ---------- s12 · apps around one shared core of resources and knowledge ----------
+  // ---------- s09 · apps around one shared core of resources and knowledge ----------
   const SAPPS = [['rectangleCheck', L('合同台账', 'Ledger')], ['penLine', L('周报生成', 'Weekly')], ['eye', L('竞品监测', 'Watch')], ['dashboard', L('销售看板', 'Sales')], ['bubbleLines', L('客服工作台', 'Support')], ['barChart', L('数据分析', 'Analytics')]];
   const RC = [780, 470], EXP_FROM = 4;   // the ring's centre; the app whose experience is shared (Support, lower left)
   const rxy = (i) => { const a = ((-90 + 60 * i) * Math.PI) / 180; return [Math.round(RC[0] + 400 * Math.cos(a)), Math.round(RC[1] + 270 * Math.sin(a))]; };
@@ -1393,14 +1356,13 @@ V:SHK
   $('#pdots').innerHTML = PULSE.map((k) => `<i class="pdot" id="pd${k}"></i>`).join('');
   $('#core').innerHTML = `<div class="ch"><span class="lockup" style="--s:32px"><span class="mark"><img src="${LOGO}" alt=""></span></span><span>${L('共享资源与知识', 'Shared by every app')}</span></div>`
     + `<div class="ck">${L('模型 Token', 'Model tokens')}</div><div class="pool"><i></i></div>`
-    + `<div class="ck">Agent Memory</div><div class="chips"><span>${L('客户偏好', 'Preferences')}</span><span>${L('合同条款', 'Terms')}</span><span>${L('历史工单', 'Tickets')}</span><span class="new" id="chipNew">${L('退款前先核对订单', 'Refunds: check the order first')}</span></div>`;
+    + `<div class="ck">${L('Agent 记忆', 'Agent memory')}</div><div class="chips"><span>${L('客户偏好', 'Preferences')}</span><span>${L('合同条款', 'Terms')}</span><span>${L('历史工单', 'Tickets')}</span><span class="new" id="chipNew">${L('退款前先核对订单', 'Refunds: check the order first')}</span></div>`;
   $('#exp').innerHTML = `${G('lightbulb', 20, 1.8)}<span>${L('退款前先核对订单', 'Refunds: check the order first')}</span>`;
-  const SAVE = [L(12480, 1760), L(7240, 1020)];
+  const SAVE = [L(12480, 1760), L(4160, 590)];   // a several-fold drop, to about a third; no multiplier is printed
   // [label, after?] per bar, before first: two full bars from one axis, each under its label and value; the values
   // start as the readout does (the after one then follows the readout in the clock, its bar in cmpShrink)
   const cmpHTML = (id, val, rows) => `<div class="cmp" id="${id}">${rows.map(([lab, on], k) => `<div class="ch"><span class="cl">${lab}</span><span class="cv num${on ? ' on' : ''}" id="${id}V${k}">${val}</span></div><div class="ct"><i class="cb${on ? ' on' : ''}" id="${id}B${k}"></i></div>`).join('')}</div>`;
-  const money = (v) => L('¥', '$') + Math.round(v).toLocaleString('en-US');
-  $('#save').innerHTML = `<div class="k">${L('每月 Token 成本', 'Token cost per month')}</div><div class="v num" id="saveV"></div><div class="d"><span class="pill blue num" style="height:40px">−42%</span></div>`
+  $('#save').innerHTML = `<div class="k">${L('每月 Token 成本', 'Token cost per month')}</div><div class="v num" id="saveV"></div>`
     + cmpHTML('saveCmp', money(SAVE[0]), [[L('之前', 'Before'), 0], [L('共享后', 'Shared'), 1]]);
 
   // ---------- s13–s14 · personal desktops for everyone; then yours, and a wish that becomes an app ----------
@@ -1417,7 +1379,7 @@ V:SHK
   }
   const MYAPPS = [['rectangleCheck', L('合同台账', 'Ledger')], ['penLine', L('周报生成', 'Weekly')], ['bubbleLines', L('客服工作台', 'Support')], ['barChart', L('数据分析', 'Analytics')],
     ['calendar', L('日程规划', 'Planner')], ['bookOpen', L('知识库', 'Knowledge')], ['microphone', L('会议纪要', 'Notes')], ['coin', L('报销登记', 'Expenses')], ['eye', L('竞品简报', 'Rival Brief')]];
-  const VIBE = L('做一个盯竞品价格、每天早上给我发简报的应用', 'Track rival prices and brief me every morning');
+  const VIBE = L('做一个盯竞品价格、每天早上给我发简报的迷你应用', 'Track rival prices and brief me every morning');
   const NROWS = [[L('竞品 A', 'Rival A'), L('¥299', '$39'), '−8%'], [L('竞品 B', 'Rival B'), L('¥349', '$45'), '+3%'], [L('竞品 C', 'Rival C'), L('¥259', '$35'), '−12%']];
   const NPTS = [[0, 104], [60, 96], [120, 110], [180, 78], [240, 86], [300, 52], [360, 60], [422, 30]];
   const nLine = 'M' + NPTS.map(([x, y]) => `${x} ${y}`).join(' L');
@@ -1429,16 +1391,21 @@ V:SHK
     + `<path id="nFill" d="${nLine} L422 150 L0 150 Z" fill="url(#ncG)"/><path id="nLine" d="${nLine}" fill="none" stroke="#3b7cff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></div>`
     + `<div class="win" id="vibe"><span class="pill blue">${G('sparkles', 20, 1.8)}${L('许愿式编程', 'Vibe Coding')}</span><span class="txt" id="vibeT"></span><span class="go" id="vibeGo">${G('arrowUp', 26, 2.2)}</span></div>`;
 
-  // ---------- s15 · RSI hub with dozens of algorithms; then a Harness grows ----------
+  // ---------- s10 · PenguinHarness between the apps and a rack of dozens of evolution algorithms ----------
   const LAPPS = [['rectangleCheck', L('合同台账', 'Contract Ledger')], ['penLine', L('周报生成', 'Weekly Report')], ['bubbleLines', L('客服工作台', 'Support Desk')], ['eye', L('竞品监测', 'Competitor Watch')]];
   const lappY = (i) => 268 + i * 110;
   $('#lApps').innerHTML = LAPPS.map(([g, n], i) => `<div class="lapp" id="la${i}" style="top:${lappY(i)}px">${icon(g, 72, { on: i === 0 })}<span>${n}</span></div>`).join('');
   $('#hub').innerHTML = `<span class="lockup" style="--s:118px"><span class="mark"><img src="${LOGO}" alt=""></span></span><div class="hn">PenguinHarness</div>`;
-  const NAMED = ['Default RSI', 'OPRO', 'APE', 'ACE', 'AWM', 'SkillAdam', 'SkillOpt', 'OpenSkill', 'TRACE', 'RRSI'];
-  const NAMED_AT = [0, 2, 4, 6, 9, 13, 17, 21, 27, 32];      // where the named ones sit in the rack of 35
+  // plain names for what the tuning plugins do: the acronyms of published methods are not what ships in PenguinHarness
+  const NAMED = [L('提示词优化', 'Prompts'), L('评测打分', 'Scoring'), L('基准设计', 'Benchmarks'), L('技能进化', 'Skills'), L('记忆整理', 'Memory'), L('版本回滚', 'Rollback'), L('工作流优化', 'Workflows'), L('持续学习', 'Learning')];
+  const NAMED_AT = [0, 3, 6, 9, 13, 17, 22, 27];             // where the named ones sit in the rack of 35
   const QG = ['sparkle', 'target', 'gauge', 'brain', 'wand', 'pulse', 'refresh', 'sliders', 'zap', 'network', 'gitBranch', 'lightbulb', 'targetArrow'];
-  const PICKED = [0, 9, 21];                                    // modules the apps are using right now
+  const PICKED = [0, 9, 22];                                    // modules the apps are using right now
   const MODS = 35, modXY = (i) => [(i % 5) * 180, Math.floor(i / 5) * 86];
+  $('#rackH').innerHTML = `${G('sliders', 24, 1.8)}<span>${L('进化算法', 'Evolution algorithms')}</span><span class="cnt num"><span id="modN">0</span></span>`
+    + `<span class="pill" id="lfPill"><span class="on"></span><span>${L('延续 LlamaFactory 的思路', 'In the spirit of LlamaFactory')}</span></span>`;
+  // the rack's empty places are there from the cut; the algorithms click into them
+  $('#slots').innerHTML = [...Array(MODS)].map((_, i) => { const [x, y] = modXY(i); return `<i class="slot" style="left:${910 + x}px;top:${206 + y}px"></i>`; }).join('');
   $('#rack').innerHTML = [...Array(MODS)].map((_, i) => {
     const [x, y] = modXY(i), n = NAMED_AT.indexOf(i);
     return n >= 0
@@ -1451,8 +1418,30 @@ V:SHK
     const stubs = [...Array(7)].map((_, r) => `<path d="M861 ${206 + r * 86 + 36} H910" stroke="rgba(59,124,255,.45)" stroke-width="1.5" fill="none" pathLength="1"/>`).join('');
     $('#rsiLines').innerHTML = appLines + stubs + `<path id="lnBus" d="M${hubR[0]} ${hubR[1]} H860" stroke="rgba(59,124,255,.85)" stroke-width="2.5" fill="none" pathLength="1"/>`;
   }
-  $('#wishBar').innerHTML = `<span class="pill blue">${G('sparkles', 20, 1.8)}${L('许愿式调优', 'Vibe Finetuning')}</span><span class="txt" id="wishT"></span><span class="go">${G('arrowUp', 26, 2.2)}</span>`;
-  const WISH = L('让「合同台账」的到期提醒更准一点', 'Make Contract Ledger’s renewal reminders sharper');
+
+  // ---------- s11 · a goal, and DeepSeek evolving version by version until it passes GPT ----------
+  $('#wishBar').innerHTML = `<span class="pill blue">${G('sparkles', 20, 1.8)}${L('许愿式调优', 'Vibe Finetuning')}</span><span class="txt" id="wishT"></span><span class="go" id="wishGo">${G('arrowUp', 26, 2.2)}</span>`;
+  const WISH = L('目标：合同到期提醒一条不漏', 'Goal: never miss a contract renewal');
+  // Heights only, in points of the chart (100 = EV_H tall): GPT is a real model, so neither it nor the versions carry a
+  // printed score. v1–v3 sit under the GPT line and the evolved v4 rises clearly above it.
+  const EVS = [46, 55, 64, 95], EV_GPT = 74, EV_BASE = 96, EV_H = 320;
+  $('#evalWin').innerHTML = `<div class="bar">${icon('rectangleCheck', 30, { on: true })}<span>${L('合同台账 · 评测', 'Contract Ledger · Evaluation')}</span><span class="br">${L('评测得分', 'Eval score')}</span></div>`
+    + `<i class="evg base" style="bottom:${EV_BASE}px"></i>`
+    + `<i class="evref" style="bottom:${EV_BASE + (EV_GPT * EV_H) / 100}px"></i><span class="evrl" style="bottom:${EV_BASE + (EV_GPT * EV_H) / 100}px">GPT</span>`
+    + EVS.map((s, k) => `<div class="evc" id="ev${k}" style="left:${180 + k * 200}px;height:${(s * EV_H) / 100}px"><i class="bx"></i><span class="vl">DeepSeek v${k + 1}</span></div>`).join('');
+  $('#cost').innerHTML = `<div class="k">${L('调优成本', 'Tuning cost')}</div><div class="v num">&lt; $2</div>`;
+
+  // ---------- s15 · mini apps installed one after another; a hut that grows into a tower beside them ----------
+  const BAPPS = [['coin', L('记账', 'Bookkeeping')], ['calendar', L('排班', 'Rota')], ['textLines', L('周报', 'Weekly')], ['users', L('客户跟进', 'Follow-ups')],
+    ['database', L('库存', 'Stock')], ['clipboard', L('报销', 'Expenses')], ['clock', L('日程', 'Schedule')], ['userPlus', L('招聘', 'Hiring')],
+    ['rectangleCheck', L('合同', 'Contracts')], ['bubbleLines', L('客服', 'Support')], ['microphone', L('会议纪要', 'Minutes')], ['eye', L('竞品简报', 'Rival Brief')]];
+  const BUILD_AT = [0, 3, 7, 11];   // the app that puts up the hut, the house, the block and the tower
+  const TOWN = [682, 249, 0.66];   // the town is drawn on the 1920 × 1080 grid and set beside the OS window: x, y, scale
+  const BUILD_N = (n) => L(`已安装 ${n} 个迷你应用`, `${n} mini app${n === 1 ? '' : 's'} installed`);
+  const baXY = (i) => [140 + (i % 4) * 120, 96 + Math.floor(i / 4) * 150];
+  $('#buildOS').innerHTML = `<div class="wall"></div><div class="menubar">${lockup(20)}<span style="margin-left:8px">${L('我的 OS', 'My OS')}</span><span class="clock" id="buildN"></span></div>`
+    + BAPPS.map((_, i) => { const [x, y] = baXY(i); return `<i class="slt" style="left:${x}px;top:${y}px"></i>`; }).join('')
+    + BAPPS.map(([g, n], i) => { const [x, y] = baXY(i); return `<div class="dapp" id="ba${i}" style="left:${x}px;top:${y}px">${icon(g, 76, { on: i === 11 })}<div class="tlabel">${n}</div></div>`; }).join('');
   // a hut that becomes a tower, drawn as fine-line elevations on one ground line
   {
     const g = 820, line = (d, c, w = 1.6) => `<path d="${d}" stroke="${c}" stroke-width="${w}"/>`;
@@ -1488,12 +1477,12 @@ V:SHK
     const tower = `<g id="b3"><path class="fill" d="M1180 ${g} V${g - 470} L1240 ${g - 520} H1300 L1360 ${g - 470} V${g} Z"/>${line(`M1180 ${g} V${g - 470} L1240 ${g - 520} H1300 L1360 ${g - 470} V${g}`, hi, 2.2)}${line(`M1270 ${g - 520} V${g - 566}`, hi, 2.2)}<circle cx="1270" cy="${g - 570}" r="4" fill="#cfe0ff" stroke="none"/>`
       + `${line(`M1220 ${g} V${g - 488} M1320 ${g} V${g - 488} M1270 ${g} V${g - 520}`, `rgba(${HI},.35)`, 1.2)}${win(1194, g - 452, 6, 21, 27, 20, 14, 9, `rgba(${HI},.55)`)}</g>`;
     $('#town').innerHTML = `<defs><linearGradient id="twrG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b7cff" stop-opacity=".30"/><stop offset="1" stop-color="#3b7cff" stop-opacity=".04"/></linearGradient></defs>`
-      + `<path id="ground" d="M300 ${g} H1620" stroke="rgba(${INK},.18)" stroke-width="1.5" pathLength="1"/><g transform="translate(90 0)">` + hut + house + mid8 + tower + '</g>';
-    $('#vers').innerHTML = [[510, 'v1'], [770, 'v3'], [1040, 'v5'], [1360, 'v7']].map(([x, v], i) => `<div class="ver ${i === 3 ? 'on' : ''}" id="vr${i}" style="left:${x}px">${v}</div>`).join('');
+      + `<g transform="translate(${TOWN[0]} ${TOWN[1]}) scale(${TOWN[2]})"><path id="ground" d="M300 ${g} H1620" stroke="rgba(${INK},.18)" stroke-width="1.5"/><g transform="translate(90 0)">` + hut + house + mid8 + tower + '</g></g>';
+    // under each building, how many mini apps it took
+    $('#bcounts').innerHTML = [420, 680, 950, 1270].map((x, i) => `<div class="bcount${i === 3 ? ' on' : ''}" id="bc${i}" style="left:${Math.round((x + 90) * TOWN[2] + TOWN[0])}px">${L(`${BUILD_AT[i] + 1} 个迷你应用`, `${BUILD_AT[i] + 1} mini app${i ? 's' : ''}`)}</div>`).join('');
   }
-  $('#cost').innerHTML = `<div class="k">${L('调优成本', 'Tuning cost')}</div><div class="v num">&lt; $2</div>`;
 
-  // ---------- s16 · a workflow that branches and merges, then evolves as one swarm ----------
+  // ---------- s12 · a workflow that branches and merges, then evolves as one swarm ----------
   const FCOL = [260, 610, 960, 1310, 1660], FROW = [260, 430, 600];
   const FLOW = [['eye', L('竞品监测', 'Watch'), 0, 1], ['bell', L('舆情监控', 'Monitor'), 1, 0], ['barChart', L('数据分析', 'Analytics'), 1, 1], ['dashboard', L('销售看板', 'Sales'), 1, 2], ['penLine', L('周报生成', 'Weekly'), 2, 1],
     ['paperPlane', L('邮件助手', 'Mail'), 3, 0], ['appWindow', L('AI PPT', 'Slides'), 3, 1], ['bubbleLines', L('客服工作台', 'Support'), 3, 2], ['kanban', L('项目看板', 'Board'), 4, 1]];
@@ -1509,73 +1498,19 @@ V:SHK
   $('#eff').innerHTML = `<span class="rd"><span class="k">${L('完成一项任务', 'Time per task')}</span><span class="v num" id="effV"></span><span class="u">${L('分钟', 'min')}</span></span>`
     + cmpHTML('effCmp', String(EFF[0]), [[L('之前', 'Before'), 0], [L('进化后', 'Evolved'), 1]]);
 
-  // ---------- s17 · three principles, three cards ----------
-  const PCS = [['folder', L('以文件为中心', 'Files at the core'), L('Unix：一切皆文件', 'Unix: everything is a file')],
-    ['terminalPrompt', L('以 CLI 为接口', 'CLI as interface'), L('Shell：命令行即接口', 'Shell: the command line')],
-    ['refresh', L('类 RSI 自进化', 'RSI-style evolution'), L('延续 LlamaFactory 的思路', 'In the spirit of LlamaFactory')]];
-  $('#pcs').innerHTML = PCS.map(([g, t, s], i) => `<div class="card pc" id="pc${i}" style="left:${260 + i * 480}px">${icon(g, 72, { id: 'pci' + i })}<span class="no num">0${i + 1}</span><div class="tt">${t}</div><div class="ss">${s}</div></div>`).join('');
-  $$('#pcs .icon').forEach((ic) => ic.insertAdjacentHTML('afterbegin', '<span class="litl"></span>'));
-  // the principle each of s18–s20 shows, in the line's own words, numbered as on the cards above
-  [L('以文件为中心', 'Everything is a file'), L('以 CLI 作为核心接口', 'CLI as the core interface'), L('类 RSI 自进化', 'RSI-style self-evolution')]
-    .forEach((t, i) => { $('#kick' + (i + 1)).innerHTML = `<span class="n num">0${i + 1}</span><span>${t}</span>`; });
-
-  // ---------- s18 · files and Git, storage apart from compute ----------
-  $('#zoneA').textContent = L('存储', 'STORAGE');
-  $('#zoneB').textContent = L('计算', 'COMPUTE');
-  const FILES = [['folderOpen', L('合同台账/', 'contract-ledger/'), 'dir'], ['file', 'AGENTS.md', 'in'], ['folder', 'skills/', 'in dir'], ['folder', 'workbench/', 'in dir'], ['folder', 'context/', 'in dir'], ['folder', 'memory/', 'in dir'], ['folder', 'traces/', 'in dir'], ['file', 'app.json', 'in']];
-  const COMMITS = [['c45d0e', L('第 7 轮进化', 'Evolution round 7'), 1], ['9a1f22', L('第 6 轮进化', 'Evolution round 6')], ['5e0b7a', L('新增技能：续签提醒', 'Add skill: renewal reminder')], ['a1f3c9', L('初始版本', 'First version')]];
-  $('#filesWin').innerHTML = `<div class="bar">${G('folder', 22, 1.8)}<span style="color:var(--t1)">${L('合同台账', 'Contract Ledger')}</span><span class="pill br" style="height:36px;font-size:18px">${G('gitBranch', 18, 1.8)}main</span></div>`
-    + `<div class="ft2">${FILES.map(([g, n, c]) => `<div class="fr ${c}">${G(g, 22, 1.8)}<span>${n}</span></div>`).join('')}</div>`
-    + `<div class="commits"><div class="ch">${L('Git 历史', 'Git history')}</div>${COMMITS.map(([h, m, head], i) => `<div class="cm ${head ? 'tip' : ''}" id="cm${i}"><div class="m">${m}</div><div class="h mono">${h}</div></div>`).join('')}</div>`;
-  $('#linkT').textContent = L('存算分离', 'decoupled');
-  $('#compute').innerHTML = `${icon('chip', 104, { on: true })}<div class="t">${L('模型与 Agent 运行时', 'Models & agent runtime')}</div><div class="s">${L('随时替换，随处运行', 'swap it, run it anywhere')}</div>`;
-
-  // ---------- s19 · a terminal is the interface; the long tool schema beside it goes away ----------
-  $('#term').innerHTML = `<div class="bar"><span class="dots"><i></i><i></i><i></i></span>${G('terminalPrompt', 20, 1.8)}<span>${L('终端', 'Terminal')}</span></div><div class="mono" id="termTx"></div>`;
-  // [prompt?, text]: commands are typed, their output appears whole
-  const TERM = [[1, 'ls skills/'], [0, 'renewal-reminder  contract-parse  weekly-digest'], [1, 'ledger due 30d'], [0, L('✓ 3 份合同将在 30 天内到期', '✓ 3 contracts due within 30 days')]];
-  const TOOLS = ['create_contract', 'update_contract', 'query_contracts', 'renew_contract', 'send_reminder', 'list_skills', 'parse_pdf', 'summarize_week', 'search_web', 'send_email', 'read_calendar', 'export_sheet'];
-  $('#schema').innerHTML = `<div class="bar">${G('file', 20, 1.8)}<span>tools.json</span><span class="br">${L('48 个工具定义', '48 tool definitions')}</span></div>`
-    + `<div id="schemaBody"><div class="mono" id="schemaTx">${TOOLS.map((n) => ['{', `  "name": "<span class="k">${n}</span>",`, '  "description": "…",', '  "parameters": {', '    "type": "object",', '    "properties": { … },', '    "required": [ … ]', '  }', '},'].join('\n')).join('\n')}</div></div>`;
-
-  // ---------- s20 · the self-evolution loop, and the algorithms ready out of the box ----------
-  const LC = [600, 470], LR = 200;
-  const STAGES = [['play', L('运行', 'Run')], ['history', 'Trace'], ['gauge', L('评估', 'Evaluate')], ['sparkles', L('进化', 'Evolve')]];
-  const stXY = (i) => [LC[0] + LR * Math.round(Math.sin((i * Math.PI) / 2)), LC[1] - LR * Math.round(Math.cos((i * Math.PI) / 2))];   // top, right, bottom, left
-  $('#loopSvg').innerHTML = `<circle cx="${LC[0]}" cy="${LC[1]}" r="${LR}" fill="none" stroke="rgba(${INK},.1)" stroke-width="2"/>`
-    + `<circle id="loopArc" cx="${LC[0]}" cy="${LC[1]}" r="${LR}" fill="none" stroke="rgba(59,124,255,.85)" stroke-width="2.5" pathLength="1" stroke-dasharray="1 1" transform="rotate(-90 ${LC[0]} ${LC[1]})"/>`
-    + `<circle id="loopDot" cx="${LC[0]}" cy="${LC[1] - LR}" r="7" fill="#cfe0ff" style="display:none;filter:drop-shadow(0 0 8px rgba(59,124,255,1))"/>`;
-  $('#stages').innerHTML = STAGES.map(([g, n], i) => { const [x, y] = stXY(i); return `<div class="stg" id="sg${i}" style="left:${x}px;top:${y}px"><span class="pill" style="width:${L(128, 168)}px;left:${-L(64, 84)}px">${G(g, 20, 1.8)}<span>${n}</span></span></div>`; }).join('');
-  // one even width for the four stages, so centring them lands on whole pixels and they draw the same in every frame
-  $('#loopC').innerHTML = `<div class="a">${L('类 RSI', 'RSI-style')}</div><div class="b">${L('自进化架构', 'self-evolution')}</div>`;
-  const ALGS = ['Default RSI', 'OPRO', 'APE', 'ACE', 'AWM', 'SkillAdam', 'SkillOpt'];
-  $('#algWin').innerHTML = `<div class="bar">${G('sliders', 22, 1.8)}<span>${L('RSI 算法', 'RSI algorithms')}</span><span class="pill" id="lfPill"><span class="on"></span><span>${L('LlamaFactory 思路', 'LlamaFactory-style')}</span></span></div>`
-    + ALGS.map((n, i) => `<div class="alg" id="al${i}" style="top:${76 + i * 60}px"><span>${n}</span><span class="r">${G('check', 16, 2.4)}${L('就绪', 'Ready')}</span></div>`).join('')
-    + `<div id="algFt">${G('checkCircle', 22, 1.8)}<span>${L('无需手动配置', 'Nothing to configure')}</span></div>`;
-
-  // ---------- s21 · the app market: your app published in one click, then more apps arrive ----------
+  // ---------- s16 · the app market, the mini app made in s14 among the others, published in one click ----------
   const MKT = [['use-bento-slides', L('AI PPT', 'AI Slides')], ['data-analysis', L('数据分析', 'Data Analyst')], ['penguin-support', L('客服工作台', 'Support Desk')], ['agent-evaluation', L('Agent 评测', 'Agent Evaluation')],
-    ['browser-automation', L('浏览器自动化', 'Browser Automation')], ['agent-company', L('Agent 公司', 'Agent Company')], ['continual-learning', L('持续学习', 'Continual Learning')],
-    ['goal', L('目标模式', 'Goal Mode')], ['a2ui', 'A2UI'], ['agent-development', L('Agent 开发', 'Agent Development')], ['default-rsi-toolkit', L('RSI 工具箱', 'RSI Toolkit')]];
-  const MK_SLOT = [0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11];   // slot 4 (second row, first column) is your own app; the third row arrives later
+    ['browser-automation', L('浏览器自动化', 'Browser Automation')], ['agent-company', L('Agent 公司', 'Agent Company')], ['continual-learning', L('持续学习', 'Continual Learning')]];
+  const MK_SLOT = [0, 1, 2, 3, 5, 6, 7];   // slot 4 (second row, first column) is your own app
   const mkXY = (s) => [50 + (s % 4) * 330, 32 + Math.floor(s / 4) * 274];
   $('#mkt').innerHTML = `<div class="bar">${G('puzzle', 22, 1.8)}<span>${L('应用市场', 'App Market')}</span><span class="pill srch">${G('search', 18, 1.8)}<span>${L('搜索应用…', 'Search apps…')}</span></span></div>`
     + `<div id="mBody"><div id="mGrid">`
     + MKT.map(([id, n], i) => { const [x, y] = mkXY(MK_SLOT[i]); return `<div class="mc" id="mk${i}" style="left:${x}px;top:${y}px"><div class="cov"><img src="assets/market/${id}.webp" alt=""></div><div class="meta"><span>${n}</span><span class="btn">${L('安装', 'Install')}</span></div></div>`; }).join('')
-    + `<div class="mc" id="mine" style="left:${mkXY(4)[0]}px;top:${mkXY(4)[1]}px"><div class="cov">${icon('rectangleCheck', 88, { on: true })}<i class="ring"></i></div>`
-    + `<div class="meta"><span>${L('合同台账', 'Ledger')}</span><span class="vchip num">v7</span><span id="pub"><span class="a">${L('发布', 'Publish')}</span><span class="b">${G('check', 14, 2.4)}${L('已上架', 'Published')}</span></span></div></div>`
+    + `<div class="mc" id="mine" style="left:${mkXY(4)[0]}px;top:${mkXY(4)[1]}px"><div class="cov">${icon('eye', 88, { on: true })}<i class="ring"></i></div>`
+    + `<div class="meta"><span>${L('竞品价格简报', 'Rival Price Brief')}</span><span id="pub"><span class="a">${L('上架', 'Publish')}</span><span class="b">${G('check', 14, 2.4)}${L('已上架', 'Published')}</span></span></div></div>`
     + '</div></div>';
 
-  // ---------- s22 · your own local Harness OS ----------
-  $('#menu').innerHTML = `${lockup(20)}<span class="clock num">9:41</span>`;
-  const DESK = [['rectangleCheck', L('合同台账', 'Ledger')], ['penLine', L('周报生成', 'Weekly')], ['bubbleLines', L('客服工作台', 'Support')], ['eye', L('竞品监测', 'Watch')], ['barChart', L('数据分析', 'Analytics')], ['appWindow', L('AI PPT', 'Slides')],
-    ['calendar', L('日程规划', 'Planner')], ['bookOpen', L('知识库', 'Knowledge')], ['microphone', L('会议纪要', 'Notes')], ['coin', L('报销登记', 'Expenses')], ['gauge', L('自进化', 'Evolve')], ['puzzle', L('插件市场', 'Plugins')]];
-  const deskXY = (i) => [534 + ((i % 6) - 2.5) * 150, Math.floor(i / 6) * 150];
-  $('#deskGrid').innerHTML = DESK.map(([g, n], i) => { const [x, y] = deskXY(i); return `<div class="dapp" id="dk${i}" style="left:${x}px;top:${y}px">${icon(g, 76, { on: i === 10 })}<div class="tlabel">${n}</div></div>`; }).join('');
-  $('#dock').innerHTML = `<span class="lockup" style="--s:58px"><span class="mark"><img src="${LOGO}" alt=""></span></span>` + ['bubbleLines', 'folder', 'terminalPrompt', 'globe', 'database', 'gear'].map((g) => icon(g, 58)).join('');
-  $('#tool').innerHTML = icon('wrench', 96);
-
-  // ---------- s23 · the repository, and the star count climbing past 3,000 ----------
+  // ---------- s18 · the repository, and the star count climbing past 3,000 ----------
   const STAR = (s) => `<svg class="glyph" viewBox="0 0 24 24" width="${s}" height="${s}" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="${GLYPHS.star}"/></svg>`;
   {
     const [own, rep] = V.githubUrl.replace(/^https?:\/\//, '').replace(/^github\.com\//, '').split('/');
@@ -1586,20 +1521,20 @@ V:SHK
   $('#stars').innerHTML = `${STAR(96)}<span class="v num"><span id="starsN">0</span><span id="starsPlus">+</span></span>`;
   const STARS = 3000;
 
-  // ---------- s24 · penguin.ooo; the Token offer at the foot of the page is Chinese only ----------
+  // ---------- s19 · penguin.ooo; the Token offer at the foot of the page is Chinese only ----------
   $('#site').innerHTML = `<div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">${G('shieldCheck', 18, 1.8)}<span>${V.siteUrl}</span></span></div>`
     + `<div class="pg"><div id="siteLk">${lockup(72)}</div><div id="siteTag">${L('持续自进化的 Harness OS', 'The self-evolving Harness OS')}</div>`
     + `<div id="dlRow"><span id="dl">${G('download', 26, 2)}<span>${L('下载 PenguinHarness', 'Download PenguinHarness')}</span></span></div>`
     + `<div id="sitePl">${L('开源 · Apache-2.0', 'Open source · Apache-2.0')}</div>`
     + (EN ? '' : `<div id="note">${G('users', 26, 1.8)}<span>加群领取 50 元 Token 额度</span><span class="pill blue" style="height:40px">加入</span></div>`) + '</div>';
 
-  // ---------- s25 · end card ----------
+  // ---------- s20 · end card ----------
   $('#endLock').innerHTML = lockup(120);
   $('#endHead').innerHTML = `<div class="h-xl">${L('开始构建你专属的 <em>Harness OS</em>', 'Start building your own <em>Harness OS</em>')}</div>`;
   $('#endGh').innerHTML = `${GH(30)}<span data-var-text="githubUrl">${V.githubUrl}</span>`;
 
   // every string drawn later, laid out once now so its font slices load before the first frame
-  $('#warm').textContent = N.cues.map((c) => c.text).join('') + $('#film').textContent.replace(/\s+/g, '') + WISH + VIBE + TERM.map(([, s]) => s).join('') + L('进度停滞', 'Stalled') + '0123456789,.%¥$/+−kMv';
+  $('#warm').textContent = N.cues.map((c) => c.text).join('') + $('#film').textContent.replace(/\s+/g, '') + WISH + VIBE + L('进度停滞', 'Stalled') + BUILD_N(12) + '0123456789,.%¥$/+−kMv';
 
   // ---------- the timeline ----------
   const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out', immediateRender: false } });
@@ -1679,7 +1614,7 @@ V:SHK
   const cmpShrink = (id, at, d, w) => tl.fromTo(`#${id}B1`, { width: '100%' }, { width: `${(w * 100).toFixed(1)}%`, duration: d, ease: 'power2.out', autoRound: false }, at);
   const pass = (el, at, hold = 0.3, out = 0.7) => { lit(el, at, 0.3); unlit(el, at + 0.3 + hold, out); };
 
-  // ===== Act 1 =====
+  // ===== Opening =====
   // s01: on "快 2027 年了" a ghost year shows alone; it is gone before the first stroke, then the pelican is generated
   // line by line, over the first 55 % of the time to the wipe, and rides from then on (spinning up over RIDE_UP
   // seconds) until a bar of light wipes it away, still pedalling.
@@ -1706,45 +1641,13 @@ V:SHK
   gone = wipe1 + 0.1;
   window.SHOTS.push({ name: 'pelican', start: 0, end: +wipe0.toFixed(3), move: [0, +pelPush.toFixed(3)] });   // ends in the wipe, so no resting stretch
 
-  // s02–s03: one Harness is swamped, then gets the operations and the email wrong. The window, its queue and the three
-  // result cards are there from the cut, at full strength. As the line says "more and more" the queue is marked and
-  // floods: new tasks land on top faster and faster, the counter races, the list overflows the window and
-  // the load runs into the red; on "one Harness isn't enough" the work in progress slows to a stall while the tasks
-  // keep coming (drawn in the clock). Then the mark leaves the queue and moves from card to card as the line names each.
-  const one0 = S('s02') - 0.35, one1 = S('s04') - 0.4;
-  shot('#scOne', one0, one1, 'one-harness');
-  lit('#rail', S('s02'));
-  unlit('#rail', S('s03') - 0.1);
-  // the arrivals, closer and closer together, through the whole line; the stall, as it reaches "one Harness"
-  const newA = S('s02') + 0.35, newB = E('s02') - 0.35, stallT = C('就会发现', 1.1);
-  const newT = NEWT.map((_, k) => newA + (newB - newA) * (k / (NEWT.length - 1)) ** 0.62);
-  const newInc = NEWT.map((_, k) => 1 + Math.floor(k / 3));   // the counter climbs faster than rows can show
-  // the email card arrives on 回不好 / "can't answer" and has settled, its status shown, by 邮件 / "email"; the pause
-  // after the line is its hold. Word times measured on the recorded clips (zh 回 2.60 s, 邮件 2.94 s; en "can't" about
-  // 4.35 s after the stop before it, "email" 5.3 s). The operations card comes in on 做不好运营 / "can't run" (en 0.94 s).
-  const resT = [S('s03') + 0.05, L(F('s03', 0.36), S('s03') + 1.0), S('s03') + L(2.55, 4.35)];
-  RES.forEach((_, i) => { lit('#res' + i, resT[i], 0.35); if (i) unlit('#res' + (i - 1), resT[i], 0.35); });   // zh names the last card 0.4 s before the rest
-  $$('.res .stb, .res .ft').forEach((el) => { el.style.opacity = 0; });
-  RES.forEach((_, i) => tl.fromTo(`#res${i} .stb, #res${i} .ft`, { opacity: 0 }, { opacity: 1, duration: 0.3 }, resT[i] + 0.55));
-
-  // s04: niche AI subscriptions pile up, the monthly total climbs
-  const subs0 = S('s04') - 0.4, subs1 = S('s05') - 0.4;
-  shot('#scSubs', subs0, subs1, 'subscriptions');
-  tl.set('#subsWall', { transformPerspective: 1600, rotationX: 16, immediateRender: true }, 0);
-  // the cards land through the line; the last one (0.65 s to land and count) leaves the total holding for REST before the cut
-  const subsLast = subs1 - REST - 0.75;
-  SUBS.forEach((_, i) => {
-    const at = S('s04') + 0.05 + i * ((subsLast - S('s04') - 0.05) / (SUBS.length - 1));
-    subT.push(at);
-    tl.fromTo('#sb' + i, { opacity: 0, y: -60, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.65, ease: 'back.out(1.3)' }, at);
-  });
-  rise('#bill', subs0 + 0.3, 0.9, 20);
-
-  // s05: DeepSeek Harness, its Fork button pressed, and a wave of reworked Harnesses spreading out from it
-  const ds0 = S('s05') - 0.4, ds1 = S('s06') - 0.3;
+  // s02: DeepSeek Harness, its Fork button pressed, and a wave of reworked Harnesses spreading out from it; then, on
+  // "every piece of software", seven familiar apps each gain an agent core (the mark passing along the row with
+  // them), and the statement under them is marked
+  const ds0 = S('s02') - 0.4, ds1 = C('每一个软件') - 0.8;
   shot('#scWave', ds0, ds1, 'rework');
   rise('#dsWin', ds0 + 0.1, 0.9, 26);
-  const fkPress = F('s05', 0.3), fk0 = fkPress + 0.2, fkSpan = clamp(ds1 - REST - 0.9 - fk0, 0.3, 1.1);
+  const fkPress = S('s02') + 0.5, fk0 = fkPress + 0.2, fkSpan = clamp(ds1 - REST - 0.9 - fk0, 0.3, 1.1);
   tl.fromTo('#dsFork', { scale: 1 }, { scale: 0.92, duration: 0.12, ease: 'power2.in' }, fkPress);
   tl.fromTo('#dsFork', { scale: 0.92 }, { scale: 1, duration: 0.45, ease: 'back.out(2)' }, fkPress + 0.12);
   tl.fromTo('#dsFork .on', { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' }, fkPress);
@@ -1754,10 +1657,28 @@ V:SHK
     tl.fromTo('#fk' + i, { opacity: 0, x: 960 - x, y: 475 - y, scale: 0.4 }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.85, ease: 'expo.out' }, at);
     tl.fromTo('#fl' + i, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.85, ease: 'expo.out' }, at);
   });
+  const apps0 = ds1 + 0.3, apps1 = S('s03') - 0.4, headT = C('每一个软件');
+  shot('#scApps', apps0, apps1, 'apps');
+  APPS8.forEach((_, i) => {
+    const at = apps0 + 0.15 + i * 0.12;
+    pass('#ap' + i, at, 0.1, 0.4);
+    tl.fromTo('#api' + i, { '--on': 0 }, { '--on': 1, duration: 0.5, ease: 'power2.out' }, at);
+    tl.fromTo('#apc' + i, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.7, ease: 'expo.out' }, at);
+    tl.fromTo('#apd' + i, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(2)' }, at + 0.05);
+  });
+  lit('#appsHead', headT + 0.3, 0.6);
 
-  // s06: everything dims, the mark lands, a light sweeps across it
-  const hero = S('s06') + 0.9;
-  shot('#scHero', hero - 0.5, S('s07') - 0.6, 'hero');
+  // s03: a busy desktop of agents at work, a step back in depth, is there from the cut; the three questions land on it
+  // one by one as the line asks them (their landing is the content, like a bill piling up)
+  const qs0 = S('s03') - 0.4, qs1 = S('s04') - 0.1;
+  shot('#scQs', qs0, qs1, 'questions');
+  const qT = [C('怎么管理？'), C('怎么调优？'), C('怎么定制？')];
+  // each lands as its question is asked, and the last one settles REST before the cut
+  QS.forEach((_, k) => tl.fromTo('#qs' + k, { opacity: 0, y: 40, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'back.out(1.4)' }, Math.min(qT[k] - 0.1, qs1 - REST - 0.62)));
+
+  // s04: the mark lands, a light sweeps across it
+  const hero = S('s04') + 0.9;
+  shot('#scHero', hero - 0.5, S('s05') - 1.1, 'hero');
   spring('#heroLk .mark', hero, 0.9, 0.7);
   tl.fromTo('#heroLk .word', { opacity: 0, x: -24, filter: 'blur(8px)' }, { opacity: 1, x: 0, filter: 'blur(0px)', duration: 1.0, ease: 'expo.out' }, hero + 0.12);
   tl.fromTo('#heroSheen', { xPercent: -70 }, { xPercent: 70, duration: 1.1, ease: 'power2.inOut' }, hero + 0.45);
@@ -1767,37 +1688,50 @@ V:SHK
   rise('#heroTag', hero + 0.85, 0.9, 20);
   rise('#heroOss', hero + 1.1, 0.9, 16);
 
-  // ===== Act 2 =====
-  // s07: the question, alone on a dark stage; it is the whole picture and the line, so it is there from the cut
-  const ask0 = S('s07') - 0.3, ask1 = S('s08') - 0.4;
-  shot('#scAsk', ask0, ask1, 'question');
+  // Each section opens on its title card, 0.8 s before its question is asked: the three question cards stand in their
+  // s03 slots, the other two step away and the section's own grows from its slot into the middle (drawn at twice the
+  // size and scaled up to 1, so it rests crisp) and is marked. The shot ends at cut, where the section's first picture
+  // comes in, with the section's label in its corner.
+  const title = (k, cut) => {
+    const el = '#scSec' + (k + 1), a = S(['s05', 's10', 's13'][k]) - 0.8, g = a + 0.35, [sx, sy] = slotC(k);
+    shot(el, a, cut, ['manage', 'tune', 'customise'][k]);
+    tl.fromTo(`${el} .qslot`, { opacity: 1, y: 0 }, { opacity: 0, y: 24, duration: 0.4, ease: 'power2.in' }, g);
+    tl.fromTo(`${el} .qbig`, { x: sx - 960, y: sy - BIG_C[1], scale: 0.5 }, { x: 0, y: 0, scale: 1, snap: false, duration: 0.9, ease: 'expo.inOut' }, g + 0.1);
+    lit(`${el} .qbig .qf`, g + 0.7, 0.5);
+  };
 
-  // s08: seven familiar apps turn blue one by one, a model core in each, as they become Harnesses, the mark passing along
-  // the row with them; then the statement under them is marked
-  const apps0 = S('s08') - 0.4, apps1 = S('s09') - 0.4, headT = C('每一个应用都将成为一个');
-  shot('#scApps', apps0, apps1, 'apps');
-  APPS8.forEach((_, i) => {
-    const at = S('s08') + 0.35 + i * 0.32;
-    pass('#ap' + i, at, 0.5);
-    tl.fromTo('#api' + i, { '--on': 0 }, { '--on': 1, duration: 0.5, ease: 'power2.out' }, at);
-    tl.fromTo('#apc' + i, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.7, ease: 'expo.out' }, at);
-    tl.fromTo('#apd' + i, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(2)' }, at + 0.05);
-  });
-  lit('#appsHead', headT - 0.1, 0.6);
+  // ===== 01 Manage =====
+  // s05: the title card; then one Harness, its queue flooding as the shot opens (the load runs into the red and the
+  // work in progress stalls, drawn in the clock), gets the operations and the email wrong: the mark moves from result
+  // card to result card as the line names each
+  const cut1 = C('写代码的') - 0.35;
+  title(0, cut1);
+  const one0 = cut1, one1 = S('s06') - 0.4, oneIn = one0 + 0.3;
+  shot('#scOne', one0, one1, 'one-harness');
+  const newA = oneIn + 0.2, stallT = oneIn + 1.5;
+  const newT = NEWT.map((_, k) => newA + (stallT - newA) * (k / (NEWT.length - 1)) ** 0.62);
+  const newInc = NEWT.map((_, k) => 1 + Math.floor(k / 3));   // the counter climbs faster than rows can show
+  // the code card as the line starts, the operations card on 做不好运营 / "can't run", the email card on 回不好 /
+  // "can't answer" (shares of the clause, to be measured on the recorded clip)
+  const say0 = C('写代码的'), sayD = E('s05') - say0;
+  // the last card and its footer settle REST before the cut
+  const resT = [say0 + 0.05, say0 + 0.3 * sayD, Math.min(say0 + 0.7 * sayD, one1 - REST - 0.6)];
+  RES.forEach((_, i) => { lit('#res' + i, resT[i], 0.35); if (i) unlit('#res' + (i - 1), resT[i], 0.35); });
+  $$('.res .stb, .res .ft').forEach((el) => { el.style.opacity = 0; });
+  RES.forEach((_, i) => tl.fromTo(`#res${i} .stb, #res${i} .ft`, { opacity: 0 }, { opacity: 1, duration: 0.3 }, resT[i] + 0.25));
 
-  // s09: a dozen standalone Harnesses fight over compute and burn tokens (meters drawn in the clock);
-  // s10: they fly into the Build pane of one Harness OS window; the Evolve pane ticks up. The Harnesses and the waste
-  // readout are there from the cut: the mark sweeps over the Harnesses as the line names them, the readout is marked on
-  // "它们就会". The Harness OS window still arrives on its cue: the dozen becoming one OS is what the line says, and a
-  // window behind them from the cut would show through the gaps between them. In it the mark passes over each Build
-  // tile as its Harness lands, then the Evolve pane is marked as its rows run.
-  const un0 = S('s09') - 0.4, un1 = S('s11') - 0.4;
+  // s06: a dozen standalone Harnesses fight over compute, burn tokens and run up a monthly bill (meters drawn in the
+  // clock); s07: they fly into one Harness OS window, its Apps pane, and its scheduling pane shares out the tokens. The
+  // Harnesses and the readout card are there from the cut: the mark sweeps over the Harnesses as the line names them,
+  // the card is marked as the line says compute and tokens. The Harness OS window still arrives on its cue: the dozen
+  // becoming one OS is what the line says, and a window behind them from the cut would show through the gaps.
+  const un0 = S('s06') - 0.4, un1 = S('s08') - 0.4;
   shot('#scUnify', un0, un1, 'unify');
   const hwOrder = (i) => ((i * 5) % 12);
   MINI.forEach((m, i) => tl.set('#hw' + i, { rotation: m[5], immediateRender: true }, 0));   // each lies at its own angle
-  HAPPS.forEach((_, i) => pass('#hw' + i, S('s09') + 0.05 + hwOrder(i) * 0.07, 0.25));
-  const fight0 = F('s09', 0.3), fly0 = S('s10') + 0.15;
-  lit('#waste', C('它们就会') - 0.2);
+  HAPPS.forEach((_, i) => pass('#hw' + i, S('s06') + 0.05 + hwOrder(i) * 0.07, 0.25));
+  const fight0 = F('s06', 0.25), fly0 = S('s07') + 0.15;
+  lit('#waste', F('s06', 0.3));
   tl.fromTo('#waste', { opacity: 1 }, { opacity: 0, duration: 0.4, ease: 'power2.in' }, fly0 - 0.5);
   tl.fromTo('#osWin', { opacity: 0, scale: 0.94, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 1.0, ease: 'expo.out' }, fly0 - 0.3);
   HAPPS.forEach((_, i) => {
@@ -1806,26 +1740,26 @@ V:SHK
     tl.fromTo('#hw' + i, { x: 0, y: 0, scale: 1, rotation: rot, opacity: 1 }, { x: tx - (wx + w / 2), y: ty - (wy + h / 2), scale: 66 / w, rotation: 0, opacity: 0, duration: 0.8, ease: 'power3.inOut' }, at);
     pass('#ot' + i, at + 0.55, 0.25);
   });
-  // the four rows of the Evolve pane each run two rounds, v1 → v3, finishing as the shot comes to rest
-  const evo0 = Math.min(Math.max(C('统一所有') + 0.1, fly0 + 1.3), un1 - REST - 1.2), evo1 = un1 - REST - 0.05;
+  // the scheduling pane shares out the tokens, its bars filling as the shot comes to rest
+  const evo0 = Math.min(Math.max(C('统一管理所有') + 0.1, fly0 + 1.3), un1 - REST - 1.2), evo1 = un1 - REST - 0.05;
   lit('#osWin .pane.r', evo0 - 0.2);
 
-  // s11: a classic OS schedules CPU and memory; a Harness OS schedules model tokens and Agent Memory. Both schedulers
+  // s08: a classic OS schedules CPU and memory; a Harness OS schedules model tokens and agent memory. Both schedulers
   // are there, full, from the cut; the classic one is marked as the line names it, then the Harness OS one.
-  const sch0 = S('s11') - 0.4, sch1 = S('s12') - 0.4;
+  const sch0 = S('s08') - 0.4, sch1 = S('s09') - 0.4;
   shot('#scSched', sch0, sch1, 'schedulers');
-  lit('#schedOld', S('s11') + 0.1);
+  lit('#schedOld', S('s08') + 0.1);
   unlit('#schedOld', C('而 Harness OS') - 0.1);
   lit('#schedNew', C('而 Harness OS') - 0.1, 0.6);
 
-  // s12: apps around one shared core; the monthly token cost falls; one app's lesson goes into the shared memory
-  // and from there reaches every other app. The ring of apps and the cost readout are there from the cut; the cost is
-  // marked as the line says it saves tokens, then the core, the ring and its wiring as the line turns to experience.
-  const sh0 = S('s12') - 0.4, sh1 = S('s13') - 0.4;
+  // s09: apps around one shared core; the monthly token cost falls several-fold; one app's lesson goes into the shared
+  // memory and from there reaches every other app. The ring of apps and the cost readout are there from the cut; the
+  // cost is marked as the line says the cost drops, then the core, the ring and its wiring as it turns to experience.
+  const sh0 = S('s09') - 0.4, sh1 = S('s10') - 1.1;
   shot('#scShare', sh0, sh1, 'share');
   $$('.rapp .badge').forEach((el) => { el.style.opacity = 0; });
   $('#chipNew').style.opacity = 0;
-  const saveT = Math.min(C('不仅节省') - 0.1, sh1 - REST - 3.2);
+  const saveT = Math.min(C('成倍节省') - 0.1, sh1 - REST - 3.2);
   lit('#save', saveT);
   cmpShrink('saveCmp', saveT + 0.2, 1.0, SAVE[1] / SAVE[0]);   // over the readout's count (in the clock)
   const expT = Math.min(C('还能复用') - 0.2, sh1 - REST - 1.65), pulseT = expT + 0.9;
@@ -1841,15 +1775,72 @@ V:SHK
     tl.fromTo(`#ra${k} .badge`, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'back.out(2)' }, pulseT + 0.4);
   });
 
-  // ===== Act 3 =====
-  // s13: a wall of personal desktops, everyone's own, there from the cut; one comes forward and opens up as yours, its
-  // apps and its Vibe Coding bar already on it
-  // s14: the bar is marked; a wish is typed into it, and the app assembles itself on your desktop,
-  // which is the line's content ("把任何 idea 变成应用"), so it still arrives on its cue while the mark leaves the bar
-  const po0 = S('s13') - 0.4, po1 = S('s15') - 0.4;
+  // ===== 02 Tune =====
+  // s10: the title card; then PenguinHarness in the middle, the apps on one side and a rack of empty slots on the
+  // other. Its LlamaFactory pill lights as the line names LlamaFactory, and dozens of evolution algorithms click into
+  // the rack as it says so (their arriving is the content), the count beside the rack climbing with them.
+  const cut2 = C('PenguinHarness 延续') - 0.35;
+  title(1, cut2);
+  const alg0 = cut2, alg1 = S('s11') - 0.4;
+  shot('#scRSI', alg0, alg1, 'algorithms');
+  const lfT = C('PenguinHarness 延续', 1.0);
+  tl.fromTo('#lfPill .on', { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power2.out' }, lfT);
+  const clickA = Math.min(C('把几十种') - 0.3, alg1 - REST - 1.25), modT = (i) => clickA + (((i * 8) % MODS) / (MODS - 1)) * 0.8;
+  [...Array(MODS)].forEach((_, i) => tl.fromTo('#md' + i, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2)' }, modT(i)));
+  lit('#rackH', clickA);
+
+  // s11: the goal is typed into the Vibe Finetuning bar and sent; on the eval card DeepSeek's versions rise one after
+  // another, each higher, the newest in blue (their rising is the content). v2 and v3 stay under the GPT line; v4 rises
+  // past it as the line says 超过 GPT (it crosses the line on that word and turns blue there). The cost beside it is
+  // marked as the line says under two dollars. v4 settles about 0.4 s after the word; the Chinese s11 holds 0.4 s so
+  // that the shot's still last second comes after it.
+  const wi0 = S('s11') - 0.4, wi1 = S('s12') - 0.4, sendT = C('仅需不到') - 0.3, passT = S('s11') + L(6.18, 6.16);   // 超过 / outperforms, measured on the trimmed clips
+  shot('#scWish', wi0, wi1, 'wish');
+  lit('#wishBar', S('s11') + 0.1);
+  tl.fromTo('#wishGo', { scale: 1 }, { scale: 0.88, duration: 0.1, ease: 'power2.in' }, sendT);
+  tl.fromTo('#wishGo', { scale: 0.88 }, { scale: 1, duration: 0.35, ease: 'back.out(2)' }, sendT + 0.1);
+  unlit('#wishBar', sendT + 0.2);
+  // v4's rise (power2.inOut over V4_D) reaches the GPT line, EV_GPT / EVS[3] of its height (over half), V4_X in
+  const V4_D = 1.1, V4_X = V4_D * (1 - Math.sqrt((1 - EV_GPT / EVS[3]) / 2)), v4T = Math.min(passT - V4_X, wi1 - REST - V4_D - 0.05);
+  const evT = [0, sendT + 0.3, sendT + 0.8, v4T];   // v1 is there from the cut
+  const evOn = [0, evT[1] + 0.1, evT[2] + 0.1, v4T + V4_X];   // when each becomes the newest, blue
+  EVS.forEach((_, k) => {
+    if (!k) return;
+    const last = k === EVS.length - 1;
+    tl.fromTo(`#ev${k} .bx`, { scaleY: 0 }, { scaleY: 1, duration: last ? V4_D : 0.7, ease: last ? 'power2.inOut' : 'expo.out' }, evT[k]);
+    tl.fromTo(`#ev${k} .vl`, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' }, evT[k] + 0.2);
+  });
+  lit('#cost', C('仅需不到', 0.3));
+
+  // s12: agents wired into a workflow that branches and merges; work flows through it (dots drawn in the clock), then
+  // the whole swarm evolves together, two rounds, and a task takes a fraction of the time. The whole workflow is there,
+  // at full strength, from the cut; the mark runs through it column by column as the line names it, the evolution
+  // rounds light it blue, and the time per task is marked once it has evolved.
+  const wf0 = S('s12') - 0.4, wf1 = S('s13') - 1.1, wfLit = F('s12', 0.25);
+  shot('#scFlow', wf0, wf1, 'workflow');
+  FLOW.forEach(([, , c], i) => pass('#fn' + i, wfLit + c * 0.22));
+  FEDGE.forEach(([a], k) => pass('#fe' + k, wfLit + 0.2 + FLOW[a][2] * 0.22));
+  const evoT = Math.min(C('实现群体自进化') - 0.1, wf1 - REST - 1.8), effT = Math.min(evoT + 1.0, wf1 - REST - 1.05);
+  const flowT0 = S('s12') + 0.6, EVO_R = [evoT, evoT + 0.75];   // the two rounds of evolution
+  tl.fromTo('#fEdgesLit', { opacity: 0 }, { opacity: 1, duration: 0.8, ease: 'power2.out' }, evoT);
+  FLOW.forEach(([, , c], i) => EVO_R.forEach((r) => {
+    tl.fromTo('#fr' + i, { opacity: 0 }, { opacity: 1, duration: 0.18, ease: 'power2.out' }, r + c * 0.1);
+    tl.fromTo('#fr' + i, { opacity: 1 }, { opacity: 0, duration: 0.45, ease: 'power2.inOut' }, r + c * 0.1 + 0.2);
+  }));
+  lit('#eff', effT);
+  cmpShrink('effCmp', effT + 0.2, 0.8, EFF[1] / EFF[0]);   // over the readout's count (in the clock)
+
+  // ===== 03 Customise =====
+  // s13: the title card; then a wall of personal desktops, everyone's own, there from the cut; one comes forward and
+  // opens up as yours, its apps and its Vibe Coding bar already on it.
+  // s14: the bar is marked; a wish is typed into it, and the mini app assembles itself on your desktop, which is the
+  // line's content ("把任何 idea 变成迷你应用"), so it still arrives on its cue while the mark leaves the bar
+  const cut3 = C('PenguinHarness 带') - 0.35;
+  title(2, cut3);
+  const po0 = cut3, po1 = S('s15') - 0.4;
   shot('#scPersonal', po0, po1, 'personal-os');
   tl.set('#wallD', { transformPerspective: 1800, rotationX: 12, immediateRender: true }, 0);
-  const grow = F('s13', 0.5);
+  const grow = po0 + 1.0;
   tl.fromTo('#wallD', { opacity: 1, scale: 1, filter: 'blur(0px)' }, { opacity: 0.16, scale: 1.08, filter: 'blur(3px)', duration: 1.1, ease: 'expo.inOut' }, grow);
   // (opacity first: only an element's first tween sets its starting state at time 0)
   tl.fromTo('#myOS', { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' }, grow);
@@ -1866,102 +1857,24 @@ V:SHK
   tl.fromTo('#nFill', { opacity: 0 }, { opacity: 1, duration: 0.45, ease: 'power2.out' }, asm0 + 0.8);
   tl.fromTo('#my8', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.8)' }, asm0 + 0.8);
 
-  // s15: dozens of RSI algorithms in PenguinHarness; a wish; the Harness grows from a hut to a tower. The hub, its apps,
-  // the rack of algorithms and the wish bar are there, at full strength, from the cut: the mark sweeps over the
-  // algorithms as the line names them, then rests on the wish bar. The hut growing into a tower, with its versions
-  // and its cost, is the line's content and still arrives on its cue, once the rest has gone.
-  const rsi0 = S('s15') - 0.4, rsi1 = S('s16') - 0.4, wishT0 = C('带来了'), growT = C('仅需不到');
-  shot('#scRSI', rsi0, rsi1, 'rsi');
-  [...Array(MODS)].forEach((_, i) => pass('#md' + i, S('s15') + 0.2 + ((i * 8) % MODS) * 0.045, 0.2));
-  // the wish, then the hub and its rack go for the building, and the mark leaves the wish bar as it grows
-  lit('#wishBar', wishT0 - 0.1);
-  tl.fromTo('#rack, #bus, #hub, #lApps, #rsiLines', { opacity: 1, scale: 1, filter: 'blur(0px)', transformOrigin: '960px 470px' }, { opacity: 0, scale: 0.94, filter: 'blur(4px)', duration: 0.7, ease: 'power2.in' }, growT - 0.5);
-  unlit('#wishBar', growT);
-  tl.fromTo('#ground', { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9, ease: 'expo.out' }, growT - 0.15);
-  const BT = [growT, growT + 0.55, growT + 1.1, growT + 1.75];
-  BT.forEach((at, i) => {
-    tl.fromTo('#b' + i, { opacity: 0, scaleY: 0.2, transformOrigin: '50% 100%' }, { opacity: 1, scaleY: 1, duration: i === 3 ? 1.1 : 0.7, ease: i === 3 ? 'expo.out' : 'back.out(1.4)' }, at);
-    tl.fromTo('#vr' + i, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.5, ease: 'expo.out' }, at + 0.2);
+  // s15: your OS with twelve empty places; mini apps land in them one after another, and beside it a hut goes up on
+  // the first, a house on the fourth, a block on the eighth and a tower on the twelfth (the installing and the growing
+  // are the content). The menu bar counts the apps.
+  const bu0 = S('s15') - 0.4, bu1 = S('s16') - 0.4;
+  shot('#scBuild', bu0, bu1, 'build');
+  const towerT = Math.min(C('从茅草小屋') + 0.2, bu1 - REST - 1.15);
+  const appT = BAPPS.map((_, i) => S('s15') + 0.25 + ((towerT - S('s15') - 0.25) * i) / (BAPPS.length - 1));
+  BAPPS.forEach((_, i) => tl.fromTo('#ba' + i, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(1.8)' }, appT[i]));
+  BUILD_AT.forEach((a, i) => {
+    tl.fromTo('#b' + i, { opacity: 0, scaleY: 0.2, transformOrigin: '50% 100%' }, { opacity: 1, scaleY: 1, duration: i === 3 ? 1.1 : 0.7, ease: i === 3 ? 'expo.out' : 'back.out(1.4)' }, appT[a]);
+    tl.fromTo('#bc' + i, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.5, ease: 'expo.out' }, appT[a] + 0.2);
   });
-  tl.fromTo('#cost', { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.6, ease: 'expo.out' }, growT + 0.3);
 
-  // s16: Harnesses wired into a workflow that branches and merges; work flows through it (dots drawn in the clock),
-  // then the whole swarm evolves together, two rounds, and a task takes a fraction of the time
-  // The whole workflow is there, at full strength, from the cut; the mark runs through it column by column as the line
-  // names it, the evolution rounds light it blue, and the time per task is marked as the line says agents get more done.
-  const wf0 = S('s16') - 0.4, wf1 = S('s17') - 0.4, wfLit = C('OS 里的 Harness') - 0.1;
-  shot('#scFlow', wf0, wf1, 'workflow');
-  FLOW.forEach(([, , c], i) => pass('#fn' + i, wfLit + c * 0.22));
-  FEDGE.forEach(([a], k) => pass('#fe' + k, wfLit + 0.2 + FLOW[a][2] * 0.22));
-  const effT = Math.min(C('Agent 办事', 1.4), wf1 - REST - 1.05), evoT = Math.min(C('实现群体自进化') - 0.1, wf1 - REST - 1.8);
-  const flowT0 = S('s16') + 1.5, EVO_R = [evoT, evoT + 0.75];   // the two rounds of evolution
-  tl.fromTo('#fEdgesLit', { opacity: 0 }, { opacity: 1, duration: 0.8, ease: 'power2.out' }, evoT);
-  FLOW.forEach(([, , c], i) => EVO_R.forEach((r) => {
-    tl.fromTo('#fr' + i, { opacity: 0 }, { opacity: 1, duration: 0.18, ease: 'power2.out' }, r + c * 0.1);
-    tl.fromTo('#fr' + i, { opacity: 1 }, { opacity: 0, duration: 0.45, ease: 'power2.inOut' }, r + c * 0.1 + 0.2);
-  }));
-  lit('#eff', effT);
-  cmpShrink('effCmp', effT + 0.2, 0.8, EFF[1] / EFF[0]);   // over the readout's count (in the clock)
-
-  // ===== Act 4 =====
-  // s17: the three principles, three cards, there from the cut; the mark passes over them as the line says the
-  // architecture is simple, and their icons turn blue as it names classic OS design
-  const pr0 = S('s17') - 0.4, pr1 = S('s18') - 0.4;
-  shot('#scCore', pr0, pr1, 'principles');
-  PCS.forEach((_, i) => pass('#pc' + i, C('底层架构', 2.0) + i * 0.15, 0.4));   // zh 底 2.00 s into its clip (measured)
-  const lightT = Math.min(C('处处延续') - 0.1, pr1 - REST - 0.8);
-  PCS.forEach((_, i) => tl.fromTo('#pci' + i, { '--on': 0 }, { '--on': 1, duration: 0.5, ease: 'power2.out' }, lightT + i * 0.15));
-
-  // s18: an app is a folder of files with Git history; storage stands apart from compute. The files, their history and
-  // the compute side are all there, at full strength, from the cut: the mark runs down the tree as the line says
-  // files, rests on the Git history as it says Git, then moves to the compute side, both labels and the link as it
-  // says storage and compute apart.
-  const arch0 = S('s18') - 0.4, arch1 = S('s19') - 0.4, f0 = S('s18');
-  shot('#scArch', arch0, arch1, 'architecture');
-  $$('#filesWin .fr').forEach((el, k) => pass(el, f0 + 0.2 + k * 0.05, 0.2));
-  lit('#filesWin .commits', C('App 和上下文') + 0.2);
-  const sepT = Math.min(C('天然存算分离'), arch1 - REST - 1.0);
-  lit('#compute', sepT - 0.2);
-  unlit('#filesWin .commits', sepT - 0.2);
-  lit('#zoneA, #zoneB, #link', sepT);
-  // zh says 天然存算分离 in the last second before the cut, so the card and the link are marked ahead of it and the label
-  // waits for the words as long as the rest allows
-  lit('#linkT', Math.max(sepT + 0.2, Math.min(C('天然存算分离') - 0.1, arch1 - REST - 0.5)));
-
-  // s19: a terminal does the work (typed in the clock) beside a long tool schema that scrolls on; the schema goes away
-  // and the terminal moves to the centre. Both are there from the cut; the line names the terminal first, so it is
-  // marked, and the schema is left alone until it goes (its going is what "无需冗余的工具定义" says).
-  const cl0 = S('s19') - 0.4, cl1 = S('s20') - 0.4;
-  shot('#scCli', cl0, cl1, 'cli');
-  const fadeT = Math.min(C('无需冗余') - 0.15, cl1 - REST - 0.85);
-  const TT = [[cl0 + 0.5, cl0 + 0.95], [cl0 + 1.1], [cl0 + 1.35, cl0 + 1.95], [cl0 + 2.1]];   // typing windows, or when an output line appears
-  tl.fromTo('#schema', { opacity: 1, scale: 1, filter: 'blur(0px)' }, { opacity: 0, scale: 0.94, filter: 'blur(6px)', duration: 0.6, ease: 'power2.in' }, fadeT);
-  tl.fromTo('#term', { x: 0 }, { x: 240, duration: 0.75, ease: 'expo.inOut' }, fadeT + 0.05);
-  lit('#term', S('s19') + 0.1);
-
-  // s20: the self-evolution loop, a dot running round it (clock); the algorithms show Ready, nothing to configure. The
-  // loop and the algorithm window are there from the cut: the window is marked, with its LlamaFactory pill lighting,
-  // as the line names LlamaFactory, each algorithm shows Ready as the line says out of the box, and the mark moves to
-  // the footer on "无需手动配置".
-  const lp0 = S('s20') - 0.4, lp1 = S('s21') - 0.4;
-  shot('#scLoop', lp0, lp1, 'rsi-loop');
-  const lfT = Math.min(C('延续 LlamaFactory') - 0.1, lp1 - REST - 2.2);
-  lit('#algWin', lfT);
-  tl.fromTo('#lfPill .on', { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power2.out' }, lfT);
-  const readyT = Math.min(C('各类算法') - 0.1, lp1 - REST - 1.7), cfgT = Math.min(C('无需手动', 1.5) - 0.1, lp1 - REST - 0.65);
-  ALGS.forEach((_, i) => tl.fromTo(`#al${i} .r`, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2)' }, readyT + i * 0.1));
-  lit('#algFt', cfgT);
-  unlit('#algWin', cfgT);
-  const dot0 = lp0 + 1.6, dot1 = readyT;   // the dot runs round the loop between these two times
-
-  // ===== Act 5 =====
-  // s21: the app market; your app is published in one click; then the grid scrolls on to a row of new arrivals. The
-  // market, your app and the new arrivals (below) are there from the cut: your app is marked as the line reaches
-  // publishing, then the grid scrolls and the mark passes over the new arrivals as the line says ecosystem.
-  const mk0 = S('s21') - 0.4, mk1 = S('s22') - 0.4;
+  // s16: the app market, your new app among the others; it is marked as the line reaches the market and published in
+  // one click
+  const mk0 = S('s16') - 0.4, mk1 = S('s17') - 0.4;
   shot('#scMarket', mk0, mk1, 'market');
-  const mkRow = (i) => Math.floor(MK_SLOT[i] / 4);
-  const growM = Math.min(C('共建') - 0.1, mk1 - REST - 1.4), pubT = Math.min(EN ? C('一键上架') + 0.3 : C('一键上架', 1.0), growM - 1.0);
+  const pubT = Math.min(C('做好的迷你应用', 1.4), mk1 - REST - 0.9);
   lit('#mine', pubT - 0.4);
   tl.fromTo('#pub', { scale: 1 }, { scale: 0.92, duration: 0.1, ease: 'power2.in' }, pubT);
   tl.fromTo('#pub', { scale: 0.92 }, { scale: 1, duration: 0.4, ease: 'back.out(2)' }, pubT + 0.1);
@@ -1969,19 +1882,21 @@ V:SHK
   tl.fromTo('#pub .b', { opacity: 0 }, { opacity: 1, duration: 0.25 }, pubT + 0.12);
   tl.fromTo('#mine .ring', { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' }, pubT + 0.1);
   tl.fromTo('#mine .ring', { opacity: 1 }, { opacity: 0.45, duration: 0.6, ease: 'power2.inOut' }, pubT + 0.5);
-  tl.fromTo('#mGrid', { y: 0 }, { y: -274, duration: 1.0, ease: 'expo.inOut' }, growM);
-  unlit('#mine', growM);
-  MKT.forEach((_, i) => { if (mkRow(i) === 2) pass('#mk' + i, growM + 0.2 + (MK_SLOT[i] - 8) * 0.08, 0.1, 0.5); });   // done by the rest
 
-  // s22: one small tool opens out into a whole Harness OS on your own laptop. The laptop is there from the cut, the tool
-  // in front of it; the tool opens out and the laptop's screen glows as the line reaches "到一套属于你自己的本地 Harness OS".
-  const loc0 = S('s22') - 0.4, openT = C('到一套') - 0.2;
-  shot('#scLocal', loc0, S('s23') - 0.4, 'local-os');
-  tl.fromTo('#tool', { scale: 1, opacity: 1 }, { scale: 3.2, opacity: 0, duration: 0.7, ease: 'power3.in' }, openT - 0.1);
-  lit('#laptop', openT, 0.8);
+  // ===== Close =====
+  // s17: the three question cards are back in their slots; as the line gives each answer its card flips over to it,
+  // and the mark moves to the answer just turned
+  const an0 = S('s17') - 0.4, an1 = S('s18') - 0.4;
+  shot('#scAnswers', an0, an1, 'answers');
+  const flipT = [C('统一管理，让'), C('自我进化'), C('应用定制')].map((c, k) => Math.min(c + 0.5, an1 - REST - 1.0 - (2 - k) * 0.6));
+  QS.forEach((_, k) => {
+    tl.fromTo(`#an${k} .flip`, { rotationY: 0, transformPerspective: 1600 }, { rotationY: 180, duration: 0.7, ease: 'power3.inOut' }, flipT[k]);
+    lit(`#an${k} .back`, flipT[k] + 0.45);
+    if (k) unlit(`#an${k - 1} .back`, flipT[k] + 0.45);
+  });
 
-  // s23: the repository on GitHub; the star count climbs (clock) and settles at 3,000+
-  const gh0 = S('s23') - 0.4, gh1 = S('s24') - 0.4;
+  // s18: the repository on GitHub; the star count climbs (clock) and settles at 3,000+
+  const gh0 = S('s18') - 0.4, gh1 = S('s19') - 0.4;
   shot('#scStars', gh0, gh1, 'github');
   rise('#repo', gh0 + 0.1, 0.9, 24);
   rise('#stars', gh0 + 0.4, 0.9, 20);
@@ -1989,9 +1904,9 @@ V:SHK
   $('#starsPlus').style.opacity = 0;
   tl.fromTo('#starsPlus', { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, st1);
 
-  // s24: penguin.ooo; the download button is pressed; in Chinese, the Token offer at the foot of the page. The page is
+  // s19: penguin.ooo; the download button is pressed; in Chinese, the Token offer at the foot of the page. The page is
   // there from the cut, the offer with it: the offer is marked as the line reaches it.
-  const sw0 = S('s24') - 0.4, sw1 = S('s25') - 0.4;
+  const sw0 = S('s19') - 0.4, sw1 = S('s20') - 0.4;
   shot('#scSite', sw0, sw1, 'site');
   const dlT = Math.min(C('下载体验', 1.6), sw1 - REST - 0.45);
   tl.fromTo('#dl', { scale: 1 }, { scale: 0.94, duration: 0.12, ease: 'power2.in' }, dlT);
@@ -2001,15 +1916,15 @@ V:SHK
     lit('#note', noteT);
   }
 
-  // s25: the end card. It comes in once the site page, which carries the same lockup, has almost gone, so the mark
-  // never shows twice in the cross-fade. The mark lands (an arrival that is the content); the line is there from the
-  // cut, and the address and the repository below it are marked as the line goes on.
+  // s20: the end card. It comes in once the site page, which carries the same lockup, has almost gone, so the mark
+  // never shows twice. The mark lands (an arrival that is the content); the line is there from the cut, and the
+  // address and the repository below it are marked as the line goes on.
   const end0 = sw1 + 0.4;
   shot('#scEnd', end0, null, 'end-card');
   spring('#endLock', end0 + 0.1, 0.9, 0.9);
-  lit('#endUrl', S('s25') + 0.7);
-  lit('#endGh', S('s25') + 0.95);
-  tl.addLabel('scene:sign-off', E('s25') + 0.25);
+  lit('#endUrl', S('s20') + 0.7);
+  lit('#endGh', S('s20') + 0.95);
+  tl.addLabel('scene:sign-off', E('s20') + 0.25);
   tl.to({}, { duration: Math.max(0, T - tl.duration()) });
 
   // ---------- everything drawn from time alone: the pen, typing, counters, playheads, subtitles ----------
@@ -2019,7 +1934,7 @@ V:SHK
   // most of that cue stays hidden, whole, so nothing reads twice and no subtitle pops off midway; the .srt, written by
   // build_audio.py from the same cues, still carries every line.
   const norm = (s) => s.replace(/[\s\p{P}\p{S}]/gu, '').toLowerCase();
-  const STATEMENTS = [['#heroTag', hero + 0.85, S('s07') - 0.15], ['#askHead', S('s07') - 0.1, ask1 + 0.45], ['#appsHead', headT - 0.1, apps1 + 0.45], ['#endHead', end0 + 0.2, T]]
+  const STATEMENTS = [['#heroTag', hero + 0.85, S('s05') - 1.1], ['#appsHead', headT - 0.1, apps1 + 0.45], ...QS.map((_, k) => ['#qs' + k + ' .qq', qT[k] - 0.1, qs1 + 0.45]), ['#endHead', end0 + 0.2, T]]
     .map(([sel, a, b]) => [norm($(sel).textContent), a, b]);
   const repeats = (c) => {
     const k = norm(c.text);
@@ -2033,7 +1948,7 @@ V:SHK
   const setText = (el, s) => { if (el._shown !== s) { el.textContent = s; el._shown = s; } };
   const setMeter = (bar, val, v) => { bar.style.transform = `scaleX(${v.toFixed(3)})`; bar.classList.toggle('hot', v > 0.88); setText(val, Math.round(v * 100) + '%'); };
   const hwEls = MINI.map((_, i) => [$('#hc' + i), $('#hc' + i + 'v'), $('#ht' + i), $('#hs' + i), $('#ws' + i)]);
-  const evEls = [0, 1, 2, 3].map((i) => [$('#evb' + i), $('#evv' + i)]);
+  const evEls = SCHED.map((_, i) => [$('#evb' + i), $('#evv' + i)]);
   const fdEls = FEDGE.map((_, k) => $('#fd' + k)), fvEls = FLOW.map((_, i) => $('#fv' + i));
   const typeTo = (el, text, t, t0, t1) => {
     const n = Math.round(clamp((t - t0) / (t1 - t0)) * [...text].length);
@@ -2078,7 +1993,12 @@ V:SHK
         const el = $('#pv' + k); el.setAttribute('d', `M${f1(x - 34)} ${y} H${f1(x)}`); el.setAttribute('opacity', (sp * Math.sin(Math.PI * u) * 0.9).toFixed(3));
       }
     }
-    // s02: the queue floods, the load climbs into the red, the work in progress slows to a stall
+    // s03: the agents behind the questions at work, each one's progress running on until the shot comes to rest
+    if (t > qs0 - 0.5 && t < qs1 + 0.6) {
+      const u = clamp((t - qs0) / (qs1 - REST - qs0));
+      agEls.forEach((el, i) => { el.style.transform = `scaleX(${(AGP[i][0] + (AGP[i][1] - AGP[i][0]) * ease.inOut(u)).toFixed(4)})`; });
+    }
+    // s05: the queue floods, the load climbs into the red, the work in progress slows to a stall
     if (t > one0 - 0.5 && t < one1 + 0.6) {
       let m = 0, n = TASKS.length;
       newT.forEach((a, k) => {
@@ -2088,11 +2008,11 @@ V:SHK
       });
       $('#tasks').style.transform = `translateY(${Math.round(m * ROW)}px)`;
       setText($('#qN'), String(n));
-      const ld = 0.3 + 0.7 * ease.out3(clamp((t - S('s02')) / (stallT - S('s02'))));
+      const ld = 0.3 + 0.7 * ease.out3(clamp((t - oneIn) / (stallT - oneIn)));
       $('#loadM').style.transform = `scaleX(${ld.toFixed(4)})`;
       $('#loadM').style.background = ld > 0.92 ? 'var(--red)' : 'var(--blue-hi)';
       setText($('#loadV'), Math.round(ld * 100) + '%');
-      const pr = 0.08 + 0.54 * ease.out3(clamp((t - S('s02')) / (stallT - S('s02')))), stalled = t >= stallT;
+      const pr = 0.08 + 0.54 * ease.out3(clamp((t - oneIn) / (stallT - oneIn))), stalled = t >= stallT;
       $('#progM').style.transform = `scaleX(${pr.toFixed(4)})`;
       $('#progM').classList.toggle('stall', stalled); $('#spin').classList.toggle('stall', stalled);
       setText($('#progV'), Math.round(pr * 100) + '%');
@@ -2102,21 +2022,13 @@ V:SHK
       const ang = w * (Math.min(tt, s1) - one0) + (tt > s1 ? w * ((tt - s1) - (tt - s1) ** 2 / 1.6) : 0);
       $('#spin').style.transform = `rotate(${(ang % 360).toFixed(1)}deg)`;
     }
-    // s04: the total climbs with every subscription that lands
-    if (t > subs0 - 0.5 && t < subs1 + 0.6) {
-      let sum = 0;
-      SUBS.forEach(([, , p], i) => { const u = clamp((t - subT[i] - 0.15) / 0.5); sum += p * ease.out3(u); $('#sb' + i).classList.toggle('new', t >= subT[i] && t < subT[i] + 0.6); });
-      setText($('#billN'), L('¥', '$') + Math.round(sum).toLocaleString('en-US'));
-    }
-    // s11: one playhead runs through both schedulers
+    // s08: one playhead runs through both schedulers
     if (t > sch0 - 0.5 && t < sch1 + 0.6) {
       const u = ease.sine(clamp((t - sch0) / (sch1 - REST - sch0)));   // settles with the push, REST before the cut
       const x = Math.round(206 + 60 + u * 420);
       $('#phOld').style.left = x + 'px'; $('#phNew').style.left = x + 'px';
     }
-    // s15: the wish is typed
-    if (t > rsi0 - 0.5 && t < rsi1 + 0.6) typeTo($('#wishT'), WISH, t, wishT0 + 0.3, growT - 0.3);
-    // s09: the standalone Harnesses fight over compute and tokens; the shared readout climbs
+    // s06: the standalone Harnesses fight over compute and tokens, and the monthly bill runs up
     // each one's own CPU meter, Token counter and spinner, and the shared machine they all grab at: its bar is shared out
     // in proportion to what each wants, and once they want more than there is, every share squeezes the others
     if (t > un0 - 0.5 && t < fly0 + 1.0) {
@@ -2132,20 +2044,22 @@ V:SHK
         want += c;
         return c;
       });
-      const full = 300 - 2 * (MINI.length - 1), fill = clamp(want / 5.4);   // past 5.4 CPUs' worth, the machine is full
+      const full = 240 - 2 * (MINI.length - 1), fill = clamp(want / 5.4);   // past 5.4 CPUs' worth, the machine is full
       wants.forEach((c, i) => { hwEls[i][4].style.width = (full * fill * c / want).toFixed(1) + 'px'; });
       setText($('#wasteCv'), Math.round(fill * 100) + '%');
-      setText($('#wasteN'), (0.4 + 9.4 * ease.out3(clamp((t - fight0) / (fly0 - fight0)))).toFixed(1) + 'M');
+      const g = clamp((t - fight0) / (fly0 - 0.6 - fight0));
+      setText($('#wasteN'), (0.4 + 9.4 * ease.out3(g)).toFixed(1) + 'M');
+      setText($('#billV'), money(BILL * 0.12 + BILL * 0.88 * ease.inOut(g)));
     }
-    // s10: each row of the Evolve pane runs two rounds, v1 → v2 → v3
+    // s07: the scheduling pane shares the tokens out among the apps, each bar filling to its share
     if (t > un0 && t < un1 + 0.6) {
-      evEls.forEach(([bar, ver], i) => {
-        const u = clamp((t - evo0 - i * 0.08) / (evo1 - 0.24 - evo0));
-        bar.style.transform = `scaleX(${(u >= 1 ? 1 : (u * 2) % 1).toFixed(4)})`;
-        setText(ver, 'v' + (u >= 1 ? 3 : u >= 0.5 ? 2 : 1));
+      evEls.forEach(([bar, val], i) => {
+        const u = ease.out3(clamp((t - evo0 - i * 0.12) / (evo1 - 0.36 - evo0)));
+        bar.style.transform = `scaleX(${(SCHED[i][2] * u).toFixed(4)})`;
+        setText(val, Math.round(SCHED[i][3] * u) + 'k');
       });
     }
-    // s12: the monthly token cost counts down; the lesson travels from the core out to every other app
+    // s09: the monthly token cost counts down; the lesson travels from the core out to every other app
     if (t > sh0 - 0.5 && t < sh1 + 0.6) {
       const u = ease.out3(clamp((t - saveT - 0.2) / 1.0));
       const sv = money(SAVE[0] + (SAVE[1] - SAVE[0]) * u);
@@ -2156,9 +2070,19 @@ V:SHK
         if (on) el.style.transform = `translate(${(RC[0] + (x - RC[0]) * e).toFixed(1)}px, ${(RC[1] + (y - RC[1]) * e).toFixed(1)}px)`;
       });
     }
-    // s14: the wish is typed into the Vibe Coding bar
+    // s10: the count of algorithms in the rack climbs as they click in
+    if (t > alg0 - 0.5 && t < alg1 + 0.6) setText($('#modN'), String([...Array(MODS)].filter((_, i) => t >= modT(i) + 0.1).length));
+    // s11: the goal is typed and sent; the newest version that has risen is the blue one
+    if (t > wi0 - 0.5 && t < wi1 + 0.6) {
+      typeTo($('#wishT'), WISH, t, S('s11') + 0.4, sendT - 0.25);
+      const top = EVS.reduce((n, _, k) => (!k || t >= evOn[k] ? k : n), 0);
+      EVS.forEach((_, k) => $('#ev' + k).classList.toggle('on', k === top));
+    }
+    // s13–s14: the wish is typed into the Vibe Coding bar
     if (t > po0 - 0.5 && t < po1 + 0.6) typeTo($('#vibeT'), VIBE, t, ty0, ty1);
-    // s16: work flows along the edges in two waves; versions tick up with each round of evolution; the task time falls
+    // s15: the menu bar counts the mini apps as they land
+    if (t > bu0 - 0.5 && t < bu1 + 0.6) setText($('#buildN'), BUILD_N(appT.filter((a) => t >= a + 0.1).length));
+    // s12: work flows along the edges in two waves; versions tick up with each round of evolution; the task time falls
     if (t > wf0 - 0.5 && t < wf1 + 0.6) {
       FEDGE.forEach(([a], k) => {
         const c = FLOW[a][2];
@@ -2171,33 +2095,7 @@ V:SHK
       const ev = String(Math.round(EFF[0] + (EFF[1] - EFF[0]) * ease.out3(clamp((t - effT - 0.2) / 0.8))));
       setText($('#effV'), ev); setText($('#effCmpV1'), ev);   // the chart's after value is the readout's number
     }
-    // s19: the commands are typed and their output appears; the tool schema keeps scrolling until it goes
-    if (t > cl0 - 0.5 && t < cl1 + 0.6) {
-      const caret = '<span style="color:var(--blue-tx)">▍</span>', P = '<span class="p">$ </span>';
-      let h = '', busy = false;
-      TERM.forEach(([cmd, s], k) => {
-        const [a, b] = TT[k];
-        if (cmd) {
-          if (t < a - 0.35) return;
-          const n = Math.round(clamp((t - a) / (b - a)) * [...s].length), typing = t < b + 0.1;
-          h += P + `<span class="c">${[...s].slice(0, n).join('')}</span>${typing ? caret : ''}\n`;
-          busy = busy || typing;
-        } else if (t >= a) h += s.startsWith('✓') ? `<span class="ok">✓</span>${s.slice(1)}\n` : s + '\n';
-      });
-      if (t >= TT[3][0] + 0.15) h += P + caret;
-      setHTML($('#termTx'), h);
-      $('#schemaTx').style.transform = `translateY(${-Math.round(Math.max(0, Math.min(t, fadeT + 0.6) - cl0) * 150)}px)`;
-    }
-    // s20: a dot runs twice round the loop, then is gone. Gone means display:none, not opacity 0: a transparent dot
-    // keeps its glow filter parked under the 运行 pill, and after every page load or jump Chrome drew the pill's icon
-    // differently for two frames (in the render: the first two frames of every 8-frame chunk)
-    if (t > lp0 - 0.5 && t < lp1 + 0.6) {
-      const u = clamp((t - dot0) / Math.max(0.5, dot1 - dot0)), a = -Math.PI / 2 + ease.inOut(u) * 4 * Math.PI, dot = $('#loopDot');
-      dot.style.display = t >= dot0 && u < 1 ? '' : 'none';
-      dot.setAttribute('cx', (LC[0] + LR * Math.cos(a)).toFixed(1));
-      dot.setAttribute('cy', (LC[1] + LR * Math.sin(a)).toFixed(1));
-    }
-    // s23: the star count climbs to 3,000
+    // s18: the star count climbs to 3,000
     if (t > gh0 - 0.5 && t < gh1 + 0.6) {
       const u = clamp((t - st0) / (st1 - st0)), n = Math.round(STARS * (1 - (1 - u) ** 4));
       setText($('#starsN'), n.toLocaleString('en-US'));
@@ -2207,7 +2105,7 @@ V:SHK
     // subtitles, except a cue an on-screen statement already says
     const c = shownCues.find((q) => t >= q.start && t < q.end);
     if (c) {
-      if (subWarm.last !== c) { sub.textContent = c.text; subWarm.last = c; }
+      if (subWarm.last !== c) { sub.innerHTML = fw(c.text); subWarm.last = c; }
       const i = shownCues.indexOf(c), prev = shownCues[i - 1], next = shownCues[i + 1];   // touching cues swap with no fade
       const fin = prev && c.start - prev.end < 0.06 ? 1 : clamp((t - c.start) / 0.08);
       const fout = next && next.start - c.end < 0.06 ? 1 : clamp((c.end - t) / 0.08);
@@ -2226,14 +2124,15 @@ V:SHK
     C: { style: 'acoustic', bpm: 108, key: 67, voices: [...Array(40)].map((_, i) => ['marimba', 'glock'][i % 2]) },
   };
   const ALT = SCORES[window.MUSIC];
-  if (ALT) OM.music({ drop: 'hero', ending: 'ring', brand: 'PenguinHarness', energy: { 'one-harness': 0.7, subscriptions: 0.75, rsi: 0.95, 'end-card': 0.95 }, ...ALT });
-  else OM.music({ bpm: 101, key: 62, kit: 'clean', marks: { start: 0.3, hero, land: end0 + 0.1 } });
+  if (ALT) OM.music({ drop: 'hero', ending: 'ring', brand: 'PenguinHarness', energy: { 'one-harness': 0.7, unify: 0.75, wish: 0.95, 'end-card': 0.95 }, ...ALT });
+  else OM.music({ bpm: 102, key: 62, kit: 'clean', marks: { start: 0.3, hero, land: end0 + 0.1 } });
   OM.sfx('impact', hero, { gain: 0.6 });
   OM.sfx('chime', hero + 0.05, { gain: 0.28 });
   OM.sfx('whoosh', wipe0, { gain: 0.3 });
   OM.sfx('click', fkPress, { gain: 0.25 });
   OM.sfx('whoosh', fly0 + 0.45, { gain: 0.22 });
-  OM.sfx('impact', BT[3] + 0.1, { gain: 0.35 });
+  OM.sfx('impact', towerT + 0.1, { gain: 0.35 });
+  OM.sfx('click', sendT, { gain: 0.25 });
   OM.sfx('click', pubT, { gain: 0.3 });
   OM.sfx('count', st0, { dur: st1 - st0, gain: 0.2 });
   OM.sfx('click', dlT, { gain: 0.25 });
