@@ -58,13 +58,15 @@ window.TeaserKit = function (EN, LIGHT) {
     if (caret) caret.style.opacity = t >= t0 - 0.2 && t < t1 + 0.15 ? '1' : '0';
   };
   const money = (cur, v) => cur + Math.round(v).toLocaleString('en-US');
-  return { SAFE, SIZE, L, clamp, lerp, inOut, out3, at, mixc, P, ACCENT, GL, ic, core, tile, LOGO, logo, OCTO, box, mv, hl, lit, typed, money };
+  // a question for its card: each full-width question mark (U+FF1F) in a span that centres it in its em (index.html, .fq)
+  const q = (s) => s.replace(/？/g, '<span class="fq">？</span>');
+  return { q, SAFE, SIZE, L, clamp, lerp, inOut, out3, at, mixc, P, ACCENT, GL, ic, core, tile, LOGO, logo, OCTO, box, mv, hl, lit, typed, money };
 };
 
 window.TEASER_PARTS = window.TEASER_PARTS || {};
 
 // ---------- one teaser: the hook, its question and answer, the name and the end card ----------
-window.TeaserScene = function (world, lockup, { EN, LIGHT, TEASER, LINES }) {
+window.TeaserScene = function (world, lockup, { EN, LIGHT, TEASER, LINES, DUR }) {
   const K = TeaserKit(EN, LIGHT), { SIZE, clamp, lerp, at, out3, P } = K;
   const OUT = 0.3, IN = 0.45;                                        // a shot fades out at its cut; the next fades in after it
   // the lines of this teaser: S its start, E its end, F a share of the way through, M where its clause i + 1 begins
@@ -153,6 +155,6 @@ window.TeaserScene = function (world, lockup, { EN, LIGHT, TEASER, LINES }) {
   ];
   return {
     draw, OCTO: K.OCTO, HIT, LAND, SFX, CSS: parts.map((p) => p.css || '').join('\n'),
-    SHOTS: [...SHOTS.map((s) => ({ name: s.name, start: s.from, end: s.cut + OUT })), { name: 'end', start: C4 + OUT, end: 18 }],
+    SHOTS: [...SHOTS.map((s) => ({ name: s.name, start: s.from, end: s.cut + OUT })), { name: 'end', start: C4 + OUT, end: DUR }],
   };
 };

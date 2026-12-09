@@ -1,7 +1,8 @@
 // Teaser 1, how to manage: "More and more agents. How do you manage them? / One Harness OS runs them all, sharing
 // resources and memory, for less."
-// The question: agents pile up across the frame, each its own make with its own meter (compute, Token, a monthly bill),
-// and a count climbs under them; then the question lands on its card. The answer, one shot: one Harness OS window, whole
+// The question: a crowd of agents piles up across the frame until it gets out of hand, each its own make with its own
+// meter (compute, Token, a monthly bill), overlapping, while the count under them climbs fast; then the question lands
+// on its card. The answer, one shot: one Harness OS window, whole
 // from its cut, with empty places for the agents, the shared resources and memory, and the monthly Token cost; the agents
 // fly in and take their places ("runs them all"), the shared card is marked ("sharing resources and memory"), and the
 // cost card is marked as the cost of running them in one OS falls to about a third of running them apart ("for less").
@@ -9,36 +10,47 @@ TEASER_PARTS.manage = function (K, X) {
   const { L, at, out3, lerp, clamp, ic, tile, logo, box, mv, hl, lit, money, ACCENT, SIZE } = K;
   const [q0, q1] = X.q, [a0, a1] = X.a;
 
-  // ---------- the question: agents piling up ----------
-  // [make, x, y, width, height, turn, accent, icon, name, meter: c compute, t Token, b monthly bill, value]
-  const AG = [
-    ['mac', 330, 210, 250, 140, -2.4, 0, 'rectangleCheck', L('合同助手', 'Contracts'), 'c', 72],
-    ['card', 742, 186, 232, 140, 1.6, 1, 'penLine', L('周报助手', 'Weekly report'), 't', '1.2M'],
-    ['phone', 1170, 206, 196, 150, -1.2, 2, 'bubbleLines', L('客服 Agent', 'Support'), 'b', 860],
-    ['mac', 1580, 226, 250, 140, 2.2, 3, 'eye', L('竞品监测', 'Market watch'), 'c', 91],
-    ['card', 262, 482, 232, 140, 1.8, 4, 'barChart', L('数据分析', 'Analytics'), 't', '3.4M'],
-    ['mac', 640, 452, 240, 140, -2.0, 5, 'appWindow', L('PPT 助手', 'Slides'), 'b', 420],
-    ['card', 1290, 462, 232, 140, 2.6, 6, 'calendar', L('日程助手', 'Planner'), 'c', 64],
-    ['phone', 1650, 506, 196, 150, -1.8, 7, 'bookOpen', L('知识库问答', 'Knowledge Q&A'), 't', '2.1M'],
-    ['mac', 380, 770, 250, 140, 1.4, 1, 'microphone', L('会议纪要', 'Meeting notes'), 'b', 310],
-    ['card', 790, 796, 232, 140, -1.6, 3, 'coin', L('报销助手', 'Expenses'), 'c', 83],
-    ['mac', 1190, 776, 240, 140, 2.0, 5, 'paperPlane', L('邮件助手', 'Mail'), 't', '0.9M'],
-    ['card', 1590, 792, 232, 140, -2.2, 0, 'users', L('简历筛选', 'Hiring'), 'b', 540],
+  // ---------- the question: a crowd of agents getting out of hand ----------
+  // Thirty-five agents, each its own make, accent, icon and meter (c compute, t Token, b monthly bill), on a jittered
+  // seven-by-five grid, turned a little and overlapping their neighbours. A few run at the cut; the rest arrive one after
+  // another, each easing in on its own, later ones on top, while the count under them climbs faster still.
+  const NAMES = [
+    ['rectangleCheck', L('合同助手', 'Contracts')], ['penLine', L('周报助手', 'Weekly report')], ['bubbleLines', L('客服 Agent', 'Support')], ['eye', L('竞品监测', 'Market watch')],
+    ['barChart', L('数据分析', 'Analytics')], ['appWindow', L('PPT 助手', 'Slides')], ['calendar', L('日程助手', 'Planner')], ['bookOpen', L('知识库问答', 'Knowledge Q&A')],
+    ['microphone', L('会议纪要', 'Meeting notes')], ['coin', L('报销助手', 'Expenses')], ['paperPlane', L('邮件助手', 'Mail')], ['users', L('简历筛选', 'Hiring')],
+    ['angleBrackets', L('代码审查', 'Code review')], ['server', L('运维巡检', 'Ops check')], ['bell', L('舆情监测', 'Brand watch')], ['globe', L('翻译助手', 'Translator')],
+    ['dollarCircle', L('财务对账', 'Reconcile')], ['squareStack', L('采购助手', 'Purchasing')], ['archive', L('库存预警', 'Stock alerts')], ['shieldCheck', L('法务问答', 'Legal Q&A')],
+    ['lightbulb', L('培训助手', 'Training')], ['file', L('投标助手', 'Bids')], ['target', L('销售跟进', 'Sales leads')], ['image', L('设计助手', 'Design')],
+    ['userCircle', L('面试助手', 'Interviews')], ['database', L('数据清洗', 'Data cleanup')], ['clock', L('客户回访', 'Callbacks')], ['shieldHalf', L('安全审计', 'Security audit')],
+    ['kanban', L('项目看板', 'Projects')], ['wrench', L('IT 支持', 'IT help')], ['chip', L('设备监控', 'Devices')], ['hourglass', L('工时统计', 'Timesheets')],
+    ['messagePlus', L('社群运营', 'Community')], ['building', L('访客登记', 'Visitors')], ['quote', L('文案助手', 'Copywriter')],
   ];
+  const R = ((s) => () => ((s = (s * 16807) % 2147483647) / 2147483647))(20261209);
+  const MAKES = ['mac', 'card', 'phone', 'mac', 'card', 'widget'], KINDS = ['c', 't', 'b'];
+  // [make, x, y, width, height, turn, accent, icon, name, meter, value]
+  const AG = NAMES.map(([g, n], i) => {
+    const c = i % 7, r = Math.floor(i / 7), mk = MAKES[(i * 5 + r) % MAKES.length], kind = KINDS[(i + r) % 3];
+    const w = mk === 'phone' ? 180 : 224 + Math.round(22 * R()), h = mk === 'phone' ? 146 : 128;
+    const x = Math.max(150 + w / 2, Math.min(1770 - w / 2, 280 + 226.7 * c + (r % 2 ? 30 : -15) + 26 * (R() * 2 - 1))), y = 184 + 158 * r + 22 * (R() * 2 - 1);   // kept clear of the safe area under the push
+    const v = kind === 'c' ? 55 + Math.round(44 * R()) : kind === 't' ? `${(0.6 + 3.4 * R()).toFixed(1)}M` : 10 * Math.round(20 + 70 * R());
+    return [mk, Math.round(x), Math.round(y), w, h, +(7 * R() - 3.5).toFixed(2), i % ACCENT.length, g, n, kind, v];
+  });
   const CUR = L('¥', '$'), PER = L('/月', '/mo');
   const meter = (kind, v) => kind === 'c' ? `<div class="mt"><span>${L('算力', 'Compute')}</span><span class="tr"><i style="width:${v}%"></i></span><b class="num">${v}%</b></div>`
     : kind === 't' ? `<div class="mt"><span>Token</span><span class="tr"><i style="width:70%"></i></span><b class="num">${v}</b></div>`
-    : `<div class="mt"><span>${L('账单', 'Bill')}</span><b class="num big">${money(CUR, EN_BILL(v))}<i>${PER}</i></b></div>`;
-  function EN_BILL(v) { return L(v, Math.round(v / 7)); }
-  const FIRST = 3;                                                   // agents already running at the cut; the rest arrive one by one
+    : `<div class="mt"><span>${L('账单', 'Bill')}</span><b class="num big">${money(CUR, L(v, Math.round(v / 7)))}<i>${PER}</i></b></div>`;
+  const ORDER = AG.map((_, i) => [R(), i]).sort((p, q) => p[0] - q[0]).map(([, i]) => i);   // the order they arrive in
+  const FIRST = 4;                                                   // agents already running at the cut
   const QQ = X.M('q', 0);                                            // the question's clause: "how do you manage them?"
-  const ARRIVE = (i) => q0 + 0.25 + (i - FIRST) * ((QQ - 0.45 - q0 - 0.25) / (AG.length - FIRST));
+  const P0 = q0 + 0.2, P1 = QQ - 0.4;                                // the pile-up
+  const ARRIVE = (k) => P0 + (P1 - P0) * Math.pow((k - FIRST) / (AG.length - FIRST), 0.8);   // k: place in ORDER, a little faster as it goes
+  const COUNT = [FIRST, 64];                                         // the count under them, from the cut to the question
   const sq = document.createElement('div');
   sq.className = 'shot'; sq.id = 'shManageQ';
-  sq.innerHTML = AG.map(([mk, x, y, w, h, r, ac, g, n, kind, v], i) => `<div class="win ag f-${mk} mv" id="ag${i}" style="${box(x, y, w, h)};--ac:${ACCENT[ac]}">
-      <div class="ah">${mk === 'mac' ? '<span class="dots"><i></i><i></i><i></i></span>' : ''}${ic(g)}<span>${n}</span><span class="run"></span></div>${meter(kind, v)}</div>`).join('')
-    + `<div class="pill cnt mv" id="agCnt" style="left:760px;top:904px;width:400px;justify-content:center">${ic('robot')}<span>${L('运行中的 Agent', 'Agents running')}</span><b class="num" id="agN"></b></div>
-    <div class="qwrap" style="left:0;top:614px;width:1920px;height:232px"><div class="qcard hlx mv" id="mq">${L('怎么管？', 'How do you manage them?')}</div></div>`;
+  sq.innerHTML = ORDER.map((i) => { const [mk, x, y, w, h, , ac, g, n, kind, v] = AG[i]; return `<div class="win ag f-${mk} mv" id="ag${i}" style="${box(x, y, w, h)};--ac:${ACCENT[ac]}">
+      <div class="ah">${mk === 'mac' ? '<span class="dots"><i></i><i></i><i></i></span>' : ''}${ic(g)}<span>${n}</span><span class="run"></span></div>${meter(kind, v)}</div>`; }).join('')
+    + `<div class="pill cnt mv" id="agCnt" style="left:760px;top:914px;width:400px;justify-content:center">${ic('robot')}<span>${L('运行中的 Agent', 'Agents running')}</span><b class="num" id="agN"></b></div>
+    <div class="qwrap" style="left:0;top:614px;width:1920px;height:232px"><div class="qcard hlx mv" id="mq">${K.q(L('怎么管理？', 'How do you manage them?'))}</div></div>`;
   const ags = AG.map((_, i) => sq.querySelector(`#ag${i}`)), cnt = sq.querySelector('#agCnt'), cntN = sq.querySelector('#agN'), mq = sq.querySelector('#mq');
 
   // ---------- the answer: one Harness OS ----------
@@ -53,7 +65,7 @@ TEASER_PARTS.manage = function (K, X) {
   const sa = document.createElement('div');
   sa.className = 'shot'; sa.id = 'shManageA';
   sa.innerHTML = `<div class="win hlx" id="os" style="${box(WIN.x, WIN.y, WIN.w, WIN.h)}">
-      <div class="tbar">${logo(30)}<span>Harness OS</span><span class="r">${ic('robot')}<span>${L('12 个 Agent', '12 agents')}</span></span></div>
+      <div class="tbar">${logo(30)}<span>Harness OS</span><span class="r">${ic('robot')}<span>${L(`${COUNT[1]} 个 Agent`, `${COUNT[1]} agents`)}</span></span></div>
       ${APPS.map((_, i) => { const [x, y] = SLOT(i); return tile('plus', SIZE.m, { cls: 'dash', id: `md${i}`, style: box(x, y, SIZE.m, SIZE.m) + ';position:absolute' }); }).join('')}
       ${APPS.map(([, n], i) => { const [x, y] = SLOT(i); return `<div class="lbl" style="position:absolute;left:${x - 90}px;top:${y + 58}px">${n}</div>`; }).join('')}
       <div class="card hlx" id="mShare" style="position:absolute;left:930px;top:88px;width:470px;height:300px">
@@ -79,13 +91,12 @@ TEASER_PARTS.manage = function (K, X) {
 
   const draw = (t) => {
     if (t >= q0 && t < q1 + X.OUT) {
-      let n = 0;
       const back = at(t, QQ - 0.1, 0.5);
-      AG.forEach((g, i) => {
-        const a = i < FIRST ? 1 : at(t, ARRIVE(i), 0.5, out3); if (a > 0) n++;
-        mv(ags[i], { y: 14 * (1 - a), r: g[5], s: lerp(0.96, 1, a) * lerp(1, 0.98, back), o: (i < FIRST ? 1 : at(t, ARRIVE(i), 0.3)) * lerp(1, 0.92, back), blur: 2.5 * back });
+      ORDER.forEach((i, k) => {
+        const g = AG[i], a = k < FIRST ? 1 : at(t, ARRIVE(k), 0.5, out3), o = k < FIRST ? 1 : at(t, ARRIVE(k), 0.3);
+        mv(ags[i], { y: 12 * (1 - a), r: g[5], s: lerp(0.96, 1, a) * lerp(1, 0.98, back), o: o * lerp(1, 0.92, back), blur: 2.5 * back });
       });
-      const nn = String(n + 0);
+      const nn = String(Math.round(lerp(COUNT[0], COUNT[1], at(t, P0, P1 + 0.3 - P0, (u) => u * u * (3 - 2 * u)))));
       if (cntN.textContent !== nn) cntN.textContent = nn;
       mv(cnt, { o: lerp(1, 0.92, back), blur: 2.5 * back });
       const c = at(t, QQ - 0.1, 0.6, out3);
@@ -127,7 +138,7 @@ TEASER_PARTS.manage = function (K, X) {
     shots: [{ name: 'manage-question', el: sq, from: q0, cut: q1, focus: [960, 520] }, { name: 'manage-answer', el: sa, from: a0, cut: a1, focus: [960, 520] }],
     draw,
     sfx: [
-      ...AG.slice(FIRST).map((g, k) => ['pop', ARRIVE(k + FIRST) + 0.05, { gain: 0.07 + 0.006 * k, note: [1, 2, 3, 5, 6, 8, 9, 10, 12][k], pan: (g[1] - 960) / 1400 }]),
+      ...ORDER.slice(FIRST).filter((_, k) => k % 3 === 0).map((i, j) => ['pop', ARRIVE(FIRST + 3 * j) + 0.05, { gain: 0.06 + 0.005 * j, note: [1, 2, 3, 5, 6, 8, 9, 10][j % 8], pan: (AG[i][1] - 960) / 1400 }]),   // a soft tick for every third arrival
       ['thud', QQ - 0.05, { gain: 0.12 }],
       ...APPS.map((_, i) => ['pop', IN0 + ISTEP * i + IFLY - 0.05, { gain: 0.05, note: 5 }]).filter((_, i) => i % 3 === 0),
       ['slide', FALL, { gain: 0.06, dur: FALLD }],

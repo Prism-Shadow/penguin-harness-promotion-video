@@ -60,65 +60,78 @@ MUSIC=B scripts/build.sh zh                             # build/zh-music-B/asset
 MUSIC=B scripts/finalize.sh zh build/zh/out/<render>.mp4   # the cut's picture with score B: dist/penguinharness-promo-zh-music-B.mp4
 ```
 
-## The teaser
+## The teasers
 
-`make teaser` renders the 15-second teaser into `dist/penguinharness-teaser-<lang>.mp4` (`scripts/teaser.sh`). It is a
-composition of its own and shares only the logo, the fonts and the tools with the film:
+`make teaser` renders the three teasers into `dist/penguinharness-teaser-<teaser>-<lang>.mp4` (`scripts/teaser.sh`):
+`manage`, `tune` and `customise`, one question each. `TEASER=tune scripts/teaser.sh zh` makes one. All three are the
+same length in a language, on whole frames: 18 s in Chinese and 19 s in English, whose lines run about a second longer.
+They are a composition of their own and share only the logo, the fonts and the tools with the film:
 
 ```
-src/teaser/scene.js       the picture: product-grade elements in the DOM, every style a function of time
-src/teaser/index.html     their styles in both themes, the mark, the end card and the sound effects, on a grid of 24 beats at 96 BPM
-src/teaser/music/         the scores: A.abc, the teaser's; v8.abc, the orchestral one it had until v9; B.abc and C.abc, the other candidates
-src/teaser/narration.json the five voice lines per language and when each one starts
-assets/voice/teaser/      its recordings
+src/teaser/index.html     the stage: the colour tokens of both themes, the shared parts (windows, cards, tiles, pills,
+                          the question card, the wish bar), the end card, and the score and the sound effects
+src/teaser/scene.js       the shared tools, the cuts from the lines' timing, the key light, the camera and the end card
+src/teaser/hook.js        the spoken hook, the same in all three
+src/teaser/manage.js      teaser 1, how to manage;  tune.js: teaser 2, how to tune;  customise.js: teaser 3, how to make it your own
+src/teaser/music/A.abc    the score
+src/teaser/narration.json the lines per language (the hook, each teaser's question and answer, the name), when each
+                          starts, and where its clauses begin (marks, as fractions of the line)
+assets/voice/teaser/      their recordings, one per line
 ```
 
-It is told in pictures built from the product itself. One Harness window, after the real chat page, takes on code,
-operations and email: the code works, the dashboard comes back quietly wrong and the email fails in the sidebar, and the
-rest of the window steps down a little so the failed card is the one thing to look at. Niche AI subscriptions
-land around it, each with its monthly price, and the monthly total climbs past the budget. PenguinHarness fades in and
-settles in the middle on the score's hit, and a download completes beside an open-source cue. The subscriptions shrink
-into uniform app tiles that file into one platform under the mark, and the platform becomes the dock. A Token bill: the
-same monthly total falls back below the budget line and turns from red to blue. One app leaves the dock and lands as the
-header of its eval card from the Evaluation Center, which forms inside the bill's frame: four version bars, v1 to v4, rise
-one after another, each scoring higher (62, 74, 85, 93), and the newest is lit blue. The card and the dock fade, and the
-mark rises out of the dock to the end card.
+Each teaser is four beats, each a single shot or two, and every cut follows the voice: the hook, the question, the
+answer and the end card. The hook (DeepSeek Harness set off a wave; every piece of software is becoming agent
+software): one Harness window sends out a wave of agent apps of every make across the frame, then a row of everyday app
+tiles each gains an agent badge, left to right. The question is one shot that ends on a card in the lower third with
+the question in four characters (怎么管理？, 怎么调优？, 怎么定制？). The answer is one shot built from the product. The
+name is said over the end card: the mark lands in the middle on the score's hit and rises, and the claim (the first
+open-source, self-evolving Harness OS) and the repository's address come in under it.
 
-The pace is calm: every movement eases in and out without overshoot, few move at once, and each focal state (the failed
-card, the total, the mark, the download, the platform, the bill, the chart, the end card) holds still for about 0.6 s
+- **Manage.** A crowd of agents piles up across the frame, each its own make with its own meter (compute, Token, a
+  monthly bill), overlapping, while the count under them climbs fast. The answer: one Harness OS window with empty
+  places; the agents fly in and take them, the card of shared resources and memory is marked, and the monthly Token
+  cost of running them in one OS falls to about a third of running them apart.
+- **Tune.** An agent's weekly report comes back with wrong numbers and an eval score under its target. The answer: the
+  wish ("keep it short, and get every number right") is typed into a wish bar, and the agent's eval card fills with
+  version bars, each scoring higher, beside a tuning cost under $2.
+- **Customise.** A desktop of everyday apps with one empty place. The answer: a wish is typed, a small app assembles
+  itself and holds whole, then folds into the empty place; small apps keep coming until they overflow the page, the
+  last row cut off by the window's edge, page dots are added, and the pages slide past, every one as full.
+
+The pace is calm: every movement eases in and out without overshoot, few move at once, and each focal state holds still
 before the next movement. The look is the main film's light theme: a warm off-white room under a faint blue key light
-that follows the focal object, a fixed grain, white windows with hairline edges and soft layered shadows, and near-black
-text whose greys keep WCAG AA contrast or better. A slow 1.5 % camera push in each shot eases back under the next big
-movement (the dock does not move), and one slow light pass crosses the name on the end card. What steps back dims only
-gently, to about 90 %, and blurs, so the picture stays bright. Blue is the one accent and red marks only failure and an
-over-budget total. `THEME=dark` renders the same scene in its dark theme: a graphite room with one soft key light in the
-brand blue. The dark values are index.html's base styles; the light ones are a `#film.light` block after them that
-takes the main film's light tokens (the room, the text greys, the hairlines, the shadows, the blue and the red), and
-scene.js holds a palette per theme, so neither the two themes nor the two films can drift apart.
-Everything but fills and light stays inside x 120–1800 and y 90–990, also in motion and under the push. Tiles come in
-four sizes only: 64, 96, 144 and 208 px. The mark, the tile and the name, is one element (`#mark`) that only moves and
-scales, so it looks the same when it lands, at the head of the platform, on the dock and on the end card. Cards and
-text that move or scale slowly sit on their own compositor layer (`will-change: transform`), so they glide instead of
-snapping to whole pixels. The mark is the exception: it scales from the dock to the end card, and a layer drawn at one
-size would blur.
+that glides to each shot's focus, white windows with hairline edges and soft layered shadows, and near-black text whose
+greys keep WCAG AA contrast or better. Each shot opens with a slow 1.2 % camera push and then rests. A focal object is
+marked by a blue edge, not by dimming the rest; only what steps back under a question card dims, gently (to about
+92 %), and blurs. Blue is the one accent and red marks only what is wrong. `THEME=dark` renders the same scenes in the
+dark theme: index.html's base tokens are the dark ones, and a `#film.light` block after them takes the main film's
+light tokens. Everything but fills and light stays inside x 120–1800 and y 90–990, also in motion and under the push.
+Tiles come in four sizes only: 64, 96, 144 and 208 px. One shot shows at a time (`display: none` for the others), so no
+shot shows through another. Chinese text is MiSans; its full-width question mark draws the narrow Latin glyph at the
+left of its em, so the question card centres it in its em (`.fq`), as Chinese type sets it.
 
 The score is `src/teaser/music/A.abc`: light piano and plucks at 100 BPM in D major, without drones or risers. It is a
 bed under the voice: while a line plays only soft chords, the bass and a light pulse sound, and the tune comes in only
 where nobody speaks, as a pickup into the hit and on the end card after the last word. The build puts it into
-index.html's score block; `MUSIC=v8`, `B` or `C` puts that score there instead. A, B and C mark the hit and
-the end card (`!mark:hit!`, `!mark:land!`), so om fits their tempo to land their downbeats there, and the sound effects
-take the key and the tempo from whichever score plays (its `K:` and `Q:`), so the pitched ones stay in its chords. A theme
-or a score other than the default adds a tag to the build and the film: `THEME=dark MUSIC=v8 scripts/teaser.sh zh` makes
-`dist/penguinharness-teaser-zh-dark-music-v8.mp4`.
+index.html's score block; `MUSIC=<name>` puts another score from `src/teaser/music/` there instead. The score marks the
+start, the hit and the end card (`!mark:start!`, `!mark:hit!`, `!mark:land!`), so om fits its tempo to land those
+downbeats where each teaser's picture puts them, and the sound effects take the key and the tempo from it (its `K:` and
+`Q:`), so the pitched ones stay in its chords. A theme or a score other than the default adds a tag to the build and the
+film: `THEME=dark TEASER=manage scripts/teaser.sh zh` makes `dist/penguinharness-teaser-manage-zh-dark.mp4`.
 
 The build renders the score and the effects as two stems (`window.STEM = 'music'` plays the score alone, `--music off`
 the effects alone) and mixes them under the voice itself. While a line plays, from just before its first word to just
 after its last and across gaps under 0.45 s, the music drops another 11 dB with 1–4 kHz carved out, and the effects 9 dB,
-each within 50 ms and steady to the line's end; so every line stands about 25 dB or more above the music (LUFS over the
-line). Where nobody speaks the music still stays well under the voice's level, and the hit, the dings and the chime sit
-below it in support. Then the mix is levelled to -16 LUFS, so the voice carries the loudness.
+each within 50 ms and steady to the line's end; under the name, which the score's hit lands on, the music drops 6 dB more.
+So every line stands about 25 dB or more above the music (LUFS over the line). Where nobody speaks the music still
+stays well under the voice's level, and the hit and the chime sit below it in support. Then the mix is levelled to
+-16 LUFS, so the voice carries the loudness.
 
-For stills, `scripts/teaser.sh --build zh`, then `FILM=build/teaser-zh scripts/stills.sh <tag> 0,2.5,5`.
+The lines are recorded with `scripts/tts.py src/teaser/narration.json assets/voice/teaser --voice tide --only <ids>`
+(`stella` for English) and checked with `tests/asr.py`; `scripts/takes.py` records more takes and keeps the one the
+recogniser hears closest to the script. Each line's `at` and `marks` are set from its recording, and the build times the
+picture from the trimmed clips. For stills, `TEASER=manage scripts/teaser.sh --build zh`, then
+`FILM=build/teaser-manage-zh scripts/stills.sh <tag> 2,7,12`.
 
 ## Editing the scenes
 

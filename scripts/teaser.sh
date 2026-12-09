@@ -1,6 +1,6 @@
 #!/bin/bash
-# usage: [TEASER=manage|tune|customise] [THEME=dark] [MUSIC=v8|B|C] scripts/teaser.sh [--build] [en] [zh]   (default: all three, both languages)
-# The three 18-second teasers, from src/teaser/ and the voice lines in assets/voice/teaser/: for each teaser and
+# usage: [TEASER=manage|tune|customise] [THEME=dark] [MUSIC=<score>] scripts/teaser.sh [--build] [en] [zh]   (default: all three, both languages)
+# The three teasers (18 s in Chinese, 19 s in English), from src/teaser/ and the voice lines in assets/voice/teaser/: for each teaser and
 # language it builds build/teaser-<teaser>-<lang>/, scores it, renders the picture and mixes
 # dist/penguinharness-teaser-<teaser>-<lang>.mp4. TEASER names one teaser (or several, space-separated).
 # By default it is the light theme with the score src/teaser/music/A.abc. THEME=dark renders the dark theme, and MUSIC
@@ -12,7 +12,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 . scripts/env.sh
-DUR=18
+# the length of each film, in whole frames: the English lines run about a second longer than the Chinese
+dur_of() { case $1 in en) echo 19 ;; *) echo 18 ;; esac; }
 # the gain that brings a file to a loudness (LUFS)
 gain_to() { ffmpeg -hide_banner -nostats -i "$2" -af ebur128 -f null - 2>&1 | awk -v to="$1" '/I:/ {i = $2} END {print to - i}'; }
 build=; [ "${1:-}" = --build ] && { build=1; shift; }
@@ -24,9 +25,11 @@ for teaser in ${TEASER:-manage tune customise}; do
 case $teaser in manage | tune | customise) ;; *) echo "TEASER is manage, tune or customise, not $teaser" >&2; exit 1 ;; esac
 for lang in ${*:-en zh}; do
   d=build/teaser-$teaser-$lang$tag a=build/audio/teaser-$teaser-$lang$tag
+  DUR=$(dur_of $lang)
   mkdir -p $d/assets $a dist
   cp src/teaser/index.html src/teaser/*.js src/glyphs.js $d/
-  echo "window.LANG = '$lang'; window.THEME = '$theme'; window.MUSIC = '$music'; window.TEASER = '$teaser';" > $d/lang.js
+  sed -i "s/data-duration=\"18\"/data-duration=\"$DUR\"/" $d/index.html
+  echo "window.LANG = '$lang'; window.THEME = '$theme'; window.MUSIC = '$music'; window.TEASER = '$teaser'; window.DUR = $DUR;" > $d/lang.js
   # this teaser's lines: the hook, its question (q) and answer (a), the name. Each recorded clip is trimmed of its
   # silence first; its length then times the picture (lines.js), else the line's estimate does
   ids="$lang-hook $lang-$teaser-q $lang-$teaser-a $lang-name"
@@ -94,17 +97,27 @@ print("min(1," + "+".join(f"clip(min((t-{x - 0.05:.3f})/0.05,({y + 0.15:.3f}-t)/
 EOF
 )
   # The music is a bed: at music_db in the gaps, and while a line plays duck_db lower still, with 1–4 kHz (where the voice
-  # is understood) carved out. The effects sit below the voice, fx_duck_db lower while it speaks. Then the mix at -16 LUFS.
-  music_db=-15 duck_db=-11 carve_db=-9 fx_db=-15 fx_duck_db=-9
+  # is understood) carved out. Under the name, which the score's hit lands on, it goes name_db lower again, so the
+  # name too stands 25 dB above it. The effects sit below the voice, fx_duck_db lower while it speaks. Then the mix at -16 LUFS.
+  music_db=-15 duck_db=-11 name_db=-6 carve_db=-9 fx_db=-15 fx_duck_db=-9
+  # N, 0 to 1: 1 while the name is said
+  N=$(python3 - $lang-name $a <<'EOF'
+import json, sys, wave
+id, a = sys.argv[1:]
+at = next(s["at"] for s in json.load(open("src/teaser/narration.json")) if s["id"] == id)
+w = wave.open(f"{a}/{id}.wav"); y = at + w.getnframes() / w.getframerate()
+print(f"clip(min((t-{at - 0.1:.3f})/0.1,({y + 0.15:.3f}-t)/0.15),0,1)")
+EOF
+)
   ffmpeg -v error -y -i $a/voice.wav -i $a/music.wav -i $a/fx.wav -filter_complex \
     "[0:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:$DUR[v];\
      [1:a]aformat=sample_rates=48000:channel_layouts=stereo,asetnsamples=n=240:p=0,volume=${music_db}dB,asplit=2[dry][wet];\
      [wet]equalizer=f=1400:t=o:w=1:g=$carve_db,equalizer=f=2800:t=o:w=1:g=$carve_db[carved];\
      [dry]volume='1-$L':eval=frame[m1];\
-     [carved]volume='$L*pow(10,$duck_db/20)':eval=frame[m2];\
+     [carved]volume='$L*pow(10,$duck_db/20)*(1-(1-pow(10,$name_db/20))*$N)':eval=frame[m2];\
      [m1][m2]amix=inputs=2:normalize=0,atrim=0:$DUR,asplit=2[m][mbed];\
      [2:a]aformat=sample_rates=48000:channel_layouts=stereo,asetnsamples=n=240:p=0,volume='pow(10,$fx_db/20)*(1-(1-pow(10,$fx_duck_db/20))*$L)':eval=frame,atrim=0:$DUR,asplit=2[f][fbed];\
-     [v][m][f]amix=inputs=3:normalize=0,afade=t=out:st=$DUR-0.3:d=0.3[mix]" \
+     [v][m][f]amix=inputs=3:normalize=0,afade=t=out:st=$(awk -v d=$DUR "BEGIN { print d - 0.3 }"):d=0.3[mix]" \
     -map "[mix]" -c:a pcm_s16le $a/mix-raw.wav -map "[mbed]" -c:a pcm_s16le $a/music-bed.wav -map "[fbed]" -c:a pcm_s16le $a/fx-bed.wav
   ffmpeg -v error -y -i $a/mix-raw.wav -af "volume=$(gain_to -16 $a/mix-raw.wav)dB,alimiter=limit=0.8:level=0" -c:a pcm_s16le $a/mix.wav
   out=dist/penguinharness-teaser-$teaser-$lang$tag.mp4

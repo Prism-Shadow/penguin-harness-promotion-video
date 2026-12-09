@@ -31,7 +31,7 @@ TEASER_PARTS.tune = function (K, X) {
         <span class="tgt" style="position:absolute;right:26px;top:36px">${L('目标 85', 'Target 85')}</span>
       </div>
     </div>
-    <div class="qwrap" style="left:0;top:614px;width:1920px;height:232px"><div class="qcard hlx mv" id="tq">${L('怎么调优？', 'How do you tune it?')}</div></div>`;
+    <div class="qwrap" style="left:0;top:614px;width:1920px;height:232px"><div class="qcard hlx mv" id="tq">${K.q(L('怎么调优？', 'How do you tune it?'))}</div></div>`;
   const tWin = sq.querySelector('#tWin'), tRes = sq.querySelector('#tRes'), tq = sq.querySelector('#tq');
 
   // ---------- the answer: a wish, and the agent evolving ----------

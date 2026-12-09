@@ -94,6 +94,12 @@
     background: var(--surface); border: 1px solid var(--hair); font-weight: 600; font-size: 112px; letter-spacing: -.01em; color: var(--t1); }
   .qcard.hlx { box-shadow: var(--lift), var(--hlring); }
   .en .qcard { font-size: 80px; letter-spacing: -.02em; }
+  /* Chinese: MiSans Medium as it is (it ships 400 and 500; a heavier weight would be a synthetic bold). Its full-width
+     question mark (U+FF1F) has a full em of advance but draws the narrow Latin "?" at the left of it (ink 0.03–0.47 em),
+     so it reads as a half-width mark. .fq moves the glyph to the middle of its em, and the card gives back on its right
+     the quarter em that leaves there, so the text stays centred on the card */
+  #film:not(.en) .qcard { font-weight: 500; padding-right: calc(88px - .24em); }
+  .fq { display: inline-block; transform: translateX(.25em); }
   .qwrap { display: flex; justify-content: center; align-items: center; } .qwrap .qcard { position: relative; }
 
   /* the wish bar: a pill naming the kind of wish, the wish typed, the send button */
@@ -157,14 +163,14 @@
 </script>
 <script>
 (() => {
-  const $ = (s) => document.querySelector(s), DUR = 18;
+  const $ = (s) => document.querySelector(s), DUR = window.DUR;   // seconds, from lang.js (scripts/teaser.sh)
   // lang.js, written by scripts/teaser.sh: the language, the theme (light unless THEME=dark), the score and the teaser
   const EN = window.LANG === 'en', LIGHT = window.THEME !== 'dark', TEASER = window.TEASER || 'manage';
   if (EN) { $('#film').classList.add('en'); document.documentElement.lang = 'en'; }
   if (LIGHT) $('#film').classList.add('light');
 
   const tl = gsap.timeline({ paused: true });
-  const film = TeaserScene($('#world'), $('#mark'), { EN, LIGHT, TEASER, LINES: window.LINES });
+  const film = TeaserScene($('#world'), $('#mark'), { EN, LIGHT, TEASER, LINES: window.LINES, DUR });
   $('#parts').textContent = film.CSS;
   $('#claim').textContent = EN ? 'The first open-source, self-evolving Harness OS' : '首个开源的自进化 Harness OS';
   $('#repo').innerHTML = `${film.OCTO}<span>github.com/Prism-Shadow/penguin-harness</span>`;

@@ -2,9 +2,10 @@
 // apps: imagination without limits."
 // The question: your own OS, a desktop of everyday apps with one empty place, whole from its cut; the empty place is
 // marked as the voice says "an app of your own", then the question lands on its card. The answer, one shot: the same
-// desktop with a wish bar. The wish is typed ("Vibe Coding"); a small app assembles itself on the desktop and takes the
-// empty place ("your own small apps"); then it folds into its tile and more small apps fill the desktop one after
-// another while the page dots under them keep adding pages ("imagination without limits").
+// desktop with a wish bar. The wish is typed ("Vibe Coding"); a small app assembles itself as it is sent and holds whole
+// ("your own small apps"); on "imagination without limits" it folds into the empty place, and small apps keep coming:
+// they fill the page, then two cramped rows below it, the last cut off by the window's edge, while page dots are added;
+// then the pages slide past, every one as full.
 TEASER_PARTS.customise = function (K, X) {
   const { L, at, out3, lerp, clamp, ic, tile, logo, box, mv, hl, lit, typed, money, SIZE } = K;
   const [q0, q1] = X.q, [a0, a1] = X.a;
@@ -28,34 +29,59 @@ TEASER_PARTS.customise = function (K, X) {
   const sq = document.createElement('div');
   sq.className = 'shot'; sq.id = 'shCustomiseQ';
   sq.innerHTML = desk('cDeskQ', tile('plus', SIZE.m, { cls: 'dash hlx', id: 'cEmpty', style: box(ex, ey, SIZE.m, SIZE.m) + ';position:absolute' }))
-    + `<div class="qwrap" style="left:0;top:614px;width:1920px;height:232px"><div class="qcard hlx mv" id="cq">${L('怎么定制？', 'How do you build it?')}</div></div>`;
+    + `<div class="qwrap" style="left:0;top:614px;width:1920px;height:232px"><div class="qcard hlx mv" id="cq">${K.q(L('怎么定制？', 'How do you build it?'))}</div></div>`;
   const deskQ = sq.querySelector('#cDeskQ'), empty = sq.querySelector('#cEmpty'), cq = sq.querySelector('#cq');
 
-  // ---------- the answer: a wish becomes a small app, and small apps fill the desktop ----------
+  // ---------- the answer: a wish becomes a small app, then small apps without end ----------
   const WISH = L('做一个记账小应用，每月自动汇总', 'Make me a budget app that totals each month');
   const APPW = { x: 900, y: 300, w: 520, h: 400 };                   // the small app's window, in the desktop
   const CATS = [[L('餐饮', 'Food'), 46], [L('购物', 'Shopping'), 36], [L('交通', 'Travel'), 18]];
-  const PAGES = 6;
+  // Page 1 is the desktop (BASE, then the wish's app, then MORE); after its three rows the apps keep coming in two
+  // cramped rows below, the last of them cut off by the window's bottom edge; then the pages slide past, every one as full.
+  const OSLOT = (i) => [170 + 180 * (i % 6), 590 + 136 * Math.floor(i / 6)];   // the overflow rows; the second is half outside
+  const POOL = [['sun', L('天气', 'Weather')], ['house', L('家务', 'Chores')], ['gauge', L('油耗', 'Mileage')], ['star', L('收藏', 'Saved')], ['folder', L('合同库', 'Contracts')],
+    ['microphone', L('录音', 'Voice memos')], ['kanban', L('看板', 'Board')], ['trophy', L('打卡', 'Streaks')], ['lightbulb', L('灵感', 'Ideas')], ['gift', L('礼物', 'Gifts')],
+    ['alarmClock', L('喝水', 'Water')], ['puzzle', L('小游戏', 'Puzzles')], ['globe', L('汇率', 'Currency')], ['database', L('库存', 'Stock')], ['bell', L('提醒', 'Reminders')],
+    ['messagePlus', L('群通知', 'Notices')], ['hourglass', L('番茄钟', 'Focus')], ['wrench', L('报修', 'Repairs')], ['target', L('目标', 'Goals')], ['building', L('访客', 'Visitors')],
+    ['clipboard', L('点名', 'Roll call')], ['chip', L('设备', 'Devices')], ['hash', L('编号', 'Numbers')], ['history', L('日记', 'Journal')], ['moon', L('睡眠', 'Sleep')],
+    ['percent', L('折扣', 'Deals')], ['userPlus', L('通讯录', 'Contacts')], ['dashboard', L('仪表盘', 'Dashboard')], ['anvil', L('工单', 'Tickets')], ['pencil', L('练字', 'Handwriting')]].filter(([g]) => K.GL[g]);
+  const OVER = 12, PAGES = 4, PER = 30;                              // tiles in page 1's overflow rows; pages in the track; tiles per later page
+  const pageTiles = (p) => [...Array(PER)].map((_, k) => {
+    const [g, n] = POOL[((p - 1) * 11 + k) % POOL.length], [x, y] = k < 18 ? SLOT(k) : OSLOT(k - 18), px = x + DESK.w * p;
+    return tile(g, SIZE.m, { style: box(px, y, SIZE.m, SIZE.m) + ';position:absolute' }) + `<div class="lbl" style="position:absolute;left:${px - 90}px;top:${y + 58}px">${n}</div>`;
+  }).join('');
   const sa = document.createElement('div');
   sa.className = 'shot'; sa.id = 'shCustomiseA';
   sa.innerHTML = desk('cDeskA', `
       ${tile('plus', SIZE.m, { cls: 'dash', id: 'cEmptyA', style: box(ex, ey, SIZE.m, SIZE.m) + ';position:absolute' })}
-      ${[MINE, ...MORE].map(([g, n], k) => { const [x, y] = SLOT(8 + k); return tile(g, SIZE.m, { id: `cm${k}`, cls: 'mv', withCore: true, style: box(x, y, SIZE.m, SIZE.m) + ';position:absolute' })
+      ${[MINE, ...MORE, ...POOL.slice(-OVER)].map(([g, n], k) => { const [x, y] = k < 10 ? SLOT(8 + k) : OSLOT(k - 10); return tile(g, SIZE.m, { id: `cm${k}`, cls: 'mv', withCore: k < 10, style: box(x, y, SIZE.m, SIZE.m) + ';position:absolute' })
         + `<div class="lbl mv" id="cml${k}" style="position:absolute;left:${x - 90}px;top:${y + 58}px">${n}</div>`; }).join('')}
-      <div class="pages" style="position:absolute;left:0;right:0;top:572px">${[...Array(PAGES)].map((_, k) => `<i id="pg${k}"${k ? '' : ' class="on"'}></i>`).join('')}</div>
       <div class="wish hlx" id="cWish" style="position:absolute;${box(620, 646, 1000, 76)}"><span class="pill blue">${ic('sparkles')}${L('许愿式编程', 'Vibe Coding')}</span><span class="txt" id="cWishT"></span><span class="caret" id="cCaret"></span><span class="go">${ic('arrowUp')}</span></div>
       <div class="win app mv" id="cApp" style="position:absolute;${box(APPW.x, APPW.y, APPW.w, APPW.h)}">
         <div class="tbar"><span class="ab">${ic(MINE[0])}</span><span>${MINE[1]}</span></div>
         <div class="ap" style="left:28px;top:84px"><div class="k">${L('本月支出', 'Spent this month')}</div><div class="v num">${money(L('¥', '$'), L(3280, 468))}</div></div>
         ${CATS.map(([c, w], k) => `<div class="ap hb" style="left:28px;right:28px;top:${206 + 52 * k}px"><span class="lab">${c}</span><span class="tr"><i class="${k ? '' : 'on'}" style="width:${w * 1.8}%"></i></span><span class="v">${w}%</span></div>`).join('')}
       </div>`);
+  // the desktop's own tiles and the new ones all ride one track, so the pages slide as one; the later pages follow page 1
+  const deskA = sa.querySelector('#cDeskA'), track = document.createElement('div');
+  track.className = 'track';
+  [...deskA.children].filter((el) => el.matches('.tile, .lbl')).forEach((el) => track.appendChild(el));
+  track.insertAdjacentHTML('beforeend', [...Array(PAGES - 1)].map((_, p) => pageTiles(p + 1)).join(''));
+  deskA.querySelector('.wall').after(track);
+  const DOTS = 7;
+  deskA.querySelector('.menubar .clock').insertAdjacentHTML('beforebegin', `<div class="pages">${[...Array(DOTS)].map((_, k) => `<i id="pg${k}"></i>`).join('')}</div>`);
   const wish = sa.querySelector('#cWish'), wishT = sa.querySelector('#cWishT'), caret = sa.querySelector('#cCaret');
   const app = sa.querySelector('#cApp'), aps = [...app.querySelectorAll('.ap, .tbar')], emptyA = sa.querySelector('#cEmptyA');
-  const cms = [MINE, ...MORE].map((_, k) => sa.querySelector(`#cm${k}`)), cmls = [MINE, ...MORE].map((_, k) => sa.querySelector(`#cml${k}`));
-  const cores = cms.map((el) => el.querySelector('.core')), pgs = [...Array(PAGES)].map((_, k) => sa.querySelector(`#pg${k}`));
-  const TYPE0 = X.S('a') + 0.05, TYPE1 = X.M('a', 0) - 0.2;
-  const MAKE = X.M('a', 0) - 0.05, FOLD = X.M('a', 1) - 0.15, FOLDD = 0.5;   // the app assembles on "your own small apps"; folds on "imagination without limits"
-  const PILE = FOLD + FOLDD - 0.05, PSTEP = 0.09, PG = (k) => PILE + PSTEP * MORE.length + 0.1 * k;
+  const NEW = 10 + OVER, cms = [...Array(NEW)].map((_, k) => sa.querySelector(`#cm${k}`)), cmls = cms.map((_, k) => sa.querySelector(`#cml${k}`));
+  const cores = cms.map((el) => el.querySelector('.core')), pgs = [...Array(DOTS)].map((_, k) => sa.querySelector(`#pg${k}`));
+  const TYPE0 = X.S('a') + 0.05, TYPE1 = X.M('a', 0) - 0.25;
+  // the app assembles as the wish is sent, holds whole through "your own small apps", folds into its tile on "imagination"
+  const MAKE = TYPE1 + 0.1, FOLD = X.M('a', 1) - 0.05, FOLDD = 0.4;
+  const PILE = FOLD + 0.3, PSTEP = 0.03;                             // then the stream: MORE into page 1, then the overflow rows
+  const ARR = (k) => (k ? PILE + PSTEP * (k - 1) : FOLD + FOLDD - 0.25);
+  const SLIDE0 = ARR(NEW - 1), SPEED = 1.1;                         // the pages glide past, easing in, about a page a second
+  const pageAt = (t) => { const u = Math.max(0, t - SLIDE0), e = 0.4; return u < e ? SPEED * u * u / (2 * e) : SPEED * (u - e / 2); };
+  const DOT = (k) => (k < 2 ? -1 : ARR(10 + 3 * (k - 2)));             // a page dot added for every few apps that do not fit
 
   const draw = (t) => {
     if (t >= q0 && t < q1 + X.OUT) {
@@ -69,20 +95,27 @@ TEASER_PARTS.customise = function (K, X) {
     if (t >= a0 && t < a1 + X.OUT) {
       typed(wishT, caret, WISH, TYPE0, TYPE1, t);
       hl(wish, lit(t, X.S('a') - 0.1, TYPE1 + 0.3));
+      mv(wish, { o: 1 - at(t, FOLD, 0.35) });                        // its work done, the wish bar leaves room for the apps
       // the small app: its frame, then its parts one by one; it folds into its tile in the empty place
       const f = at(t, MAKE, 0.5, out3), fold = at(t, FOLD, FOLDD);
       const [tx, ty] = SLOT(8);
       mv(app, { x: (tx - APPW.x) * fold, y: (ty - APPW.y) * fold, s: lerp(0.94, 1, f) * lerp(1, 0.18, fold), o: at(t, MAKE, 0.3) * (1 - at(t, FOLD + FOLDD - 0.2, 0.2)) });
       aps.forEach((el, k) => { el.style.opacity = at(t, MAKE + 0.15 + 0.08 * k, 0.3).toFixed(3); });
-      const mine = at(t, FOLD + FOLDD - 0.25, 0.35);
-      emptyA.style.opacity = (1 - mine).toFixed(3);
-      [MINE, ...MORE].forEach((_, k) => {
-        const a0k = k ? PILE + PSTEP * (k - 1) : FOLD + FOLDD - 0.25, e = at(t, a0k, 0.45, out3);
-        mv(cms[k], { y: 12 * (1 - e), s: lerp(0.9, 1, e), o: at(t, a0k, 0.25) });
-        mv(cmls[k], { o: at(t, a0k + 0.1, 0.3) });
-        cores[k].style.opacity = at(t, a0k + 0.15, 0.3).toFixed(3);
+      emptyA.style.opacity = (1 - at(t, ARR(0), 0.35)).toFixed(3);
+      cms.forEach((el, k) => {
+        const e = at(t, ARR(k), 0.4, out3);
+        mv(el, { y: 12 * (1 - e), s: lerp(0.9, 1, e), o: at(t, ARR(k), 0.25) });
+        mv(cmls[k], { o: at(t, ARR(k) + 0.1, 0.3) });
+        if (cores[k]) cores[k].style.opacity = at(t, ARR(k) + 0.15, 0.3).toFixed(3);
       });
-      pgs.forEach((el, k) => { if (k) el.style.opacity = at(t, PG(k), 0.25).toFixed(3); });
+      const pos = pageAt(t);
+      track.style.transform = `translate3d(${(-DESK.w * pos).toFixed(1)}px,0,0)`;
+      // the page dots: one until the apps outgrow the page, then more for every few; the current one follows the slide
+      const cur = Math.min(DOTS - 1, Math.round(pos));
+      pgs.forEach((el, k) => {
+        el.style.opacity = (k < 2 ? (k ? at(t, ARR(10), 0.25) : 1) : at(t, DOT(k), 0.25)).toFixed(3);
+        el.classList.toggle('on', k === cur);
+      });
     }
   };
 
@@ -93,7 +126,9 @@ TEASER_PARTS.customise = function (K, X) {
     background: rgba(var(--ink),.03); border-bottom: 1px solid var(--hair2); white-space: nowrap; }
   .desk .menubar .clock { margin-left: auto; font-weight: 400; color: var(--t2); }
   .desk .lbl { font-size: 19px; }
-  .pages { display: flex; justify-content: center; gap: 12px; } .pages i { width: 10px; height: 10px; border-radius: 50%; background: rgba(var(--ink),.2); opacity: 0; } .pages i.on { background: var(--blue); opacity: 1; }
+  .desk .track { position: absolute; inset: 0; will-change: transform; }
+  .desk .menubar .pages { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; }
+  .pages i { width: 9px; height: 9px; border-radius: 50%; background: rgba(var(--ink),.22); opacity: 0; } .pages i.on { background: var(--blue); }
   #cWish .txt { font-size: 26px; } #cWish .pill { height: 44px; font-size: 21px; }
   .app { border-radius: 20px; } .app .ab { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: rgba(var(--blue-rgb),.1); color: var(--blue-tx); } .app .ab .ic { font-size: 20px; color: var(--blue-tx); }
   .app .ap { position: absolute; } .app .k { font-size: 20px; color: var(--t3); } .app .v.num { margin-top: 6px; font-weight: 600; font-size: 64px; line-height: 1; letter-spacing: -.025em; color: var(--t1); }
@@ -108,7 +143,8 @@ TEASER_PARTS.customise = function (K, X) {
       ['whoosh', MAKE, { gain: 0.1 }],
       ['chime', MAKE + 0.5, { gain: 0.16 }],
       ['whoosh', FOLD, { gain: 0.08 }],
-      ...MORE.map((_, k) => ['pop', PILE + PSTEP * k + 0.05, { gain: 0.06 + 0.004 * k, note: [1, 2, 3, 5, 6, 8, 9, 10, 12][k] }]),
+      ...cms.map((_, k) => k).filter((k) => k && k % 3 === 1).map((k, j) => ['pop', ARR(k) + 0.05, { gain: 0.06 + 0.004 * j, note: [1, 2, 3, 5, 6, 8, 9, 10][j % 8] }]),   // a soft tick for every third app
+      ['slide', SLIDE0 + 0.1, { gain: 0.07 }],
     ],
   };
 };
