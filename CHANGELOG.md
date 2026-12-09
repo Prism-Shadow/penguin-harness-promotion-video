@@ -15,6 +15,7 @@ One entry per version, newest first. The heading links to the films; the notes a
 - The music and the effects sit 5 dB lower under the voice: each line now stands about 28 dB above them (median; it was 23 dB in Chinese and 24 dB in English), and the mix is still levelled to -16 LUFS.
 - New recordings for every line whose words changed; shorter pauses between sections; score A re-fitted to the new timeline as one performance at 102 BPM; the stillness passages rewritten for the new shots.
 - The words of the films, the teasers and the screen are in a new [docs/script.md](docs/script.md) and its Chinese twin. Three teasers of about 15 seconds, one per question, open straight on their questions.
+- Cuts under 10 MB for the PenguinHarness README, where GitHub plays a video inline only up to that size, are in a release of their own, [v10-readme](https://github.com/Prism-Shadow/penguin-harness-promotion-video/releases/tag/v10-readme), made with the new `make readme-cut`.
 
 ## [v9](https://github.com/Prism-Shadow/penguin-harness-promotion-video/releases/tag/v9) — a new story, a new look
 

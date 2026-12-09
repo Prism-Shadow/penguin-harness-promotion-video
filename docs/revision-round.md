@@ -90,3 +90,12 @@ Release assets are named `penguinharness-promo-<lang>-vN.mp4`, `penguinharness-p
 `penguinharness-promo-<lang>-vN.srt`. A contact sheet of the cut may be added as `contact-sheet-<lang>-vN.png`.
 Every `vN` tag points at the commit that renders that version; tags are never moved. `archive-v1` to `archive-v3`
 are the exception, described in [archive/README.md](../archive/README.md).
+
+### README cuts
+
+GitHub plays a video inline in a README only from a `user-attachments` URL, which it gives a file dragged into a
+comment, and it refuses a file over 10 MB there. `make readme-cut` re-encodes each film in `dist/` to about 9.5 MB
+(720p, two-pass H.264, AAC 64 kbps) as `dist/penguinharness-promo-<lang>-readme.mp4`. To cut a published version,
+download its full-resolution asset and name it: `make readme-cut LANGS=en FILM=<path>/penguinharness-promo-en-vN.mp4`.
+A published release cannot take new assets, so the cuts of a released `vN` go to a release of their own, `vN-readme`,
+tagged on the same commit, as `penguinharness-promo-<lang>-vN-readme.mp4`.
